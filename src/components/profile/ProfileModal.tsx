@@ -147,7 +147,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
               </svg>
               <span>{t('learn.profile.google')}</span>
             </button>
-            <p className="text-center text-sm font-bold text-ink-500">{t('learn.profile.googleHint')}</p>
           </div>
         ) : (
           <Button

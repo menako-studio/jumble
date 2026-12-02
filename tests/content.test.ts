@@ -235,3 +235,10 @@ test('pick jatuh ke id', () => {
   assert.equal(pick({ id: 'a' }, 'en'), 'a');
   assert.equal(pick(undefined, 'id'), '');
 });
+
+test('teks Profil tidak menjanjikan kemajuan tersimpan lewat Google (belum ada sinkronisasi)', () => {
+  for (const lang of ['id', 'en']) {
+    const locale = JSON.parse(readFileSync(new URL(`../src/locales/${lang}/translation.json`, import.meta.url), 'utf8'));
+    assert.equal(locale.learn.profile.googleHint, undefined, lang);
+  }
+});

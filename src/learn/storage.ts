@@ -1,8 +1,8 @@
 // Penyimpanan kemajuan di localStorage dan hook untuk membacanya.
 // Semua aturan ada di progress.ts; berkas ini hanya membaca, menulis, dan memberi tahu React.
 import { useSyncExternalStore } from 'react';
-import { getLocalProgress } from '../hooks/useSupabase';
-import { dayKey, emptyState, parseState } from './progress.ts';
+import { getLocalProgress, saveLocalProgress } from '../hooks/useSupabase';
+import { dayKey, emptyState, parseStars, parseState } from './progress.ts';
 import type { LearnState } from './progress.ts';
 
 export const LEARN_KEY = 'jumble_learn_v1';
@@ -71,10 +71,7 @@ let starsSignature = '';
 let starsCache: Record<string, number> = {};
 
 function readUnitStars(): Record<string, number> {
-  const stars: Record<string, number> = {};
-  for (const [id, record] of Object.entries(getLocalProgress())) {
-    if (typeof record?.stars_earned === 'number') stars[id] = record.stars_earned;
-  }
+  const stars = parseStars(getLocalProgress());
   const signature = JSON.stringify(stars);
   if (signature !== starsSignature) {
     starsSignature = signature;
@@ -86,4 +83,18 @@ function readUnitStars(): Record<string, number> {
 /** Bintang terbaik per unit, dari catatan yang sudah dipakai aplikasi lama. */
 export function useUnitStars(): Record<string, number> {
   return useSyncExternalStore(subscribeStars, readUnitStars);
+}
+
+/** Simpan bintang unit. Gagal menulis (penyimpanan penuh, catatan lama rusak) tidak boleh menjatuhkan layar selesai. */
+export function saveUnitStars(unitId: string, stars: number): void {
+  try {
+    saveLocalProgress(unitId, stars);
+  } catch {
+    try {
+      localStorage.removeItem('jumble_completed_lessons');
+      saveLocalProgress(unitId, stars);
+    } catch {
+      // Bintang tidak tersimpan; tahap dan XP sudah disimpan terpisah.
+    }
+  }
 }

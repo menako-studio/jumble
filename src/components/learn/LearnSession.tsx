@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
-import { saveLocalProgress } from '../../hooks/useSupabase';
 import { useSound } from '../../hooks/useSound';
 import { playableOrder } from '../../content/index.ts';
 import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
@@ -20,7 +19,7 @@ import {
   sessionStars,
   sessionXp,
 } from '../../learn/session.ts';
-import { today, updateLearnState } from '../../learn/storage.ts';
+import { saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
 import { DoneScreen } from './DoneScreen';
 import { FeedbackSheet } from './FeedbackSheet';
@@ -87,7 +86,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
     if (currentStep(session).kind === 'done' && !savedResult.current) {
       savedResult.current = true;
       updateLearnState((s) => addXp(s, sessionXp(session)));
-      saveLocalProgress(session.unit.id, sessionStars(session));
+      saveUnitStars(session.unit.id, sessionStars(session));
     }
   }, [session]);
 

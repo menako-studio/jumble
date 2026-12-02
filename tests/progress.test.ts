@@ -11,6 +11,7 @@ import {
   emptyState,
   hasStarted,
   nodeStatus,
+  parseStars,
   parseState,
   resolveEntry,
   tenseProgress,
@@ -214,4 +215,13 @@ test('hasStarted', () => {
 test('dayKey memakai tanggal lokal dengan nol di depan', () => {
   assert.equal(dayKey(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
   assert.equal(dayKey(new Date(2026, 11, 31, 0, 0)), '2026-12-31');
+});
+
+test('parseStars: null, larik, atau catatan rusak tidak membuat peta macet', () => {
+  assert.deepEqual(parseStars(null), {});
+  assert.deepEqual(parseStars('x'), {});
+  assert.deepEqual(parseStars([1, 2]), {});
+  assert.deepEqual(parseStars({ a: { stars_earned: 2 }, b: null, c: { stars_earned: 'x' }, d: { stars_earned: 9 } }), {
+    a: 2,
+  });
 });

@@ -180,3 +180,14 @@ export function tenseProgress(s: LearnState, unitIds: string[]): { done: number;
 export function hasStarted(s: LearnState): boolean {
   return Object.values(s.stages).some((n) => n > 0);
 }
+
+/** Bintang per unit dari catatan aplikasi lama. Nilai yang bentuknya salah dilewati, tidak membuat peta macet. */
+export function parseStars(value: unknown): Record<string, number> {
+  const stars: Record<string, number> = {};
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return stars;
+  for (const [id, record] of Object.entries(value)) {
+    const earned = (record as { stars_earned?: unknown } | null)?.stars_earned;
+    if (typeof earned === 'number' && Number.isInteger(earned) && earned >= 1 && earned <= 3) stars[id] = earned;
+  }
+  return stars;
+}
