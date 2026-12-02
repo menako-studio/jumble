@@ -21,6 +21,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* `hidden` di html dan body sekaligus menjadikan body wadah gulir yang tidak pernah
+     bergulir, sehingga `position: sticky` tidak menempel. `clip` tetap memotong luapan
+     mendatar tanpa efek itu; browser lama yang belum mengenalnya tetap memakai `hidden`. */
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
   }
