@@ -38,13 +38,15 @@ export const AnswerZone: React.FC<AnswerZoneProps> = ({
         'min-h-[80px] w-full rounded-xl3 p-4 transition-colors duration-200',
         'flex flex-wrap gap-2 items-center justify-center',
         'border-2 border-dashed',
-        isOver
-          ? 'border-brand-400 bg-brand-50 shadow-glow'
+        variant === 'correct'
+          ? 'border-duo-green bg-duo-green/10'
+          : variant === 'incorrect'
+          ? 'border-duo-red bg-duo-red/10'
+          : isOver
+          ? 'border-duo-blue bg-sky-50'
           : items.length === 0
-          ? 'border-surface-border bg-surface-panel'
-          : 'border-brand-300 bg-surface-panel',
-        variant === 'correct'   && 'border-duo-green bg-duo-green/10',
-        variant === 'incorrect' && 'border-duo-red bg-duo-red/10',
+          ? 'border-slate-300 bg-surface-panel'
+          : 'border-duo-blue-light bg-surface-panel',
       )}
       id="answer-zone"
     >

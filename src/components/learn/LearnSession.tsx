@@ -1,0 +1,218 @@
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import { pick } from '../../content/schema.ts';
+import type { Unit, UnitQuestion } from '../../content/schema.ts';
+import { useSound } from '../../hooks/useSound';
+import { playableOrder } from '../../content/index.ts';
+import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
+import { addXp, completeStage } from '../../learn/progress.ts';
+import type { Stage } from '../../learn/progress.ts';
+import {
+  completedStages,
+  correctText,
+  createSession,
+  currentStep,
+  isCorrect,
+  sessionProgress,
+  sessionReducer,
+  sessionStars,
+  sessionXp,
+} from '../../learn/session.ts';
+import { saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
+import { useTapGuard } from '../../learn/useTapGuard.ts';
+import { DoneScreen } from './DoneScreen';
+import { FeedbackSheet } from './FeedbackSheet';
+import { LearnScreen } from './LearnScreen';
+import { ActionBar, PrimaryButton } from './PrimaryButton';
+import { QuestionView } from './QuestionView';
+import type { Verdict } from './QuestionView';
+import { QuizIntro } from './QuizIntro';
+import { SessionHeader } from './SessionHeader';
+import { useLang } from './useLang.ts';
+
+interface LearnSessionProps {
+  unit: Unit;
+  start: Stage;
+  /** Unit ini sudah pernah tuntas; sesi ini ulangan. */
+  replay: boolean;
+}
+
+type Answer = string | string[] | null;
+
+function hasAnswer(value: Answer): value is string | string[] {
+  return Array.isArray(value) ? value.length > 0 : value !== null;
+}
+
+/** Satu sesi belajar: materi, lalu latihan, lalu kuis, tanpa kembali ke peta di antaranya. */
+export function LearnSession({ unit, start, replay }: LearnSessionProps) {
+  const { t } = useTranslation();
+  const lang = useLang();
+  const reduceMotion = useReducedMotion();
+  const { playCorrect, playMistake } = useSound();
+  const [session, dispatch] = useReducer(sessionReducer, null, () => createSession(unit, start, replay));
+  const [value, setValue] = useState<Answer>(null);
+  const [ruledOut, setRuledOut] = useState<string | null>(null);
+
+  const step = currentStep(session);
+  const { pos, attempt, feedback } = session;
+  const question: UnitQuestion | null =
+    step.kind === 'practice' ? unit.practice[step.i] : step.kind === 'quiz' ? unit.quiz[step.i] : null;
+
+  const stepKey = `${pos}:${attempt}`;
+  const ready = useTapGuard(`${stepKey}:${feedback ? 1 : 0}`);
+
+  // Pindahkan fokus ke isi layar baru supaya pembaca layar membacanya dari atas.
+  const mainRef = useRef<HTMLElement>(null);
+  const isFirstStep = useRef(true);
+  useEffect(() => {
+    if (isFirstStep.current) {
+      isFirstStep.current = false;
+      return;
+    }
+    mainRef.current?.focus();
+  }, [stepKey]);
+
+  // Simpan tiap tahap begitu selesai, supaya keluar di tengah sesi tidak menghapus tahap yang sudah lewat.
+  // Ref menjaga tiap tahap hanya disimpan sekali walau efek dijalankan ulang.
+  const savedStages = useRef(new Set<Stage>());
+  const savedResult = useRef(false);
+  useEffect(() => {
+    for (const stage of completedStages(session)) {
+      if (savedStages.current.has(stage)) continue;
+      savedStages.current.add(stage);
+      updateLearnState((s) => completeStage(s, playableOrder, session.unit.id, stage, today()));
+    }
+    if (currentStep(session).kind === 'done' && !savedResult.current) {
+      savedResult.current = true;
+      updateLearnState((s) => addXp(s, sessionXp(session)));
+      saveUnitStars(session.unit.id, sessionStars(session));
+    }
+  }, [session]);
+
+  const next = () => {
+    if (ready) dispatch({ type: 'next' });
+  };
+
+  const check = () => {
+    if (!ready || !question || !hasAnswer(value)) return;
+    const correct = isCorrect(question, value);
+    if (correct) playCorrect();
+    else playMistake();
+    dispatch({ type: 'answer', correct });
+  };
+
+  const proceed = () => {
+    if (!ready || !feedback) return;
+    // Salah pertama di latihan: soal yang sama, tanpa pilihan yang baru saja dicoba.
+    setRuledOut(!feedback.final && typeof value === 'string' ? value : null);
+    setValue(null);
+    dispatch({ type: 'continue' });
+  };
+
+  const verdict: Verdict = !feedback ? null : feedback.correct ? 'correct' : feedback.final ? 'wrong' : 'retry';
+  const hint = question ? pick(question.hint, lang) || question.explanation.rule : '';
+
+  const sheet = () => {
+    if (!feedback || !question) return null;
+    if (verdict === 'retry') {
+      return (
+        <FeedbackSheet
+          tone="retry"
+          title={t('learn.fb.almost')}
+          lines={[hint]}
+          actionLabel={t('learn.session.retry')}
+          onAction={proceed}
+        />
+      );
+    }
+    if (verdict === 'correct') {
+      const inQuiz = step.kind === 'quiz';
+      const gained = inQuiz && !replay ? (step.retry ? XP.retry : XP.firstTry) : 0;
+      const callout = inQuiz && STREAK_CALLOUTS.includes(session.run);
+      return (
+        <FeedbackSheet
+          tone="correct"
+          title={t('learn.fb.correct')}
+          lines={callout ? [t('learn.fb.run', { count: session.run })] : []}
+          xp={gained > 0 ? t('learn.fb.xp', { count: gained }) : undefined}
+          actionLabel={t('learn.session.next')}
+          onAction={proceed}
+        />
+      );
+    }
+    const { detailedReason, detailedReason_id } = question.explanation;
+    const reason = lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason;
+    return (
+      <FeedbackSheet
+        tone="wrong"
+        title={t('learn.fb.wrong')}
+        lines={[correctText(question), reason]}
+        actionLabel={t('learn.session.next')}
+        onAction={proceed}
+      />
+    );
+  };
+
+  if (step.kind === 'done') {
+    return <DoneScreen unitId={unit.id} xp={sessionXp(session)} stars={sessionStars(session)} />;
+  }
+
+  return (
+    <div className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900">
+      <SessionHeader {...sessionProgress(session)} />
+
+      <main ref={mainRef} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden outline-none">
+        <motion.div
+          key={stepKey}
+          initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.15 }}
+          className="mx-auto flex min-h-full w-full max-w-[560px] flex-col gap-3 px-4 py-3"
+        >
+          {step.kind === 'learn' && (
+            <LearnScreen screen={unit.learn[step.i]} placeholder={unit.placeholder === true} />
+          )}
+          {step.kind === 'quizIntro' && <QuizIntro count={unit.quiz.length} />}
+          {question && (
+            <>
+              {step.kind === 'practice' && hint && (
+                <p className="flex min-h-12 items-center gap-2.5 rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-2 text-amber-900">
+                  <span className="text-[15px] font-extrabold">{t('learn.session.remember')}</span>
+                  <span lang="en" className="text-[19px] font-black">{hint}</span>
+                </p>
+              )}
+              <QuestionView
+                question={question}
+                disabled={feedback !== null}
+                value={value}
+                onChange={setValue}
+                verdict={verdict}
+                ruledOut={ruledOut}
+              />
+            </>
+          )}
+        </motion.div>
+      </main>
+
+      {step.kind === 'learn' && (
+        <ActionBar>
+          <PrimaryButton onClick={next}>{t('learn.session.next')}</PrimaryButton>
+        </ActionBar>
+      )}
+      {step.kind === 'quizIntro' && (
+        <ActionBar>
+          <PrimaryButton onClick={next}>{t('learn.quizIntro.cta')}</PrimaryButton>
+        </ActionBar>
+      )}
+      {question && !feedback && (
+        <ActionBar>
+          <PrimaryButton onClick={check} disabled={!hasAnswer(value)}>
+            {t('learn.session.check')}
+          </PrimaryButton>
+        </ActionBar>
+      )}
+      {sheet()}
+    </div>
+  );
+}

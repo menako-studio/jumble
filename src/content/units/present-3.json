@@ -1,0 +1,187 @@
+{
+  "id": "present-3",
+  "tense": "present",
+  "placeholder": true,
+  "learn": [
+    {
+      "concept": "ing-am",
+      "rule": {
+        "id": "Sedang terjadi? Pakai am dan -ing.",
+        "en": "Happening now? Use am and -ing."
+      },
+      "example": {
+        "words": [
+          "I",
+          "am",
+          "playing"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Aku sedang bermain."
+      }
+    },
+    {
+      "concept": "ing-is",
+      "rule": {
+        "id": "Kalau she, pakai is dan -ing.",
+        "en": "With she, use is and -ing."
+      },
+      "example": {
+        "words": [
+          "She",
+          "is",
+          "reading"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Dia sedang membaca."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "present-3-p1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "I am _____ now.",
+      "prompt_id": "Aku sedang bermain sekarang.",
+      "options": [
+        "play",
+        "playing"
+      ],
+      "correctAnswer": "playing",
+      "hint": {
+        "id": "am + -ing"
+      },
+      "explanation": {
+        "rule": "I am + -ing",
+        "detailedReason": "For something happening now, use am and add -ing.",
+        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
+      }
+    },
+    {
+      "id": "present-3-p2",
+      "type": "jumble",
+      "concepts": [
+        "ing-is"
+      ],
+      "prompt": "Say it: she is eating now.",
+      "prompt_id": "Dia sedang makan.",
+      "correctAnswer": [
+        "She",
+        "is",
+        "eating"
+      ],
+      "jumbledOptions": [
+        "eating",
+        "eat",
+        "is",
+        "She"
+      ],
+      "hint": {
+        "id": "is + -ing"
+      },
+      "explanation": {
+        "rule": "she is + -ing",
+        "detailedReason": "With she, use is and add -ing.",
+        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "present-3-q1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-is"
+      ],
+      "prompt": "She _____ sleeping.",
+      "prompt_id": "Dia sedang tidur.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correctAnswer": "is",
+      "explanation": {
+        "rule": "she is + -ing",
+        "detailedReason": "With she, use is and add -ing.",
+        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
+      }
+    },
+    {
+      "id": "present-3-q2",
+      "type": "multiple_choice",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "I am read.",
+        "I am reading."
+      ],
+      "correctAnswer": "I am reading.",
+      "explanation": {
+        "rule": "I am + -ing",
+        "detailedReason": "For something happening now, use am and add -ing.",
+        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
+      }
+    },
+    {
+      "id": "present-3-q3",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "I _____ eating.",
+      "prompt_id": "Aku sedang makan.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correctAnswer": "am",
+      "explanation": {
+        "rule": "I am + -ing",
+        "detailedReason": "For something happening now, use am and add -ing.",
+        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
+      }
+    },
+    {
+      "id": "present-3-q4",
+      "type": "jumble",
+      "concepts": [
+        "ing-is"
+      ],
+      "prompt": "Say it: she is running now.",
+      "prompt_id": "Dia sedang berlari.",
+      "correctAnswer": [
+        "She",
+        "is",
+        "running"
+      ],
+      "jumbledOptions": [
+        "running",
+        "run",
+        "is",
+        "She"
+      ],
+      "explanation": {
+        "rule": "she is + -ing",
+        "detailedReason": "With she, use is and add -ing.",
+        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
+      }
+    }
+  ]
+}

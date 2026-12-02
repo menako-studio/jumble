@@ -21,6 +21,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* `hidden` di html dan body sekaligus menjadikan body wadah gulir yang tidak pernah
+     bergulir, sehingga `position: sticky` tidak menempel. `clip` tetap memotong luapan
+     mendatar tanpa efek itu; browser lama yang belum mengenalnya tetap memakai `hidden`. */
+  body {
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -123,7 +130,6 @@
 
 .word-block--overlay {
   @apply bg-white text-sky-800 border-2 border-b-4 border-duo-blue;
-  box-shadow: 0 10px 24px rgba(28, 176, 246, 0.25);
   transform: scale(1.08) rotate(-1.5deg);
   cursor: grabbing;
 }
@@ -132,12 +138,12 @@
    Correct / Incorrect Answer States
    ============================================================ */
 .word-block--correct {
-  @apply bg-duo-green text-white border-2 border-b-4 border-duo-green-shadow !important;
+  @apply bg-feedback-mint text-feedback-mintText border-2 border-b-4 border-duo-green !important;
   animation: pop 0.3s ease-out;
 }
 
 .word-block--incorrect {
-  @apply bg-duo-red text-white border-2 border-b-4 border-duo-red-shadow !important;
+  @apply bg-feedback-coral text-feedback-coralText border-2 border-b-4 border-duo-red !important;
 }
 
 /* ============================================================
@@ -160,7 +166,7 @@
 }
 
 .btn-success {
-  @apply btn bg-duo-green border-duo-green-shadow hover:bg-duo-green-dark text-white px-8 py-3.5 text-lg;
+  @apply btn bg-duo-green-dark border-duo-green-ink hover:bg-duo-green-deep text-white px-8 py-3.5 text-lg;
 }
 
 .btn-danger {
@@ -189,24 +195,14 @@
 }
 
 /* ============================================================
-   Progress Bar — animated fill with shimmer sweep
+   Progress Bar — flat animated fill
    ============================================================ */
 .progress-track {
   @apply h-3.5 rounded-full overflow-hidden border border-slate-200 bg-slate-100;
 }
 
 .progress-fill {
-  @apply h-full rounded-full transition-[width] duration-500 ease-out relative overflow-hidden;
-  background: linear-gradient(90deg, #58cc02, #79db28);
-}
-
-.progress-fill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  @apply animate-shimmer;
+  @apply h-full rounded-full transition-[width] duration-500 ease-out relative overflow-hidden bg-duo-green;
 }
 
 /* ============================================================
@@ -214,20 +210,19 @@
    ============================================================ */
 .modal-overlay {
   @apply fixed inset-0 z-50 flex items-center justify-center p-4;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.55);
 }
 
 /* ============================================================
    Feedback Bottom Sheet — pastel mint / coral drawers
    ============================================================ */
 .feedback-drawer--correct {
-  background: linear-gradient(180deg, #eaffd6 0%, #d7ffb8 100%);
+  background: #d7ffb8;
   border-top: 2px solid #9ae562;
 }
 
 .feedback-drawer--incorrect {
-  background: linear-gradient(180deg, #ffecec 0%, #ffdfe0 100%);
+  background: #ffdfe0;
   border-top: 2px solid #ffb3b5;
 }
 

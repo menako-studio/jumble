@@ -50,7 +50,7 @@
     "comboX": "{{count}}x COMBO!",
     "wordsLeft": "Words left",
     "arrangeWords": "Arrange the words to form a correct sentence!",
-    "dragWords": "Drag or tap words here...",
+    "dragWords": "Tap the words below.",
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "keyExamples": "Key examples",
@@ -195,5 +195,88 @@
     "demo": "(Demo environment: simulates instant sign-in while preserving progress)",
     "signOut": "Sign out",
     "label": "Profile and progress"
+  },
+  "learn": {
+    "nav": {
+      "label": "Main menu",
+      "learn": "Learn",
+      "profile": "Profile"
+    },
+    "stage": {
+      "learn": "Lesson",
+      "practice": "Practice",
+      "quiz": "Quiz"
+    },
+    "path": {
+      "unitLabel": "{{tense}}, unit {{n}}",
+      "start": "Start",
+      "continue": "Continue",
+      "done": "{{stage}}, done",
+      "locked": "Locked. Finish the step before this one.",
+      "soon": "Coming soon",
+      "stars": "{{count}} of 3 stars"
+    },
+    "stats": {
+      "streak": "{{count}}-day streak",
+      "xp": "{{count}} XP"
+    },
+    "session": {
+      "exit": "Back to the map",
+      "placeholder": "Sample content",
+      "listen": "Listen",
+      "next": "Continue",
+      "check": "Check",
+      "retry": "Try again",
+      "remember": "Remember"
+    },
+    "q": {
+      "fill_in_blank": "Pick the right word",
+      "multiple_choice": "Pick the right answer",
+      "jumble": "Put the words in order",
+      "spot_the_mistake": "Tap the wrong word",
+      "blank": "blank"
+    },
+    "fb": {
+      "almost": "Almost. Try again.",
+      "correct": "Correct!",
+      "wrong": "Not quite.",
+      "run": "{{count}} in a row!",
+      "xp": "+{{count}} XP"
+    },
+    "quizIntro": {
+      "title": "Quiz time!",
+      "body": "{{count}} questions without hints.",
+      "cta": "Start quiz"
+    },
+    "done": {
+      "title": "Unit done!",
+      "stars": "{{count}} of 3 stars",
+      "xpLabel": "XP",
+      "streakLabel": "Streak",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "progress": {
+      "session": "Unit progress",
+      "title": "Progress",
+      "tense": "{{tense}} progress"
+    },
+    "daily": {
+      "title": "Today",
+      "goal": "Finish {{n}} steps.",
+      "label": "Steps today"
+    },
+    "start": {
+      "tagline": "Play and build English sentences.",
+      "cta": "Start"
+    },
+    "profile": {
+      "xp": "XP",
+      "streak": "Streak",
+      "best": "Best streak",
+      "language": "Language",
+      "sound": "Sound",
+      "google": "Sign in with Google"
+    }
   }
 }

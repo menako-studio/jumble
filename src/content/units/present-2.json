@@ -1,0 +1,179 @@
+{
+  "id": "present-2",
+  "tense": "present",
+  "placeholder": true,
+  "learn": [
+    {
+      "concept": "verb-base",
+      "rule": {
+        "id": "Kalau I, pakai play.",
+        "en": "With I, use play."
+      },
+      "example": {
+        "words": [
+          "I",
+          "play",
+          "football"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Aku bermain bola."
+      }
+    },
+    {
+      "concept": "verb-s",
+      "rule": {
+        "id": "Kalau she, tambah s.",
+        "en": "With she, add s."
+      },
+      "example": {
+        "words": [
+          "She",
+          "plays",
+          "football"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Dia bermain bola."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "present-2-p1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "verb-s"
+      ],
+      "prompt": "She _____ football.",
+      "prompt_id": "Dia bermain bola.",
+      "options": [
+        "play",
+        "plays"
+      ],
+      "correctAnswer": "plays",
+      "hint": {
+        "id": "she → plays"
+      },
+      "explanation": {
+        "rule": "she → plays",
+        "detailedReason": "With she, we add s to the verb.",
+        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+      }
+    },
+    {
+      "id": "present-2-p2",
+      "type": "multiple_choice",
+      "concepts": [
+        "verb-base"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "I plays football.",
+        "I play football."
+      ],
+      "correctAnswer": "I play football.",
+      "hint": {
+        "id": "I → play"
+      },
+      "explanation": {
+        "rule": "I → play",
+        "detailedReason": "With I, the verb stays the same.",
+        "detailedReason_id": "Kalau I, kata kerjanya tetap."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "present-2-q1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "verb-s"
+      ],
+      "prompt": "She _____ books.",
+      "prompt_id": "Dia membaca buku.",
+      "options": [
+        "reads",
+        "read"
+      ],
+      "correctAnswer": "reads",
+      "explanation": {
+        "rule": "she → plays",
+        "detailedReason": "With she, we add s to the verb.",
+        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+      }
+    },
+    {
+      "id": "present-2-q2",
+      "type": "multiple_choice",
+      "concepts": [
+        "verb-base"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "I like milk.",
+        "I likes milk."
+      ],
+      "correctAnswer": "I like milk.",
+      "explanation": {
+        "rule": "I → play",
+        "detailedReason": "With I, the verb stays the same.",
+        "detailedReason_id": "Kalau I, kata kerjanya tetap."
+      }
+    },
+    {
+      "id": "present-2-q3",
+      "type": "fill_in_blank",
+      "concepts": [
+        "verb-base"
+      ],
+      "prompt": "I _____ milk.",
+      "prompt_id": "Aku minum susu.",
+      "options": [
+        "drinks",
+        "drink"
+      ],
+      "correctAnswer": "drink",
+      "explanation": {
+        "rule": "I → play",
+        "detailedReason": "With I, the verb stays the same.",
+        "detailedReason_id": "Kalau I, kata kerjanya tetap."
+      }
+    },
+    {
+      "id": "present-2-q4",
+      "type": "jumble",
+      "concepts": [
+        "verb-s"
+      ],
+      "prompt": "Say it: she likes cats.",
+      "prompt_id": "Dia suka kucing.",
+      "correctAnswer": [
+        "She",
+        "likes",
+        "cats"
+      ],
+      "jumbledOptions": [
+        "cats",
+        "like",
+        "likes",
+        "She"
+      ],
+      "explanation": {
+        "rule": "she → plays",
+        "detailedReason": "With she, we add s to the verb.",
+        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+      }
+    }
+  ]
+}

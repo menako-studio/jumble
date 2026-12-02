@@ -116,3 +116,6 @@ AlbumArt_{*}.jpg
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable design context (lokal)
+.impeccable/

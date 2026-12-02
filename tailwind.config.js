@@ -19,6 +19,10 @@ export default {
             light:   '#79db28',
             dark:    '#46a302',
             shadow:  '#3c8d00',
+            // Darker steps for white text on green (WCAG AA) and their 3D edges
+            ink:     '#2f7000',
+            deep:    '#357f00',
+            deeper:  '#245a00',
           },
           blue: {
             DEFAULT: '#1cb0f6',

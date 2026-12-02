@@ -50,7 +50,7 @@
     "comboX": "{{count}}x KOMBO!",
     "wordsLeft": "Kata tersisa",
     "arrangeWords": "Susun kata-kata berikut menjadi kalimat yang benar!",
-    "dragWords": "Seret kata ke sini...",
+    "dragWords": "Ketuk kata di bawah.",
     "scrollLeft": "Geser ke kiri",
     "scrollRight": "Geser ke kanan",
     "keyExamples": "Contoh utama",
@@ -195,5 +195,87 @@
     "demo": "(Lingkungan demo: simulasi masuk instan dengan progres tetap tersimpan)",
     "signOut": "Keluar akun",
     "label": "Profil dan progres"
+  },
+  "learn": {
+    "nav": {
+      "label": "Menu utama",
+      "learn": "Belajar",
+      "profile": "Profil"
+    },
+    "stage": {
+      "learn": "Materi",
+      "practice": "Latihan",
+      "quiz": "Kuis"
+    },
+    "path": {
+      "unitLabel": "{{tense}}, unit {{n}}",
+      "start": "Mulai",
+      "continue": "Lanjut",
+      "done": "{{stage}}, selesai",
+      "locked": "Terkunci. Selesaikan langkah sebelumnya.",
+      "soon": "Segera",
+      "stars": "{{count}} dari 3 bintang"
+    },
+    "stats": {
+      "streak": "Streak {{count}} hari",
+      "xp": "{{count}} XP"
+    },
+    "session": {
+      "exit": "Keluar ke peta belajar",
+      "placeholder": "Isi contoh",
+      "listen": "Dengar",
+      "next": "Lanjut",
+      "check": "Periksa",
+      "retry": "Coba lagi",
+      "remember": "Ingat"
+    },
+    "q": {
+      "fill_in_blank": "Pilih kata yang tepat",
+      "multiple_choice": "Pilih jawaban yang tepat",
+      "jumble": "Susun kalimatnya",
+      "spot_the_mistake": "Ketuk kata yang salah",
+      "blank": "kosong"
+    },
+    "fb": {
+      "almost": "Hampir. Coba lagi.",
+      "correct": "Benar!",
+      "wrong": "Belum tepat.",
+      "run": "{{count}} benar berturut-turut!",
+      "xp": "+{{count}} XP"
+    },
+    "quizIntro": {
+      "title": "Waktunya kuis!",
+      "body": "{{count}} soal tanpa petunjuk.",
+      "cta": "Mulai kuis"
+    },
+    "done": {
+      "title": "Unit selesai!",
+      "stars": "{{count}} dari 3 bintang",
+      "xpLabel": "XP",
+      "streakLabel": "Streak",
+      "days": "{{count}} hari"
+    },
+    "progress": {
+      "session": "Kemajuan unit",
+      "title": "Kemajuan",
+      "tense": "Kemajuan {{tense}}"
+    },
+    "daily": {
+      "title": "Hari ini",
+      "goal": "Selesaikan {{n}} langkah.",
+      "label": "Langkah hari ini"
+    },
+    "start": {
+      "tagline": "Susun kalimat bahasa Inggris sambil bermain.",
+      "cta": "Mulai"
+    },
+    "profile": {
+      "xp": "XP",
+      "streak": "Streak",
+      "best": "Rekor streak",
+      "language": "Bahasa",
+      "sound": "Suara",
+      "google": "Masuk dengan Google"
+    }
   }
 }
