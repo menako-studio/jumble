@@ -219,6 +219,41 @@
     "stats": {
       "streak": "Streak {{count}} hari",
       "xp": "{{count}} XP"
+    },
+    "session": {
+      "exit": "Keluar ke peta belajar",
+      "placeholder": "Isi contoh",
+      "listen": "Dengar",
+      "next": "Lanjut",
+      "check": "Periksa",
+      "retry": "Coba lagi",
+      "remember": "Ingat"
+    },
+    "q": {
+      "fill_in_blank": "Pilih kata yang tepat",
+      "multiple_choice": "Pilih jawaban yang tepat",
+      "jumble": "Susun kalimatnya",
+      "spot_the_mistake": "Ketuk kata yang salah",
+      "blank": "kosong"
+    },
+    "fb": {
+      "almost": "Hampir. Coba lagi.",
+      "correct": "Benar!",
+      "wrong": "Belum tepat.",
+      "run": "{{count}} benar berturut-turut!",
+      "xp": "+{{count}} XP"
+    },
+    "quizIntro": {
+      "title": "Waktunya kuis!",
+      "body": "{{count}} soal. Tanpa petunjuk.",
+      "cta": "Mulai kuis"
+    },
+    "done": {
+      "title": "Unit selesai!",
+      "stars": "{{count}} dari 3 bintang",
+      "xpLabel": "XP",
+      "streakLabel": "Streak",
+      "days": "{{count}} hari"
     }
   }
 }

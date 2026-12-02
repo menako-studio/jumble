@@ -219,6 +219,42 @@
     "stats": {
       "streak": "{{count}}-day streak",
       "xp": "{{count}} XP"
+    },
+    "session": {
+      "exit": "Back to the map",
+      "placeholder": "Sample content",
+      "listen": "Listen",
+      "next": "Continue",
+      "check": "Check",
+      "retry": "Try again",
+      "remember": "Remember"
+    },
+    "q": {
+      "fill_in_blank": "Pick the right word",
+      "multiple_choice": "Pick the right answer",
+      "jumble": "Put the words in order",
+      "spot_the_mistake": "Tap the wrong word",
+      "blank": "blank"
+    },
+    "fb": {
+      "almost": "Almost. Try again.",
+      "correct": "Correct!",
+      "wrong": "Not quite.",
+      "run": "{{count}} in a row!",
+      "xp": "+{{count}} XP"
+    },
+    "quizIntro": {
+      "title": "Quiz time!",
+      "body": "{{count}} questions. No hints.",
+      "cta": "Start quiz"
+    },
+    "done": {
+      "title": "Unit done!",
+      "stars": "{{count}} of 3 stars",
+      "xpLabel": "XP",
+      "streakLabel": "Streak",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
     }
   }
 }
