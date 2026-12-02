@@ -1,0 +1,187 @@
+{
+  "id": "future-1",
+  "tense": "future",
+  "placeholder": true,
+  "learn": [
+    {
+      "concept": "will",
+      "rule": {
+        "id": "Nanti: pakai will.",
+        "en": "Later: use will."
+      },
+      "example": {
+        "words": [
+          "I",
+          "will",
+          "play"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Aku akan bermain."
+      }
+    },
+    {
+      "concept": "will-not",
+      "rule": {
+        "id": "Tidak akan: will not.",
+        "en": "For no: will not."
+      },
+      "example": {
+        "words": [
+          "I",
+          "will",
+          "not",
+          "go"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Aku tidak akan pergi."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "future-1-p1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "will"
+      ],
+      "prompt": "I _____ play tomorrow.",
+      "prompt_id": "Besok aku akan bermain.",
+      "options": [
+        "was",
+        "will"
+      ],
+      "correctAnswer": "will",
+      "hint": {
+        "id": "besok → will"
+      },
+      "explanation": {
+        "rule": "will + play",
+        "detailedReason": "For later, put will before the verb.",
+        "detailedReason_id": "Untuk nanti, taruh will sebelum kata kerja."
+      }
+    },
+    {
+      "id": "future-1-p2",
+      "type": "jumble",
+      "concepts": [
+        "will-not"
+      ],
+      "prompt": "Say it: she will not come.",
+      "prompt_id": "Dia tidak akan datang.",
+      "correctAnswer": [
+        "She",
+        "will",
+        "not",
+        "come"
+      ],
+      "jumbledOptions": [
+        "come",
+        "was",
+        "not",
+        "will",
+        "She"
+      ],
+      "hint": {
+        "id": "will + not"
+      },
+      "explanation": {
+        "rule": "will + not",
+        "detailedReason": "For something that will not happen, use will not.",
+        "detailedReason_id": "Untuk yang tidak akan terjadi, pakai will not."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "future-1-q1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "will"
+      ],
+      "prompt": "They _____ come tomorrow.",
+      "prompt_id": "Besok mereka akan datang.",
+      "options": [
+        "will",
+        "were"
+      ],
+      "correctAnswer": "will",
+      "explanation": {
+        "rule": "will + play",
+        "detailedReason": "For later, put will before the verb.",
+        "detailedReason_id": "Untuk nanti, taruh will sebelum kata kerja."
+      }
+    },
+    {
+      "id": "future-1-q2",
+      "type": "multiple_choice",
+      "concepts": [
+        "will-not"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "I not will go.",
+        "I will not go."
+      ],
+      "correctAnswer": "I will not go.",
+      "explanation": {
+        "rule": "will + not",
+        "detailedReason": "For something that will not happen, use will not.",
+        "detailedReason_id": "Untuk yang tidak akan terjadi, pakai will not."
+      }
+    },
+    {
+      "id": "future-1-q3",
+      "type": "fill_in_blank",
+      "concepts": [
+        "will-not"
+      ],
+      "prompt": "She will _____ play.",
+      "prompt_id": "Dia tidak akan bermain.",
+      "options": [
+        "not",
+        "no"
+      ],
+      "correctAnswer": "not",
+      "explanation": {
+        "rule": "will + not",
+        "detailedReason": "For something that will not happen, use will not.",
+        "detailedReason_id": "Untuk yang tidak akan terjadi, pakai will not."
+      }
+    },
+    {
+      "id": "future-1-q4",
+      "type": "jumble",
+      "concepts": [
+        "will"
+      ],
+      "prompt": "Say it: we will eat.",
+      "prompt_id": "Kami akan makan.",
+      "correctAnswer": [
+        "We",
+        "will",
+        "eat"
+      ],
+      "jumbledOptions": [
+        "eat",
+        "was",
+        "will",
+        "We"
+      ],
+      "explanation": {
+        "rule": "will + play",
+        "detailedReason": "For later, put will before the verb.",
+        "detailedReason_id": "Untuk nanti, taruh will sebelum kata kerja."
+      }
+    }
+  ]
+}

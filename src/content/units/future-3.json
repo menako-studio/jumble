@@ -1,0 +1,184 @@
+{
+  "id": "future-3",
+  "tense": "future",
+  "placeholder": true,
+  "learn": [
+    {
+      "concept": "will-now",
+      "rule": {
+        "id": "Baru memutuskan? Pakai will.",
+        "en": "Just decided? Use will."
+      },
+      "example": {
+        "words": [
+          "I",
+          "will",
+          "help",
+          "you"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Aku akan membantumu."
+      }
+    },
+    {
+      "concept": "going-to-plan",
+      "rule": {
+        "id": "Sudah direncanakan? Going to.",
+        "en": "Already planned? Use going to."
+      },
+      "example": {
+        "words": [
+          "I",
+          "am",
+          "going",
+          "to",
+          "travel"
+        ],
+        "highlight": [
+          1,
+          2,
+          3
+        ]
+      },
+      "meaning": {
+        "id": "Aku sudah berencana pergi."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "future-3-p1",
+      "type": "multiple_choice",
+      "concepts": [
+        "will-now"
+      ],
+      "prompt": "The phone rings. What do you say?",
+      "prompt_id": "Telepon berdering. Kamu bilang apa?",
+      "options": [
+        "I will answer it.",
+        "I am going to answer it."
+      ],
+      "correctAnswer": "I will answer it.",
+      "hint": {
+        "id": "baru memutuskan → will"
+      },
+      "explanation": {
+        "rule": "baru memutuskan → will",
+        "detailedReason": "When you decide right now, use will.",
+        "detailedReason_id": "Kalau baru saja memutuskan, pakai will."
+      }
+    },
+    {
+      "id": "future-3-p2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "going-to-plan"
+      ],
+      "prompt": "I have a ticket. I am _____ to travel.",
+      "prompt_id": "Aku punya tiket. Aku akan pergi.",
+      "options": [
+        "will",
+        "going"
+      ],
+      "correctAnswer": "going",
+      "hint": {
+        "id": "sudah direncanakan → going to"
+      },
+      "explanation": {
+        "rule": "sudah direncanakan → going to",
+        "detailedReason": "When it is already planned, use going to.",
+        "detailedReason_id": "Kalau sudah direncanakan, pakai going to."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "future-3-q1",
+      "type": "multiple_choice",
+      "concepts": [
+        "going-to-plan"
+      ],
+      "prompt": "You have a plan for Sunday. What do you say?",
+      "prompt_id": "Kamu punya rencana hari Minggu. Kamu bilang apa?",
+      "options": [
+        "I will visit Grandma.",
+        "I am going to visit Grandma."
+      ],
+      "correctAnswer": "I am going to visit Grandma.",
+      "explanation": {
+        "rule": "sudah direncanakan → going to",
+        "detailedReason": "When it is already planned, use going to.",
+        "detailedReason_id": "Kalau sudah direncanakan, pakai going to."
+      }
+    },
+    {
+      "id": "future-3-q2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "will-now"
+      ],
+      "prompt": "It is hot. I _____ open the window.",
+      "prompt_id": "Panas. Aku akan buka jendela.",
+      "options": [
+        "will",
+        "going"
+      ],
+      "correctAnswer": "will",
+      "explanation": {
+        "rule": "baru memutuskan → will",
+        "detailedReason": "When you decide right now, use will.",
+        "detailedReason_id": "Kalau baru saja memutuskan, pakai will."
+      }
+    },
+    {
+      "id": "future-3-q3",
+      "type": "fill_in_blank",
+      "concepts": [
+        "going-to-plan"
+      ],
+      "prompt": "We have tickets. We are _____ to watch a film.",
+      "prompt_id": "Kami punya tiket. Kami akan menonton film.",
+      "options": [
+        "going",
+        "will"
+      ],
+      "correctAnswer": "going",
+      "explanation": {
+        "rule": "sudah direncanakan → going to",
+        "detailedReason": "When it is already planned, use going to.",
+        "detailedReason_id": "Kalau sudah direncanakan, pakai going to."
+      }
+    },
+    {
+      "id": "future-3-q4",
+      "type": "jumble",
+      "concepts": [
+        "will-now"
+      ],
+      "prompt": "Say it: you just decided to help.",
+      "prompt_id": "Aku akan membantumu.",
+      "correctAnswer": [
+        "I",
+        "will",
+        "help",
+        "you"
+      ],
+      "jumbledOptions": [
+        "you",
+        "going",
+        "help",
+        "will",
+        "I"
+      ],
+      "explanation": {
+        "rule": "baru memutuskan → will",
+        "detailedReason": "When you decide right now, use will.",
+        "detailedReason_id": "Kalau baru saja memutuskan, pakai will."
+      }
+    }
+  ]
+}
