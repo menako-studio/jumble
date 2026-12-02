@@ -50,7 +50,7 @@
     "comboX": "{{count}}x COMBO!",
     "wordsLeft": "Words left",
     "arrangeWords": "Arrange the words to form a correct sentence!",
-    "dragWords": "Drag or tap words here...",
+    "dragWords": "Tap the words below.",
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "keyExamples": "Key examples",
@@ -245,7 +245,7 @@
     },
     "quizIntro": {
       "title": "Quiz time!",
-      "body": "{{count}} questions. No hints.",
+      "body": "{{count}} questions without hints.",
       "cta": "Start quiz"
     },
     "done": {
@@ -267,7 +267,7 @@
       "label": "Steps today"
     },
     "start": {
-      "tagline": "Learn English grammar by playing.",
+      "tagline": "Play and build English sentences.",
       "cta": "Start"
     },
     "profile": {
@@ -277,7 +277,7 @@
       "language": "Language",
       "sound": "Sound",
       "google": "Sign in with Google",
-      "googleHint": "So you do not lose your progress."
+      "googleHint": "So you keep your progress."
     }
   }
 }

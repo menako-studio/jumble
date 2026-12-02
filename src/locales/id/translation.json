@@ -50,7 +50,7 @@
     "comboX": "{{count}}x KOMBO!",
     "wordsLeft": "Kata tersisa",
     "arrangeWords": "Susun kata-kata berikut menjadi kalimat yang benar!",
-    "dragWords": "Seret kata ke sini...",
+    "dragWords": "Ketuk kata di bawah.",
     "scrollLeft": "Geser ke kiri",
     "scrollRight": "Geser ke kanan",
     "keyExamples": "Contoh utama",
@@ -212,7 +212,7 @@
       "start": "Mulai",
       "continue": "Lanjut",
       "done": "{{stage}}, selesai",
-      "locked": "Terkunci. Selesaikan tahap sebelumnya.",
+      "locked": "Terkunci. Selesaikan langkah sebelumnya.",
       "soon": "Segera",
       "stars": "{{count}} dari 3 bintang"
     },
@@ -245,7 +245,7 @@
     },
     "quizIntro": {
       "title": "Waktunya kuis!",
-      "body": "{{count}} soal. Tanpa petunjuk.",
+      "body": "{{count}} soal tanpa petunjuk.",
       "cta": "Mulai kuis"
     },
     "done": {
@@ -266,7 +266,7 @@
       "label": "Langkah hari ini"
     },
     "start": {
-      "tagline": "Belajar grammar bahasa Inggris sambil bermain.",
+      "tagline": "Susun kalimat bahasa Inggris sambil bermain.",
       "cta": "Mulai"
     },
     "profile": {
