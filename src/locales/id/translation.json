@@ -264,6 +264,10 @@
       "title": "Hari ini",
       "goal": "Selesaikan {{n}} langkah.",
       "label": "Langkah hari ini"
+    },
+    "start": {
+      "tagline": "Belajar grammar bahasa Inggris sambil bermain.",
+      "cta": "Mulai"
     }
   }
 }

@@ -265,6 +265,10 @@
       "title": "Today",
       "goal": "Finish {{n}} steps.",
       "label": "Steps today"
+    },
+    "start": {
+      "tagline": "Learn English grammar by playing.",
+      "cta": "Start"
     }
   }
 }
