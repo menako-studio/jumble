@@ -1,14 +1,21 @@
-import { useEffect, useReducer, useRef } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import type { Unit } from '../../content/schema.ts';
+import { pick } from '../../content/schema.ts';
+import type { Unit, UnitQuestion } from '../../content/schema.ts';
+import { useSound } from '../../hooks/useSound';
+import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
 import type { Stage } from '../../learn/progress.ts';
-import { createSession, currentStep, sessionReducer } from '../../learn/session.ts';
+import { correctText, createSession, currentStep, isCorrect, sessionReducer } from '../../learn/session.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
+import { FeedbackSheet } from './FeedbackSheet';
 import { LearnScreen } from './LearnScreen';
 import { ActionBar, PrimaryButton } from './PrimaryButton';
+import { QuestionView } from './QuestionView';
+import type { Verdict } from './QuestionView';
 import { QuizIntro } from './QuizIntro';
 import { SessionHeader } from './SessionHeader';
+import { useLang } from './useLang.ts';
 
 interface LearnSessionProps {
   unit: Unit;
@@ -17,13 +24,26 @@ interface LearnSessionProps {
   replay: boolean;
 }
 
+type Answer = string | string[] | null;
+
+function hasAnswer(value: Answer): value is string | string[] {
+  return Array.isArray(value) ? value.length > 0 : value !== null;
+}
+
 /** Satu sesi belajar: materi, lalu latihan, lalu kuis, tanpa kembali ke peta di antaranya. */
 export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   const { t } = useTranslation();
+  const lang = useLang();
   const reduceMotion = useReducedMotion();
+  const { playCorrect, playMistake } = useSound();
   const [session, dispatch] = useReducer(sessionReducer, null, () => createSession(unit, start, replay));
+  const [value, setValue] = useState<Answer>(null);
+  const [ruledOut, setRuledOut] = useState<string | null>(null);
+
   const step = currentStep(session);
   const { pos, attempt, feedback } = session;
+  const question: UnitQuestion | null =
+    step.kind === 'practice' ? unit.practice[step.i] : step.kind === 'quiz' ? unit.quiz[step.i] : null;
 
   const stepKey = `${pos}:${attempt}`;
   const ready = useTapGuard(`${stepKey}:${feedback ? 1 : 0}`);
@@ -43,6 +63,66 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
     if (ready) dispatch({ type: 'next' });
   };
 
+  const check = () => {
+    if (!ready || !question || !hasAnswer(value)) return;
+    const correct = isCorrect(question, value);
+    if (correct) playCorrect();
+    else playMistake();
+    dispatch({ type: 'answer', correct });
+  };
+
+  const proceed = () => {
+    if (!ready || !feedback) return;
+    // Salah pertama di latihan: soal yang sama, tanpa pilihan yang baru saja dicoba.
+    setRuledOut(!feedback.final && typeof value === 'string' ? value : null);
+    setValue(null);
+    dispatch({ type: 'continue' });
+  };
+
+  const verdict: Verdict = !feedback ? null : feedback.correct ? 'correct' : feedback.final ? 'wrong' : 'retry';
+  const hint = question ? pick(question.hint, lang) || question.explanation.rule : '';
+
+  const sheet = () => {
+    if (!feedback || !question) return null;
+    if (verdict === 'retry') {
+      return (
+        <FeedbackSheet
+          tone="retry"
+          title={t('learn.fb.almost')}
+          lines={[hint]}
+          actionLabel={t('learn.session.retry')}
+          onAction={proceed}
+        />
+      );
+    }
+    if (verdict === 'correct') {
+      const inQuiz = step.kind === 'quiz';
+      const gained = inQuiz && !replay ? (step.retry ? XP.retry : XP.firstTry) : 0;
+      const callout = inQuiz && STREAK_CALLOUTS.includes(session.run);
+      return (
+        <FeedbackSheet
+          tone="correct"
+          title={t('learn.fb.correct')}
+          lines={callout ? [t('learn.fb.run', { count: session.run })] : []}
+          xp={gained > 0 ? t('learn.fb.xp', { count: gained }) : undefined}
+          actionLabel={t('learn.session.next')}
+          onAction={proceed}
+        />
+      );
+    }
+    const { detailedReason, detailedReason_id } = question.explanation;
+    const reason = lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason;
+    return (
+      <FeedbackSheet
+        tone="wrong"
+        title={t('learn.fb.wrong')}
+        lines={[correctText(question), reason]}
+        actionLabel={t('learn.session.next')}
+        onAction={proceed}
+      />
+    );
+  };
+
   return (
     <div className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900">
       <SessionHeader />
@@ -53,12 +133,30 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           initial={reduceMotion ? false : { opacity: 0, x: 16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.15 }}
-          className="mx-auto flex min-h-full w-full max-w-[560px] flex-col px-4 py-5"
+          className="mx-auto flex min-h-full w-full max-w-[560px] flex-col gap-5 px-4 py-5"
         >
           {step.kind === 'learn' && (
             <LearnScreen screen={unit.learn[step.i]} placeholder={unit.placeholder === true} />
           )}
           {step.kind === 'quizIntro' && <QuizIntro count={unit.quiz.length} />}
+          {question && (
+            <>
+              {step.kind === 'practice' && hint && (
+                <p className="flex min-h-12 items-center gap-2.5 rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-2 text-amber-900">
+                  <span className="text-[15px] font-extrabold">{t('learn.session.remember')}</span>
+                  <span lang="en" className="text-[19px] font-black">{hint}</span>
+                </p>
+              )}
+              <QuestionView
+                question={question}
+                disabled={feedback !== null}
+                value={value}
+                onChange={setValue}
+                verdict={verdict}
+                ruledOut={ruledOut}
+              />
+            </>
+          )}
         </motion.div>
       </main>
 
@@ -72,6 +170,14 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           <PrimaryButton onClick={next}>{t('learn.quizIntro.cta')}</PrimaryButton>
         </ActionBar>
       )}
+      {question && !feedback && (
+        <ActionBar>
+          <PrimaryButton onClick={check} disabled={!hasAnswer(value)}>
+            {t('learn.session.check')}
+          </PrimaryButton>
+        </ActionBar>
+      )}
+      {sheet()}
     </div>
   );
 }
