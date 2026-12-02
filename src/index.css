@@ -130,7 +130,6 @@
 
 .word-block--overlay {
   @apply bg-white text-sky-800 border-2 border-b-4 border-duo-blue;
-  box-shadow: 0 10px 24px rgba(28, 176, 246, 0.25);
   transform: scale(1.08) rotate(-1.5deg);
   cursor: grabbing;
 }
@@ -139,12 +138,12 @@
    Correct / Incorrect Answer States
    ============================================================ */
 .word-block--correct {
-  @apply bg-duo-green text-white border-2 border-b-4 border-duo-green-shadow !important;
+  @apply bg-feedback-mint text-feedback-mintText border-2 border-b-4 border-duo-green !important;
   animation: pop 0.3s ease-out;
 }
 
 .word-block--incorrect {
-  @apply bg-duo-red text-white border-2 border-b-4 border-duo-red-shadow !important;
+  @apply bg-feedback-coral text-feedback-coralText border-2 border-b-4 border-duo-red !important;
 }
 
 /* ============================================================
@@ -211,8 +210,7 @@
    ============================================================ */
 .modal-overlay {
   @apply fixed inset-0 z-50 flex items-center justify-center p-4;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.55);
 }
 
 /* ============================================================
