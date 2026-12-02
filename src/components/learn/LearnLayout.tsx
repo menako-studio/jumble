@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 import { Home, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ProfileModal } from '../profile/ProfileModal';
+import { DailyGoalRow } from './ProgressCards';
 import { StatsChips } from './StatsChips';
 
 interface LearnLayoutProps {
@@ -53,9 +54,12 @@ export function LearnLayout({ children, aside }: LearnLayoutProps) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center gap-2 border-b-2 border-surface-border bg-white px-4 py-3 lg:hidden">
-          <span className="flex-1 text-2xl font-black tracking-tight">Jumble</span>
-          <StatsChips />
+        <header className="sticky top-0 z-20 flex flex-col gap-2 border-b-2 border-surface-border bg-white px-4 py-3 lg:hidden">
+          <div className="flex items-center gap-2">
+            <span className="flex-1 text-2xl font-black tracking-tight">Jumble</span>
+            <StatsChips />
+          </div>
+          <DailyGoalRow />
         </header>
 
         <div className="flex flex-1 justify-center gap-6 px-4 pb-28 pt-4 lg:p-6">

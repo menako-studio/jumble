@@ -260,6 +260,11 @@
       "session": "Unit progress",
       "title": "Progress",
       "tense": "{{tense}} progress"
+    },
+    "daily": {
+      "title": "Today",
+      "goal": "Finish {{n}} steps.",
+      "label": "Steps today"
     }
   }
 }

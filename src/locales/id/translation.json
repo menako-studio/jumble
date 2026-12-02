@@ -259,6 +259,11 @@
       "session": "Kemajuan unit",
       "title": "Kemajuan",
       "tense": "Kemajuan {{tense}}"
+    },
+    "daily": {
+      "title": "Hari ini",
+      "goal": "Selesaikan {{n}} langkah.",
+      "label": "Langkah hari ini"
     }
   }
 }
