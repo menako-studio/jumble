@@ -1,0 +1,185 @@
+{
+  "id": "past-2",
+  "tense": "past",
+  "placeholder": true,
+  "learn": [
+    {
+      "concept": "past-ed",
+      "rule": {
+        "id": "Sudah lewat? Tambah -ed.",
+        "en": "Already happened? Add -ed."
+      },
+      "example": {
+        "words": [
+          "I",
+          "played",
+          "yesterday"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Kemarin aku bermain."
+      }
+    },
+    {
+      "concept": "past-went",
+      "rule": {
+        "id": "Go berubah jadi went.",
+        "en": "Go changes to went."
+      },
+      "example": {
+        "words": [
+          "I",
+          "went",
+          "to",
+          "school"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Tadi aku pergi ke sekolah."
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "past-2-p1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "past-ed"
+      ],
+      "prompt": "I _____ football yesterday.",
+      "prompt_id": "Kemarin aku bermain bola.",
+      "options": [
+        "play",
+        "played"
+      ],
+      "correctAnswer": "played",
+      "hint": {
+        "id": "play → played"
+      },
+      "explanation": {
+        "rule": "play → played",
+        "detailedReason": "For things that already happened, add -ed.",
+        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+      }
+    },
+    {
+      "id": "past-2-p2",
+      "type": "jumble",
+      "concepts": [
+        "past-went"
+      ],
+      "prompt": "Say it: you went home.",
+      "prompt_id": "Tadi aku pulang.",
+      "correctAnswer": [
+        "I",
+        "went",
+        "home"
+      ],
+      "jumbledOptions": [
+        "home",
+        "go",
+        "went",
+        "I"
+      ],
+      "hint": {
+        "id": "go → went"
+      },
+      "explanation": {
+        "rule": "go → went",
+        "detailedReason": "Go is special. It changes to went.",
+        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "past-2-q1",
+      "type": "fill_in_blank",
+      "concepts": [
+        "past-went"
+      ],
+      "prompt": "She _____ to the park yesterday.",
+      "prompt_id": "Kemarin dia pergi ke taman.",
+      "options": [
+        "go",
+        "goes",
+        "went"
+      ],
+      "correctAnswer": "went",
+      "explanation": {
+        "rule": "go → went",
+        "detailedReason": "Go is special. It changes to went.",
+        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+      }
+    },
+    {
+      "id": "past-2-q2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "past-ed"
+      ],
+      "prompt": "They _____ TV yesterday.",
+      "prompt_id": "Kemarin mereka menonton TV.",
+      "options": [
+        "watched",
+        "watch"
+      ],
+      "correctAnswer": "watched",
+      "explanation": {
+        "rule": "play → played",
+        "detailedReason": "For things that already happened, add -ed.",
+        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+      }
+    },
+    {
+      "id": "past-2-q3",
+      "type": "multiple_choice",
+      "concepts": [
+        "past-ed"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "I cook rice yesterday.",
+        "I cooked rice yesterday."
+      ],
+      "correctAnswer": "I cooked rice yesterday.",
+      "explanation": {
+        "rule": "play → played",
+        "detailedReason": "For things that already happened, add -ed.",
+        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+      }
+    },
+    {
+      "id": "past-2-q4",
+      "type": "jumble",
+      "concepts": [
+        "past-went"
+      ],
+      "prompt": "Say it: we went home.",
+      "prompt_id": "Tadi kami pulang.",
+      "correctAnswer": [
+        "We",
+        "went",
+        "home"
+      ],
+      "jumbledOptions": [
+        "home",
+        "go",
+        "went",
+        "We"
+      ],
+      "explanation": {
+        "rule": "go → went",
+        "detailedReason": "Go is special. It changes to went.",
+        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+      }
+    }
+  ]
+}
