@@ -196,24 +196,14 @@
 }
 
 /* ============================================================
-   Progress Bar — animated fill with shimmer sweep
+   Progress Bar — flat animated fill
    ============================================================ */
 .progress-track {
   @apply h-3.5 rounded-full overflow-hidden border border-slate-200 bg-slate-100;
 }
 
 .progress-fill {
-  @apply h-full rounded-full transition-[width] duration-500 ease-out relative overflow-hidden;
-  background: linear-gradient(90deg, #58cc02, #79db28);
-}
-
-.progress-fill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  @apply animate-shimmer;
+  @apply h-full rounded-full transition-[width] duration-500 ease-out relative overflow-hidden bg-duo-green;
 }
 
 /* ============================================================
@@ -229,12 +219,12 @@
    Feedback Bottom Sheet — pastel mint / coral drawers
    ============================================================ */
 .feedback-drawer--correct {
-  background: linear-gradient(180deg, #eaffd6 0%, #d7ffb8 100%);
+  background: #d7ffb8;
   border-top: 2px solid #9ae562;
 }
 
 .feedback-drawer--incorrect {
-  background: linear-gradient(180deg, #ffecec 0%, #ffdfe0 100%);
+  background: #ffdfe0;
   border-top: 2px solid #ffb3b5;
 }
 
