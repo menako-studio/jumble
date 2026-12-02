@@ -257,7 +257,9 @@
       "days_other": "{{count}} days"
     },
     "progress": {
-      "session": "Unit progress"
+      "session": "Unit progress",
+      "title": "Progress",
+      "tense": "{{tense}} progress"
     }
   }
 }

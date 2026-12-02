@@ -5,6 +5,7 @@ import { pick } from '../../content/schema.ts';
 import { STAGES, nodeStatus, unitStatus } from '../../learn/progress.ts';
 import { useLearnState, useUnitStars } from '../../learn/storage.ts';
 import { PathNode } from './PathNode';
+import { TenseHeading } from './ProgressCards';
 import { UnitBanner } from './UnitBanner';
 import { useLang } from './useLang.ts';
 
@@ -24,10 +25,7 @@ export function LearnPath() {
     <div className="flex flex-col gap-8">
       {course.tenses.map((tense) => (
         <div key={tense.id} className="flex flex-col gap-6">
-          <p className="flex items-baseline gap-2 px-1 lg:hidden">
-            <span className="text-xl font-black text-ink-900">{pick(tense.label, lang)}</span>
-            <span className="text-base font-bold text-ink-500">{pick(tense.gloss, lang)}</span>
-          </p>
+          <TenseHeading tense={tense} />
 
           {tense.units.map((ref, i) => {
             const label = t('learn.path.unitLabel', { tense: pick(tense.label, lang), n: i + 1 });

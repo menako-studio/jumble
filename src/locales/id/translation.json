@@ -256,7 +256,9 @@
       "days": "{{count}} hari"
     },
     "progress": {
-      "session": "Kemajuan unit"
+      "session": "Kemajuan unit",
+      "title": "Kemajuan",
+      "tense": "Kemajuan {{tense}}"
     }
   }
 }
