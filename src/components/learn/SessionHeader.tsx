@@ -7,7 +7,7 @@ export function SessionHeader() {
   const { t } = useTranslation();
 
   return (
-    <header className="border-b-2 border-surface-border bg-white px-4 py-3.5">
+    <header className="border-b-2 border-surface-border bg-white px-4 py-2.5">
       <div className="mx-auto flex w-full max-w-[560px] items-center gap-3.5">
         <Link
           to="/lessons"

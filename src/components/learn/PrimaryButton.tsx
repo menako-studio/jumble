@@ -24,7 +24,7 @@ export function PrimaryButton({ children, onClick, tone = 'go', disabled, autoFo
       onClick={onClick}
       disabled={disabled}
       autoFocus={autoFocus}
-      className={`btn min-h-[60px] w-full border-b-[5px] px-6 text-[19px] tracking-wider text-white ${toneClass[tone]}`}
+      className={`btn !min-h-[60px] w-full border-b-[5px] px-6 text-[19px] tracking-wider text-white ${toneClass[tone]}`}
     >
       {children}
     </button>

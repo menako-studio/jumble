@@ -49,7 +49,7 @@ export function ChoiceQuestion({ question, disabled, value, onChange, verdict, r
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col items-center gap-2 text-center">
         <p className="text-[17px] font-extrabold text-ink-500">{t(`learn.q.${question.type}`)}</p>
         {isBlank ? (

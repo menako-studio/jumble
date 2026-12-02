@@ -2,7 +2,7 @@
 // Menambah unit cukup dengan menaruh berkas JSON baru; tidak ada komponen yang perlu diubah.
 import courseJson from './course.json';
 import { unitOrder, validateCourse } from './schema.ts';
-import type { Course, Unit } from './schema.ts';
+import type { Course, CourseUnitRef, Unit } from './schema.ts';
 
 export const course = courseJson as Course;
 
@@ -17,6 +17,15 @@ export const playableOrder: string[] = unitOrder(course).filter((id) => id in un
 
 export function getUnit(id: string): Unit | undefined {
   return Object.hasOwn(units, id) ? units[id] : undefined;
+}
+
+/** Judul dan topik unit, juga untuk unit yang belum punya isi. */
+export function getUnitRef(id: string): CourseUnitRef | undefined {
+  for (const tense of course.tenses) {
+    const ref = tense.units.find((u) => u.id === id);
+    if (ref) return ref;
+  }
+  return undefined;
 }
 
 if (import.meta.env.DEV) {
