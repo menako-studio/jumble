@@ -268,6 +268,15 @@
     "start": {
       "tagline": "Belajar grammar bahasa Inggris sambil bermain.",
       "cta": "Mulai"
+    },
+    "profile": {
+      "xp": "XP",
+      "streak": "Streak",
+      "best": "Rekor streak",
+      "language": "Bahasa",
+      "sound": "Suara",
+      "google": "Masuk dengan Google",
+      "googleHint": "Supaya kemajuanmu tidak hilang."
     }
   }
 }

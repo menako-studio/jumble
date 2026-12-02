@@ -269,6 +269,15 @@
     "start": {
       "tagline": "Learn English grammar by playing.",
       "cta": "Start"
+    },
+    "profile": {
+      "xp": "XP",
+      "streak": "Streak",
+      "best": "Best streak",
+      "language": "Language",
+      "sound": "Sound",
+      "google": "Sign in with Google",
+      "googleHint": "So you do not lose your progress."
     }
   }
 }
