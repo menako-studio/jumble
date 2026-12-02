@@ -255,6 +255,9 @@
       "streakLabel": "Streak",
       "days_one": "{{count}} day",
       "days_other": "{{count}} days"
+    },
+    "progress": {
+      "session": "Unit progress"
     }
   }
 }

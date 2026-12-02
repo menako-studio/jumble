@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { ProgressBar } from '../ui/ProgressBar';
 
-/** Bar atas sesi: keluar ke peta. Tahap yang sudah selesai tetap tersimpan. */
-export function SessionHeader() {
+/** Bar atas sesi: keluar ke peta dan kemajuan unit. Tahap yang sudah selesai tetap tersimpan. */
+export function SessionHeader({ done, total }: { done: number; total: number }) {
   const { t } = useTranslation();
 
   return (
@@ -16,6 +17,7 @@ export function SessionHeader() {
         >
           <X aria-hidden="true" className="h-6 w-6" strokeWidth={2.6} />
         </Link>
+        <ProgressBar current={done} total={total} label={t('learn.progress.session')} />
       </div>
     </header>
   );

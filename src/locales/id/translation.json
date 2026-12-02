@@ -254,6 +254,9 @@
       "xpLabel": "XP",
       "streakLabel": "Streak",
       "days": "{{count}} hari"
+    },
+    "progress": {
+      "session": "Kemajuan unit"
     }
   }
 }
