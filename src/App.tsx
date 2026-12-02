@@ -10,7 +10,7 @@ import './i18n';
 
 import { AuthProvider } from './context/AuthContext';
 import { HomePage } from './pages/HomePage';
-import { LessonsPage } from './pages/LessonsPage';
+import { LearnPage } from './pages/LearnPage';
 import { PlayPage } from './pages/PlayPage';
 
 const App: React.FC = () => {
@@ -19,7 +19,7 @@ const App: React.FC = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/lessons" element={<LessonsPage />} />
+          <Route path="/lessons" element={<LearnPage />} />
           <Route path="/play/:id" element={<PlayPage />} />
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -195,5 +195,30 @@
     "demo": "(Demo environment: simulates instant sign-in while preserving progress)",
     "signOut": "Sign out",
     "label": "Profile and progress"
+  },
+  "learn": {
+    "nav": {
+      "label": "Main menu",
+      "learn": "Learn",
+      "profile": "Profile"
+    },
+    "stage": {
+      "learn": "Lesson",
+      "practice": "Practice",
+      "quiz": "Quiz"
+    },
+    "path": {
+      "unitLabel": "{{tense}}, unit {{n}}",
+      "start": "Start",
+      "continue": "Continue",
+      "done": "{{stage}}, done",
+      "locked": "Locked. Finish the step before this one.",
+      "soon": "Coming soon",
+      "stars": "{{count}} of 3 stars"
+    },
+    "stats": {
+      "streak": "{{count}}-day streak",
+      "xp": "{{count}} XP"
+    }
   }
 }

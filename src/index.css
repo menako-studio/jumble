@@ -160,7 +160,7 @@
 }
 
 .btn-success {
-  @apply btn bg-duo-green border-duo-green-shadow hover:bg-duo-green-dark text-white px-8 py-3.5 text-lg;
+  @apply btn bg-duo-green-dark border-duo-green-ink hover:bg-duo-green-deep text-white px-8 py-3.5 text-lg;
 }
 
 .btn-danger {

@@ -195,5 +195,30 @@
     "demo": "(Lingkungan demo: simulasi masuk instan dengan progres tetap tersimpan)",
     "signOut": "Keluar akun",
     "label": "Profil dan progres"
+  },
+  "learn": {
+    "nav": {
+      "label": "Menu utama",
+      "learn": "Belajar",
+      "profile": "Profil"
+    },
+    "stage": {
+      "learn": "Materi",
+      "practice": "Latihan",
+      "quiz": "Kuis"
+    },
+    "path": {
+      "unitLabel": "{{tense}}, unit {{n}}",
+      "start": "Mulai",
+      "continue": "Lanjut",
+      "done": "{{stage}}, selesai",
+      "locked": "Terkunci. Selesaikan tahap sebelumnya.",
+      "soon": "Segera",
+      "stars": "{{count}} dari 3 bintang"
+    },
+    "stats": {
+      "streak": "Streak {{count}} hari",
+      "xp": "{{count}} XP"
+    }
   }
 }
