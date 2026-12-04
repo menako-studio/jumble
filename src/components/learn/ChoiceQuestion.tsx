@@ -38,10 +38,10 @@ export function ChoiceQuestion({ question, disabled, value, onChange, verdict, r
   const look = (text: string): { className: string; mark: 'check' | 'x' | null } => {
     if (text === ruledOut) return { className: tried, mark: 'x' };
     const selected = text === value;
-    if (verdict === 'correct' && selected) return { className: good, mark: 'check' };
-    if (verdict === 'retry' && selected) return { className: tried, mark: 'x' };
+    if (verdict === 'correct' && selected) return { className: `${good} anim-pop`, mark: 'check' };
+    if (verdict === 'retry' && selected) return { className: `${tried} anim-shake`, mark: 'x' };
     if (verdict === 'wrong') {
-      if (selected) return { className: bad, mark: 'x' };
+      if (selected) return { className: `${bad} anim-shake`, mark: 'x' };
       if (text === answer) return { className: good, mark: 'check' };
       return { className: faded, mark: null };
     }

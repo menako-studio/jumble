@@ -38,7 +38,7 @@ export function FeedbackSheet({ tone, title, lines, xp, actionLabel, onAction, s
   return (
     <section
       aria-live="polite"
-      className={`${sheet[tone]} px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3`}
+      className={`anim-sheet ${sheet[tone]} px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3`}
     >
       <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3">
         <div className="flex flex-col gap-1">

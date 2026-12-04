@@ -50,7 +50,7 @@ export function LearnPath() {
             return (
               <section key={ref.id} aria-label={label} className="flex flex-col items-center gap-3">
                 <div className="mb-1 self-stretch">
-                  <UnitBanner label={label} topic={ref.topic} status={status} stars={stars[ref.id]} />
+                  <UnitBanner label={label} title={pick(ref.title, lang)} topic={ref.topic} status={status} stars={stars[ref.id]} />
                 </div>
                 {showNodes &&
                   STAGES.map((stage, n) => {

@@ -5,6 +5,9 @@ import type { NodeStatus } from '../../learn/progress.ts';
 interface UnitBannerProps {
   /** Misalnya "Present, unit 2". */
   label: string;
+  /** Nama unit, misalnya "Setiap hari". */
+  title: string;
+  /** Pola yang dipelajari, selalu dalam bahasa Inggris, misalnya "I play, she plays". */
   topic: string;
   /** `soon` berarti unit terdaftar di kursus tetapi belum punya isi. */
   status: NodeStatus | 'soon';
@@ -19,14 +22,15 @@ const tone: Record<UnitBannerProps['status'], string> = {
   soon: 'bg-slate-100 border-slate-200 text-ink-500',
 };
 
-export function UnitBanner({ label, topic, status, stars = 0 }: UnitBannerProps) {
+export function UnitBanner({ label, title, topic, status, stars = 0 }: UnitBannerProps) {
   const { t } = useTranslation();
 
   return (
     <div className={`flex items-center gap-4 self-stretch rounded-2xl border-b-4 px-[18px] py-3.5 lg:px-5 lg:py-4 ${tone[status]}`}>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-sm font-black uppercase tracking-wider">{label}</span>
-        <h2 className="text-[21px] font-black leading-tight lg:text-[22px]">{topic}</h2>
+        <h2 className="text-[21px] font-black leading-tight lg:text-[22px]">{title}</h2>
+        <span lang="en" className="text-base font-extrabold leading-snug">{topic}</span>
       </div>
 
       {status === 'done' && (
