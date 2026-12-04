@@ -252,7 +252,7 @@
     "quizIntro": {
       "recap": "Remember this",
       "title": "Quiz time!",
-      "body": "{{count}} questions without hints.",
+      "body": "{{count}} questions, and no hints this time.",
       "cta": "Start quiz"
     },
     "done": {
@@ -289,7 +289,7 @@
       },
       "how": {
         "title": "Every unit has three steps",
-        "learn": "See the rule.",
+        "learn": "Read the rule, then try it.",
         "practice": "Try it with hints.",
         "quiz": "Answer on your own.",
         "cta": "Start learning"
@@ -314,7 +314,7 @@
       "day": "Nice work today!"
     },
     "sheet": {
-      "learn": "See the rule.",
+      "learn": "Read the rule, then try it.",
       "practice": "Try it with hints.",
       "quiz": "Answer on your own.",
       "close": "Close"

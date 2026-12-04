@@ -213,7 +213,7 @@
       "continue": "Lanjut",
       "done": "{{stage}}, selesai",
       "locked": "Terkunci. Selesaikan langkah sebelumnya.",
-      "soon": "Segera",
+      "soon": "Segera hadir",
       "stars": "{{count}} dari 3 bintang"
     },
     "stats": {
@@ -252,7 +252,7 @@
     "quizIntro": {
       "recap": "Ingat ini",
       "title": "Waktunya kuis!",
-      "body": "{{count}} soal tanpa petunjuk.",
+      "body": "Ada {{count}} soal, kali ini tanpa petunjuk.",
       "cta": "Mulai kuis"
     },
     "done": {
@@ -288,7 +288,7 @@
       },
       "how": {
         "title": "Tiap unit punya tiga langkah",
-        "learn": "Lihat aturannya.",
+        "learn": "Baca aturannya, lalu coba.",
         "practice": "Coba dengan petunjuk.",
         "quiz": "Jawab sendiri.",
         "cta": "Mulai belajar"
@@ -313,7 +313,7 @@
       "day": "Kerja bagus hari ini!"
     },
     "sheet": {
-      "learn": "Lihat aturannya.",
+      "learn": "Baca aturannya, lalu coba.",
       "practice": "Coba dengan petunjuk.",
       "quiz": "Jawab sendiri.",
       "close": "Tutup"
