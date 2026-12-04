@@ -297,6 +297,8 @@
     },
     "start": {
       "tagline": "Play and build English sentences.",
+      "sub": "Start with am, is, are and build up from there.",
+      "signin": "Played before? Sign in",
       "cta": "Start"
     },
     "profile": {

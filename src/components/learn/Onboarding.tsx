@@ -7,11 +7,10 @@ import { readLearnState, updateLearnState } from '../../learn/storage.ts';
 import { ChoiceGroup } from './ChoiceCard';
 import { ActionBar, PrimaryButton } from './PrimaryButton';
 import { useLang } from './useLang.ts';
+import { WelcomeHero } from './WelcomeHero';
 
 const LAST = 3;
 const stageIcon = { learn: BookOpen, practice: Pencil, quiz: Trophy } as const;
-const tile =
-  'inline-flex min-h-16 items-center justify-center rounded-[18px] border-2 border-b-[5px] px-[22px] text-[26px] font-black';
 const roundButton =
   'flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-surface-border bg-white text-ink-500 hover:bg-slate-100';
 const title = 'text-center text-[26px] font-black leading-tight outline-none';
@@ -94,17 +93,13 @@ export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
       <main className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col items-center justify-center gap-7 overflow-y-auto px-6 py-3">
         {step === 0 && (
           <>
-            <div aria-hidden="true" lang="en" className="flex flex-col items-center gap-3.5">
-              <div className="flex gap-2.5">
-                <span className={`${tile} border-surface-border bg-white text-ink-900`}>I</span>
-                <span className={`${tile} border-duo-blue bg-sky-50 text-sky-800`}>am</span>
-                <span className={`${tile} border-surface-border bg-white text-ink-900`}>happy</span>
-              </div>
-              <div className="h-1.5 w-[236px] rounded-full bg-slate-200" />
-            </div>
+            <WelcomeHero />
             <h1 ref={titleRef} tabIndex={-1} className="max-w-[440px] text-center text-[30px] font-black leading-tight outline-none">
               {t('learn.start.tagline')}
             </h1>
+            <p className="-mt-3 max-w-[400px] text-center text-xl font-bold leading-snug text-ink-700 [text-wrap:balance]">
+              {t('learn.start.sub')}
+            </p>
           </>
         )}
 
@@ -172,6 +167,15 @@ export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
         <PrimaryButton onClick={forward} disabled={blocked} autoFocus={step === 0}>
           {cta}
         </PrimaryButton>
+        {step === 0 && (
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            className="min-h-11 self-center rounded-xl px-3 text-base font-extrabold text-sky-800 underline decoration-2 underline-offset-4 hover:bg-sky-50"
+          >
+            {t('learn.start.signin')}
+          </button>
+        )}
       </ActionBar>
     </div>
   );
