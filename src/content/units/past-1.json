@@ -1,40 +1,67 @@
 {
   "id": "past-1",
   "tense": "past",
-  "placeholder": true,
+  "intro": {
+    "id": "Hari ini: bercerita tentang kemarin dengan was dan were.",
+    "en": "Today: talk about yesterday with was and were."
+  },
   "learn": [
     {
-      "concept": "was-i",
+      "concept": "was-past",
       "rule": {
-        "id": "Dulu: I pakai was.",
-        "en": "Before: I use was."
+        "id": "Untuk yang sudah lewat: was.",
+        "en": "For the past, use was."
       },
       "example": {
         "words": [
           "I",
           "was",
-          "happy"
+          "at",
+          "home",
+          "yesterday"
         ],
         "highlight": [
-          0,
           1
         ]
       },
       "meaning": {
-        "id": "Tadi aku senang."
+        "id": "Kemarin aku di rumah."
+      },
+      "check": {
+        "id": "past-1-c1",
+        "type": "fill_in_blank",
+        "concepts": [
+          "was-past"
+        ],
+        "prompt": "I _____ tired yesterday.",
+        "prompt_id": "Kemarin aku lelah.",
+        "options": [
+          "am",
+          "was"
+        ],
+        "correctAnswer": "was",
+        "hint": {
+          "id": "am, is → was"
+        },
+        "explanation": {
+          "rule": "am, is → was",
+          "detailedReason": "Am and is become was when we talk about the past.",
+          "detailedReason_id": "Am dan is berubah jadi was untuk yang sudah lewat."
+        }
       }
     },
     {
-      "concept": "was-she",
+      "concept": "was-who",
       "rule": {
-        "id": "Dulu: she atau he pakai was.",
-        "en": "Before: she or he use was."
+        "id": "I, she, he, it pakai was.",
+        "en": "I, she, he, it use was."
       },
       "example": {
         "words": [
           "She",
           "was",
-          "tired"
+          "sick",
+          "yesterday"
         ],
         "highlight": [
           0,
@@ -42,20 +69,43 @@
         ]
       },
       "meaning": {
-        "id": "Tadi dia lelah."
+        "id": "Kemarin dia sakit."
+      },
+      "check": {
+        "id": "past-1-c2",
+        "type": "fill_in_blank",
+        "concepts": [
+          "was-who"
+        ],
+        "prompt": "He _____ at school yesterday.",
+        "prompt_id": "Kemarin dia di sekolah.",
+        "options": [
+          "was",
+          "were"
+        ],
+        "correctAnswer": "was",
+        "hint": {
+          "id": "I, she, he, it → was"
+        },
+        "explanation": {
+          "rule": "I, she, he, it → was",
+          "detailedReason": "With I, she, he or it, we use was.",
+          "detailedReason_id": "Kalau I, she, he, atau it, kita pakai was."
+        }
       }
     },
     {
-      "concept": "were-they",
+      "concept": "were-who",
       "rule": {
-        "id": "Dulu: they, we, you pakai were.",
-        "en": "Before: they, we, you use were."
+        "id": "You, we, they pakai were.",
+        "en": "You, we, they use were."
       },
       "example": {
         "words": [
-          "They",
+          "We",
           "were",
-          "late"
+          "at",
+          "school"
         ],
         "highlight": [
           0,
@@ -63,7 +113,29 @@
         ]
       },
       "meaning": {
-        "id": "Tadi mereka terlambat."
+        "id": "Tadi kami di sekolah."
+      },
+      "check": {
+        "id": "past-1-c3",
+        "type": "fill_in_blank",
+        "concepts": [
+          "were-who"
+        ],
+        "prompt": "They _____ happy yesterday.",
+        "prompt_id": "Kemarin mereka senang.",
+        "options": [
+          "was",
+          "were"
+        ],
+        "correctAnswer": "were",
+        "hint": {
+          "id": "you, we, they → were"
+        },
+        "explanation": {
+          "rule": "you, we, they → were",
+          "detailedReason": "With you, we or they, we use were.",
+          "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
+        }
       }
     }
   ],
@@ -72,97 +144,118 @@
       "id": "past-1-p1",
       "type": "fill_in_blank",
       "concepts": [
-        "was-i"
+        "was-who"
       ],
-      "prompt": "I _____ happy yesterday.",
-      "prompt_id": "Kemarin aku senang.",
+      "prompt": "The cat _____ hungry.",
+      "prompt_id": "Kucing itu tadi lapar.",
       "options": [
         "were",
-        "was",
-        "am"
+        "was"
       ],
       "correctAnswer": "was",
       "hint": {
-        "id": "I → was"
+        "id": "I, she, he, it → was"
       },
       "explanation": {
-        "rule": "I → was",
-        "detailedReason": "For the past, I use was.",
-        "detailedReason_id": "Untuk yang sudah lewat, I pakai was."
+        "rule": "I, she, he, it → was",
+        "detailedReason": "With I, she, he or it, we use was.",
+        "detailedReason_id": "Kalau I, she, he, atau it, kita pakai was."
       }
     },
     {
       "id": "past-1-p2",
       "type": "fill_in_blank",
       "concepts": [
-        "were-they"
+        "were-who"
       ],
-      "prompt": "They _____ late yesterday.",
-      "prompt_id": "Kemarin mereka terlambat.",
+      "prompt": "We _____ late yesterday.",
+      "prompt_id": "Kemarin kami terlambat.",
       "options": [
         "were",
-        "was",
-        "are"
+        "was"
       ],
       "correctAnswer": "were",
       "hint": {
-        "id": "they, we, you → were"
+        "id": "you, we, they → were"
       },
       "explanation": {
-        "rule": "they, we, you → were",
-        "detailedReason": "For the past, they, we or you use were.",
-        "detailedReason_id": "Untuk yang sudah lewat, they, we, atau you pakai were."
+        "rule": "you, we, they → were",
+        "detailedReason": "With you, we or they, we use were.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
       }
     },
     {
       "id": "past-1-p3",
       "type": "multiple_choice",
       "concepts": [
-        "was-she"
+        "was-past"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "She were tired.",
-        "She was tired.",
-        "She are tired."
+        "I am sad yesterday.",
+        "I was sad yesterday."
       ],
-      "correctAnswer": "She was tired.",
+      "correctAnswer": "I was sad yesterday.",
       "hint": {
-        "id": "she, he → was"
+        "id": "am, is → was"
       },
       "explanation": {
-        "rule": "she, he → was",
-        "detailedReason": "For the past, she or he use was.",
-        "detailedReason_id": "Untuk yang sudah lewat, she atau he pakai was."
+        "rule": "am, is → was",
+        "detailedReason": "Am and is become was when we talk about the past.",
+        "detailedReason_id": "Am dan is berubah jadi was untuk yang sudah lewat."
       }
     },
     {
       "id": "past-1-p4",
-      "type": "jumble",
+      "type": "fill_in_blank",
       "concepts": [
-        "were-they"
+        "was-who"
       ],
-      "prompt": "Say it: we, happy, before.",
-      "prompt_id": "Tadi kami senang.",
-      "correctAnswer": [
-        "We",
-        "were",
-        "happy"
-      ],
-      "jumbledOptions": [
-        "happy",
-        "were",
+      "prompt": "It _____ cold last night.",
+      "prompt_id": "Tadi malam dingin.",
+      "options": [
         "was",
-        "We"
+        "were"
       ],
+      "correctAnswer": "was",
       "hint": {
-        "id": "they, we, you → were"
+        "id": "I, she, he, it → was"
       },
       "explanation": {
-        "rule": "they, we, you → were",
-        "detailedReason": "For the past, they, we or you use were.",
-        "detailedReason_id": "Untuk yang sudah lewat, they, we, atau you pakai were."
+        "rule": "I, she, he, it → was",
+        "detailedReason": "With I, she, he or it, we use was.",
+        "detailedReason_id": "Kalau I, she, he, atau it, kita pakai was."
+      }
+    },
+    {
+      "id": "past-1-p5",
+      "type": "jumble",
+      "concepts": [
+        "were-who"
+      ],
+      "prompt": "Say that they were at home.",
+      "prompt_id": "Tadi mereka di rumah.",
+      "correctAnswer": [
+        "They",
+        "were",
+        "at",
+        "home"
+      ],
+      "jumbledOptions": [
+        "was",
+        "were",
+        "home",
+        "They",
+        "at"
+      ],
+      "hint": {
+        "id": "you, we, they → were"
+      },
+      "explanation": {
+        "rule": "you, we, they → were",
+        "detailedReason": "With you, we or they, we use were.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
       }
     }
   ],
@@ -171,132 +264,128 @@
       "id": "past-1-q1",
       "type": "fill_in_blank",
       "concepts": [
-        "was-she"
+        "was-who"
       ],
-      "prompt": "He _____ tired yesterday.",
-      "prompt_id": "Kemarin dia lelah.",
+      "prompt": "She _____ my teacher last year.",
+      "prompt_id": "Tahun lalu dia guruku.",
       "options": [
-        "was",
         "were",
-        "is"
+        "was"
       ],
       "correctAnswer": "was",
       "explanation": {
-        "rule": "she, he → was",
-        "detailedReason": "For the past, she or he use was.",
-        "detailedReason_id": "Untuk yang sudah lewat, she atau he pakai was."
+        "rule": "I, she, he, it → was",
+        "detailedReason": "With I, she, he or it, we use was.",
+        "detailedReason_id": "Kalau I, she, he, atau it, kita pakai was."
       }
     },
     {
       "id": "past-1-q2",
       "type": "fill_in_blank",
       "concepts": [
-        "were-they"
+        "were-who"
       ],
-      "prompt": "We _____ late yesterday.",
-      "prompt_id": "Kemarin kami terlambat.",
+      "prompt": "You _____ very kind.",
+      "prompt_id": "Kamu tadi baik sekali.",
       "options": [
         "was",
-        "are",
         "were"
       ],
       "correctAnswer": "were",
       "explanation": {
-        "rule": "they, we, you → were",
-        "detailedReason": "For the past, they, we or you use were.",
-        "detailedReason_id": "Untuk yang sudah lewat, they, we, atau you pakai were."
+        "rule": "you, we, they → were",
+        "detailedReason": "With you, we or they, we use were.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
       }
     },
     {
       "id": "past-1-q3",
       "type": "fill_in_blank",
       "concepts": [
-        "was-i"
+        "was-past"
       ],
-      "prompt": "I _____ at home yesterday.",
-      "prompt_id": "Kemarin aku di rumah.",
+      "prompt": "I _____ at the park yesterday.",
+      "prompt_id": "Kemarin aku di taman.",
       "options": [
-        "were",
-        "was",
-        "am"
+        "am",
+        "was"
       ],
       "correctAnswer": "was",
       "explanation": {
-        "rule": "I → was",
-        "detailedReason": "For the past, I use was.",
-        "detailedReason_id": "Untuk yang sudah lewat, I pakai was."
+        "rule": "am, is → was",
+        "detailedReason": "Am and is become was when we talk about the past.",
+        "detailedReason_id": "Am dan is berubah jadi was untuk yang sudah lewat."
       }
     },
     {
       "id": "past-1-q4",
       "type": "multiple_choice",
       "concepts": [
-        "were-they"
+        "were-who"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "They was happy.",
-        "They is happy.",
-        "They were happy."
+        "We was friends.",
+        "We were friends."
       ],
-      "correctAnswer": "They were happy.",
+      "correctAnswer": "We were friends.",
       "explanation": {
-        "rule": "they, we, you → were",
-        "detailedReason": "For the past, they, we or you use were.",
-        "detailedReason_id": "Untuk yang sudah lewat, they, we, atau you pakai were."
+        "rule": "you, we, they → were",
+        "detailedReason": "With you, we or they, we use were.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
       }
     },
     {
       "id": "past-1-q5",
       "type": "jumble",
       "concepts": [
-        "was-she"
+        "was-who"
       ],
-      "prompt": "Say it: she, at home, before.",
-      "prompt_id": "Tadi dia di rumah.",
+      "prompt": "Say that he was tired yesterday.",
+      "prompt_id": "Kemarin dia lelah.",
       "correctAnswer": [
-        "She",
+        "He",
         "was",
-        "at",
-        "home"
+        "tired",
+        "yesterday"
       ],
       "jumbledOptions": [
         "were",
-        "She",
+        "He",
         "was",
-        "at",
-        "home"
+        "tired",
+        "yesterday"
       ],
       "explanation": {
-        "rule": "she, he → was",
-        "detailedReason": "For the past, she or he use was.",
-        "detailedReason_id": "Untuk yang sudah lewat, she atau he pakai was."
+        "rule": "I, she, he, it → was",
+        "detailedReason": "With I, she, he or it, we use was.",
+        "detailedReason_id": "Kalau I, she, he, atau it, kita pakai was."
       }
     },
     {
       "id": "past-1-q6",
       "type": "jumble",
       "concepts": [
-        "were-they"
+        "were-who"
       ],
-      "prompt": "Say it: you, late, before.",
-      "prompt_id": "Tadi kamu terlambat.",
+      "prompt": "Say that you and your friends were happy.",
+      "prompt_id": "Kami tadi senang.",
       "correctAnswer": [
-        "You",
+        "We",
         "were",
-        "late"
+        "happy"
       ],
       "jumbledOptions": [
         "were",
-        "You",
+        "We",
         "was",
-        "late"
+        "happy"
       ],
       "explanation": {
-        "rule": "they, we, you → were",
-        "detailedReason": "For the past, they, we or you use were.",
-        "detailedReason_id": "Untuk yang sudah lewat, they, we, atau you pakai were."
+        "rule": "you, we, they → were",
+        "detailedReason": "With you, we or they, we use were.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai were."
       }
     }
   ]

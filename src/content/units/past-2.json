@@ -1,19 +1,23 @@
 {
   "id": "past-2",
   "tense": "past",
-  "placeholder": true,
+  "intro": {
+    "id": "Hari ini: kata kerja untuk hal yang sudah terjadi.",
+    "en": "Today: verbs for things that already happened."
+  },
   "learn": [
     {
       "concept": "past-ed",
       "rule": {
-        "id": "Dulu: tambah ed.",
-        "en": "Before: add ed."
+        "id": "Sudah terjadi: tambah ed.",
+        "en": "Already happened: add ed."
       },
       "example": {
         "words": [
           "I",
           "played",
-          "football"
+          "football",
+          "yesterday"
         ],
         "highlight": [
           1
@@ -21,19 +25,42 @@
       },
       "meaning": {
         "id": "Kemarin aku bermain bola."
+      },
+      "check": {
+        "id": "past-2-c1",
+        "type": "fill_in_blank",
+        "concepts": [
+          "past-ed"
+        ],
+        "prompt": "She _____ TV last night.",
+        "prompt_id": "Tadi malam dia menonton TV.",
+        "options": [
+          "watches",
+          "watched"
+        ],
+        "correctAnswer": "watched",
+        "hint": {
+          "id": "play → played"
+        },
+        "explanation": {
+          "rule": "play → played",
+          "detailedReason": "For something that already happened, we add ed to the verb.",
+          "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
+        }
       }
     },
     {
-      "concept": "past-ed-all",
+      "concept": "past-same",
       "rule": {
-        "id": "Semua orang pakai played.",
-        "en": "Everyone uses played."
+        "id": "Semua orang pakai bentuk yang sama.",
+        "en": "Everyone uses the same form."
       },
       "example": {
         "words": [
           "She",
           "played",
-          "football"
+          "football",
+          "yesterday"
         ],
         "highlight": [
           0,
@@ -42,37 +69,82 @@
       },
       "meaning": {
         "id": "Kemarin dia bermain bola."
+      },
+      "check": {
+        "id": "past-2-c2",
+        "type": "fill_in_blank",
+        "concepts": [
+          "past-same"
+        ],
+        "prompt": "He _____ football yesterday.",
+        "prompt_id": "Kemarin dia bermain bola.",
+        "options": [
+          "played",
+          "plays"
+        ],
+        "correctAnswer": "played",
+        "hint": {
+          "id": "I played, she played"
+        },
+        "explanation": {
+          "rule": "I played, she played",
+          "detailedReason": "In the past, the verb is the same for everyone. No s.",
+          "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
+        }
       }
     },
     {
       "concept": "past-went",
       "rule": {
-        "id": "Go berubah jadi went.",
-        "en": "Go changes to went."
+        "id": "Ada yang berubah: go jadi went.",
+        "en": "Some verbs change: go becomes went."
       },
       "example": {
         "words": [
-          "We",
+          "I",
           "went",
-          "home"
+          "to",
+          "school"
         ],
         "highlight": [
           1
         ]
       },
       "meaning": {
-        "id": "Tadi kami pulang."
+        "id": "Tadi aku pergi ke sekolah."
+      },
+      "check": {
+        "id": "past-2-c3",
+        "type": "fill_in_blank",
+        "concepts": [
+          "past-went"
+        ],
+        "prompt": "We _____ to the park yesterday.",
+        "prompt_id": "Kemarin kami pergi ke taman.",
+        "options": [
+          "go",
+          "went"
+        ],
+        "correctAnswer": "went",
+        "hint": {
+          "id": "go → went"
+        },
+        "explanation": {
+          "rule": "go → went",
+          "detailedReason": "Go does not take ed. It becomes went.",
+          "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
+        }
       }
     },
     {
       "concept": "past-ate",
       "rule": {
-        "id": "Eat berubah jadi ate.",
-        "en": "Eat changes to ate."
+        "id": "Eat jadi ate, see jadi saw.",
+        "en": "Eat becomes ate, see becomes saw."
       },
       "example": {
         "words": [
-          "They",
+          "She",
           "ate",
           "rice"
         ],
@@ -81,7 +153,29 @@
         ]
       },
       "meaning": {
-        "id": "Tadi mereka makan nasi."
+        "id": "Tadi dia makan nasi."
+      },
+      "check": {
+        "id": "past-2-c4",
+        "type": "fill_in_blank",
+        "concepts": [
+          "past-ate"
+        ],
+        "prompt": "I _____ a bird this morning.",
+        "prompt_id": "Tadi pagi aku melihat burung.",
+        "options": [
+          "saw",
+          "see"
+        ],
+        "correctAnswer": "saw",
+        "hint": {
+          "id": "eat → ate, see → saw"
+        },
+        "explanation": {
+          "rule": "eat → ate, see → saw",
+          "detailedReason": "Eat and see do not take ed. They become ate and saw.",
+          "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
+        }
       }
     }
   ],
@@ -92,12 +186,11 @@
       "concepts": [
         "past-ed"
       ],
-      "prompt": "I _____ football yesterday.",
-      "prompt_id": "Kemarin aku bermain bola.",
+      "prompt": "We _____ games yesterday.",
+      "prompt_id": "Kemarin kami bermain game.",
       "options": [
         "play",
-        "played",
-        "plays"
+        "played"
       ],
       "correctAnswer": "played",
       "hint": {
@@ -105,8 +198,8 @@
       },
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For the past, we add ed to the verb.",
-        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah ed."
+        "detailedReason": "For something that already happened, we add ed to the verb.",
+        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
       }
     },
     {
@@ -115,12 +208,12 @@
       "concepts": [
         "past-went"
       ],
-      "prompt": "She _____ home yesterday.",
-      "prompt_id": "Kemarin dia pulang.",
+      "prompt": "She _____ to school yesterday.",
+      "prompt_id": "Kemarin dia pergi ke sekolah.",
       "options": [
-        "go",
         "goes",
-        "went"
+        "went",
+        "go"
       ],
       "correctAnswer": "went",
       "hint": {
@@ -128,8 +221,8 @@
       },
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go is special: it changes to went.",
-        "detailedReason_id": "Go itu khusus: berubah jadi went."
+        "detailedReason": "Go does not take ed. It becomes went.",
+        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
       }
     },
     {
@@ -138,49 +231,72 @@
       "concepts": [
         "past-ate"
       ],
-      "prompt": "Which one is about yesterday?",
-      "prompt_id": "Mana yang tentang kemarin?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "They eat rice.",
-        "They ate rice.",
-        "They eated rice."
+        "I eated an apple.",
+        "I ate an apple."
       ],
-      "correctAnswer": "They ate rice.",
+      "correctAnswer": "I ate an apple.",
       "hint": {
-        "id": "eat → ate"
+        "id": "eat → ate, see → saw"
       },
       "explanation": {
-        "rule": "eat → ate",
-        "detailedReason": "Eat is special: it changes to ate.",
-        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
+        "rule": "eat → ate, see → saw",
+        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
+        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
       }
     },
     {
       "id": "past-2-p4",
-      "type": "jumble",
+      "type": "fill_in_blank",
       "concepts": [
-        "past-ed-all"
+        "past-same"
       ],
-      "prompt": "Say it: he, football, yesterday.",
-      "prompt_id": "Kemarin dia bermain bola.",
-      "correctAnswer": [
-        "He",
-        "played",
-        "football"
+      "prompt": "They _____ TV last night.",
+      "prompt_id": "Tadi malam mereka menonton TV.",
+      "options": [
+        "watched",
+        "watches"
       ],
-      "jumbledOptions": [
-        "He",
-        "football",
-        "plays",
-        "played"
-      ],
+      "correctAnswer": "watched",
       "hint": {
-        "id": "she, he, they → played"
+        "id": "I played, she played"
       },
       "explanation": {
-        "rule": "she, he, they → played",
-        "detailedReason": "In the past, everyone uses the same verb.",
-        "detailedReason_id": "Untuk yang sudah lewat, semua orang pakai kata kerja yang sama."
+        "rule": "I played, she played",
+        "detailedReason": "In the past, the verb is the same for everyone. No s.",
+        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
+      }
+    },
+    {
+      "id": "past-2-p5",
+      "type": "jumble",
+      "concepts": [
+        "past-ed"
+      ],
+      "prompt": "Say that he walked to school.",
+      "prompt_id": "Dia berjalan ke sekolah.",
+      "correctAnswer": [
+        "He",
+        "walked",
+        "to",
+        "school"
+      ],
+      "jumbledOptions": [
+        "walks",
+        "He",
+        "to",
+        "school",
+        "walked"
+      ],
+      "hint": {
+        "id": "play → played"
+      },
+      "explanation": {
+        "rule": "play → played",
+        "detailedReason": "For something that already happened, we add ed to the verb.",
+        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
       }
     }
   ],
@@ -191,18 +307,17 @@
       "concepts": [
         "past-ed"
       ],
-      "prompt": "We _____ games yesterday.",
-      "prompt_id": "Kemarin kami bermain gim.",
+      "prompt": "I _____ my room yesterday.",
+      "prompt_id": "Kemarin aku membersihkan kamarku.",
       "options": [
-        "played",
-        "play",
-        "plays"
+        "clean",
+        "cleaned"
       ],
-      "correctAnswer": "played",
+      "correctAnswer": "cleaned",
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For the past, we add ed to the verb.",
-        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah ed."
+        "detailedReason": "For something that already happened, we add ed to the verb.",
+        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
       }
     },
     {
@@ -211,18 +326,17 @@
       "concepts": [
         "past-went"
       ],
-      "prompt": "I _____ to school yesterday.",
-      "prompt_id": "Kemarin aku pergi ke sekolah.",
+      "prompt": "They _____ home yesterday.",
+      "prompt_id": "Kemarin mereka pulang.",
       "options": [
-        "go",
-        "goed",
-        "went"
+        "went",
+        "go"
       ],
       "correctAnswer": "went",
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go is special: it changes to went.",
-        "detailedReason_id": "Go itu khusus: berubah jadi went."
+        "detailedReason": "Go does not take ed. It becomes went.",
+        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
       }
     },
     {
@@ -231,38 +345,37 @@
       "concepts": [
         "past-ate"
       ],
-      "prompt": "She _____ an apple yesterday.",
-      "prompt_id": "Kemarin dia makan apel.",
+      "prompt": "He _____ a big cat yesterday.",
+      "prompt_id": "Kemarin dia melihat kucing besar.",
       "options": [
-        "eat",
-        "ate",
-        "eated"
+        "see",
+        "saw",
+        "sees"
       ],
-      "correctAnswer": "ate",
+      "correctAnswer": "saw",
       "explanation": {
-        "rule": "eat → ate",
-        "detailedReason": "Eat is special: it changes to ate.",
-        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
+        "rule": "eat → ate, see → saw",
+        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
+        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
       }
     },
     {
       "id": "past-2-q4",
       "type": "multiple_choice",
       "concepts": [
-        "past-ed-all"
+        "past-same"
       ],
-      "prompt": "Which one is about yesterday?",
-      "prompt_id": "Mana yang tentang kemarin?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "She walks home.",
-        "She walk home.",
-        "She walked home."
+        "She plays football yesterday.",
+        "She played football yesterday."
       ],
-      "correctAnswer": "She walked home.",
+      "correctAnswer": "She played football yesterday.",
       "explanation": {
-        "rule": "she, he, they → played",
-        "detailedReason": "In the past, everyone uses the same verb.",
-        "detailedReason_id": "Untuk yang sudah lewat, semua orang pakai kata kerja yang sama."
+        "rule": "I played, she played",
+        "detailedReason": "In the past, the verb is the same for everyone. No s.",
+        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
       }
     },
     {
@@ -271,23 +384,27 @@
       "concepts": [
         "past-went"
       ],
-      "prompt": "Say it: they, home, before.",
-      "prompt_id": "Tadi mereka pulang.",
+      "prompt": "Say that you and your friends went to the park.",
+      "prompt_id": "Kami pergi ke taman.",
       "correctAnswer": [
-        "They",
+        "We",
         "went",
-        "home"
+        "to",
+        "the",
+        "park"
       ],
       "jumbledOptions": [
+        "the",
+        "to",
+        "We",
+        "went",
         "go",
-        "home",
-        "They",
-        "went"
+        "park"
       ],
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go is special: it changes to went.",
-        "detailedReason_id": "Go itu khusus: berubah jadi went."
+        "detailedReason": "Go does not take ed. It becomes went.",
+        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
       }
     },
     {
@@ -296,23 +413,27 @@
       "concepts": [
         "past-ate"
       ],
-      "prompt": "Say it: I, rice, before.",
-      "prompt_id": "Tadi aku makan nasi.",
+      "prompt": "Say that you ate rice this morning.",
+      "prompt_id": "Tadi pagi aku makan nasi.",
       "correctAnswer": [
         "I",
         "ate",
-        "rice"
+        "rice",
+        "this",
+        "morning"
       ],
       "jumbledOptions": [
         "rice",
-        "ate",
         "eat",
-        "I"
+        "this",
+        "ate",
+        "I",
+        "morning"
       ],
       "explanation": {
-        "rule": "eat → ate",
-        "detailedReason": "Eat is special: it changes to ate.",
-        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
+        "rule": "eat → ate, see → saw",
+        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
+        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
       }
     }
   ]

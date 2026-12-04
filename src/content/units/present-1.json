@@ -1,7 +1,10 @@
 {
   "id": "present-1",
   "tense": "present",
-  "placeholder": true,
+  "intro": {
+    "id": "Hari ini kamu belajar am, is, dan are.",
+    "en": "Today you learn am, is and are."
+  },
   "learn": [
     {
       "concept": "be-i-am",
@@ -22,19 +25,42 @@
       },
       "meaning": {
         "id": "Aku senang."
+      },
+      "check": {
+        "id": "present-1-c1",
+        "type": "fill_in_blank",
+        "concepts": [
+          "be-i-am"
+        ],
+        "prompt": "I _____ a student.",
+        "prompt_id": "Aku seorang murid.",
+        "options": [
+          "is",
+          "am"
+        ],
+        "correctAnswer": "am",
+        "hint": {
+          "id": "I → am"
+        },
+        "explanation": {
+          "rule": "I → am",
+          "detailedReason": "With I, we always use am.",
+          "detailedReason_id": "Kalau I, kita selalu pakai am."
+        }
       }
     },
     {
       "concept": "be-she-is",
       "rule": {
-        "id": "Kalau she atau he, pakai is.",
-        "en": "With she or he, use is."
+        "id": "She dan he pakai is.",
+        "en": "She and he use is."
       },
       "example": {
         "words": [
           "She",
           "is",
-          "happy"
+          "my",
+          "friend"
         ],
         "highlight": [
           0,
@@ -42,41 +68,85 @@
         ]
       },
       "meaning": {
-        "id": "Dia senang."
-      }
-    },
-    {
-      "concept": "be-they-are",
-      "rule": {
-        "id": "Kalau they, we, you, pakai are.",
-        "en": "With they, we, you, use are."
+        "id": "Dia temanku."
       },
-      "example": {
-        "words": [
-          "They",
-          "are",
-          "happy"
+      "check": {
+        "id": "present-1-c2",
+        "type": "fill_in_blank",
+        "concepts": [
+          "be-she-is"
         ],
-        "highlight": [
-          0,
-          1
-        ]
-      },
-      "meaning": {
-        "id": "Mereka senang."
+        "prompt": "He _____ tall.",
+        "prompt_id": "Dia tinggi.",
+        "options": [
+          "is",
+          "am"
+        ],
+        "correctAnswer": "is",
+        "hint": {
+          "id": "she, he → is"
+        },
+        "explanation": {
+          "rule": "she, he → is",
+          "detailedReason": "With she or he, we use is.",
+          "detailedReason_id": "Kalau she atau he, kita pakai is."
+        }
       }
     },
     {
       "concept": "be-it-is",
       "rule": {
-        "id": "Untuk satu benda, pakai is.",
-        "en": "For one thing, use is."
+        "id": "Satu benda atau hewan: is.",
+        "en": "One thing or animal: is."
       },
       "example": {
         "words": [
-          "The cat",
+          "The",
+          "cat",
           "is",
           "small"
+        ],
+        "highlight": [
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Kucing itu kecil."
+      },
+      "check": {
+        "id": "present-1-c3",
+        "type": "fill_in_blank",
+        "concepts": [
+          "be-it-is"
+        ],
+        "prompt": "The ball _____ red.",
+        "prompt_id": "Bola itu merah.",
+        "options": [
+          "are",
+          "is"
+        ],
+        "correctAnswer": "is",
+        "hint": {
+          "id": "one thing → is"
+        },
+        "explanation": {
+          "rule": "one thing → is",
+          "detailedReason": "For one thing or one animal, we use is.",
+          "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+        }
+      }
+    },
+    {
+      "concept": "be-they-are",
+      "rule": {
+        "id": "You, we, they pakai are.",
+        "en": "You, we and they use are."
+      },
+      "example": {
+        "words": [
+          "We",
+          "are",
+          "friends"
         ],
         "highlight": [
           0,
@@ -84,7 +154,29 @@
         ]
       },
       "meaning": {
-        "id": "Kucing itu kecil."
+        "id": "Kami berteman."
+      },
+      "check": {
+        "id": "present-1-c4",
+        "type": "fill_in_blank",
+        "concepts": [
+          "be-they-are"
+        ],
+        "prompt": "They _____ happy.",
+        "prompt_id": "Mereka senang.",
+        "options": [
+          "are",
+          "is"
+        ],
+        "correctAnswer": "are",
+        "hint": {
+          "id": "you, we, they → are"
+        },
+        "explanation": {
+          "rule": "you, we, they → are",
+          "detailedReason": "With you, we or they, we use are.",
+          "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        }
       }
     }
   ],
@@ -95,8 +187,8 @@
       "concepts": [
         "be-i-am"
       ],
-      "prompt": "I _____ happy.",
-      "prompt_id": "Aku senang.",
+      "prompt": "I _____ ten years old.",
+      "prompt_id": "Umurku sepuluh tahun.",
       "options": [
         "is",
         "am",
@@ -108,8 +200,8 @@
       },
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With I, we use am.",
-        "detailedReason_id": "Kalau I, kita pakai am."
+        "detailedReason": "With I, we always use am.",
+        "detailedReason_id": "Kalau I, kita selalu pakai am."
       }
     },
     {
@@ -118,8 +210,8 @@
       "concepts": [
         "be-she-is"
       ],
-      "prompt": "He _____ tall.",
-      "prompt_id": "Dia tinggi.",
+      "prompt": "She _____ my teacher.",
+      "prompt_id": "Dia guruku.",
       "options": [
         "am",
         "are",
@@ -141,51 +233,72 @@
       "concepts": [
         "be-they-are"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "They is friends.",
-        "They are friends.",
-        "They am friends."
+        "We is at school.",
+        "We are at school.",
+        "We am at school."
       ],
-      "correctAnswer": "They are friends.",
+      "correctAnswer": "We are at school.",
       "hint": {
-        "id": "they, we, you → are"
+        "id": "you, we, they → are"
       },
       "explanation": {
-        "rule": "they, we, you → are",
-        "detailedReason": "With they, we or you, we use are.",
-        "detailedReason_id": "Kalau they, we, atau you, kita pakai are."
+        "rule": "you, we, they → are",
+        "detailedReason": "With you, we or they, we use are.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
       }
     },
     {
       "id": "present-1-p4",
-      "type": "jumble",
+      "type": "fill_in_blank",
       "concepts": [
-        "be-she-is"
+        "be-it-is"
       ],
-      "prompt": "Say it: she, my friend.",
-      "prompt_id": "Dia temanku.",
-      "correctAnswer": [
-        "She",
-        "is",
-        "my",
-        "friend"
-      ],
-      "jumbledOptions": [
+      "prompt": "The dog _____ big.",
+      "prompt_id": "Anjing itu besar.",
+      "options": [
         "are",
         "is",
-        "She",
-        "friend",
-        "my"
+        "am"
       ],
+      "correctAnswer": "is",
       "hint": {
-        "id": "she, he → is"
+        "id": "one thing → is"
       },
       "explanation": {
-        "rule": "she, he → is",
-        "detailedReason": "With she or he, we use is.",
-        "detailedReason_id": "Kalau she atau he, kita pakai is."
+        "rule": "one thing → is",
+        "detailedReason": "For one thing or one animal, we use is.",
+        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+      }
+    },
+    {
+      "id": "present-1-p5",
+      "type": "jumble",
+      "concepts": [
+        "be-they-are"
+      ],
+      "prompt": "Say that you and your friends are happy.",
+      "prompt_id": "Kami senang.",
+      "correctAnswer": [
+        "We",
+        "are",
+        "happy"
+      ],
+      "jumbledOptions": [
+        "We",
+        "is",
+        "happy",
+        "are"
+      ],
+      "hint": {
+        "id": "you, we, they → are"
+      },
+      "explanation": {
+        "rule": "you, we, they → are",
+        "detailedReason": "With you, we or they, we use are.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
       }
     }
   ],
@@ -196,8 +309,8 @@
       "concepts": [
         "be-they-are"
       ],
-      "prompt": "They _____ happy.",
-      "prompt_id": "Mereka senang.",
+      "prompt": "You _____ my friend.",
+      "prompt_id": "Kamu temanku.",
       "options": [
         "are",
         "is",
@@ -205,9 +318,9 @@
       ],
       "correctAnswer": "are",
       "explanation": {
-        "rule": "they, we, you → are",
-        "detailedReason": "With they, we or you, we use are.",
-        "detailedReason_id": "Kalau they, we, atau you, kita pakai are."
+        "rule": "you, we, they → are",
+        "detailedReason": "With you, we or they, we use are.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
       }
     },
     {
@@ -216,8 +329,8 @@
       "concepts": [
         "be-she-is"
       ],
-      "prompt": "She _____ my friend.",
-      "prompt_id": "Dia temanku.",
+      "prompt": "He _____ my brother.",
+      "prompt_id": "Dia saudara laki-lakiku.",
       "options": [
         "am",
         "are",
@@ -236,8 +349,8 @@
       "concepts": [
         "be-i-am"
       ],
-      "prompt": "I _____ a student.",
-      "prompt_id": "Aku seorang murid.",
+      "prompt": "I _____ hungry.",
+      "prompt_id": "Aku lapar.",
       "options": [
         "is",
         "am",
@@ -246,8 +359,8 @@
       "correctAnswer": "am",
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With I, we use am.",
-        "detailedReason_id": "Kalau I, kita pakai am."
+        "detailedReason": "With I, we always use am.",
+        "detailedReason_id": "Kalau I, kita selalu pakai am."
       }
     },
     {
@@ -256,68 +369,72 @@
       "concepts": [
         "be-it-is"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "The dog are big.",
-        "The dog am big.",
-        "The dog is big."
+        "The book are new.",
+        "The book is new.",
+        "The book am new."
       ],
-      "correctAnswer": "The dog is big.",
+      "correctAnswer": "The book is new.",
       "explanation": {
         "rule": "one thing → is",
-        "detailedReason": "For one thing, we use is.",
-        "detailedReason_id": "Untuk satu benda, kita pakai is."
+        "detailedReason": "For one thing or one animal, we use is.",
+        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
       }
     },
     {
       "id": "present-1-q5",
       "type": "jumble",
       "concepts": [
-        "be-they-are"
+        "be-she-is"
       ],
-      "prompt": "Say it: we, happy.",
-      "prompt_id": "Kami senang.",
+      "prompt": "Say that she is a doctor.",
+      "prompt_id": "Dia seorang dokter.",
       "correctAnswer": [
-        "We",
-        "are",
-        "happy"
+        "She",
+        "is",
+        "a",
+        "doctor"
       ],
       "jumbledOptions": [
-        "happy",
-        "We",
-        "are",
-        "is"
+        "a",
+        "She",
+        "is",
+        "doctor",
+        "am"
       ],
       "explanation": {
-        "rule": "they, we, you → are",
-        "detailedReason": "With they, we or you, we use are.",
-        "detailedReason_id": "Kalau they, we, atau you, kita pakai are."
+        "rule": "she, he → is",
+        "detailedReason": "With she or he, we use is.",
+        "detailedReason_id": "Kalau she atau he, kita pakai is."
       }
     },
     {
       "id": "present-1-q6",
       "type": "jumble",
       "concepts": [
-        "be-she-is"
+        "be-they-are"
       ],
-      "prompt": "Say it: he, tall.",
-      "prompt_id": "Dia tinggi.",
+      "prompt": "Say that they are at home.",
+      "prompt_id": "Mereka di rumah.",
       "correctAnswer": [
-        "He",
-        "is",
-        "tall"
+        "They",
+        "are",
+        "at",
+        "home"
       ],
       "jumbledOptions": [
-        "tall",
-        "He",
-        "am",
-        "is"
+        "is",
+        "at",
+        "They",
+        "home",
+        "are"
       ],
       "explanation": {
-        "rule": "she, he → is",
-        "detailedReason": "With she or he, we use is.",
-        "detailedReason_id": "Kalau she atau he, kita pakai is."
+        "rule": "you, we, they → are",
+        "detailedReason": "With you, we or they, we use are.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
       }
     }
   ]

@@ -35,8 +35,14 @@ function unit(id: string, over: Partial<Unit> = {}, concept = 'a'): Unit {
   return {
     id,
     tense: 't',
+    intro: { id: 'Hari ini: am.' },
     learn: [
-      { concept, rule: { id: 'Kalau I, pakai am.' }, example: { words: ['I', 'am'], highlight: [1] } },
+      {
+        concept,
+        rule: { id: 'Kalau I, pakai am.' },
+        example: { words: ['I', 'am'], highlight: [1] },
+        check: fib(`${id}-c1`, [concept]),
+      },
     ],
     practice: [fib(`${id}-p1`, [concept])],
     quiz: [fib(`${id}-q1`, [concept])],
@@ -259,14 +265,33 @@ test('spot_the_mistake: wajib punya correction supaya jawaban benar bisa ditampi
   assert.ok(!good.some((e) => e.includes('x-q2')));
 });
 
-test('konten nyata: tiap unit punya kedalaman revisi 2', () => {
+test('konten nyata: Present dan Past berisi penuh, tanpa tanda contoh', () => {
+  assert.deepEqual(Object.keys(realUnits).sort(), ['past-1', 'past-2', 'past-3', 'present-1', 'present-2', 'present-3']);
   for (const u of Object.values(realUnits)) {
     assert.ok(u.learn.length >= 3 && u.learn.length <= 4, `${u.id}: learn 3-4`);
-    assert.ok(u.practice.length >= 4, `${u.id}: practice >= 4`);
-    assert.ok(u.quiz.length >= 6, `${u.id}: quiz >= 6`);
+    assert.equal(u.practice.length, 5, `${u.id}: practice 5`);
+    assert.equal(u.quiz.length, 6, `${u.id}: quiz 6`);
     assert.ok(new Set(u.practice.map((q) => q.type)).size >= 3, `${u.id}: >= 3 jenis soal di latihan`);
-    assert.equal(u.placeholder, true, `${u.id}: tetap placeholder`);
+    assert.equal('placeholder' in u, false, `${u.id}: tanpa tanda contoh`);
+    assert.ok(u.intro.id && u.intro.en, `${u.id}: intro dua bahasa`);
+    for (const screen of u.learn) {
+      assert.ok(screen.example.words.length <= 7, `${u.id}: contoh paling banyak 7 kata`);
+      assert.ok(screen.rule.en, `${u.id}: aturan dua bahasa`);
+    }
+    for (const q of [...u.learn.map((l) => l.check), ...u.practice, ...u.quiz]) {
+      assert.ok(q.prompt_id, `${q.id}: prompt_id`);
+      assert.ok(q.explanation.detailedReason && q.explanation.detailedReason_id, `${q.id}: alasan dua bahasa`);
+    }
   }
+});
+
+test('konten nyata: tiap unit punya nama sendiri di dua bahasa', () => {
+  const titles = realCourse.tenses.flatMap((t) => t.units.map((u) => u.title));
+  for (const title of titles) {
+    assert.ok(title.id && title.en, 'judul dua bahasa');
+    assert.doesNotMatch(title.id, /^(Present|Past|Future) \d$/);
+  }
+  assert.equal(new Set(titles.map((t) => t.id)).size, titles.length);
 });
 
 test('pick memilih bahasa yang diminta', () => {
@@ -296,4 +321,27 @@ test('unitRules: urut, tanpa kembar, en kosong jatuh ke id', () => {
     ],
   });
   assert.deepEqual(unitRules(u, 'en'), ['I → am', 'she → is']);
+});
+
+test('materi: tiap layar wajib punya check', () => {
+  const noCheck = { ...u1, learn: u1.learn.map((screen) => ({ ...screen, check: undefined })) } as unknown as Unit;
+  assert.match(validateCourse(c, { u1: noCheck }).join('\n'), /^u1: learn 1: .*check/m);
+});
+
+test('materi: check harus pilihan dan hanya menguji konsep layarnya', () => {
+  const withCheck = (check: UnitQuestion): Unit => ({ ...u1, learn: [{ ...u1.learn[0], check }] });
+  assert.match(validateCourse(c, { u1: withCheck(jumble('u1-c1')) }).join('\n'), /^u1: learn 1: .*check/m);
+  const two = unit('u2', {}, 'b');
+  const foreign = { ...two, learn: [{ ...two.learn[0], check: fib('u2-c1', ['a']) }] };
+  assert.match(validateCourse(c2, { u1, u2: foreign }).join('\n'), /^u2: learn 1: .*concept/m);
+});
+
+test('unit wajib punya kalimat pembuka', () => {
+  const noIntro = { ...u1, intro: { id: '  ' } };
+  assert.match(validateCourse(c, { u1: noIntro }).join('\n'), /^u1: .*intro/m);
+});
+
+test('id soal check tidak boleh kembar dengan soal lain', () => {
+  const dup = { ...u1, learn: [{ ...u1.learn[0], check: fib('u1-p1') }] };
+  assert.match(validateCourse(c, { u1: dup }).join('\n'), /duplicate question id "u1-p1"/);
 });
