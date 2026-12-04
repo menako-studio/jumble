@@ -6,6 +6,8 @@ import {
   addXp,
   completeStage,
   currentStreak,
+  dailyGoal,
+  setGoalUnits,
   dailyCount,
   dayKey,
   emptyState,
@@ -18,7 +20,7 @@ import {
   unitStatus,
 } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
-import { DAILY_GOAL, STREAK_CALLOUTS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
+import { STREAK_CALLOUTS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
 
 const order = ['a', 'b'];
 const d = '2026-12-02';
@@ -30,7 +32,7 @@ function finishUnit(s: LearnState, unitId: string, day = d): LearnState {
 
 test('angka gamifikasi sesuai spesifikasi', () => {
   assert.deepEqual(XP, { firstTry: 10, retry: 5, unitBonus: 20, replayBonus: 5 });
-  assert.equal(DAILY_GOAL, 3);
+  assert.equal(dailyGoal(emptyState()), 3);
   assert.equal(TAP_GUARD_MS, 300);
   assert.deepEqual(STREAK_CALLOUTS, [3, 5]);
 });
@@ -224,4 +226,35 @@ test('parseStars: null, larik, atau catatan rusak tidak membuat peta macet', () 
   assert.deepEqual(parseStars({ a: { stars_earned: 2 }, b: null, c: { stars_earned: 'x' }, d: { stars_earned: 9 } }), {
     a: 2,
   });
+});
+
+test('parseState: keadaan lama tanpa goalUnits tetap utuh', () => {
+  const old = { ...emptyState(), xp: 40, stages: { 'present-1': 3 } };
+  const s = parseState(JSON.stringify(old));
+  assert.equal(s.xp, 40);
+  assert.equal(s.stages['present-1'], 3);
+  assert.equal(dailyGoal(s), 3);
+});
+
+test('parseState: goalUnits rusak jatuh ke default tanpa menghapus progress', () => {
+  for (const bad of [0, 7, '2', null, 1.5]) {
+    const s = parseState(JSON.stringify({ ...emptyState(), xp: 40, goalUnits: bad }));
+    assert.equal(s.xp, 40);
+    assert.equal(dailyGoal(s), 3);
+  }
+});
+
+test('parseState: goalUnits sah ikut terbaca', () => {
+  assert.equal(dailyGoal(parseState(JSON.stringify({ ...emptyState(), goalUnits: 3 }))), 9);
+});
+
+test('setGoalUnits: 2 unit berarti 6 langkah; nilai tak sah diabaikan', () => {
+  const s = setGoalUnits(emptyState(), 2);
+  assert.equal(dailyGoal(s), 6);
+  assert.equal(setGoalUnits(s, 9), s);
+});
+
+test('completeStage mempertahankan goalUnits', () => {
+  const s = completeStage(setGoalUnits(emptyState(), 2), order, 'a', 'learn', d);
+  assert.equal(dailyGoal(s), 6);
 });

@@ -14,6 +14,15 @@ export interface LearnState {
   /** `lastDay` adalah hari lokal 'YYYY-MM-DD' */
   streak: { current: number; best: number; lastDay: string | null };
   daily: { day: string | null; count: number };
+  /** Target harian pilihan pengguna, dalam unit. Kosong berarti 1. */
+  goalUnits?: GoalUnits;
+}
+
+export type GoalUnits = 1 | 2 | 3;
+export const GOAL_CHOICES: readonly GoalUnits[] = [1, 2, 3];
+
+function isGoal(v: unknown): v is GoalUnits {
+  return GOAL_CHOICES.includes(v as GoalUnits);
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -50,7 +59,7 @@ export function parseState(raw: string | null): LearnState {
     return emptyState();
   }
   if (!isRecord(data) || data.v !== 1) return emptyState();
-  const { stages, xp, streak, daily } = data;
+  const { stages, xp, streak, daily, goalUnits } = data;
   if (!isRecord(stages) || !isRecord(streak) || !isRecord(daily)) return emptyState();
   if (!Object.values(stages).every((n) => isCount(n) && n <= STAGES.length)) return emptyState();
   if (!isCount(xp)) return emptyState();
@@ -64,7 +73,19 @@ export function parseState(raw: string | null): LearnState {
     xp,
     streak: { current: streak.current, best: streak.best, lastDay: streak.lastDay },
     daily: { day: daily.day, count: daily.count },
+    ...(isGoal(goalUnits) ? { goalUnits } : {}),
   };
+}
+
+/** Menyimpan target harian. Nilai di luar pilihan diabaikan. */
+export function setGoalUnits(s: LearnState, n: number): LearnState {
+  if (!isGoal(n) || s.goalUnits === n) return s;
+  return { ...s, goalUnits: n };
+}
+
+/** Target harian dalam tahap: satu unit berarti tiga tahap. */
+export function dailyGoal(s: LearnState): number {
+  return (s.goalUnits ?? 1) * STAGES.length;
 }
 
 export function dayKey(d: Date): string {

@@ -2,9 +2,6 @@
 
 export const XP = { firstTry: 10, retry: 5, unitBonus: 20, replayBonus: 5 } as const;
 
-/** Jumlah tahap per hari untuk memenuhi target harian. */
-export const DAILY_GOAL = 3;
-
 /** Ketukan diabaikan selama ini setelah layar berganti, supaya ketukan ganda tidak melompati layar. */
 export const TAP_GUARD_MS = 300;
 

@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { course } from '../../content/index.ts';
 import { pick } from '../../content/schema.ts';
 import type { CourseTense } from '../../content/schema.ts';
-import { DAILY_GOAL } from '../../learn/config.ts';
-import { dailyCount, tenseProgress } from '../../learn/progress.ts';
+import { dailyCount, dailyGoal, tenseProgress } from '../../learn/progress.ts';
 import { today, useLearnState } from '../../learn/storage.ts';
 import { ProgressBar } from '../ui/ProgressBar';
 import { useLang } from './useLang.ts';
@@ -77,7 +76,8 @@ export function TenseHeading({ tense }: { tense: CourseTense }) {
 /** Tahap yang selesai hari ini, dibatasi sampai target supaya bar tidak pernah lewat penuh. */
 function useDailyGoal(): { done: number; total: number } {
   const state = useLearnState();
-  return { done: Math.min(dailyCount(state, today()), DAILY_GOAL), total: DAILY_GOAL };
+  const total = dailyGoal(state);
+  return { done: Math.min(dailyCount(state, today()), total), total };
 }
 
 /** Panel kanan di desktop: target harian. */
@@ -90,7 +90,7 @@ export function DailyGoalCard() {
       <h2 id="daily-goal-title" className={cardTitle}>
         {t('learn.daily.title')}
       </h2>
-      <p className="mb-3 mt-0.5 text-base font-bold text-ink-500">{t('learn.daily.goal', { n: DAILY_GOAL })}</p>
+      <p className="mb-3 mt-0.5 text-base font-bold text-ink-500">{t('learn.daily.goal', { n: goal.total })}</p>
       <BarWithCount {...goal} label={t('learn.daily.label')} />
     </section>
   );
