@@ -4,51 +4,63 @@
   "placeholder": true,
   "learn": [
     {
-      "concept": "going-to-am",
+      "concept": "goingto-i",
       "rule": {
-        "id": "Rencana: am going to.",
-        "en": "A plan: am going to."
+        "id": "Rencana: am going to + kata dasar.",
+        "en": "A plan: am going to + base verb."
       },
       "example": {
         "words": [
           "I",
-          "am",
-          "going",
-          "to",
-          "swim"
+          "am going to",
+          "play"
         ],
         "highlight": [
-          1,
-          2,
-          3
+          1
         ]
       },
       "meaning": {
-        "id": "Aku berencana berenang."
+        "id": "Aku berencana bermain."
       }
     },
     {
-      "concept": "going-to-is",
+      "concept": "goingto-she",
       "rule": {
-        "id": "Kalau she: is going to.",
-        "en": "With she: is going to."
+        "id": "Kalau she, pakai is going to.",
+        "en": "With she, use is going to."
       },
       "example": {
         "words": [
           "She",
-          "is",
-          "going",
-          "to",
-          "cook"
+          "is going to",
+          "read"
         ],
         "highlight": [
-          1,
-          2,
-          3
+          1
         ]
       },
       "meaning": {
-        "id": "Dia berencana memasak."
+        "id": "Dia berencana membaca."
+      }
+    },
+    {
+      "concept": "goingto-they",
+      "rule": {
+        "id": "Kalau they, pakai are going to.",
+        "en": "With they, use are going to."
+      },
+      "example": {
+        "words": [
+          "They",
+          "are going to",
+          "eat"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Mereka berencana makan."
       }
     }
   ],
@@ -57,10 +69,10 @@
       "id": "future-2-p1",
       "type": "fill_in_blank",
       "concepts": [
-        "going-to-am"
+        "goingto-i"
       ],
-      "prompt": "I _____ going to swim.",
-      "prompt_id": "Aku berencana berenang.",
+      "prompt": "I _____ going to play.",
+      "prompt_id": "Aku berencana bermain.",
       "options": [
         "is",
         "am",
@@ -71,41 +83,87 @@
         "id": "I → am going to"
       },
       "explanation": {
-        "rule": "I am going to",
-        "detailedReason": "For a plan, with I we use am going to.",
-        "detailedReason_id": "Untuk rencana, kalau I kita pakai am going to."
+        "rule": "I → am going to",
+        "detailedReason": "For a plan, I use am going to and the base verb.",
+        "detailedReason_id": "Untuk rencana, I pakai am going to dan kata kerja dasar."
       }
     },
     {
       "id": "future-2-p2",
-      "type": "jumble",
+      "type": "fill_in_blank",
       "concepts": [
-        "going-to-is"
+        "goingto-she"
       ],
-      "prompt": "Say it: she is going to sing.",
-      "prompt_id": "Dia berencana bernyanyi.",
-      "correctAnswer": [
-        "She",
-        "is",
-        "going",
-        "to",
-        "sing"
+      "prompt": "She is going to _____ a book.",
+      "prompt_id": "Dia berencana membaca buku.",
+      "options": [
+        "reads",
+        "reading",
+        "read"
       ],
-      "jumbledOptions": [
-        "sing",
-        "am",
-        "to",
-        "going",
-        "is",
-        "She"
-      ],
+      "correctAnswer": "read",
       "hint": {
-        "id": "she → is going to"
+        "id": "she, he → is going to"
       },
       "explanation": {
-        "rule": "she is going to",
-        "detailedReason": "For a plan, with she we use is going to.",
-        "detailedReason_id": "Untuk rencana, kalau she kita pakai is going to."
+        "rule": "she, he → is going to",
+        "detailedReason": "For a plan, she or he use is going to.",
+        "detailedReason_id": "Untuk rencana, she atau he pakai is going to."
+      }
+    },
+    {
+      "id": "future-2-p3",
+      "type": "multiple_choice",
+      "concepts": [
+        "goingto-they"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "They is going to eat.",
+        "They are going to eat.",
+        "They are going eat."
+      ],
+      "correctAnswer": "They are going to eat.",
+      "hint": {
+        "id": "they, we → are going to"
+      },
+      "explanation": {
+        "rule": "they, we → are going to",
+        "detailedReason": "For a plan, they or we use are going to.",
+        "detailedReason_id": "Untuk rencana, they atau we pakai are going to."
+      }
+    },
+    {
+      "id": "future-2-p4",
+      "type": "jumble",
+      "concepts": [
+        "goingto-they"
+      ],
+      "prompt": "Say it: we, plan, play.",
+      "prompt_id": "Kami berencana bermain.",
+      "correctAnswer": [
+        "We",
+        "are",
+        "going",
+        "to",
+        "play"
+      ],
+      "jumbledOptions": [
+        "are",
+        "We",
+        "going",
+        "is",
+        "play",
+        "to"
+      ],
+      "hint": {
+        "id": "they, we → are going to"
+      },
+      "explanation": {
+        "rule": "they, we → are going to",
+        "detailedReason": "For a plan, they or we use are going to.",
+        "detailedReason_id": "Untuk rencana, they atau we pakai are going to."
       }
     }
   ],
@@ -114,87 +172,138 @@
       "id": "future-2-q1",
       "type": "fill_in_blank",
       "concepts": [
-        "going-to-is"
+        "goingto-she"
       ],
-      "prompt": "She _____ going to read.",
-      "prompt_id": "Dia berencana membaca.",
+      "prompt": "He _____ going to sleep.",
+      "prompt_id": "Dia berencana tidur.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correctAnswer": "is",
+      "explanation": {
+        "rule": "she, he → is going to",
+        "detailedReason": "For a plan, she or he use is going to.",
+        "detailedReason_id": "Untuk rencana, she atau he pakai is going to."
+      }
+    },
+    {
+      "id": "future-2-q2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "goingto-they"
+      ],
+      "prompt": "They _____ going to play.",
+      "prompt_id": "Mereka berencana bermain.",
       "options": [
         "am",
         "are",
         "is"
       ],
-      "correctAnswer": "is",
+      "correctAnswer": "are",
       "explanation": {
-        "rule": "she is going to",
-        "detailedReason": "For a plan, with she we use is going to.",
-        "detailedReason_id": "Untuk rencana, kalau she kita pakai is going to."
-      }
-    },
-    {
-      "id": "future-2-q2",
-      "type": "multiple_choice",
-      "concepts": [
-        "going-to-am"
-      ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
-      "options": [
-        "I am going to sleep.",
-        "I going to sleep."
-      ],
-      "correctAnswer": "I am going to sleep.",
-      "explanation": {
-        "rule": "I am going to",
-        "detailedReason": "For a plan, with I we use am going to.",
-        "detailedReason_id": "Untuk rencana, kalau I kita pakai am going to."
+        "rule": "they, we → are going to",
+        "detailedReason": "For a plan, they or we use are going to.",
+        "detailedReason_id": "Untuk rencana, they atau we pakai are going to."
       }
     },
     {
       "id": "future-2-q3",
       "type": "fill_in_blank",
       "concepts": [
-        "going-to-am"
+        "goingto-i"
       ],
-      "prompt": "I am _____ to play.",
-      "prompt_id": "Aku berencana bermain.",
+      "prompt": "I am going to _____ rice.",
+      "prompt_id": "Aku berencana makan nasi.",
       "options": [
-        "go",
-        "going"
+        "eats",
+        "eat",
+        "eating"
       ],
-      "correctAnswer": "going",
+      "correctAnswer": "eat",
       "explanation": {
-        "rule": "I am going to",
-        "detailedReason": "For a plan, with I we use am going to.",
-        "detailedReason_id": "Untuk rencana, kalau I kita pakai am going to."
+        "rule": "I → am going to",
+        "detailedReason": "For a plan, I use am going to and the base verb.",
+        "detailedReason_id": "Untuk rencana, I pakai am going to dan kata kerja dasar."
       }
     },
     {
       "id": "future-2-q4",
+      "type": "multiple_choice",
+      "concepts": [
+        "goingto-she"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "She going to come.",
+        "She is going to comes.",
+        "She is going to come."
+      ],
+      "correctAnswer": "She is going to come.",
+      "explanation": {
+        "rule": "she, he → is going to",
+        "detailedReason": "For a plan, she or he use is going to.",
+        "detailedReason_id": "Untuk rencana, she atau he pakai is going to."
+      }
+    },
+    {
+      "id": "future-2-q5",
       "type": "jumble",
       "concepts": [
-        "going-to-is"
+        "goingto-i"
       ],
-      "prompt": "Say it: she is going to dance.",
-      "prompt_id": "Dia berencana menari.",
+      "prompt": "Say it: I, plan, read.",
+      "prompt_id": "Aku berencana membaca.",
+      "correctAnswer": [
+        "I",
+        "am",
+        "going",
+        "to",
+        "read"
+      ],
+      "jumbledOptions": [
+        "is",
+        "I",
+        "am",
+        "read",
+        "going",
+        "to"
+      ],
+      "explanation": {
+        "rule": "I → am going to",
+        "detailedReason": "For a plan, I use am going to and the base verb.",
+        "detailedReason_id": "Untuk rencana, I pakai am going to dan kata kerja dasar."
+      }
+    },
+    {
+      "id": "future-2-q6",
+      "type": "jumble",
+      "concepts": [
+        "goingto-she"
+      ],
+      "prompt": "Say it: she, plan, play.",
+      "prompt_id": "Dia berencana bermain.",
       "correctAnswer": [
         "She",
         "is",
         "going",
         "to",
-        "dance"
+        "play"
       ],
       "jumbledOptions": [
-        "dance",
-        "am",
-        "to",
         "going",
+        "to",
+        "She",
         "is",
-        "She"
+        "play",
+        "are"
       ],
       "explanation": {
-        "rule": "she is going to",
-        "detailedReason": "For a plan, with she we use is going to.",
-        "detailedReason_id": "Untuk rencana, kalau she kita pakai is going to."
+        "rule": "she, he → is going to",
+        "detailedReason": "For a plan, she or he use is going to.",
+        "detailedReason_id": "Untuk rencana, she atau he pakai is going to."
       }
     }
   ]

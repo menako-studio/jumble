@@ -6,21 +6,42 @@
     {
       "concept": "past-ed",
       "rule": {
-        "id": "Sudah lewat? Tambah -ed.",
-        "en": "Already happened? Add -ed."
+        "id": "Dulu: tambah ed.",
+        "en": "Before: add ed."
       },
       "example": {
         "words": [
           "I",
           "played",
-          "yesterday"
+          "football"
         ],
         "highlight": [
           1
         ]
       },
       "meaning": {
-        "id": "Kemarin aku bermain."
+        "id": "Kemarin aku bermain bola."
+      }
+    },
+    {
+      "concept": "past-ed-all",
+      "rule": {
+        "id": "Semua orang pakai played.",
+        "en": "Everyone uses played."
+      },
+      "example": {
+        "words": [
+          "She",
+          "played",
+          "football"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Kemarin dia bermain bola."
       }
     },
     {
@@ -31,17 +52,36 @@
       },
       "example": {
         "words": [
-          "I",
+          "We",
           "went",
-          "to",
-          "school"
+          "home"
         ],
         "highlight": [
           1
         ]
       },
       "meaning": {
-        "id": "Tadi aku pergi ke sekolah."
+        "id": "Tadi kami pulang."
+      }
+    },
+    {
+      "concept": "past-ate",
+      "rule": {
+        "id": "Eat berubah jadi ate.",
+        "en": "Eat changes to ate."
+      },
+      "example": {
+        "words": [
+          "They",
+          "ate",
+          "rice"
+        ],
+        "highlight": [
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Tadi mereka makan nasi."
       }
     }
   ],
@@ -56,7 +96,8 @@
       "prompt_id": "Kemarin aku bermain bola.",
       "options": [
         "play",
-        "played"
+        "played",
+        "plays"
       ],
       "correctAnswer": "played",
       "hint": {
@@ -64,36 +105,82 @@
       },
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For things that already happened, add -ed.",
-        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+        "detailedReason": "For the past, we add ed to the verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah ed."
       }
     },
     {
       "id": "past-2-p2",
-      "type": "jumble",
+      "type": "fill_in_blank",
       "concepts": [
         "past-went"
       ],
-      "prompt": "Say it: you went home.",
-      "prompt_id": "Tadi aku pulang.",
-      "correctAnswer": [
-        "I",
-        "went",
-        "home"
-      ],
-      "jumbledOptions": [
-        "home",
+      "prompt": "She _____ home yesterday.",
+      "prompt_id": "Kemarin dia pulang.",
+      "options": [
         "go",
-        "went",
-        "I"
+        "goes",
+        "went"
       ],
+      "correctAnswer": "went",
       "hint": {
         "id": "go → went"
       },
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go is special. It changes to went.",
-        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+        "detailedReason": "Go is special: it changes to went.",
+        "detailedReason_id": "Go itu khusus: berubah jadi went."
+      }
+    },
+    {
+      "id": "past-2-p3",
+      "type": "multiple_choice",
+      "concepts": [
+        "past-ate"
+      ],
+      "prompt": "Which one is about yesterday?",
+      "prompt_id": "Mana yang tentang kemarin?",
+      "options": [
+        "They eat rice.",
+        "They ate rice.",
+        "They eated rice."
+      ],
+      "correctAnswer": "They ate rice.",
+      "hint": {
+        "id": "eat → ate"
+      },
+      "explanation": {
+        "rule": "eat → ate",
+        "detailedReason": "Eat is special: it changes to ate.",
+        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
+      }
+    },
+    {
+      "id": "past-2-p4",
+      "type": "jumble",
+      "concepts": [
+        "past-ed-all"
+      ],
+      "prompt": "Say it: he, football, yesterday.",
+      "prompt_id": "Kemarin dia bermain bola.",
+      "correctAnswer": [
+        "He",
+        "played",
+        "football"
+      ],
+      "jumbledOptions": [
+        "He",
+        "football",
+        "plays",
+        "played"
+      ],
+      "hint": {
+        "id": "she, he, they → played"
+      },
+      "explanation": {
+        "rule": "she, he, they → played",
+        "detailedReason": "In the past, everyone uses the same verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, semua orang pakai kata kerja yang sama."
       }
     }
   ],
@@ -102,83 +189,130 @@
       "id": "past-2-q1",
       "type": "fill_in_blank",
       "concepts": [
-        "past-went"
+        "past-ed"
       ],
-      "prompt": "She _____ to the park yesterday.",
-      "prompt_id": "Kemarin dia pergi ke taman.",
+      "prompt": "We _____ games yesterday.",
+      "prompt_id": "Kemarin kami bermain gim.",
       "options": [
-        "go",
-        "goes",
-        "went"
+        "played",
+        "play",
+        "plays"
       ],
-      "correctAnswer": "went",
+      "correctAnswer": "played",
       "explanation": {
-        "rule": "go → went",
-        "detailedReason": "Go is special. It changes to went.",
-        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+        "rule": "play → played",
+        "detailedReason": "For the past, we add ed to the verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah ed."
       }
     },
     {
       "id": "past-2-q2",
       "type": "fill_in_blank",
       "concepts": [
-        "past-ed"
+        "past-went"
       ],
-      "prompt": "They _____ TV yesterday.",
-      "prompt_id": "Kemarin mereka menonton TV.",
+      "prompt": "I _____ to school yesterday.",
+      "prompt_id": "Kemarin aku pergi ke sekolah.",
       "options": [
-        "watched",
-        "watch"
+        "go",
+        "goed",
+        "went"
       ],
-      "correctAnswer": "watched",
+      "correctAnswer": "went",
       "explanation": {
-        "rule": "play → played",
-        "detailedReason": "For things that already happened, add -ed.",
-        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+        "rule": "go → went",
+        "detailedReason": "Go is special: it changes to went.",
+        "detailedReason_id": "Go itu khusus: berubah jadi went."
       }
     },
     {
       "id": "past-2-q3",
-      "type": "multiple_choice",
+      "type": "fill_in_blank",
       "concepts": [
-        "past-ed"
+        "past-ate"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "She _____ an apple yesterday.",
+      "prompt_id": "Kemarin dia makan apel.",
       "options": [
-        "I cook rice yesterday.",
-        "I cooked rice yesterday."
+        "eat",
+        "ate",
+        "eated"
       ],
-      "correctAnswer": "I cooked rice yesterday.",
+      "correctAnswer": "ate",
       "explanation": {
-        "rule": "play → played",
-        "detailedReason": "For things that already happened, add -ed.",
-        "detailedReason_id": "Untuk yang sudah lewat, tambah -ed."
+        "rule": "eat → ate",
+        "detailedReason": "Eat is special: it changes to ate.",
+        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
       }
     },
     {
       "id": "past-2-q4",
+      "type": "multiple_choice",
+      "concepts": [
+        "past-ed-all"
+      ],
+      "prompt": "Which one is about yesterday?",
+      "prompt_id": "Mana yang tentang kemarin?",
+      "options": [
+        "She walks home.",
+        "She walk home.",
+        "She walked home."
+      ],
+      "correctAnswer": "She walked home.",
+      "explanation": {
+        "rule": "she, he, they → played",
+        "detailedReason": "In the past, everyone uses the same verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, semua orang pakai kata kerja yang sama."
+      }
+    },
+    {
+      "id": "past-2-q5",
       "type": "jumble",
       "concepts": [
         "past-went"
       ],
-      "prompt": "Say it: we went home.",
-      "prompt_id": "Tadi kami pulang.",
+      "prompt": "Say it: they, home, before.",
+      "prompt_id": "Tadi mereka pulang.",
       "correctAnswer": [
-        "We",
+        "They",
         "went",
         "home"
       ],
       "jumbledOptions": [
-        "home",
         "go",
-        "went",
-        "We"
+        "home",
+        "They",
+        "went"
       ],
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go is special. It changes to went.",
-        "detailedReason_id": "Go itu khusus. Berubah jadi went."
+        "detailedReason": "Go is special: it changes to went.",
+        "detailedReason_id": "Go itu khusus: berubah jadi went."
+      }
+    },
+    {
+      "id": "past-2-q6",
+      "type": "jumble",
+      "concepts": [
+        "past-ate"
+      ],
+      "prompt": "Say it: I, rice, before.",
+      "prompt_id": "Tadi aku makan nasi.",
+      "correctAnswer": [
+        "I",
+        "ate",
+        "rice"
+      ],
+      "jumbledOptions": [
+        "rice",
+        "ate",
+        "eat",
+        "I"
+      ],
+      "explanation": {
+        "rule": "eat → ate",
+        "detailedReason": "Eat is special: it changes to ate.",
+        "detailedReason_id": "Eat itu khusus: berubah jadi ate."
       }
     }
   ]

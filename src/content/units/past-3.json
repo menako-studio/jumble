@@ -6,14 +6,13 @@
     {
       "concept": "did-not",
       "rule": {
-        "id": "Tidak melakukan: did not.",
-        "en": "Not done: did not."
+        "id": "Tidak, dulu: did not + kata dasar.",
+        "en": "No, before: did not + base verb."
       },
       "example": {
         "words": [
           "I",
-          "did",
-          "not",
+          "did not",
           "play"
         ],
         "highlight": [
@@ -22,14 +21,35 @@
         ]
       },
       "meaning": {
-        "id": "Tadi aku tidak bermain."
+        "id": "Aku tidak bermain."
       }
     },
     {
-      "concept": "did-question",
+      "concept": "did-not-base",
       "rule": {
-        "id": "Bertanya: mulai dengan Did.",
-        "en": "To ask: start with Did."
+        "id": "Setelah did not, jangan pakai ed.",
+        "en": "After did not, no ed."
+      },
+      "example": {
+        "words": [
+          "She",
+          "did not",
+          "go"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Dia tidak pergi."
+      }
+    },
+    {
+      "concept": "did-q",
+      "rule": {
+        "id": "Bertanya dulu: Did di depan.",
+        "en": "Asking before: Did goes first."
       },
       "example": {
         "words": [
@@ -51,50 +71,99 @@
       "id": "past-3-p1",
       "type": "fill_in_blank",
       "concepts": [
-        "did-not"
+        "did-not-base"
       ],
-      "prompt": "I did not _____ yesterday.",
-      "prompt_id": "Kemarin aku tidak bermain.",
+      "prompt": "I did not _____ football.",
+      "prompt_id": "Aku tidak bermain bola.",
       "options": [
         "played",
-        "play"
+        "play",
+        "plays"
       ],
       "correctAnswer": "play",
+      "hint": {
+        "id": "did not go"
+      },
+      "explanation": {
+        "rule": "did not go",
+        "detailedReason": "After did not, the verb goes back to its base form.",
+        "detailedReason_id": "Setelah did not, kata kerjanya kembali ke bentuk dasar."
+      }
+    },
+    {
+      "id": "past-3-p2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "did-q"
+      ],
+      "prompt": "_____ you play yesterday?",
+      "prompt_id": "Apakah kemarin kamu bermain?",
+      "options": [
+        "Was",
+        "Did",
+        "Were"
+      ],
+      "correctAnswer": "Did",
+      "hint": {
+        "id": "Did + you + play?"
+      },
+      "explanation": {
+        "rule": "Did + you + play?",
+        "detailedReason": "To ask about the past, Did goes first.",
+        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, Did ditaruh di depan."
+      }
+    },
+    {
+      "id": "past-3-p3",
+      "type": "multiple_choice",
+      "concepts": [
+        "did-not-base"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "She did not went.",
+        "She not go.",
+        "She did not go."
+      ],
+      "correctAnswer": "She did not go.",
+      "hint": {
+        "id": "did not go"
+      },
+      "explanation": {
+        "rule": "did not go",
+        "detailedReason": "After did not, the verb goes back to its base form.",
+        "detailedReason_id": "Setelah did not, kata kerjanya kembali ke bentuk dasar."
+      }
+    },
+    {
+      "id": "past-3-p4",
+      "type": "jumble",
+      "concepts": [
+        "did-not"
+      ],
+      "prompt": "Say it: they, no eating, before.",
+      "prompt_id": "Mereka tidak makan.",
+      "correctAnswer": [
+        "They",
+        "did",
+        "not",
+        "eat"
+      ],
+      "jumbledOptions": [
+        "not",
+        "eat",
+        "did",
+        "They",
+        "ate"
+      ],
       "hint": {
         "id": "did not + play"
       },
       "explanation": {
         "rule": "did not + play",
-        "detailedReason": "After did not, the verb goes back to its plain form.",
-        "detailedReason_id": "Sesudah did not, kata kerjanya kembali ke bentuk biasa."
-      }
-    },
-    {
-      "id": "past-3-p2",
-      "type": "jumble",
-      "concepts": [
-        "did-question"
-      ],
-      "prompt": "Ask it: did you sleep?",
-      "prompt_id": "Apakah tadi kamu tidur?",
-      "correctAnswer": [
-        "Did",
-        "you",
-        "sleep?"
-      ],
-      "jumbledOptions": [
-        "sleep?",
-        "slept?",
-        "you",
-        "Did"
-      ],
-      "hint": {
-        "id": "Did + you + sleep?"
-      },
-      "explanation": {
-        "rule": "Did + you + play?",
-        "detailedReason": "To ask about the past, start with Did.",
-        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, mulai dengan Did."
+        "detailedReason": "To say no about the past, we use did not.",
+        "detailedReason_id": "Untuk bilang tidak tentang yang sudah lewat, kita pakai did not."
       }
     }
   ],
@@ -103,68 +172,90 @@
       "id": "past-3-q1",
       "type": "fill_in_blank",
       "concepts": [
-        "did-question"
+        "did-not-base"
       ],
-      "prompt": "_____ you eat yesterday?",
-      "prompt_id": "Apakah kemarin kamu makan?",
+      "prompt": "He did not _____ home.",
+      "prompt_id": "Dia tidak pulang.",
       "options": [
-        "Was",
-        "Did",
-        "Are"
+        "went",
+        "go",
+        "goes"
       ],
-      "correctAnswer": "Did",
+      "correctAnswer": "go",
       "explanation": {
-        "rule": "Did + you + play?",
-        "detailedReason": "To ask about the past, start with Did.",
-        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, mulai dengan Did."
+        "rule": "did not go",
+        "detailedReason": "After did not, the verb goes back to its base form.",
+        "detailedReason_id": "Setelah did not, kata kerjanya kembali ke bentuk dasar."
       }
     },
     {
       "id": "past-3-q2",
       "type": "fill_in_blank",
       "concepts": [
-        "did-not"
+        "did-q"
       ],
-      "prompt": "She did _____ go.",
-      "prompt_id": "Dia tidak pergi.",
+      "prompt": "_____ they eat yesterday?",
+      "prompt_id": "Apakah kemarin mereka makan?",
       "options": [
-        "no",
-        "not"
+        "Did",
+        "Were",
+        "Was"
       ],
-      "correctAnswer": "not",
+      "correctAnswer": "Did",
       "explanation": {
-        "rule": "did not + play",
-        "detailedReason": "After did not, the verb goes back to its plain form.",
-        "detailedReason_id": "Sesudah did not, kata kerjanya kembali ke bentuk biasa."
+        "rule": "Did + you + play?",
+        "detailedReason": "To ask about the past, Did goes first.",
+        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, Did ditaruh di depan."
       }
     },
     {
       "id": "past-3-q3",
-      "type": "multiple_choice",
+      "type": "fill_in_blank",
       "concepts": [
         "did-not"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "We did _____ play.",
+      "prompt_id": "Kami tidak bermain.",
       "options": [
-        "I did not go.",
-        "I did not went."
+        "no",
+        "not",
+        "isn't"
       ],
-      "correctAnswer": "I did not go.",
+      "correctAnswer": "not",
       "explanation": {
         "rule": "did not + play",
-        "detailedReason": "After did not, the verb goes back to its plain form.",
-        "detailedReason_id": "Sesudah did not, kata kerjanya kembali ke bentuk biasa."
+        "detailedReason": "To say no about the past, we use did not.",
+        "detailedReason_id": "Untuk bilang tidak tentang yang sudah lewat, kita pakai did not."
       }
     },
     {
       "id": "past-3-q4",
+      "type": "multiple_choice",
+      "concepts": [
+        "did-q"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "Did she played?",
+        "Did she play?",
+        "Did she plays?"
+      ],
+      "correctAnswer": "Did she play?",
+      "explanation": {
+        "rule": "Did + you + play?",
+        "detailedReason": "To ask about the past, Did goes first.",
+        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, Did ditaruh di depan."
+      }
+    },
+    {
+      "id": "past-3-q5",
       "type": "jumble",
       "concepts": [
         "did-not"
       ],
-      "prompt": "Say it: you did not go.",
-      "prompt_id": "Tadi aku tidak pergi.",
+      "prompt": "Say it: I, no going, before.",
+      "prompt_id": "Aku tidak pergi.",
       "correctAnswer": [
         "I",
         "did",
@@ -172,16 +263,41 @@
         "go"
       ],
       "jumbledOptions": [
-        "go",
         "went",
         "not",
+        "I",
         "did",
-        "I"
+        "go"
       ],
       "explanation": {
         "rule": "did not + play",
-        "detailedReason": "After did not, the verb goes back to its plain form.",
-        "detailedReason_id": "Sesudah did not, kata kerjanya kembali ke bentuk biasa."
+        "detailedReason": "To say no about the past, we use did not.",
+        "detailedReason_id": "Untuk bilang tidak tentang yang sudah lewat, kita pakai did not."
+      }
+    },
+    {
+      "id": "past-3-q6",
+      "type": "jumble",
+      "concepts": [
+        "did-q"
+      ],
+      "prompt": "Ask it: you, eat, before?",
+      "prompt_id": "Apakah tadi kamu makan?",
+      "correctAnswer": [
+        "Did",
+        "you",
+        "eat?"
+      ],
+      "jumbledOptions": [
+        "Did",
+        "ate?",
+        "eat?",
+        "you"
+      ],
+      "explanation": {
+        "rule": "Did + you + play?",
+        "detailedReason": "To ask about the past, Did goes first.",
+        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, Did ditaruh di depan."
       }
     }
   ]

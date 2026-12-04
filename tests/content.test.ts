@@ -213,17 +213,42 @@ test('unitOrder mengikuti urutan tense lalu unit', () => {
   assert.deepEqual(unitOrder(course), ['a1', 'b1']);
 });
 
+const realCourse: Course = JSON.parse(readFileSync('src/content/course.json', 'utf8'));
+const realUnits: Record<string, Unit> = Object.fromEntries(
+  readdirSync('src/content/units').map((f) => {
+    const u = JSON.parse(readFileSync(`src/content/units/${f}`, 'utf8'));
+    return [u.id, u];
+  }),
+);
+
 test('konten repo sah', () => {
-  const course = JSON.parse(readFileSync('src/content/course.json', 'utf8'));
-  const units = Object.fromEntries(
-    readdirSync('src/content/units').map((f) => {
-      const u = JSON.parse(readFileSync(`src/content/units/${f}`, 'utf8'));
-      return [u.id, u];
-    }),
-  );
-  assert.deepEqual(validateCourse(course, units), []);
-  assert.equal(unitOrder(course).length, 9);
-  assert.ok(units['present-1'], 'present-1 harus ada');
+  assert.deepEqual(validateCourse(realCourse, realUnits), []);
+  assert.equal(unitOrder(realCourse).length, 9);
+  assert.ok(realUnits['present-1'], 'present-1 harus ada');
+});
+
+test('spot_the_mistake: correctAnswer harus salah satu sentence_words', () => {
+  const q = {
+    id: 'x-q1',
+    type: 'spot_the_mistake',
+    prompt: 'p',
+    sentence_words: ['She', 'am', 'happy'],
+    correctAnswer: 'are',
+    explanation,
+    concepts: ['a'],
+  } as UnitQuestion;
+  const errs = validateCourse(c, { u1: unit('u1', { practice: [q, fib('u1-p')], quiz: [fib('u1-q')] }) });
+  assert.ok(errs.some((e) => e.includes('x-q1') && e.includes('sentence_words')));
+});
+
+test('konten nyata: tiap unit punya kedalaman revisi 2', () => {
+  for (const u of Object.values(realUnits)) {
+    assert.ok(u.learn.length >= 3 && u.learn.length <= 4, `${u.id}: learn 3-4`);
+    assert.ok(u.practice.length >= 4, `${u.id}: practice >= 4`);
+    assert.ok(u.quiz.length >= 6, `${u.id}: quiz >= 6`);
+    assert.ok(new Set(u.practice.map((q) => q.type)).size >= 3, `${u.id}: >= 3 jenis soal di latihan`);
+    assert.equal(u.placeholder, true, `${u.id}: tetap placeholder`);
+  }
 });
 
 test('pick memilih bahasa yang diminta', () => {

@@ -100,6 +100,12 @@ function questionShapeErrors(q: UnitQuestion): string[] {
       errs.push(`question "${q.id}": jumbledOptions is missing words of the answer`);
     }
   }
+  if (q.type === 'spot_the_mistake') {
+    const words = q.sentence_words ?? [];
+    if (typeof q.correctAnswer !== 'string' || !words.includes(q.correctAnswer)) {
+      errs.push(`question "${q.id}": spot_the_mistake correctAnswer must be one of sentence_words`);
+    }
+  }
   return errs;
 }
 

@@ -27,8 +27,8 @@
     {
       "concept": "verb-s",
       "rule": {
-        "id": "Kalau she, tambah s.",
-        "en": "With she, add s."
+        "id": "Kalau she atau he, tambah s.",
+        "en": "With she or he, add s."
       },
       "example": {
         "words": [
@@ -44,6 +44,27 @@
       "meaning": {
         "id": "Dia bermain bola."
       }
+    },
+    {
+      "concept": "verb-they",
+      "rule": {
+        "id": "Kalau they atau we, tetap play.",
+        "en": "With they or we, keep play."
+      },
+      "example": {
+        "words": [
+          "They",
+          "play",
+          "football"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Mereka bermain bola."
+      }
     }
   ],
   "practice": [
@@ -57,31 +78,33 @@
       "prompt_id": "Dia bermain bola.",
       "options": [
         "play",
-        "plays"
+        "plays",
+        "playing"
       ],
       "correctAnswer": "plays",
       "hint": {
-        "id": "she → plays"
+        "id": "she, he → plays"
       },
       "explanation": {
-        "rule": "she → plays",
-        "detailedReason": "With she, we add s to the verb.",
-        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+        "rule": "she, he → plays",
+        "detailedReason": "With she or he, we add s to the verb.",
+        "detailedReason_id": "Kalau she atau he, kata kerjanya ditambah s."
       }
     },
     {
       "id": "present-2-p2",
-      "type": "multiple_choice",
+      "type": "fill_in_blank",
       "concepts": [
         "verb-base"
       ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
+      "prompt": "I _____ books.",
+      "prompt_id": "Aku membaca buku.",
       "options": [
-        "I plays football.",
-        "I play football."
+        "reads",
+        "reading",
+        "read"
       ],
-      "correctAnswer": "I play football.",
+      "correctAnswer": "read",
       "hint": {
         "id": "I → play"
       },
@@ -89,6 +112,57 @@
         "rule": "I → play",
         "detailedReason": "With I, the verb stays the same.",
         "detailedReason_id": "Kalau I, kata kerjanya tetap."
+      }
+    },
+    {
+      "id": "present-2-p3",
+      "type": "multiple_choice",
+      "concepts": [
+        "verb-they"
+      ],
+      "prompt": "Which one is right?",
+      "prompt_id": "Mana yang benar?",
+      "options": [
+        "They plays games.",
+        "They play games.",
+        "They playing games."
+      ],
+      "correctAnswer": "They play games.",
+      "hint": {
+        "id": "they, we → play"
+      },
+      "explanation": {
+        "rule": "they, we → play",
+        "detailedReason": "With they or we, the verb stays the same.",
+        "detailedReason_id": "Kalau they atau we, kata kerjanya tetap."
+      }
+    },
+    {
+      "id": "present-2-p4",
+      "type": "jumble",
+      "concepts": [
+        "verb-s"
+      ],
+      "prompt": "Say it: he, milk, likes.",
+      "prompt_id": "Dia suka susu.",
+      "correctAnswer": [
+        "He",
+        "likes",
+        "milk"
+      ],
+      "jumbledOptions": [
+        "He",
+        "likes",
+        "like",
+        "milk"
+      ],
+      "hint": {
+        "id": "she, he → plays"
+      },
+      "explanation": {
+        "rule": "she, he → plays",
+        "detailedReason": "With she or he, we add s to the verb.",
+        "detailedReason_id": "Kalau she atau he, kata kerjanya ditambah s."
       }
     }
   ],
@@ -103,17 +177,58 @@
       "prompt_id": "Dia membaca buku.",
       "options": [
         "reads",
-        "read"
+        "read",
+        "reading"
       ],
       "correctAnswer": "reads",
       "explanation": {
-        "rule": "she → plays",
-        "detailedReason": "With she, we add s to the verb.",
-        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+        "rule": "she, he → plays",
+        "detailedReason": "With she or he, we add s to the verb.",
+        "detailedReason_id": "Kalau she atau he, kata kerjanya ditambah s."
       }
     },
     {
       "id": "present-2-q2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "verb-they"
+      ],
+      "prompt": "They _____ football.",
+      "prompt_id": "Mereka bermain bola.",
+      "options": [
+        "plays",
+        "play",
+        "playing"
+      ],
+      "correctAnswer": "play",
+      "explanation": {
+        "rule": "they, we → play",
+        "detailedReason": "With they or we, the verb stays the same.",
+        "detailedReason_id": "Kalau they atau we, kata kerjanya tetap."
+      }
+    },
+    {
+      "id": "present-2-q3",
+      "type": "fill_in_blank",
+      "concepts": [
+        "verb-s"
+      ],
+      "prompt": "He _____ milk.",
+      "prompt_id": "Dia minum susu.",
+      "options": [
+        "drink",
+        "drinking",
+        "drinks"
+      ],
+      "correctAnswer": "drinks",
+      "explanation": {
+        "rule": "she, he → plays",
+        "detailedReason": "With she or he, we add s to the verb.",
+        "detailedReason_id": "Kalau she atau he, kata kerjanya ditambah s."
+      }
+    },
+    {
+      "id": "present-2-q4",
       "type": "multiple_choice",
       "concepts": [
         "verb-base"
@@ -121,10 +236,11 @@
       "prompt": "Which one is right?",
       "prompt_id": "Mana yang benar?",
       "options": [
-        "I like milk.",
-        "I likes milk."
+        "I likes cats.",
+        "I like cats.",
+        "I liking cats."
       ],
-      "correctAnswer": "I like milk.",
+      "correctAnswer": "I like cats.",
       "explanation": {
         "rule": "I → play",
         "detailedReason": "With I, the verb stays the same.",
@@ -132,47 +248,53 @@
       }
     },
     {
-      "id": "present-2-q3",
-      "type": "fill_in_blank",
-      "concepts": [
-        "verb-base"
-      ],
-      "prompt": "I _____ milk.",
-      "prompt_id": "Aku minum susu.",
-      "options": [
-        "drinks",
-        "drink"
-      ],
-      "correctAnswer": "drink",
-      "explanation": {
-        "rule": "I → play",
-        "detailedReason": "With I, the verb stays the same.",
-        "detailedReason_id": "Kalau I, kata kerjanya tetap."
-      }
-    },
-    {
-      "id": "present-2-q4",
+      "id": "present-2-q5",
       "type": "jumble",
       "concepts": [
         "verb-s"
       ],
-      "prompt": "Say it: she likes cats.",
-      "prompt_id": "Dia suka kucing.",
+      "prompt": "Say it: she, football.",
+      "prompt_id": "Dia bermain bola.",
       "correctAnswer": [
         "She",
-        "likes",
-        "cats"
+        "plays",
+        "football"
       ],
       "jumbledOptions": [
-        "cats",
-        "like",
-        "likes",
-        "She"
+        "She",
+        "football",
+        "plays",
+        "play"
       ],
       "explanation": {
-        "rule": "she → plays",
-        "detailedReason": "With she, we add s to the verb.",
-        "detailedReason_id": "Kalau she, kata kerjanya ditambah s."
+        "rule": "she, he → plays",
+        "detailedReason": "With she or he, we add s to the verb.",
+        "detailedReason_id": "Kalau she atau he, kata kerjanya ditambah s."
+      }
+    },
+    {
+      "id": "present-2-q6",
+      "type": "jumble",
+      "concepts": [
+        "verb-they"
+      ],
+      "prompt": "Say it: we, books.",
+      "prompt_id": "Kami membaca buku.",
+      "correctAnswer": [
+        "We",
+        "read",
+        "books"
+      ],
+      "jumbledOptions": [
+        "books",
+        "We",
+        "reads",
+        "read"
+      ],
+      "explanation": {
+        "rule": "they, we → play",
+        "detailedReason": "With they or we, the verb stays the same.",
+        "detailedReason_id": "Kalau they atau we, kata kerjanya tetap."
       }
     }
   ]
