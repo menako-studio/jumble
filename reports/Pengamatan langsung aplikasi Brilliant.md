@@ -51,3 +51,25 @@ Batas pengamatan: satu pelajaran Math akun baru. Belum terlihat layar penutup pe
 Yang layak diadopsi: satu pertanyaan per layar di onboarding; kartu pilihan besar; tes penempatan tanpa benar/salah; slot + ubin dengan visual bereaksi; Check nonaktif sampai ada jawaban; umpan balik kuning tanpa hukuman dengan "Why?"/"Get help"; gelembung pembimbing satu kalimat; instruksi yang menipis; kartu takeaway; titik "Unit Check" berbeda bentuk; bottom sheet di peta.
 
 Yang tidak ditiru: spanduk promo/penjualan, status Premium, identitas dan maskot Brilliant, nama fitur.
+
+## 7. Pengamatan kedua: satu pelajaran utuh sampai selesai (4 Desember 2026, siang)
+
+Pelajaran yang sama ("Setting Up Ratios") dijalani dari awal sampai layar selesai. Tool REA tetap tidak terpasang, jadi ini pengamatan aplikasi yang berjalan, bukan analisis biner.
+
+Urutan layar yang teramati:
+
+1. **Kartu pembuka.** Ilustrasi besar, judul, satu kalimat. Tombol gelap "Continue". Tidak ada yang bisa dijawab.
+2. **Soal 1 dan 2.** Langsung mengerjakan; tidak ada layar teori lebih dulu. Tombol "Check" abu-abu sampai slot terisi, lalu setelah benar muncul "Why?" dan "Continue" hijau.
+3. **Kartu takeaway** ("Here's the takeaway."). Satu kalimat aturan dan gambar yang sama dalam bentuk datar, tanpa slot dan tanpa ubin. Tombol gelap "Continue".
+4. **Soal 3, 4, 5** dengan instruksi yang makin pendek. Sebelum soal terakhir pemandu berkata "Okay, last problem."
+5. **Kartu takeaway penutup** yang memberi nama konsepnya ("A ratio tells how much of each color is in the mix.").
+6. **Layar peralihan "Skill check"** (animasi singkat, tanpa tombol).
+7. **Skill check, 3 soal.** Tampilannya sengaja berbeda dari pelajaran: bar progres diganti tiga titik, pemandu dan gelembungnya hilang, tombol bendera dan suara hilang, perintah dicetak tebal, ada tombol "I don't know" di samping "Check", dan umpan baliknya hanya "Correct!" tanpa "Why?".
+8. **Layar selesai** "Concept complete!" dengan dua kartu angka (total XP, skor 3/3) dan tombol gelap "Continue".
+
+Yang penting untuk Jumble:
+
+- Layar yang hanya dibaca dan layar yang harus dijawab dibedakan lewat tombolnya: gelap netral untuk "lanjut membaca", hijau hanya di alur menjawab.
+- Isi yang hanya dibaca tidak pernah digambar seperti ubin jawaban. Di layar takeaway gambarnya datar dan tidak punya tepi tombol.
+- Tidak ada deretan layar teori. Paling banyak satu kartu, lalu anak langsung mencoba.
+- Kuis punya wajah sendiri (titik, tanpa pemandu, tanpa bantuan), sehingga anak tahu ini bagian "sendiri".
