@@ -270,6 +270,27 @@
       "goal": "Finish {{n}} steps.",
       "label": "Steps today"
     },
+    "onboard": {
+      "back": "Back",
+      "progress": "Orientation steps",
+      "lang": {
+        "title": "Choose your language"
+      },
+      "goal": {
+        "title": "How much do you want to learn each day?",
+        "option_one": "{{count}} unit",
+        "option_other": "{{count}} units",
+        "sub_one": "{{count}} step a day",
+        "sub_other": "{{count}} steps a day"
+      },
+      "how": {
+        "title": "Every unit has three steps",
+        "learn": "See the rule.",
+        "practice": "Try it with hints.",
+        "quiz": "Answer on your own.",
+        "cta": "Start learning"
+      }
+    },
     "start": {
       "tagline": "Play and build English sentences.",
       "cta": "Start"

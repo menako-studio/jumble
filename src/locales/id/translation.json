@@ -269,6 +269,27 @@
       "goal": "Selesaikan {{n}} langkah.",
       "label": "Langkah hari ini"
     },
+    "onboard": {
+      "back": "Kembali",
+      "progress": "Langkah orientasi",
+      "lang": {
+        "title": "Pilih bahasa"
+      },
+      "goal": {
+        "title": "Mau belajar berapa banyak tiap hari?",
+        "option_one": "{{count}} unit",
+        "option_other": "{{count}} unit",
+        "sub_one": "{{count}} langkah sehari",
+        "sub_other": "{{count}} langkah sehari"
+      },
+      "how": {
+        "title": "Tiap unit punya tiga langkah",
+        "learn": "Lihat aturannya.",
+        "practice": "Coba dengan petunjuk.",
+        "quiz": "Jawab sendiri.",
+        "cta": "Mulai belajar"
+      }
+    },
     "start": {
       "tagline": "Susun kalimat bahasa Inggris sambil bermain.",
       "cta": "Mulai"
