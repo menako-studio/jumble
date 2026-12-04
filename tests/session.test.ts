@@ -12,6 +12,9 @@ import {
   sessionReducer,
   sessionStars,
   sessionXp,
+  quizProgress,
+  stepPhase,
+  stepQuestion,
 } from '../src/learn/session.ts';
 import type { Session, SessionEvent } from '../src/learn/session.ts';
 import type { Unit, UnitQuestion } from '../src/content/schema.ts';
@@ -54,9 +57,10 @@ const q = (id: string): UnitQuestion => ({ ...fib, id });
 const u: Unit = {
   id: 'u',
   tense: 't',
+  intro: { id: 'Hari ini: a dan b.' },
   learn: [
-    { concept: 'a', rule: { id: 'Satu.' }, example: { words: ['a'], highlight: [0] } },
-    { concept: 'b', rule: { id: 'Dua.' }, example: { words: ['b'], highlight: [0] } },
+    { concept: 'a', rule: { id: 'Satu.' }, example: { words: ['a'], highlight: [0] }, check: q('c1') },
+    { concept: 'b', rule: { id: 'Dua.' }, example: { words: ['b'], highlight: [0] }, check: q('c2') },
   ],
   practice: [q('p1'), q('p2')],
   quiz: [q('q1'), q('q2'), q('q3')],
@@ -76,31 +80,96 @@ test('urutan langkah: materi, latihan, jeda, kuis, selesai', () => {
   const s = createSession(u, 'learn', false);
   assert.deepEqual(
     s.steps.map((step) => step.kind),
-    ['learn', 'learn', 'practice', 'practice', 'quizIntro', 'quiz', 'quiz', 'quiz', 'done'],
+    ['intro', 'learn', 'try', 'learn', 'try', 'practice', 'practice', 'quizIntro', 'quiz', 'quiz', 'quiz', 'done'],
   );
-  assert.deepEqual(currentStep(s), { kind: 'learn', i: 0 });
-  assert.deepEqual(sessionProgress(s), { done: 0, total: 7 });
+  assert.deepEqual(currentStep(s), { kind: 'intro' });
+  assert.deepEqual(sessionProgress(s), { done: 0, total: 9 });
 });
 
-test('mulai dari latihan memotong materi dan progress mulai 2/7', () => {
+test('mulai dari latihan memotong materi dan progress mulai 4/9', () => {
   const s = createSession(u, 'practice', false);
   assert.deepEqual(currentStep(s), { kind: 'practice', i: 0 });
-  assert.deepEqual(sessionProgress(s), { done: 2, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 4, total: 9 });
+  assert.ok(!s.steps.some((step) => step.kind === 'intro' || step.kind === 'try'));
 });
 
-test('mulai dari kuis: jeda dulu, progress mulai 4/7', () => {
+test('mulai dari kuis: jeda dulu, progress mulai 6/9', () => {
   const s = createSession(u, 'quiz', false);
   assert.deepEqual(currentStep(s), { kind: 'quizIntro' });
-  assert.deepEqual(sessionProgress(s), { done: 4, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 6, total: 9 });
+  assert.ok(!s.steps.some((step) => step.kind === 'intro' || step.kind === 'try'));
 });
 
-test('next di materi maju; next di soal diabaikan', () => {
-  const s = run(createSession(u, 'learn', false), next);
-  assert.deepEqual(currentStep(s), { kind: 'learn', i: 1 });
-  assert.deepEqual(sessionProgress(s), { done: 1, total: 7 });
-  const atPractice = run(s, next);
-  assert.deepEqual(currentStep(atPractice), { kind: 'practice', i: 0 });
-  assert.equal(sessionReducer(atPractice, next), atPractice);
+test('next melewati pembuka dan materi; next di soal diabaikan', () => {
+  const atLearn = run(createSession(u, 'learn', false), next);
+  assert.deepEqual(currentStep(atLearn), { kind: 'learn', i: 0 });
+  const atTry = run(atLearn, next);
+  assert.deepEqual(currentStep(atTry), { kind: 'try', i: 0 });
+  assert.deepEqual(sessionProgress(atTry), { done: 1, total: 9 });
+  assert.equal(sessionReducer(atTry, next), atTry);
+});
+
+test('coba: salah berapa kali pun tidak pernah final dan tidak dihukum', () => {
+  let s = run(createSession(u, 'learn', false), next, next);
+  for (let i = 0; i < 4; i++) {
+    s = run(s, wrong);
+    assert.deepEqual(s.feedback, { correct: false, final: false });
+    s = run(s, go);
+    assert.deepEqual(currentStep(s), { kind: 'try', i: 0 });
+    assert.equal(s.feedback, null);
+  }
+  assert.equal(s.firstTryMistakes, 0);
+  assert.equal(sessionXp(s), 0);
+  s = run(s, right);
+  assert.deepEqual(s.feedback, { correct: true, final: true });
+  assert.equal(sessionXp(s), 0);
+  assert.deepEqual(currentStep(run(s, go)), { kind: 'learn', i: 1 });
+});
+
+test('tahap materi baru selesai setelah coba terakhir', () => {
+  let s = run(createSession(u, 'learn', false), next, next, right, go, next);
+  assert.deepEqual(currentStep(s), { kind: 'try', i: 1 });
+  assert.deepEqual(completedStages(s), []);
+  s = run(s, right, go);
+  assert.deepEqual(currentStep(s), { kind: 'practice', i: 0 });
+  assert.deepEqual(completedStages(s), ['learn']);
+});
+
+test('progress tidak pernah mundur walau banyak salah', () => {
+  let s = createSession(u, 'learn', false);
+  let last = 0;
+  const events = [next, next, wrong, go, wrong, go, right, go, next, right, go, wrong, go, wrong, go, right, go, next, wrong, go, right, go, right, go, right, go];
+  for (const e of events) {
+    s = sessionReducer(s, e);
+    const { done, total } = sessionProgress(s);
+    assert.ok(done >= last && done <= total, `done ${done} setelah ${last}`);
+    last = done;
+  }
+  assert.equal(currentStep(s).kind, 'done');
+  assert.deepEqual(sessionProgress(s), { done: 9, total: 9 });
+});
+
+test('stepPhase dan stepQuestion mengikuti langkah', () => {
+  assert.equal(stepPhase({ kind: 'intro' }), 'learn');
+  assert.equal(stepPhase({ kind: 'try', i: 0 }), 'learn');
+  assert.equal(stepPhase({ kind: 'practice', i: 0 }), 'practice');
+  assert.equal(stepPhase({ kind: 'quizIntro' }), 'quiz');
+  assert.equal(stepPhase({ kind: 'done' }), 'quiz');
+  assert.equal(stepQuestion(u, { kind: 'try', i: 1 })?.id, 'c2');
+  assert.equal(stepQuestion(u, { kind: 'practice', i: 0 })?.id, 'p1');
+  assert.equal(stepQuestion(u, { kind: 'quiz', i: 2, retry: false })?.id, 'q3');
+  assert.equal(stepQuestion(u, { kind: 'learn', i: 0 }), null);
+});
+
+test('quizProgress: soal yang menunggu ulangan belum dihitung', () => {
+  let s = atQuiz();
+  assert.deepEqual(quizProgress(s), { done: 0, total: 3 });
+  s = run(s, wrong);
+  assert.deepEqual(quizProgress(s), { done: 0, total: 3 });
+  s = run(s, go, right);
+  assert.deepEqual(quizProgress(s), { done: 1, total: 3 });
+  s = run(s, go, right, go, right);
+  assert.deepEqual(quizProgress(s), { done: 3, total: 3 });
 });
 
 test('latihan: benar menampilkan umpan balik lalu maju', () => {
@@ -117,7 +186,7 @@ test('latihan: salah pertama mengulang soal yang sama', () => {
   assert.equal(again.pos, s.pos);
   assert.equal(again.attempt, 1);
   assert.equal(again.feedback, null);
-  assert.deepEqual(sessionProgress(again), { done: 2, total: 7 });
+  assert.deepEqual(sessionProgress(again), { done: 4, total: 9 });
 });
 
 test('latihan: salah kedua menampilkan jawaban lalu maju', () => {
@@ -172,23 +241,23 @@ test('kuis: salah di putaran ulang tidak menambah langkah', () => {
 
 test('progress maju saat jawaban benar tampil, bukan menunggu Lanjut', () => {
   const s = run(atQuiz(), right);
-  assert.deepEqual(sessionProgress(s), { done: 5, total: 7 });
-  assert.deepEqual(sessionProgress(run(s, go)), { done: 5, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 7, total: 9 });
+  assert.deepEqual(sessionProgress(run(s, go)), { done: 7, total: 9 });
 });
 
 test('progress tidak maju untuk soal kuis yang salah sampai diulang', () => {
   let s = run(atQuiz(), wrong);
-  assert.deepEqual(sessionProgress(s), { done: 4, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 6, total: 9 });
   s = run(s, go, right, go, right, go);
-  assert.deepEqual(sessionProgress(s), { done: 6, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 8, total: 9 });
   s = run(s, right);
-  assert.deepEqual(sessionProgress(s), { done: 7, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 9, total: 9 });
 });
 
-test('semua kuis salah: berakhir di done, progress 7/7, 1 bintang', () => {
+test('semua kuis salah: berakhir di done, progress 9/9, 1 bintang', () => {
   const s = run(atQuiz(), wrong, go, wrong, go, wrong, go, wrong, go, wrong, go, wrong, go);
   assert.deepEqual(currentStep(s), { kind: 'done' });
-  assert.deepEqual(sessionProgress(s), { done: 7, total: 7 });
+  assert.deepEqual(sessionProgress(s), { done: 9, total: 9 });
   assert.equal(sessionStars(s), 1);
   assert.deepEqual(completedStages(s), ['quiz']);
   assert.equal(sessionXp(s), 20);
@@ -203,9 +272,9 @@ test('setelah done semua event diabaikan', () => {
 test('completedStages bertambah di tiap batas tahap', () => {
   let s = createSession(u, 'learn', false);
   assert.deepEqual(completedStages(s), []);
-  s = run(s, next);
+  s = run(s, next, next, right, go, next);
   assert.deepEqual(completedStages(s), []);
-  s = run(s, next);
+  s = run(s, right, go);
   assert.deepEqual(completedStages(s), ['learn']);
   s = run(s, right, go, right, go);
   assert.deepEqual(completedStages(s), ['learn', 'practice']);
