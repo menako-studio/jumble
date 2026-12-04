@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { pick } from '../../content/schema.ts';
+import { pick, unitRules } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
 import { playableOrder } from '../../content/index.ts';
@@ -173,7 +173,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           {step.kind === 'learn' && (
             <LearnScreen screen={unit.learn[step.i]} placeholder={unit.placeholder === true} />
           )}
-          {step.kind === 'quizIntro' && <QuizIntro count={unit.quiz.length} />}
+          {step.kind === 'quizIntro' && <QuizIntro count={unit.quiz.length} rules={unitRules(unit, lang)} />}
           {question && (
             <>
               {step.kind === 'practice' && hint && (

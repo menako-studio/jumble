@@ -244,6 +244,7 @@
       "xp": "+{{count}} XP"
     },
     "quizIntro": {
+      "recap": "Ingat ini",
       "title": "Waktunya kuis!",
       "body": "{{count}} soal tanpa petunjuk.",
       "cta": "Mulai kuis"

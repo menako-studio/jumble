@@ -244,6 +244,7 @@
       "xp": "+{{count}} XP"
     },
     "quizIntro": {
+      "recap": "Remember this",
       "title": "Quiz time!",
       "body": "{{count}} questions without hints.",
       "cta": "Start quiz"

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { pick, unitOrder, validateCourse } from '../src/content/schema.ts';
+import { pick, unitOrder, unitRules, validateCourse } from '../src/content/schema.ts';
 import type { Course, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
@@ -266,4 +266,16 @@ test('teks Profil tidak menjanjikan kemajuan tersimpan lewat Google (belum ada s
     const locale = JSON.parse(readFileSync(new URL(`../src/locales/${lang}/translation.json`, import.meta.url), 'utf8'));
     assert.equal(locale.learn.profile.googleHint, undefined, lang);
   }
+});
+
+test('unitRules: urut, tanpa kembar, en kosong jatuh ke id', () => {
+  const u = unit('u1', {
+    learn: [
+      { concept: 'a', rule: { id: 'I → am', en: 'I → am' }, example: { words: ['I', 'am'], highlight: [1] } },
+      { concept: 'b', rule: { id: 'she → is' }, example: { words: ['She', 'is'], highlight: [1] } },
+      { concept: 'c', rule: { id: 'I → am' }, example: { words: ['I', 'am'], highlight: [1] } },
+      { concept: 'd', rule: { id: '  ' }, example: { words: ['I', 'am'], highlight: [1] } },
+    ],
+  });
+  assert.deepEqual(unitRules(u, 'en'), ['I → am', 'she → is']);
 });

@@ -59,6 +59,12 @@ export function pick(text: Text | undefined, lang: Lang): string {
   return (lang === 'en' ? text.en : text.id) || text.id;
 }
 
+/** Aturan unit menurut urutan materi, untuk rangkuman sebelum kuis. Tanpa baris kosong atau kembar. */
+export function unitRules(unit: Unit, lang: Lang): string[] {
+  const rules = unit.learn.map((screen) => pick(screen.rule, lang).trim()).filter(Boolean);
+  return [...new Set(rules)];
+}
+
 function wordCount(s: string): number {
   return s.trim().split(/\s+/).filter(Boolean).length;
 }
