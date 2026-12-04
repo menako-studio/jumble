@@ -296,6 +296,7 @@
       "cta": "Start"
     },
     "profile": {
+      "goal": "Daily goal",
       "xp": "XP",
       "streak": "Streak",
       "best": "Best streak",

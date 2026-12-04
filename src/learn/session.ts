@@ -168,5 +168,10 @@ export function isCorrect(q: UnitQuestion, answer: string | string[]): boolean {
 export function correctText(q: UnitQuestion): string {
   if (Array.isArray(q.correctAnswer)) return q.correctAnswer.join(' ');
   if (q.type === 'fill_in_blank') return q.prompt.replace('_____', q.correctAnswer);
+  // Di soal cari-kesalahan, `correctAnswer` adalah kata yang salah; yang ditampilkan kalimat betulnya.
+  if (q.type === 'spot_the_mistake' && q.sentence_words && q.correction) {
+    const fixed = q.correction;
+    return q.sentence_words.map((w) => (w === q.correctAnswer ? fixed : w)).join(' ');
+  }
   return q.correctAnswer;
 }

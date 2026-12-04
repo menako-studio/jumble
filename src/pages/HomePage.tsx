@@ -15,7 +15,7 @@ export function HomePage() {
 
   return (
     <>
-      <Onboarding onDone={() => navigate('/lessons')} onOpenProfile={() => setProfileOpen(true)} />
+      <Onboarding onDone={() => navigate('/lessons', { replace: true })} onOpenProfile={() => setProfileOpen(true)} />
       <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
     </>
   );

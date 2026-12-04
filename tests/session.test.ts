@@ -267,6 +267,18 @@ test('correctText: jumble digabung spasi, pilihan ganda apa adanya', () => {
   assert.equal(correctText(mc), 'She plays.');
 });
 
+test('correctText: spot_the_mistake menampilkan kalimat yang sudah dibetulkan, bukan kata yang salah', () => {
+  const spot = {
+    ...mc,
+    id: 'spot-1',
+    type: 'spot_the_mistake',
+    sentence_words: ['She', 'am', 'happy.'],
+    correctAnswer: 'am',
+    correction: 'is',
+  } as typeof mc;
+  assert.equal(correctText(spot), 'She is happy.');
+});
+
 test('praiseIndex selalu dalam rentang dan berganti pada jawaban benar berurutan', () => {
   let s = createSession(u, 'quiz', false);
   s = sessionReducer(s, { type: 'next' });

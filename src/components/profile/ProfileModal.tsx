@@ -3,8 +3,8 @@ import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useSound } from '../../hooks/useSound';
-import { currentStreak } from '../../learn/progress.ts';
-import { today, useLearnState } from '../../learn/storage.ts';
+import { GOAL_CHOICES, currentStreak, setGoalUnits } from '../../learn/progress.ts';
+import { today, updateLearnState, useLearnState } from '../../learn/storage.ts';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 
@@ -92,6 +92,33 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
                 >
                   {selected && <Check aria-hidden="true" className="h-5 w-5" strokeWidth={3} />}
                   {name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div role="group" aria-labelledby="profile-goal">
+          <h3 id="profile-goal" className={sectionTitle}>
+            {t('learn.profile.goal')}
+          </h3>
+          <div className="grid grid-cols-3 gap-3">
+            {GOAL_CHOICES.map((n) => {
+              const selected = (state.goalUnits ?? 1) === n;
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => updateLearnState((s) => setGoalUnits(s, n))}
+                  className={`flex min-h-14 items-center justify-center gap-1 whitespace-nowrap rounded-2xl border-2 px-1 text-base font-black ${
+                    selected
+                      ? 'border-duo-blue bg-sky-50 text-sky-800'
+                      : 'border-surface-border bg-white text-ink-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {selected && <Check aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={3.2} />}
+                  {t('learn.onboard.goal.option', { count: n })}
                 </button>
               );
             })}

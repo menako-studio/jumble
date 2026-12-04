@@ -111,6 +111,9 @@ function questionShapeErrors(q: UnitQuestion): string[] {
     if (typeof q.correctAnswer !== 'string' || !words.includes(q.correctAnswer)) {
       errs.push(`question "${q.id}": spot_the_mistake correctAnswer must be one of sentence_words`);
     }
+    if (typeof q.correction !== 'string' || q.correction.trim() === '') {
+      errs.push(`question "${q.id}": spot_the_mistake needs a correction to show as the right answer`);
+    }
   }
   return errs;
 }

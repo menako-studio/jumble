@@ -241,6 +241,24 @@ test('spot_the_mistake: correctAnswer harus salah satu sentence_words', () => {
   assert.ok(errs.some((e) => e.includes('x-q1') && e.includes('sentence_words')));
 });
 
+test('spot_the_mistake: wajib punya correction supaya jawaban benar bisa ditampilkan', () => {
+  const q = {
+    id: 'x-q2',
+    type: 'spot_the_mistake',
+    prompt: 'p',
+    sentence_words: ['She', 'am', 'happy'],
+    correctAnswer: 'am',
+    explanation,
+    concepts: ['a'],
+  } as UnitQuestion;
+  const bad = validateCourse(c, { u1: unit('u1', { practice: [q, fib('u1-p')], quiz: [fib('u1-q')] }) });
+  assert.ok(bad.some((e) => e.includes('x-q2') && e.includes('correction')));
+  const good = validateCourse(c, {
+    u1: unit('u1', { practice: [{ ...q, correction: 'is' }, fib('u1-p')], quiz: [fib('u1-q')] }),
+  });
+  assert.ok(!good.some((e) => e.includes('x-q2')));
+});
+
 test('konten nyata: tiap unit punya kedalaman revisi 2', () => {
   for (const u of Object.values(realUnits)) {
     assert.ok(u.learn.length >= 3 && u.learn.length <= 4, `${u.id}: learn 3-4`);

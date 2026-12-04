@@ -3,7 +3,7 @@ import { ArrowLeft, BookOpen, Pencil, Trophy, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { GOAL_CHOICES, STAGES, setGoalUnits } from '../../learn/progress.ts';
 import type { GoalUnits } from '../../learn/progress.ts';
-import { updateLearnState } from '../../learn/storage.ts';
+import { readLearnState, updateLearnState } from '../../learn/storage.ts';
 import { ChoiceGroup } from './ChoiceCard';
 import { ActionBar, PrimaryButton } from './PrimaryButton';
 import { useLang } from './useLang.ts';
@@ -26,7 +26,8 @@ export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
   const { t, i18n } = useTranslation();
   const lang = useLang();
   const [step, setStep] = useState(0);
-  const [goal, setGoal] = useState<GoalUnits | null>(null);
+  // Target yang sudah pernah dipilih tetap terpilih bila orientasi dibuka lagi.
+  const [goal, setGoal] = useState<GoalUnits | null>(() => readLearnState().goalUnits ?? null);
 
   // Pindahkan fokus ke judul layar baru supaya pembaca layar membacanya dari atas.
   const titleRef = useRef<HTMLHeadingElement>(null);
