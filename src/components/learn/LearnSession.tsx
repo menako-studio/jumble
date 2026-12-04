@@ -20,6 +20,7 @@ import {
   sessionReducer,
   sessionStars,
   sessionXp,
+  stepFace,
   stepPhase,
   stepQuestion,
 } from '../../learn/session.ts';
@@ -185,7 +186,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   return (
     <div className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900">
       <SessionHeader
-        phase={phase}
+        phase={stepFace(step)}
         {...sessionProgress(session)}
         quiz={phase === 'quiz' ? quizProgress(session) : undefined}
       />

@@ -135,6 +135,11 @@ export function stepPhase(step: Step): Stage {
   return step.kind === 'practice' ? 'practice' : 'quiz';
 }
 
+/** Wajah layar sebuah langkah. Coba adalah soal, jadi tampil seperti latihan walau disimpan sebagai Materi. */
+export function stepFace(step: Step): Stage {
+  return step.kind === 'try' ? 'practice' : stepPhase(step);
+}
+
 /** Soal pada langkah ini, atau `null` untuk langkah yang hanya dibaca. */
 export function stepQuestion(unit: Unit, step: Step): UnitQuestion | null {
   if (step.kind === 'try') return unit.learn[step.i]?.check ?? null;

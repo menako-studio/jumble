@@ -161,8 +161,8 @@
         "concepts": [
           "past-ate"
         ],
-        "prompt": "I _____ a bird this morning.",
-        "prompt_id": "Tadi pagi aku melihat burung.",
+        "prompt": "I _____ a bird yesterday.",
+        "prompt_id": "Kemarin aku melihat burung.",
         "options": [
           "saw",
           "see"
@@ -276,7 +276,7 @@
         "past-ed"
       ],
       "prompt": "Say that he walked to school.",
-      "prompt_id": "Dia berjalan ke sekolah.",
+      "prompt_id": "Tadi dia berjalan ke sekolah.",
       "correctAnswer": [
         "He",
         "walked",
@@ -385,7 +385,7 @@
         "past-went"
       ],
       "prompt": "Say that you and your friends went to the park.",
-      "prompt_id": "Kami pergi ke taman.",
+      "prompt_id": "Kemarin kami pergi ke taman.",
       "correctAnswer": [
         "We",
         "went",

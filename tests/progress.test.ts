@@ -266,3 +266,8 @@ test('isFirstStageToday: benar sebelum tahap pertama hari itu, salah sesudahnya,
   assert.equal(isFirstStageToday(s, '2026-12-04'), false);
   assert.equal(isFirstStageToday(s, '2026-12-05'), true);
 });
+
+test('tenseProgress mengabaikan catatan lama untuk unit yang belum punya isi', () => {
+  const s = { ...emptyState(), stages: { a: 3, gone: 3 } };
+  assert.deepEqual(tenseProgress(s, ['a', 'gone'], ['a']), { done: 1, total: 2 });
+});

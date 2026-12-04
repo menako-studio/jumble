@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { course } from '../../content/index.ts';
+import { course, playableOrder } from '../../content/index.ts';
 import { pick } from '../../content/schema.ts';
 import type { CourseTense } from '../../content/schema.ts';
 import { dailyCount, dailyGoal, tenseProgress } from '../../learn/progress.ts';
@@ -31,6 +31,7 @@ function TenseRow({ tense, size }: { tense: CourseTense; size: 'heading' | 'row'
   const { done, total } = tenseProgress(
     state,
     tense.units.map((u) => u.id),
+    playableOrder,
   );
 
   return (

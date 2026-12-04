@@ -13,6 +13,7 @@ import {
   sessionStars,
   sessionXp,
   quizProgress,
+  stepFace,
   stepPhase,
   stepQuestion,
 } from '../src/learn/session.ts';
@@ -360,4 +361,13 @@ test('praiseIndex selalu dalam rentang dan berganti pada jawaban benar berurutan
     s = sessionReducer(s, { type: 'continue' });
   }
   assert.notEqual(seen[0], seen[1]);
+});
+
+test('stepFace: Coba memakai wajah latihan, tetapi tetap bagian dari tahap Materi', () => {
+  assert.equal(stepFace({ kind: 'intro' }), 'learn');
+  assert.equal(stepFace({ kind: 'learn', i: 0 }), 'learn');
+  assert.equal(stepFace({ kind: 'try', i: 0 }), 'practice');
+  assert.equal(stepPhase({ kind: 'try', i: 0 }), 'learn');
+  assert.equal(stepFace({ kind: 'practice', i: 0 }), 'practice');
+  assert.equal(stepFace({ kind: 'quiz', i: 0, retry: false }), 'quiz');
 });

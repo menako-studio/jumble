@@ -294,6 +294,24 @@ test('konten nyata: tiap unit punya nama sendiri di dua bahasa', () => {
   assert.equal(new Set(titles.map((t) => t.id)).size, titles.length);
 });
 
+test('konten nyata: soal susun-kata lampau membawa penanda waktu di terjemahannya', () => {
+  // Bahasa Indonesia tidak menandai waktu; tanpa "kemarin" atau "tadi" jawaban bentuk sekarang ikut benar.
+  for (const id of ['past-1', 'past-2']) {
+    for (const q of [...realUnits[id].practice, ...realUnits[id].quiz]) {
+      if (q.type === 'jumble') assert.match(q.prompt_id ?? '', /kemarin|tadi/i, q.id);
+    }
+  }
+});
+
+test('konten nyata: soal yang menjebak bentuk kata kerja setelah did menjelaskan aturan itu', () => {
+  const all = [...realUnits['past-3'].practice, ...realUnits['past-3'].quiz];
+  for (const id of ['past-3-p3', 'past-3-p5', 'past-3-q5', 'past-3-q6']) {
+    const q = all.find((x) => x.id === id);
+    assert.deepEqual(q?.concepts, ['did-base'], id);
+    assert.match(q?.explanation.detailedReason ?? '', /plain form/, id);
+  }
+});
+
 test('pick memilih bahasa yang diminta', () => {
   assert.equal(pick({ id: 'a', en: 'b' }, 'en'), 'b');
   assert.equal(pick({ id: 'a', en: 'b' }, 'id'), 'a');
