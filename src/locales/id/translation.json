@@ -237,6 +237,9 @@
       "blank": "kosong"
     },
     "fb": {
+      "praise": { "0": "Tepat.", "1": "Bagus.", "2": "Benar!" },
+      "why": "Kenapa?",
+      "help": "Bantu aku",
       "almost": "Hampir. Coba lagi.",
       "correct": "Benar!",
       "wrong": "Belum tepat.",

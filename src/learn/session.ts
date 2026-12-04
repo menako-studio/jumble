@@ -136,6 +136,14 @@ export function sessionProgress(s: Session): { done: number; total: number } {
   return { done, total };
 }
 
+/** Jumlah varian ucapan saat jawaban benar. */
+export const PRAISE_COUNT = 3;
+
+/** Varian ucapan untuk jawaban benar saat ini; berganti dari satu soal ke soal berikutnya. */
+export function praiseIndex(s: Session): number {
+  return (s.firstTryCorrect + s.retryCorrect + s.pos) % PRAISE_COUNT;
+}
+
 /** Hitungan berjalan; nilai akhirnya ada saat langkah `done`. */
 export function sessionXp(s: Session): number {
   const finished = currentStep(s).kind === 'done';

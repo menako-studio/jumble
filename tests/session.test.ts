@@ -6,6 +6,8 @@ import {
   createSession,
   currentStep,
   isCorrect,
+  PRAISE_COUNT,
+  praiseIndex,
   sessionProgress,
   sessionReducer,
   sessionStars,
@@ -263,4 +265,18 @@ test('correctText mengisi _____', () => {
 test('correctText: jumble digabung spasi, pilihan ganda apa adanya', () => {
   assert.equal(correctText(jumble), 'She plays football');
   assert.equal(correctText(mc), 'She plays.');
+});
+
+test('praiseIndex selalu dalam rentang dan berganti pada jawaban benar berurutan', () => {
+  let s = createSession(u, 'quiz', false);
+  s = sessionReducer(s, { type: 'next' });
+  const seen: number[] = [];
+  for (let i = 0; i < 2; i++) {
+    s = sessionReducer(s, { type: 'answer', correct: true });
+    const n = praiseIndex(s);
+    assert.ok(Number.isInteger(n) && n >= 0 && n < PRAISE_COUNT);
+    seen.push(n);
+    s = sessionReducer(s, { type: 'continue' });
+  }
+  assert.notEqual(seen[0], seen[1]);
 });

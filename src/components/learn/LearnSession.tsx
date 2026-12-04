@@ -14,6 +14,7 @@ import {
   createSession,
   currentStep,
   isCorrect,
+  praiseIndex,
   sessionProgress,
   sessionReducer,
   sessionStars,
@@ -53,6 +54,8 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   const [session, dispatch] = useReducer(sessionReducer, null, () => createSession(unit, start, replay));
   const [value, setValue] = useState<Answer>(null);
   const [ruledOut, setRuledOut] = useState<string | null>(null);
+  // Kunci lembar umpan balik yang alasannya sudah dibuka lewat "Kenapa?" atau "Bantu aku".
+  const [explained, setExplained] = useState<string | null>(null);
 
   const step = currentStep(session);
   const { pos, attempt, feedback } = session;
@@ -115,14 +118,21 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
 
   const sheet = () => {
     if (!feedback || !question) return null;
+    const { detailedReason, detailedReason_id } = question.explanation;
+    const reason = lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason;
+    const sheetKey = `${stepKey}:${verdict}`;
+    const open = explained === sheetKey;
+    const explain = (label: string) =>
+      open || !reason ? undefined : { label, onClick: () => setExplained(sheetKey) };
     if (verdict === 'retry') {
       return (
         <FeedbackSheet
           tone="retry"
           title={t('learn.fb.almost')}
-          lines={[hint]}
+          lines={open ? [hint, reason] : [hint]}
           actionLabel={t('learn.session.retry')}
           onAction={proceed}
+          secondary={explain(t('learn.fb.help'))}
         />
       );
     }
@@ -133,16 +143,15 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
       return (
         <FeedbackSheet
           tone="correct"
-          title={t('learn.fb.correct')}
-          lines={callout ? [t('learn.fb.run', { count: session.run })] : []}
+          title={t(`learn.fb.praise.${praiseIndex(session)}`)}
+          lines={[...(callout ? [t('learn.fb.run', { count: session.run })] : []), ...(open ? [reason] : [])]}
           xp={gained > 0 ? t('learn.fb.xp', { count: gained }) : undefined}
           actionLabel={t('learn.session.next')}
           onAction={proceed}
+          secondary={explain(t('learn.fb.why'))}
         />
       );
     }
-    const { detailedReason, detailedReason_id } = question.explanation;
-    const reason = lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason;
     return (
       <FeedbackSheet
         tone="wrong"

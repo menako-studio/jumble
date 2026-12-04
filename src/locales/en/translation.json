@@ -237,6 +237,9 @@
       "blank": "blank"
     },
     "fb": {
+      "praise": { "0": "Spot on.", "1": "Nice.", "2": "Correct!" },
+      "why": "Why?",
+      "help": "Help me",
       "almost": "Almost. Try again.",
       "correct": "Correct!",
       "wrong": "Not quite.",
