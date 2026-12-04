@@ -32,6 +32,8 @@ export interface LearnScreenData {
   /** Arti contoh, paling banyak 12 kata. */
   meaning?: Text;
   image?: string;
+  /** Satu soal "Coba" tepat setelah layar ini: tanpa nilai, hanya menguji konsep layar ini. */
+  check: UnitQuestion;
 }
 
 export type UnitQuestion = Question & { concepts: string[]; hint?: Text };
@@ -39,7 +41,8 @@ export type UnitQuestion = Question & { concepts: string[]; hint?: Text };
 export interface Unit {
   id: string;
   tense: string;
-  placeholder?: boolean;
+  /** Satu kalimat di kartu pembuka unit: apa yang dipelajari hari ini. */
+  intro: Text;
   learn: LearnScreenData[];
   practice: UnitQuestion[];
   quiz: UnitQuestion[];
@@ -57,6 +60,12 @@ export function unitOrder(course: Course): string[] {
 export function pick(text: Text | undefined, lang: Lang): string {
   if (!text) return '';
   return (lang === 'en' ? text.en : text.id) || text.id;
+}
+
+/** Aturan unit menurut urutan materi, untuk rangkuman sebelum kuis. Tanpa baris kosong atau kembar. */
+export function unitRules(unit: Unit, lang: Lang): string[] {
+  const rules = unit.learn.map((screen) => pick(screen.rule, lang).trim()).filter(Boolean);
+  return [...new Set(rules)];
 }
 
 function wordCount(s: string): number {
@@ -100,6 +109,15 @@ function questionShapeErrors(q: UnitQuestion): string[] {
       errs.push(`question "${q.id}": jumbledOptions is missing words of the answer`);
     }
   }
+  if (q.type === 'spot_the_mistake') {
+    const words = q.sentence_words ?? [];
+    if (typeof q.correctAnswer !== 'string' || !words.includes(q.correctAnswer)) {
+      errs.push(`question "${q.id}": spot_the_mistake correctAnswer must be one of sentence_words`);
+    }
+    if (typeof q.correction !== 'string' || q.correction.trim() === '') {
+      errs.push(`question "${q.id}": spot_the_mistake needs a correction to show as the right answer`);
+    }
+  }
   return errs;
 }
 
@@ -135,6 +153,7 @@ export function validateCourse(course: Course, units: Record<string, Unit>): str
     if (unit.tense !== tenseOf.get(unitId)) {
       fail(`tense "${unit.tense}" does not match course tense "${tenseOf.get(unitId)}"`);
     }
+    if (!unit.intro || unit.intro.id.trim() === '') fail('needs an intro sentence');
     if (unit.learn.length === 0) fail('needs at least one learn screen');
     if (unit.practice.length === 0) fail('needs at least one practice question');
     if (unit.quiz.length === 0) fail('needs at least one quiz question');
@@ -151,6 +170,21 @@ export function validateCourse(course: Course, units: Record<string, Unit>): str
         fail(`learn ${i + 1}: highlight points outside the example words`);
       }
       taught.add(screen.concept);
+
+      const check = screen.check;
+      if (!check) {
+        fail(`learn ${i + 1}: needs a check question`);
+        return;
+      }
+      if (check.type !== 'multiple_choice' && check.type !== 'fill_in_blank') {
+        fail(`learn ${i + 1}: check must be multiple_choice or fill_in_blank`);
+      }
+      if (check.concepts.length !== 1 || check.concepts[0] !== screen.concept) {
+        fail(`learn ${i + 1}: check must test only this screen's concept "${screen.concept}"`);
+      }
+      if (questionIds.has(check.id)) fail(`duplicate question id "${check.id}"`);
+      questionIds.add(check.id);
+      for (const message of questionShapeErrors(check)) fail(message);
     });
 
     for (const q of unit.practice) practised.add(q.type);

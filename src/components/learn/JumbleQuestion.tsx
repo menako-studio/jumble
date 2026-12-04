@@ -18,7 +18,7 @@ import type { WordItem } from '../../types';
 import { AnswerZone } from '../game/AnswerZone';
 import { WordBank } from '../game/WordBank';
 import { WordBlock } from '../game/WordBlock';
-import type { Verdict } from './QuestionView';
+import type { QuestionMode, Verdict } from './QuestionView';
 import { useLang } from './useLang.ts';
 
 interface JumbleQuestionProps {
@@ -26,6 +26,7 @@ interface JumbleQuestionProps {
   disabled: boolean;
   onChange: (words: string[]) => void;
   verdict: Verdict;
+  mode: QuestionMode;
 }
 
 function startingBank(question: UnitQuestion): WordItem[] {
@@ -35,7 +36,7 @@ function startingBank(question: UnitQuestion): WordItem[] {
 }
 
 /** Soal susun kata. Ketuk keping untuk memindahkannya; menyeret juga bisa. */
-export function JumbleQuestion({ question, disabled, onChange, verdict }: JumbleQuestionProps) {
+export function JumbleQuestion({ question, disabled, onChange, verdict, mode }: JumbleQuestionProps) {
   const { t } = useTranslation();
   const lang = useLang();
   const { playTilePop, playTileRemove } = useSound();
@@ -105,7 +106,9 @@ export function JumbleQuestion({ question, disabled, onChange, verdict }: Jumble
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col items-center gap-2 text-center">
-        <p className="text-[17px] font-extrabold text-ink-500">{t('learn.q.jumble')}</p>
+        <p className={mode === 'quiz' ? 'text-[17px] font-black text-ink-900' : 'text-[17px] font-extrabold text-ink-500'}>
+          {mode === 'try' ? t('learn.session.try') : t('learn.q.jumble')}
+        </p>
         <p className="text-2xl font-black leading-tight text-ink-900">{meaning}</p>
       </div>
 

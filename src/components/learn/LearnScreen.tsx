@@ -6,19 +6,8 @@ import type { LearnScreenData } from '../../content/schema.ts';
 import { isSpeechSupported, speak, stopSpeech } from '../../lib/speech';
 import { useLang } from './useLang.ts';
 
-interface LearnScreenProps {
-  screen: LearnScreenData;
-  /** Isi unit ini masih contoh, belum materi final. */
-  placeholder: boolean;
-}
-
-const tile =
-  'inline-flex min-h-[60px] items-center justify-center rounded-2xl border-2 border-b-4 px-5 text-2xl font-black';
-const tilePlain = 'border-surface-border bg-white text-ink-900';
-const tileMarked = 'border-duo-blue-light bg-sky-50 text-sky-800';
-
-/** Satu layar materi: satu aturan, satu contoh. */
-export function LearnScreen({ screen, placeholder }: LearnScreenProps) {
+/** Satu layar materi: satu aturan, satu contoh. Hanya dibaca, jadi tidak ada yang berbentuk tombol jawaban. */
+export function LearnScreen({ screen }: { screen: LearnScreenData }) {
   const { t } = useTranslation();
   const lang = useLang();
   const [speaking, setSpeaking] = useState(false);
@@ -39,41 +28,46 @@ export function LearnScreen({ screen, placeholder }: LearnScreenProps) {
     });
   };
 
-  const meaning = pick(screen.meaning, lang);
+  // Arti contoh hanya membantu pembaca berbahasa Indonesia.
+  const meaning = lang === 'id' ? pick(screen.meaning, lang) : '';
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-7 text-center">
-      {placeholder && (
-        <span className="inline-flex min-h-[26px] items-center rounded-full border border-dashed border-slate-400 bg-slate-100 px-3 text-sm font-extrabold text-ink-500">
-          {t('learn.session.placeholder')}
-        </span>
-      )}
+    <div className="flex flex-1 flex-col justify-center">
+      <article className="flex flex-col items-center gap-6 rounded-3xl border-2 border-surface-border bg-white px-5 py-8 text-center">
+        <h1 className="text-[26px] font-black leading-tight text-ink-900 [text-wrap:balance]">
+          {pick(screen.rule, lang)}
+        </h1>
 
-      <h1 className="text-[30px] font-black leading-tight text-ink-900">{pick(screen.rule, lang)}</h1>
+        <div className="flex w-full flex-col items-center gap-2 rounded-2xl bg-sky-50 px-4 py-6">
+          <p lang="en" className="text-[32px] font-black leading-snug text-ink-900 [text-wrap:balance]">
+            {screen.example.words.map((word, i) => (
+              <span key={i}>
+                {i > 0 && ' '}
+                {screen.example.highlight.includes(i) ? (
+                  <span className="text-sky-700 underline decoration-sky-400 decoration-4 underline-offset-8">
+                    {word}
+                  </span>
+                ) : (
+                  word
+                )}
+              </span>
+            ))}
+          </p>
+          {meaning && <p className="text-lg font-bold text-ink-700">{meaning}</p>}
+        </div>
 
-      <p lang="en" className="flex flex-wrap justify-center gap-2.5">
-        {screen.example.words.map((word, i) => (
-          <span
-            key={i}
-            className={`${tile} ${speaking || screen.example.highlight.includes(i) ? tileMarked : tilePlain}`}
+        {isSpeechSupported() && (
+          <button
+            type="button"
+            onClick={listen}
+            disabled={speaking}
+            className="flex min-h-12 items-center gap-2 rounded-full px-4 text-[17px] font-extrabold text-sky-800 hover:bg-sky-50 disabled:text-ink-500"
           >
-            {word}
-          </span>
-        ))}
-      </p>
-
-      {isSpeechSupported() && (
-        <button
-          type="button"
-          onClick={listen}
-          className="flex min-h-[52px] items-center gap-2.5 rounded-full border-2 border-surface-border bg-white px-5 text-[17px] font-extrabold text-ink-700 hover:bg-slate-50"
-        >
-          <Volume2 aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
-          <span>{t('learn.session.listen')}</span>
-        </button>
-      )}
-
-      {meaning && <p className="text-[19px] font-bold text-ink-500">{meaning}</p>}
+            <Volume2 aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
+            <span>{t('learn.session.listen')}</span>
+          </button>
+        )}
+      </article>
     </div>
   );
 }

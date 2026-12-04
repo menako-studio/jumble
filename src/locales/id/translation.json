@@ -213,7 +213,7 @@
       "continue": "Lanjut",
       "done": "{{stage}}, selesai",
       "locked": "Terkunci. Selesaikan langkah sebelumnya.",
-      "soon": "Segera",
+      "soon": "Segera hadir",
       "stars": "{{count}} dari 3 bintang"
     },
     "stats": {
@@ -222,7 +222,10 @@
     },
     "session": {
       "exit": "Keluar ke peta belajar",
-      "placeholder": "Isi contoh",
+      "pickFirst": "Pilih jawaban dulu",
+      "buildFirst": "Susun kalimatnya dulu",
+      "try": "Sekarang giliranmu",
+      "start": "Mulai",
       "listen": "Dengar",
       "next": "Lanjut",
       "check": "Periksa",
@@ -237,6 +240,9 @@
       "blank": "kosong"
     },
     "fb": {
+      "praise": { "0": "Tepat.", "1": "Bagus.", "2": "Benar!" },
+      "why": "Kenapa?",
+      "help": "Bantu aku",
       "almost": "Hampir. Coba lagi.",
       "correct": "Benar!",
       "wrong": "Belum tepat.",
@@ -244,8 +250,9 @@
       "xp": "+{{count}} XP"
     },
     "quizIntro": {
+      "recap": "Ingat ini",
       "title": "Waktunya kuis!",
-      "body": "{{count}} soal tanpa petunjuk.",
+      "body": "Ada {{count}} soal, kali ini tanpa petunjuk.",
       "cta": "Mulai kuis"
     },
     "done": {
@@ -257,6 +264,7 @@
     },
     "progress": {
       "session": "Kemajuan unit",
+      "quiz": "Soal kuis: {{done}} dari {{total}} selesai",
       "title": "Kemajuan",
       "tense": "Kemajuan {{tense}}"
     },
@@ -265,17 +273,50 @@
       "goal": "Selesaikan {{n}} langkah.",
       "label": "Langkah hari ini"
     },
+    "onboard": {
+      "back": "Kembali",
+      "progress": "Langkah orientasi",
+      "lang": {
+        "title": "Pilih bahasa"
+      },
+      "goal": {
+        "title": "Mau belajar berapa banyak tiap hari?",
+        "option_one": "{{count}} unit",
+        "option_other": "{{count}} unit",
+        "sub_one": "{{count}} langkah sehari",
+        "sub_other": "{{count}} langkah sehari"
+      },
+      "how": {
+        "title": "Tiap unit punya tiga langkah",
+        "learn": "Baca aturannya, lalu coba.",
+        "practice": "Coba dengan petunjuk.",
+        "quiz": "Jawab sendiri.",
+        "cta": "Mulai belajar"
+      }
+    },
     "start": {
       "tagline": "Susun kalimat bahasa Inggris sambil bermain.",
+      "sub": "Mulai dari am, is, are, lalu naik pelan-pelan.",
+      "signin": "Sudah pernah main? Masuk",
       "cta": "Mulai"
     },
     "profile": {
+      "goal": "Target harian",
       "xp": "XP",
       "streak": "Streak",
       "best": "Rekor streak",
       "language": "Bahasa",
       "sound": "Suara",
       "google": "Masuk dengan Google"
+    },
+    "toast": {
+      "day": "Kerja bagus hari ini!"
+    },
+    "sheet": {
+      "learn": "Baca aturannya, lalu coba.",
+      "practice": "Coba dengan petunjuk.",
+      "quiz": "Jawab sendiri.",
+      "close": "Tutup"
     }
   }
 }

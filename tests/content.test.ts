@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { pick, unitOrder, validateCourse } from '../src/content/schema.ts';
+import { pick, unitOrder, unitRules, validateCourse } from '../src/content/schema.ts';
 import type { Course, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
@@ -35,8 +35,14 @@ function unit(id: string, over: Partial<Unit> = {}, concept = 'a'): Unit {
   return {
     id,
     tense: 't',
+    intro: { id: 'Hari ini: am.' },
     learn: [
-      { concept, rule: { id: 'Kalau I, pakai am.' }, example: { words: ['I', 'am'], highlight: [1] } },
+      {
+        concept,
+        rule: { id: 'Kalau I, pakai am.' },
+        example: { words: ['I', 'am'], highlight: [1] },
+        check: fib(`${id}-c1`, [concept]),
+      },
     ],
     practice: [fib(`${id}-p1`, [concept])],
     quiz: [fib(`${id}-q1`, [concept])],
@@ -213,17 +219,97 @@ test('unitOrder mengikuti urutan tense lalu unit', () => {
   assert.deepEqual(unitOrder(course), ['a1', 'b1']);
 });
 
+const realCourse: Course = JSON.parse(readFileSync('src/content/course.json', 'utf8'));
+const realUnits: Record<string, Unit> = Object.fromEntries(
+  readdirSync('src/content/units').map((f) => {
+    const u = JSON.parse(readFileSync(`src/content/units/${f}`, 'utf8'));
+    return [u.id, u];
+  }),
+);
+
 test('konten repo sah', () => {
-  const course = JSON.parse(readFileSync('src/content/course.json', 'utf8'));
-  const units = Object.fromEntries(
-    readdirSync('src/content/units').map((f) => {
-      const u = JSON.parse(readFileSync(`src/content/units/${f}`, 'utf8'));
-      return [u.id, u];
-    }),
-  );
-  assert.deepEqual(validateCourse(course, units), []);
-  assert.equal(unitOrder(course).length, 9);
-  assert.ok(units['present-1'], 'present-1 harus ada');
+  assert.deepEqual(validateCourse(realCourse, realUnits), []);
+  assert.equal(unitOrder(realCourse).length, 9);
+  assert.ok(realUnits['present-1'], 'present-1 harus ada');
+});
+
+test('spot_the_mistake: correctAnswer harus salah satu sentence_words', () => {
+  const q = {
+    id: 'x-q1',
+    type: 'spot_the_mistake',
+    prompt: 'p',
+    sentence_words: ['She', 'am', 'happy'],
+    correctAnswer: 'are',
+    explanation,
+    concepts: ['a'],
+  } as UnitQuestion;
+  const errs = validateCourse(c, { u1: unit('u1', { practice: [q, fib('u1-p')], quiz: [fib('u1-q')] }) });
+  assert.ok(errs.some((e) => e.includes('x-q1') && e.includes('sentence_words')));
+});
+
+test('spot_the_mistake: wajib punya correction supaya jawaban benar bisa ditampilkan', () => {
+  const q = {
+    id: 'x-q2',
+    type: 'spot_the_mistake',
+    prompt: 'p',
+    sentence_words: ['She', 'am', 'happy'],
+    correctAnswer: 'am',
+    explanation,
+    concepts: ['a'],
+  } as UnitQuestion;
+  const bad = validateCourse(c, { u1: unit('u1', { practice: [q, fib('u1-p')], quiz: [fib('u1-q')] }) });
+  assert.ok(bad.some((e) => e.includes('x-q2') && e.includes('correction')));
+  const good = validateCourse(c, {
+    u1: unit('u1', { practice: [{ ...q, correction: 'is' }, fib('u1-p')], quiz: [fib('u1-q')] }),
+  });
+  assert.ok(!good.some((e) => e.includes('x-q2')));
+});
+
+test('konten nyata: Present dan Past berisi penuh, tanpa tanda contoh', () => {
+  assert.deepEqual(Object.keys(realUnits).sort(), ['past-1', 'past-2', 'past-3', 'present-1', 'present-2', 'present-3']);
+  for (const u of Object.values(realUnits)) {
+    assert.ok(u.learn.length >= 3 && u.learn.length <= 4, `${u.id}: learn 3-4`);
+    assert.equal(u.practice.length, 5, `${u.id}: practice 5`);
+    assert.equal(u.quiz.length, 6, `${u.id}: quiz 6`);
+    assert.ok(new Set(u.practice.map((q) => q.type)).size >= 3, `${u.id}: >= 3 jenis soal di latihan`);
+    assert.equal('placeholder' in u, false, `${u.id}: tanpa tanda contoh`);
+    assert.ok(u.intro.id && u.intro.en, `${u.id}: intro dua bahasa`);
+    for (const screen of u.learn) {
+      assert.ok(screen.example.words.length <= 7, `${u.id}: contoh paling banyak 7 kata`);
+      assert.ok(screen.rule.en, `${u.id}: aturan dua bahasa`);
+    }
+    for (const q of [...u.learn.map((l) => l.check), ...u.practice, ...u.quiz]) {
+      assert.ok(q.prompt_id, `${q.id}: prompt_id`);
+      assert.ok(q.explanation.detailedReason && q.explanation.detailedReason_id, `${q.id}: alasan dua bahasa`);
+    }
+  }
+});
+
+test('konten nyata: tiap unit punya nama sendiri di dua bahasa', () => {
+  const titles = realCourse.tenses.flatMap((t) => t.units.map((u) => u.title));
+  for (const title of titles) {
+    assert.ok(title.id && title.en, 'judul dua bahasa');
+    assert.doesNotMatch(title.id, /^(Present|Past|Future) \d$/);
+  }
+  assert.equal(new Set(titles.map((t) => t.id)).size, titles.length);
+});
+
+test('konten nyata: soal susun-kata lampau membawa penanda waktu di terjemahannya', () => {
+  // Bahasa Indonesia tidak menandai waktu; tanpa "kemarin" atau "tadi" jawaban bentuk sekarang ikut benar.
+  for (const id of ['past-1', 'past-2']) {
+    for (const q of [...realUnits[id].practice, ...realUnits[id].quiz]) {
+      if (q.type === 'jumble') assert.match(q.prompt_id ?? '', /kemarin|tadi/i, q.id);
+    }
+  }
+});
+
+test('konten nyata: soal yang menjebak bentuk kata kerja setelah did menjelaskan aturan itu', () => {
+  const all = [...realUnits['past-3'].practice, ...realUnits['past-3'].quiz];
+  for (const id of ['past-3-p3', 'past-3-p5', 'past-3-q5', 'past-3-q6']) {
+    const q = all.find((x) => x.id === id);
+    assert.deepEqual(q?.concepts, ['did-base'], id);
+    assert.match(q?.explanation.detailedReason ?? '', /plain form/, id);
+  }
 });
 
 test('pick memilih bahasa yang diminta', () => {
@@ -241,4 +327,39 @@ test('teks Profil tidak menjanjikan kemajuan tersimpan lewat Google (belum ada s
     const locale = JSON.parse(readFileSync(new URL(`../src/locales/${lang}/translation.json`, import.meta.url), 'utf8'));
     assert.equal(locale.learn.profile.googleHint, undefined, lang);
   }
+});
+
+test('unitRules: urut, tanpa kembar, en kosong jatuh ke id', () => {
+  const u = unit('u1', {
+    learn: [
+      { concept: 'a', rule: { id: 'I → am', en: 'I → am' }, example: { words: ['I', 'am'], highlight: [1] } },
+      { concept: 'b', rule: { id: 'she → is' }, example: { words: ['She', 'is'], highlight: [1] } },
+      { concept: 'c', rule: { id: 'I → am' }, example: { words: ['I', 'am'], highlight: [1] } },
+      { concept: 'd', rule: { id: '  ' }, example: { words: ['I', 'am'], highlight: [1] } },
+    ],
+  });
+  assert.deepEqual(unitRules(u, 'en'), ['I → am', 'she → is']);
+});
+
+test('materi: tiap layar wajib punya check', () => {
+  const noCheck = { ...u1, learn: u1.learn.map((screen) => ({ ...screen, check: undefined })) } as unknown as Unit;
+  assert.match(validateCourse(c, { u1: noCheck }).join('\n'), /^u1: learn 1: .*check/m);
+});
+
+test('materi: check harus pilihan dan hanya menguji konsep layarnya', () => {
+  const withCheck = (check: UnitQuestion): Unit => ({ ...u1, learn: [{ ...u1.learn[0], check }] });
+  assert.match(validateCourse(c, { u1: withCheck(jumble('u1-c1')) }).join('\n'), /^u1: learn 1: .*check/m);
+  const two = unit('u2', {}, 'b');
+  const foreign = { ...two, learn: [{ ...two.learn[0], check: fib('u2-c1', ['a']) }] };
+  assert.match(validateCourse(c2, { u1, u2: foreign }).join('\n'), /^u2: learn 1: .*concept/m);
+});
+
+test('unit wajib punya kalimat pembuka', () => {
+  const noIntro = { ...u1, intro: { id: '  ' } };
+  assert.match(validateCourse(c, { u1: noIntro }).join('\n'), /^u1: .*intro/m);
+});
+
+test('id soal check tidak boleh kembar dengan soal lain', () => {
+  const dup = { ...u1, learn: [{ ...u1.learn[0], check: fib('u1-p1') }] };
+  assert.match(validateCourse(c, { u1: dup }).join('\n'), /duplicate question id "u1-p1"/);
 });

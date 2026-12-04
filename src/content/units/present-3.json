@@ -1,13 +1,16 @@
 {
   "id": "present-3",
   "tense": "present",
-  "placeholder": true,
+  "intro": {
+    "id": "Hari ini kamu belajar bercerita tentang yang sedang terjadi.",
+    "en": "Today you learn to say what is happening now."
+  },
   "learn": [
     {
-      "concept": "ing-am",
+      "concept": "ing-form",
       "rule": {
-        "id": "Sedang terjadi? Pakai am dan -ing.",
-        "en": "Happening now? Use am and -ing."
+        "id": "Sedang terjadi: kata kerja + ing.",
+        "en": "Happening now: verb + ing."
       },
       "example": {
         "words": [
@@ -16,24 +19,45 @@
           "playing"
         ],
         "highlight": [
-          1,
           2
         ]
       },
       "meaning": {
         "id": "Aku sedang bermain."
+      },
+      "check": {
+        "id": "present-3-c1",
+        "type": "fill_in_blank",
+        "concepts": [
+          "ing-form"
+        ],
+        "prompt": "I am _____ now.",
+        "prompt_id": "Aku sedang bermain sekarang.",
+        "options": [
+          "play",
+          "playing"
+        ],
+        "correctAnswer": "playing",
+        "hint": {
+          "id": "play → playing"
+        },
+        "explanation": {
+          "rule": "play → playing",
+          "detailedReason": "For something happening now, the verb ends in ing.",
+          "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
+        }
       }
     },
     {
-      "concept": "ing-is",
+      "concept": "ing-am",
       "rule": {
-        "id": "Kalau she, pakai is dan -ing.",
-        "en": "With she, use is and -ing."
+        "id": "I pakai am + kata-ing.",
+        "en": "With I: am + -ing word."
       },
       "example": {
         "words": [
-          "She",
-          "is",
+          "I",
+          "am",
           "reading"
         ],
         "highlight": [
@@ -42,7 +66,115 @@
         ]
       },
       "meaning": {
-        "id": "Dia sedang membaca."
+        "id": "Aku sedang membaca."
+      },
+      "check": {
+        "id": "present-3-c2",
+        "type": "fill_in_blank",
+        "concepts": [
+          "ing-am"
+        ],
+        "prompt": "I _____ eating.",
+        "prompt_id": "Aku sedang makan.",
+        "options": [
+          "am",
+          "is"
+        ],
+        "correctAnswer": "am",
+        "hint": {
+          "id": "I → am + -ing"
+        },
+        "explanation": {
+          "rule": "I → am + -ing",
+          "detailedReason": "With I, we say am and then the -ing word.",
+          "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+        }
+      }
+    },
+    {
+      "concept": "ing-is",
+      "rule": {
+        "id": "She, he, it: is + kata-ing.",
+        "en": "She, he, it: is + -ing word."
+      },
+      "example": {
+        "words": [
+          "She",
+          "is",
+          "sleeping"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Dia sedang tidur."
+      },
+      "check": {
+        "id": "present-3-c3",
+        "type": "fill_in_blank",
+        "concepts": [
+          "ing-is"
+        ],
+        "prompt": "He _____ playing.",
+        "prompt_id": "Dia sedang bermain.",
+        "options": [
+          "are",
+          "is"
+        ],
+        "correctAnswer": "is",
+        "hint": {
+          "id": "she, he, it → is + -ing"
+        },
+        "explanation": {
+          "rule": "she, he, it → is + -ing",
+          "detailedReason": "With she, he or it, we say is and then the -ing word.",
+          "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+        }
+      }
+    },
+    {
+      "concept": "ing-are",
+      "rule": {
+        "id": "You, we, they: are + kata-ing.",
+        "en": "You, we, they: are + -ing word."
+      },
+      "example": {
+        "words": [
+          "They",
+          "are",
+          "eating"
+        ],
+        "highlight": [
+          1,
+          2
+        ]
+      },
+      "meaning": {
+        "id": "Mereka sedang makan."
+      },
+      "check": {
+        "id": "present-3-c4",
+        "type": "fill_in_blank",
+        "concepts": [
+          "ing-are"
+        ],
+        "prompt": "We _____ reading.",
+        "prompt_id": "Kami sedang membaca.",
+        "options": [
+          "are",
+          "is"
+        ],
+        "correctAnswer": "are",
+        "hint": {
+          "id": "you, we, they → are + -ing"
+        },
+        "explanation": {
+          "rule": "you, we, they → are + -ing",
+          "detailedReason": "With you, we or they, we say are and then the -ing word.",
+          "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+        }
       }
     }
   ],
@@ -51,50 +183,120 @@
       "id": "present-3-p1",
       "type": "fill_in_blank",
       "concepts": [
-        "ing-am"
+        "ing-form"
       ],
-      "prompt": "I am _____ now.",
-      "prompt_id": "Aku sedang bermain sekarang.",
+      "prompt": "She is _____ a book.",
+      "prompt_id": "Dia sedang membaca buku.",
       "options": [
-        "play",
-        "playing"
+        "reads",
+        "reading",
+        "read"
       ],
-      "correctAnswer": "playing",
+      "correctAnswer": "reading",
       "hint": {
-        "id": "am + -ing"
+        "id": "play → playing"
       },
       "explanation": {
-        "rule": "I am + -ing",
-        "detailedReason": "For something happening now, use am and add -ing.",
-        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
+        "rule": "play → playing",
+        "detailedReason": "For something happening now, the verb ends in ing.",
+        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
       }
     },
     {
       "id": "present-3-p2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-is"
+      ],
+      "prompt": "The dog _____ sleeping.",
+      "prompt_id": "Anjing itu sedang tidur.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correctAnswer": "is",
+      "hint": {
+        "id": "she, he, it → is + -ing"
+      },
+      "explanation": {
+        "rule": "she, he, it → is + -ing",
+        "detailedReason": "With she, he or it, we say is and then the -ing word.",
+        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-p3",
+      "type": "multiple_choice",
+      "concepts": [
+        "ing-are"
+      ],
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
+      "options": [
+        "They is playing.",
+        "They are playing.",
+        "They am playing."
+      ],
+      "correctAnswer": "They are playing.",
+      "hint": {
+        "id": "you, we, they → are + -ing"
+      },
+      "explanation": {
+        "rule": "you, we, they → are + -ing",
+        "detailedReason": "With you, we or they, we say are and then the -ing word.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-p4",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "I _____ drinking water.",
+      "prompt_id": "Aku sedang minum air.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correctAnswer": "am",
+      "hint": {
+        "id": "I → am + -ing"
+      },
+      "explanation": {
+        "rule": "I → am + -ing",
+        "detailedReason": "With I, we say am and then the -ing word.",
+        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-p5",
       "type": "jumble",
       "concepts": [
         "ing-is"
       ],
-      "prompt": "Say it: she is eating now.",
+      "prompt": "Say that he is eating now.",
       "prompt_id": "Dia sedang makan.",
       "correctAnswer": [
-        "She",
+        "He",
         "is",
         "eating"
       ],
       "jumbledOptions": [
-        "eating",
-        "eat",
         "is",
-        "She"
+        "are",
+        "He",
+        "eating"
       ],
       "hint": {
-        "id": "is + -ing"
+        "id": "she, he, it → is + -ing"
       },
       "explanation": {
-        "rule": "she is + -ing",
-        "detailedReason": "With she, use is and add -ing.",
-        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
+        "rule": "she, he, it → is + -ing",
+        "detailedReason": "With she, he or it, we say is and then the -ing word.",
+        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
       }
     }
   ],
@@ -103,10 +305,50 @@
       "id": "present-3-q1",
       "type": "fill_in_blank",
       "concepts": [
+        "ing-are"
+      ],
+      "prompt": "We _____ playing.",
+      "prompt_id": "Kami sedang bermain.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correctAnswer": "are",
+      "explanation": {
+        "rule": "you, we, they → are + -ing",
+        "detailedReason": "With you, we or they, we say are and then the -ing word.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-q2",
+      "type": "fill_in_blank",
+      "concepts": [
+        "ing-form"
+      ],
+      "prompt": "They are _____ TV.",
+      "prompt_id": "Mereka sedang menonton TV.",
+      "options": [
+        "watch",
+        "watching",
+        "watches"
+      ],
+      "correctAnswer": "watching",
+      "explanation": {
+        "rule": "play → playing",
+        "detailedReason": "For something happening now, the verb ends in ing.",
+        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
+      }
+    },
+    {
+      "id": "present-3-q3",
+      "type": "fill_in_blank",
+      "concepts": [
         "ing-is"
       ],
-      "prompt": "She _____ sleeping.",
-      "prompt_id": "Dia sedang tidur.",
+      "prompt": "She _____ cooking.",
+      "prompt_id": "Dia sedang memasak.",
       "options": [
         "am",
         "is",
@@ -114,73 +356,83 @@
       ],
       "correctAnswer": "is",
       "explanation": {
-        "rule": "she is + -ing",
-        "detailedReason": "With she, use is and add -ing.",
-        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
-      }
-    },
-    {
-      "id": "present-3-q2",
-      "type": "multiple_choice",
-      "concepts": [
-        "ing-am"
-      ],
-      "prompt": "Which one is right?",
-      "prompt_id": "Mana yang benar?",
-      "options": [
-        "I am read.",
-        "I am reading."
-      ],
-      "correctAnswer": "I am reading.",
-      "explanation": {
-        "rule": "I am + -ing",
-        "detailedReason": "For something happening now, use am and add -ing.",
-        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
-      }
-    },
-    {
-      "id": "present-3-q3",
-      "type": "fill_in_blank",
-      "concepts": [
-        "ing-am"
-      ],
-      "prompt": "I _____ eating.",
-      "prompt_id": "Aku sedang makan.",
-      "options": [
-        "is",
-        "am",
-        "are"
-      ],
-      "correctAnswer": "am",
-      "explanation": {
-        "rule": "I am + -ing",
-        "detailedReason": "For something happening now, use am and add -ing.",
-        "detailedReason_id": "Kalau sedang terjadi, pakai am dan tambah -ing."
+        "rule": "she, he, it → is + -ing",
+        "detailedReason": "With she, he or it, we say is and then the -ing word.",
+        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
       }
     },
     {
       "id": "present-3-q4",
+      "type": "multiple_choice",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "Which sentence is right?",
+      "prompt_id": "Kalimat mana yang benar?",
+      "options": [
+        "I is reading.",
+        "I am reading.",
+        "I are reading."
+      ],
+      "correctAnswer": "I am reading.",
+      "explanation": {
+        "rule": "I → am + -ing",
+        "detailedReason": "With I, we say am and then the -ing word.",
+        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-q5",
       "type": "jumble",
       "concepts": [
-        "ing-is"
+        "ing-are"
       ],
-      "prompt": "Say it: she is running now.",
-      "prompt_id": "Dia sedang berlari.",
+      "prompt": "Say that they are playing football.",
+      "prompt_id": "Mereka sedang bermain bola.",
       "correctAnswer": [
-        "She",
-        "is",
-        "running"
+        "They",
+        "are",
+        "playing",
+        "football"
       ],
       "jumbledOptions": [
-        "running",
-        "run",
         "is",
-        "She"
+        "playing",
+        "football",
+        "are",
+        "They"
       ],
       "explanation": {
-        "rule": "she is + -ing",
-        "detailedReason": "With she, use is and add -ing.",
-        "detailedReason_id": "Kalau she, pakai is dan tambah -ing."
+        "rule": "you, we, they → are + -ing",
+        "detailedReason": "With you, we or they, we say are and then the -ing word.",
+        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+      }
+    },
+    {
+      "id": "present-3-q6",
+      "type": "jumble",
+      "concepts": [
+        "ing-am"
+      ],
+      "prompt": "Say that you are drinking milk.",
+      "prompt_id": "Aku sedang minum susu.",
+      "correctAnswer": [
+        "I",
+        "am",
+        "drinking",
+        "milk"
+      ],
+      "jumbledOptions": [
+        "is",
+        "am",
+        "drinking",
+        "I",
+        "milk"
+      ],
+      "explanation": {
+        "rule": "I → am + -ing",
+        "detailedReason": "With I, we say am and then the -ing word.",
+        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
       }
     }
   ]

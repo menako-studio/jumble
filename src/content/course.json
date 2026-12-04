@@ -2,32 +2,113 @@
   "tenses": [
     {
       "id": "present",
-      "label": { "id": "Present", "en": "Present" },
-      "gloss": { "id": "Sekarang", "en": "Now" },
+      "label": {
+        "id": "Present",
+        "en": "Present"
+      },
+      "gloss": {
+        "id": "Sekarang",
+        "en": "Now"
+      },
       "units": [
-        { "id": "present-1", "title": { "id": "Present 1" }, "topic": "am, is, are" },
-        { "id": "present-2", "title": { "id": "Present 2" }, "topic": "I play, she plays" },
-        { "id": "present-3", "title": { "id": "Present 3" }, "topic": "I am playing" }
+        {
+          "id": "present-1",
+          "title": {
+            "id": "Aku, kamu, dia",
+            "en": "I, you, she"
+          },
+          "topic": "am, is, are"
+        },
+        {
+          "id": "present-2",
+          "title": {
+            "id": "Setiap hari",
+            "en": "Every day"
+          },
+          "topic": "I play, she plays"
+        },
+        {
+          "id": "present-3",
+          "title": {
+            "id": "Sedang apa?",
+            "en": "Right now"
+          },
+          "topic": "I am playing"
+        }
       ]
     },
     {
       "id": "past",
-      "label": { "id": "Past", "en": "Past" },
-      "gloss": { "id": "Lampau", "en": "Before" },
+      "label": {
+        "id": "Past",
+        "en": "Past"
+      },
+      "gloss": {
+        "id": "Lampau",
+        "en": "Before"
+      },
       "units": [
-        { "id": "past-1", "title": { "id": "Past 1" }, "topic": "was, were" },
-        { "id": "past-2", "title": { "id": "Past 2" }, "topic": "played, went" },
-        { "id": "past-3", "title": { "id": "Past 3" }, "topic": "did not, did you?" }
+        {
+          "id": "past-1",
+          "title": {
+            "id": "Kemarin",
+            "en": "Yesterday"
+          },
+          "topic": "was, were"
+        },
+        {
+          "id": "past-2",
+          "title": {
+            "id": "Sudah terjadi",
+            "en": "It happened"
+          },
+          "topic": "played, went"
+        },
+        {
+          "id": "past-3",
+          "title": {
+            "id": "Tidak dan apakah",
+            "en": "No and did you?"
+          },
+          "topic": "did not, did you?"
+        }
       ]
     },
     {
       "id": "future",
-      "label": { "id": "Future", "en": "Future" },
-      "gloss": { "id": "Nanti", "en": "Later" },
+      "label": {
+        "id": "Future",
+        "en": "Future"
+      },
+      "gloss": {
+        "id": "Nanti",
+        "en": "Later"
+      },
       "units": [
-        { "id": "future-1", "title": { "id": "Future 1" }, "topic": "will" },
-        { "id": "future-2", "title": { "id": "Future 2" }, "topic": "going to" },
-        { "id": "future-3", "title": { "id": "Future 3" }, "topic": "will or going to" }
+        {
+          "id": "future-1",
+          "title": {
+            "id": "Nanti",
+            "en": "Later"
+          },
+          "topic": "will"
+        },
+        {
+          "id": "future-2",
+          "title": {
+            "id": "Rencana",
+            "en": "Plans"
+          },
+          "topic": "going to"
+        },
+        {
+          "id": "future-3",
+          "title": {
+            "id": "Pilih yang tepat",
+            "en": "Pick the right one"
+          },
+          "topic": "will or going to"
+        }
       ]
     }
   ]

@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { UnitQuestion } from '../../content/schema.ts';
-import type { Verdict } from './QuestionView';
+import type { QuestionMode, Verdict } from './QuestionView';
 import { useLang } from './useLang.ts';
 
 interface ChoiceQuestionProps {
@@ -12,6 +12,7 @@ interface ChoiceQuestionProps {
   verdict: Verdict;
   /** Pilihan yang sudah dicoba dan salah pada percobaan pertama latihan. */
   ruledOut: string | null;
+  mode: QuestionMode;
 }
 
 const BLANK = '_____';
@@ -26,7 +27,7 @@ const tried = 'border-amber-500 bg-amber-50 text-amber-900';
 const faded = 'border-surface-border bg-white text-ink-500';
 
 /** Soal pilihan: isi kalimat rumpang atau pilih jawaban. Pilihan bersusun ke bawah, selebar layar. */
-export function ChoiceQuestion({ question, disabled, value, onChange, verdict, ruledOut }: ChoiceQuestionProps) {
+export function ChoiceQuestion({ question, disabled, value, onChange, verdict, ruledOut, mode }: ChoiceQuestionProps) {
   const { t } = useTranslation();
   const lang = useLang();
   const isBlank = question.type === 'fill_in_blank';
@@ -37,10 +38,10 @@ export function ChoiceQuestion({ question, disabled, value, onChange, verdict, r
   const look = (text: string): { className: string; mark: 'check' | 'x' | null } => {
     if (text === ruledOut) return { className: tried, mark: 'x' };
     const selected = text === value;
-    if (verdict === 'correct' && selected) return { className: good, mark: 'check' };
-    if (verdict === 'retry' && selected) return { className: tried, mark: 'x' };
+    if (verdict === 'correct' && selected) return { className: `${good} anim-pop`, mark: 'check' };
+    if (verdict === 'retry' && selected) return { className: `${tried} anim-shake`, mark: 'x' };
     if (verdict === 'wrong') {
-      if (selected) return { className: bad, mark: 'x' };
+      if (selected) return { className: `${bad} anim-shake`, mark: 'x' };
       if (text === answer) return { className: good, mark: 'check' };
       return { className: faded, mark: null };
     }
@@ -51,7 +52,9 @@ export function ChoiceQuestion({ question, disabled, value, onChange, verdict, r
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col items-center gap-2 text-center">
-        <p className="text-[17px] font-extrabold text-ink-500">{t(`learn.q.${question.type}`)}</p>
+        <p className={mode === 'quiz' ? 'text-[17px] font-black text-ink-900' : 'text-[17px] font-extrabold text-ink-500'}>
+          {mode === 'try' ? t('learn.session.try') : t(`learn.q.${question.type}`)}
+        </p>
         {isBlank ? (
           <>
             <p lang="en" className="text-[28px] font-black leading-tight text-ink-900 sm:text-[32px]">

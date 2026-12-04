@@ -8,7 +8,9 @@ import { STAGES } from './progress.ts';
 import type { Stage } from './progress.ts';
 
 export type Step =
+  | { kind: 'intro' }
   | { kind: 'learn'; i: number }
+  | { kind: 'try'; i: number }
   | { kind: 'practice'; i: number }
   | { kind: 'quizIntro' }
   | { kind: 'quiz'; i: number; retry: boolean }
@@ -43,7 +45,11 @@ export type SessionEvent =
 export function createSession(unit: Unit, start: Stage, replay: boolean): Session {
   const from = STAGES.indexOf(start);
   const steps: Step[] = [];
-  if (from <= 0) unit.learn.forEach((_, i) => steps.push({ kind: 'learn', i }));
+  if (from <= 0) {
+    // Pembuka unit, lalu tiap aturan langsung disusul satu "Coba".
+    steps.push({ kind: 'intro' });
+    unit.learn.forEach((_, i) => steps.push({ kind: 'learn', i }, { kind: 'try', i }));
+  }
   if (from <= 1) unit.practice.forEach((_, i) => steps.push({ kind: 'practice', i }));
   steps.push({ kind: 'quizIntro' });
   unit.quiz.forEach((_, i) => steps.push({ kind: 'quiz', i, retry: false }));
@@ -73,6 +79,8 @@ function advance(s: Session): Session {
 }
 
 function answer(s: Session, step: Step, correct: boolean): Session {
+  // Coba: tanpa nilai, diulang sampai benar.
+  if (step.kind === 'try') return { ...s, feedback: { correct, final: correct } };
   if (step.kind === 'practice') {
     return { ...s, feedback: { correct, final: correct || s.attempt === 1 } };
   }
@@ -101,7 +109,7 @@ export function sessionReducer(s: Session, e: SessionEvent): Session {
   const step = currentStep(s);
   switch (e.type) {
     case 'next':
-      return step.kind === 'learn' || step.kind === 'quizIntro' ? advance(s) : s;
+      return step.kind === 'intro' || step.kind === 'learn' || step.kind === 'quizIntro' ? advance(s) : s;
     case 'answer':
       return s.feedback === null ? answer(s, step, e.correct) : s;
     case 'continue':
@@ -112,16 +120,53 @@ export function sessionReducer(s: Session, e: SessionEvent): Session {
 
 /** Tahap yang seluruh langkahnya sudah dilewati dalam sesi ini. */
 export function completedStages(s: Session): Stage[] {
-  const remaining = new Set(s.steps.slice(s.pos).map((step) => step.kind));
+  const remaining = new Set(
+    s.steps
+      .slice(s.pos)
+      .filter((step) => step.kind !== 'done')
+      .map(stepPhase),
+  );
   return STAGES.slice(STAGES.indexOf(s.start)).filter((stage) => !remaining.has(stage));
+}
+
+/** Tahap yang memiliki sebuah langkah. Pembuka dan Coba bagian dari Materi; jeda dan layar selesai bagian dari Kuis. */
+export function stepPhase(step: Step): Stage {
+  if (step.kind === 'intro' || step.kind === 'learn' || step.kind === 'try') return 'learn';
+  return step.kind === 'practice' ? 'practice' : 'quiz';
+}
+
+/** Wajah layar sebuah langkah. Coba adalah soal, jadi tampil seperti latihan walau disimpan sebagai Materi. */
+export function stepFace(step: Step): Stage {
+  return step.kind === 'try' ? 'practice' : stepPhase(step);
+}
+
+/** Soal pada langkah ini, atau `null` untuk langkah yang hanya dibaca. */
+export function stepQuestion(unit: Unit, step: Step): UnitQuestion | null {
+  if (step.kind === 'try') return unit.learn[step.i]?.check ?? null;
+  if (step.kind === 'practice') return unit.practice[step.i] ?? null;
+  if (step.kind === 'quiz') return unit.quiz[step.i] ?? null;
+  return null;
+}
+
+/** Soal kuis yang sudah tuntas. Soal yang salah di putaran pertama baru dihitung lewat ulangannya. */
+export function quizProgress(s: Session): { done: number; total: number } {
+  const retried = new Set<number>();
+  for (const step of s.steps) if (step.kind === 'quiz' && step.retry) retried.add(step.i);
+  const settled = s.feedback?.final ? s.pos + 1 : s.pos;
+  let done = 0;
+  for (const step of s.steps.slice(0, settled)) {
+    if (step.kind === 'quiz' && (step.retry || !retried.has(step.i))) done += 1;
+  }
+  return { done, total: s.unit.quiz.length };
 }
 
 export function sessionProgress(s: Session): { done: number; total: number } {
   const { learn, practice, quiz } = s.unit;
-  const total = learn.length + practice.length + quiz.length;
+  // Tiap layar materi dihitung dua: membaca dan mencoba.
+  const total = learn.length * 2 + practice.length + quiz.length;
 
   const from = STAGES.indexOf(s.start);
-  let done = (from > 0 ? learn.length : 0) + (from > 1 ? practice.length : 0);
+  let done = (from > 0 ? learn.length * 2 : 0) + (from > 1 ? practice.length : 0);
 
   const retried = new Set<number>();
   for (const step of s.steps) if (step.kind === 'quiz' && step.retry) retried.add(step.i);
@@ -129,11 +174,19 @@ export function sessionProgress(s: Session): { done: number; total: number } {
   // Langkah saat ini ikut dihitung begitu jawabannya sudah final, supaya bar maju saat umpan balik tampil.
   const settled = s.feedback?.final ? s.pos + 1 : s.pos;
   for (const step of s.steps.slice(0, settled)) {
-    if (step.kind === 'learn' || step.kind === 'practice') done += 1;
+    if (step.kind === 'learn' || step.kind === 'try' || step.kind === 'practice') done += 1;
     // Soal kuis yang salah di putaran pertama baru tuntas lewat langkah ulangnya.
     else if (step.kind === 'quiz' && (step.retry || !retried.has(step.i))) done += 1;
   }
   return { done, total };
+}
+
+/** Jumlah varian ucapan saat jawaban benar. */
+export const PRAISE_COUNT = 3;
+
+/** Varian ucapan untuk jawaban benar saat ini; berganti dari satu soal ke soal berikutnya. */
+export function praiseIndex(s: Session): number {
+  return (s.firstTryCorrect + s.retryCorrect + s.pos) % PRAISE_COUNT;
 }
 
 /** Hitungan berjalan; nilai akhirnya ada saat langkah `done`. */
@@ -160,5 +213,10 @@ export function isCorrect(q: UnitQuestion, answer: string | string[]): boolean {
 export function correctText(q: UnitQuestion): string {
   if (Array.isArray(q.correctAnswer)) return q.correctAnswer.join(' ');
   if (q.type === 'fill_in_blank') return q.prompt.replace('_____', q.correctAnswer);
+  // Di soal cari-kesalahan, `correctAnswer` adalah kata yang salah; yang ditampilkan kalimat betulnya.
+  if (q.type === 'spot_the_mistake' && q.sentence_words && q.correction) {
+    const fixed = q.correction;
+    return q.sentence_words.map((w) => (w === q.correctAnswer ? fixed : w)).join(' ');
+  }
   return q.correctAnswer;
 }

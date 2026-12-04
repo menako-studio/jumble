@@ -9,6 +9,8 @@ interface FeedbackSheetProps {
   xp?: string;
   actionLabel: string;
   onAction: () => void;
+  /** Aksi kecil di samping aksi utama, misalnya "Kenapa?". */
+  secondary?: { label: string; onClick: () => void };
 }
 
 const sheet = {
@@ -32,11 +34,11 @@ const lineColor = {
 const buttonTone = { correct: 'go', wrong: 'wrong', retry: 'retry' } as const;
 
 /** Umpan balik setelah "Periksa". Menggantikan kaki layar dan membawa aksi berikutnya. */
-export function FeedbackSheet({ tone, title, lines, xp, actionLabel, onAction }: FeedbackSheetProps) {
+export function FeedbackSheet({ tone, title, lines, xp, actionLabel, onAction, secondary }: FeedbackSheetProps) {
   return (
     <section
       aria-live="polite"
-      className={`${sheet[tone]} px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3`}
+      className={`anim-sheet ${sheet[tone]} px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3`}
     >
       <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3">
         <div className="flex flex-col gap-1">
@@ -67,9 +69,22 @@ export function FeedbackSheet({ tone, title, lines, xp, actionLabel, onAction }:
             </p>
           ))}
         </div>
-        <PrimaryButton tone={buttonTone[tone]} onClick={onAction} autoFocus>
-          {actionLabel}
-        </PrimaryButton>
+        <div className="flex items-stretch gap-3">
+          {secondary && (
+            <button
+              type="button"
+              onClick={secondary.onClick}
+              className={`min-h-14 shrink-0 rounded-2xl border-2 border-b-4 border-surface-border bg-white px-4 text-base font-black ${titleColor[tone]} hover:bg-slate-50 active:translate-y-0.5 active:border-b-2`}
+            >
+              {secondary.label}
+            </button>
+          )}
+          <div className="min-w-0 flex-1">
+            <PrimaryButton tone={buttonTone[tone]} onClick={onAction} autoFocus>
+              {actionLabel}
+            </PrimaryButton>
+          </div>
+        </div>
       </div>
     </section>
   );
