@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { pick, unitRules } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
-import { playableOrder } from '../../content/index.ts';
+import { getUnitRef, playableOrder } from '../../content/index.ts';
 import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
 import { addXp, completeStage, isFirstStageToday } from '../../learn/progress.ts';
 import type { Stage } from '../../learn/progress.ts';
@@ -15,10 +15,13 @@ import {
   currentStep,
   isCorrect,
   praiseIndex,
+  quizProgress,
   sessionProgress,
   sessionReducer,
   sessionStars,
   sessionXp,
+  stepPhase,
+  stepQuestion,
 } from '../../learn/session.ts';
 import { readLearnState, saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
@@ -31,6 +34,7 @@ import { QuestionView } from './QuestionView';
 import type { Verdict } from './QuestionView';
 import { QuizIntro } from './QuizIntro';
 import { SessionHeader } from './SessionHeader';
+import { UnitIntro } from './UnitIntro';
 import { useLang } from './useLang.ts';
 
 interface LearnSessionProps {
@@ -60,8 +64,8 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
 
   const step = currentStep(session);
   const { pos, attempt, feedback } = session;
-  const question: UnitQuestion | null =
-    step.kind === 'practice' ? unit.practice[step.i] : step.kind === 'quiz' ? unit.quiz[step.i] : null;
+  const question: UnitQuestion | null = stepQuestion(unit, step);
+  const phase = stepPhase(step);
 
   const stepKey = `${pos}:${attempt}`;
   const ready = useTapGuard(`${stepKey}:${feedback ? 1 : 0}`);
@@ -152,7 +156,8 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           xp={gained > 0 ? t('learn.fb.xp', { count: gained }) : undefined}
           actionLabel={t('learn.session.next')}
           onAction={proceed}
-          secondary={explain(t('learn.fb.why'))}
+          // Kuis dikerjakan sendiri: tanpa "Kenapa?".
+          secondary={inQuiz ? undefined : explain(t('learn.fb.why'))}
         />
       );
     }
@@ -179,7 +184,11 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
 
   return (
     <div className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900">
-      <SessionHeader {...sessionProgress(session)} />
+      <SessionHeader
+        phase={phase}
+        {...sessionProgress(session)}
+        quiz={phase === 'quiz' ? quizProgress(session) : undefined}
+      />
 
       <main ref={mainRef} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden outline-none">
         <motion.div
@@ -189,9 +198,8 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           transition={{ duration: 0.15 }}
           className="mx-auto flex min-h-full w-full max-w-[560px] flex-col gap-3 px-4 py-3"
         >
-          {step.kind === 'learn' && (
-            <LearnScreen screen={unit.learn[step.i]} placeholder={unit.placeholder === true} />
-          )}
+          {step.kind === 'intro' && <UnitIntro unit={unit} unitRef={getUnitRef(unit.id)} />}
+          {step.kind === 'learn' && <LearnScreen screen={unit.learn[step.i]} />}
           {step.kind === 'quizIntro' && <QuizIntro count={unit.quiz.length} rules={unitRules(unit, lang)} />}
           {question && (
             <>
@@ -203,6 +211,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
               )}
               <QuestionView
                 question={question}
+                mode={step.kind === 'try' ? 'try' : step.kind === 'quiz' ? 'quiz' : 'practice'}
                 disabled={feedback !== null}
                 value={value}
                 onChange={setValue}
@@ -214,14 +223,17 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
         </motion.div>
       </main>
 
-      {step.kind === 'learn' && (
+      {(step.kind === 'intro' || step.kind === 'learn' || step.kind === 'quizIntro') && (
         <ActionBar>
-          <PrimaryButton onClick={next}>{t('learn.session.next')}</PrimaryButton>
-        </ActionBar>
-      )}
-      {step.kind === 'quizIntro' && (
-        <ActionBar>
-          <PrimaryButton onClick={next}>{t('learn.quizIntro.cta')}</PrimaryButton>
+          <PrimaryButton tone="read" onClick={next}>
+            {t(
+              step.kind === 'intro'
+                ? 'learn.session.start'
+                : step.kind === 'quizIntro'
+                  ? 'learn.quizIntro.cta'
+                  : 'learn.session.next',
+            )}
+          </PrimaryButton>
         </ActionBar>
       )}
       {question && !feedback && (
@@ -229,6 +241,13 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
           <PrimaryButton onClick={check} disabled={!hasAnswer(value)}>
             {t('learn.session.check')}
           </PrimaryButton>
+          {/* Menjelaskan kenapa tombol belum bisa ditekan; ruangnya tetap ada supaya tata letak tidak melompat. */}
+          <p
+            aria-hidden={hasAnswer(value)}
+            className={`text-center text-[15px] font-bold text-ink-500 ${hasAnswer(value) ? 'invisible' : ''}`}
+          >
+            {t(question.type === 'jumble' ? 'learn.session.buildFirst' : 'learn.session.pickFirst')}
+          </p>
         </ActionBar>
       )}
       {sheet()}

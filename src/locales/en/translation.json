@@ -222,7 +222,10 @@
     },
     "session": {
       "exit": "Back to the map",
-      "placeholder": "Sample content",
+      "pickFirst": "Pick an answer first",
+      "buildFirst": "Build the sentence first",
+      "try": "Your turn",
+      "start": "Start",
       "listen": "Listen",
       "next": "Continue",
       "check": "Check",
@@ -262,6 +265,7 @@
     },
     "progress": {
       "session": "Unit progress",
+      "quiz": "Quiz questions: {{done}} of {{total}} done",
       "title": "Progress",
       "tense": "{{tense}} progress"
     },

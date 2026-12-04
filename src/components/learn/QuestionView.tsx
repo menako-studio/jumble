@@ -6,6 +6,9 @@ import { JumbleQuestion } from './JumbleQuestion';
 /** Hasil periksa yang sedang ditampilkan: benar, salah final, atau salah yang boleh dicoba lagi. */
 export type Verdict = 'correct' | 'wrong' | 'retry' | null;
 
+/** Wajah soal: Coba di tengah materi, latihan berpetunjuk, atau kuis tanpa bantuan. */
+export type QuestionMode = 'try' | 'practice' | 'quiz';
+
 interface QuestionViewProps {
   question: UnitQuestion;
   disabled: boolean;
@@ -13,12 +16,13 @@ interface QuestionViewProps {
   onChange: (value: string | string[]) => void;
   verdict?: Verdict;
   ruledOut?: string | null;
+  mode?: QuestionMode;
 }
 
 /** Memilih tampilan soal menurut jenisnya. */
-export function QuestionView({ question, disabled, value, onChange, verdict = null, ruledOut = null }: QuestionViewProps) {
+export function QuestionView({ question, disabled, value, onChange, verdict = null, ruledOut = null, mode = 'practice' }: QuestionViewProps) {
   if (question.type === 'jumble') {
-    return <JumbleQuestion question={question} disabled={disabled} onChange={onChange} verdict={verdict} />;
+    return <JumbleQuestion question={question} disabled={disabled} onChange={onChange} verdict={verdict} mode={mode} />;
   }
 
   const selected = typeof value === 'string' ? value : null;
@@ -44,6 +48,7 @@ export function QuestionView({ question, disabled, value, onChange, verdict = nu
       onChange={onChange}
       verdict={verdict}
       ruledOut={ruledOut}
+      mode={mode}
     />
   );
 }

@@ -222,7 +222,10 @@
     },
     "session": {
       "exit": "Keluar ke peta belajar",
-      "placeholder": "Isi contoh",
+      "pickFirst": "Pilih jawaban dulu",
+      "buildFirst": "Susun kalimatnya dulu",
+      "try": "Sekarang giliranmu",
+      "start": "Mulai",
       "listen": "Dengar",
       "next": "Lanjut",
       "check": "Periksa",
@@ -261,6 +264,7 @@
     },
     "progress": {
       "session": "Kemajuan unit",
+      "quiz": "Soal kuis: {{done}} dari {{total}} selesai",
       "title": "Kemajuan",
       "tense": "Kemajuan {{tense}}"
     },
