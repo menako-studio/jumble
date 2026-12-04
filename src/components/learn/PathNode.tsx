@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Check, Lock, Pencil, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { NodeStatus, Stage } from '../../learn/progress.ts';
+import { NODE_TRIGGER } from './NodeSheet';
 
 interface PathNodeProps {
   unitId: string;
@@ -12,8 +13,12 @@ interface PathNodeProps {
   continuing: boolean;
   /** Geser kiri atau kanan supaya jalur berkelok. */
   shift: 'none' | 'left' | 'right';
-  /** Diisi untuk titik aktif, supaya jalur bisa menggulirnya ke tengah layar. */
-  activeRef?: Ref<HTMLAnchorElement>;
+  /** Diisi untuk titik aktif, supaya jalur bisa menggulirnya ke tengah layar dan mengembalikan fokus. */
+  activeRef?: Ref<HTMLButtonElement>;
+  /** Titik aktif: lembar bawahnya sedang terbuka. */
+  open?: boolean;
+  /** Titik aktif: buka atau tutup lembar bawah. */
+  onToggle?: () => void;
 }
 
 const stageIcon = { learn: BookOpen, practice: Pencil, quiz: Trophy } as const;
@@ -62,7 +67,7 @@ const pressable = 'motion-safe:transition-transform motion-safe:group-active:tra
 const column = 'flex flex-col items-center gap-1.5';
 const caption = 'text-base font-black lg:text-[15px]';
 
-export function PathNode({ unitId, stage, status, continuing, shift, activeRef }: PathNodeProps) {
+export function PathNode({ unitId, stage, status, continuing, shift, activeRef, open = false, onToggle }: PathNodeProps) {
   const { t } = useTranslation();
   const name = t(`learn.stage.${stage}`);
   const to = `/play/${unitId}?stage=${stage}`;
@@ -111,7 +116,15 @@ export function PathNode({ unitId, stage, status, continuing, shift, activeRef }
 
   const Icon = stageIcon[stage];
   return (
-    <Link ref={activeRef} to={to} className={`group ${column} ${shiftClass[shift]}`}>
+    <button
+      ref={activeRef}
+      type="button"
+      onClick={onToggle}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      {...{ [NODE_TRIGGER]: '' }}
+      className={`group ${column} ${shiftClass[shift]}`}
+    >
       <span className="flex flex-col items-center">
         <span className="rounded-xl border-2 border-surface-border bg-white px-4 py-2 text-[15px] font-black uppercase tracking-wider text-duo-green-ink">
           {t(continuing ? 'learn.path.continue' : 'learn.path.start')}
@@ -134,6 +147,6 @@ export function PathNode({ unitId, stage, status, continuing, shift, activeRef }
         </span>
       )}
       <span className={`${caption} text-ink-900`}>{name}</span>
-    </Link>
+    </button>
   );
 }

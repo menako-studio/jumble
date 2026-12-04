@@ -305,6 +305,12 @@
     },
     "toast": {
       "day": "Nice work today!"
+    },
+    "sheet": {
+      "learn": "See the rule.",
+      "practice": "Try it with hints.",
+      "quiz": "Answer on your own.",
+      "close": "Close"
     }
   }
 }

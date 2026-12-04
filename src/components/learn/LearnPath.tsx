@@ -1,9 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { course, playableOrder, units } from '../../content/index.ts';
 import { pick } from '../../content/schema.ts';
-import { STAGES, nodeStatus, unitStatus } from '../../learn/progress.ts';
+import { STAGES, activeNode, nodeStatus, unitStatus } from '../../learn/progress.ts';
 import { useLearnState, useUnitStars } from '../../learn/storage.ts';
+import { NodeSheet } from './NodeSheet';
 import { PathNode } from './PathNode';
 import { TenseHeading } from './ProgressCards';
 import { UnitBanner } from './UnitBanner';
@@ -15,10 +16,22 @@ export function LearnPath() {
   const lang = useLang();
   const state = useLearnState();
   const stars = useUnitStars();
-  const activeRef = useRef<HTMLAnchorElement>(null);
+  const activeRef = useRef<HTMLButtonElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const active = activeNode(state, playableOrder);
 
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, []);
+
+  const toggleSheet = () => {
+    // Bawa titik ke tengah dulu supaya lembar tidak menutupinya.
+    if (!sheetOpen) activeRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    setSheetOpen(!sheetOpen);
+  };
+  const closeSheet = useCallback(() => {
+    setSheetOpen(false);
+    activeRef.current?.focus({ preventScroll: true });
   }, []);
 
   return (
@@ -51,6 +64,8 @@ export function LearnPath() {
                         continuing={(state.stages[ref.id] ?? 0) > 0}
                         shift={n === 1 ? side : 'none'}
                         activeRef={node === 'active' ? activeRef : undefined}
+                        open={node === 'active' && sheetOpen}
+                        onToggle={node === 'active' ? toggleSheet : undefined}
                       />
                     );
                   })}
@@ -59,6 +74,14 @@ export function LearnPath() {
           })}
         </div>
       ))}
+      {sheetOpen && active && (
+        <NodeSheet
+          unitId={active.unitId}
+          stage={active.stage}
+          continuing={(state.stages[active.unitId] ?? 0) > 0}
+          onClose={closeSheet}
+        />
+      )}
     </div>
   );
 }
