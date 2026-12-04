@@ -301,6 +301,9 @@
       "language": "Bahasa",
       "sound": "Suara",
       "google": "Masuk dengan Google"
+    },
+    "toast": {
+      "day": "Kerja bagus hari ini!"
     }
   }
 }

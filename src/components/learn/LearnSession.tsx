@@ -6,7 +6,7 @@ import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
 import { playableOrder } from '../../content/index.ts';
 import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
-import { addXp, completeStage } from '../../learn/progress.ts';
+import { addXp, completeStage, isFirstStageToday } from '../../learn/progress.ts';
 import type { Stage } from '../../learn/progress.ts';
 import {
   completedStages,
@@ -20,8 +20,9 @@ import {
   sessionStars,
   sessionXp,
 } from '../../learn/session.ts';
-import { saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
+import { readLearnState, saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
+import { DayToast } from './DayToast';
 import { DoneScreen } from './DoneScreen';
 import { FeedbackSheet } from './FeedbackSheet';
 import { LearnScreen } from './LearnScreen';
@@ -80,6 +81,9 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   // Ref menjaga tiap tahap hanya disimpan sekali walau efek dijalankan ulang.
   const savedStages = useRef(new Set<Stage>());
   const savedResult = useRef(false);
+  // Ucapan sekali sehari: hanya bila belum ada tahap yang tercatat hari ini saat sesi dibuka.
+  const [firstToday] = useState(() => isFirstStageToday(readLearnState(), today()));
+  const dayToast = firstToday && completedStages(session).length > 0 ? <DayToast key="day-toast" /> : null;
   useEffect(() => {
     for (const stage of completedStages(session)) {
       if (savedStages.current.has(stage)) continue;
@@ -164,7 +168,13 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   };
 
   if (step.kind === 'done') {
-    return <DoneScreen unitId={unit.id} xp={sessionXp(session)} stars={sessionStars(session)} />;
+    return (
+      // Pembungkus `div` yang sama dengan layar soal, supaya toast yang sedang tampil tidak dipasang ulang.
+      <div className="contents">
+        <DoneScreen key="done" unitId={unit.id} xp={sessionXp(session)} stars={sessionStars(session)} />
+        {dayToast}
+      </div>
+    );
   }
 
   return (
@@ -222,6 +232,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
         </ActionBar>
       )}
       {sheet()}
+      {dayToast}
     </div>
   );
 }

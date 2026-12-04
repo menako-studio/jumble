@@ -193,6 +193,11 @@ export function dailyCount(s: LearnState, today: string): number {
   return s.daily.day === today ? s.daily.count : 0;
 }
 
+/** Benar bila belum ada tahap yang selesai pada hari `today`. Dipakai untuk toast sekali sehari. */
+export function isFirstStageToday(before: LearnState, today: string): boolean {
+  return dailyCount(before, today) === 0;
+}
+
 export function tenseProgress(s: LearnState, unitIds: string[]): { done: number; total: number } {
   const done = unitIds.filter((id) => stagesDone(s, id) === STAGES.length).length;
   return { done, total: unitIds.length };

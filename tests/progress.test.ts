@@ -12,6 +12,7 @@ import {
   dayKey,
   emptyState,
   hasStarted,
+  isFirstStageToday,
   nodeStatus,
   parseStars,
   parseState,
@@ -257,4 +258,11 @@ test('setGoalUnits: 2 unit berarti 6 langkah; nilai tak sah diabaikan', () => {
 test('completeStage mempertahankan goalUnits', () => {
   const s = completeStage(setGoalUnits(emptyState(), 2), order, 'a', 'learn', d);
   assert.equal(dailyGoal(s), 6);
+});
+
+test('isFirstStageToday: benar sebelum tahap pertama hari itu, salah sesudahnya, benar lagi esoknya', () => {
+  assert.equal(isFirstStageToday(emptyState(), '2026-12-04'), true);
+  const s = completeStage(emptyState(), order, 'a', 'learn', '2026-12-04');
+  assert.equal(isFirstStageToday(s, '2026-12-04'), false);
+  assert.equal(isFirstStageToday(s, '2026-12-05'), true);
 });

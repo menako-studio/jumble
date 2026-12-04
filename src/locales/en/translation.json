@@ -302,6 +302,9 @@
       "language": "Language",
       "sound": "Sound",
       "google": "Sign in with Google"
+    },
+    "toast": {
+      "day": "Nice work today!"
     }
   }
 }
