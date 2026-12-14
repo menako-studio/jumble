@@ -208,13 +208,13 @@
       "quiz": "Quiz"
     },
     "path": {
-      "unitLabel": "{{tense}}, unit {{n}}",
+      "unitLabel": "Unit {{n}}",
       "start": "Start",
       "continue": "Continue",
       "done": "{{stage}}, done",
       "locked": "Locked. Finish the step before this one.",
       "soon": "Coming soon",
-      "stars": "{{count}} of 3 stars"
+      "percent": "{{count}} percent done"
     },
     "stats": {
       "streak": "{{count}}-day streak",
@@ -266,8 +266,8 @@
     "progress": {
       "session": "Unit progress",
       "quiz": "Quiz questions: {{done}} of {{total}} done",
-      "title": "Progress",
-      "tense": "{{tense}} progress"
+      "title": "Topics",
+      "topic": "{{topic}}, {{count}} percent"
     },
     "daily": {
       "title": "Today",
@@ -295,11 +295,56 @@
         "cta": "Start learning"
       }
     },
+    "account": {
+      "back": "Back",
+      "signup": {
+        "title": "Create your account",
+        "sub": "Just an email and a password.",
+        "cta": "Create account",
+        "switch": "Already have an account? Sign in"
+      },
+      "signin": {
+        "title": "Welcome back",
+        "sub": "Sign in to your account.",
+        "cta": "Sign in",
+        "switch": "No account yet? Create one"
+      },
+      "email": "Email",
+      "password": "Password",
+      "passwordHelp": "At least 8 characters.",
+      "show": "Show password",
+      "hide": "Hide password",
+      "or": "or",
+      "google": "Continue with Google",
+      "check": {
+        "title": "Check your email",
+        "body": "We sent a link to {{email}}. Tap it to verify your account.",
+        "note": "You can start learning while you wait.",
+        "resend": "Resend email",
+        "resent": "Email sent again.",
+        "later": "Keep learning for now"
+      },
+      "err": {
+        "required": "Fill in this field.",
+        "invalid": "Enter a valid email, like name@email.com.",
+        "short": "Password must be at least 8 characters."
+      },
+      "fail": {
+        "exists": "This email is already registered. Try signing in.",
+        "wrong": "Wrong email or password.",
+        "unconfirmed": "Your email isn't verified yet. Check your inbox.",
+        "rate": "Too many tries. Wait a moment, then try again.",
+        "weak": "That password is too easy to guess. Try a longer one.",
+        "network": "No connection. Check your internet, then try again.",
+        "unknown": "Something went wrong. Try again."
+      }
+    },
     "start": {
       "tagline": "Play and build English sentences.",
       "sub": "Start with am, is, are and build up from there.",
-      "signin": "Played before? Sign in",
-      "cta": "Start"
+      "create": "Create account",
+      "haveAccount": "I already have an account",
+      "guest": "Try it first, no account"
     },
     "profile": {
       "goal": "Daily goal",

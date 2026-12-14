@@ -14,24 +14,24 @@
         {
           "id": "present-1",
           "title": {
-            "id": "Aku, kamu, dia",
-            "en": "I, you, she"
+            "id": "To be form I",
+            "en": "To be form I"
           },
           "topic": "am, is, are"
         },
         {
           "id": "present-2",
           "title": {
-            "id": "Setiap hari",
-            "en": "Every day"
+            "id": "Simple present",
+            "en": "Simple present"
           },
           "topic": "I play, she plays"
         },
         {
           "id": "present-3",
           "title": {
-            "id": "Sedang apa?",
-            "en": "Right now"
+            "id": "Present continuous",
+            "en": "Present continuous"
           },
           "topic": "I am playing"
         }
@@ -51,24 +51,24 @@
         {
           "id": "past-1",
           "title": {
-            "id": "Kemarin",
-            "en": "Yesterday"
+            "id": "To be form II",
+            "en": "To be form II"
           },
           "topic": "was, were"
         },
         {
           "id": "past-2",
           "title": {
-            "id": "Sudah terjadi",
-            "en": "It happened"
+            "id": "Simple past",
+            "en": "Simple past"
           },
           "topic": "played, went"
         },
         {
           "id": "past-3",
           "title": {
-            "id": "Tidak dan apakah",
-            "en": "No and did you?"
+            "id": "Simple past: not and questions",
+            "en": "Simple past: not and questions"
           },
           "topic": "did not, did you?"
         }
@@ -88,24 +88,24 @@
         {
           "id": "future-1",
           "title": {
-            "id": "Nanti",
-            "en": "Later"
+            "id": "Future with will",
+            "en": "Future with will"
           },
           "topic": "will"
         },
         {
           "id": "future-2",
           "title": {
-            "id": "Rencana",
-            "en": "Plans"
+            "id": "Future with going to",
+            "en": "Future with going to"
           },
           "topic": "going to"
         },
         {
           "id": "future-3",
           "title": {
-            "id": "Pilih yang tepat",
-            "en": "Pick the right one"
+            "id": "Choosing a future form",
+            "en": "Choosing a future form"
           },
           "topic": "will or going to"
         }

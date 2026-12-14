@@ -66,7 +66,7 @@ export function LearnLayout({ children, aside }: LearnLayoutProps) {
           <main className="w-full max-w-[560px]">{children}</main>
           {aside && (
             <aside className="hidden w-[340px] shrink-0 lg:block">
-              <div className="sticky top-6 flex flex-col gap-5">{aside}</div>
+              <div className="sticky top-6 flex max-h-[calc(100dvh-3rem)] flex-col gap-5 overflow-y-auto">{aside}</div>
             </aside>
           )}
         </div>

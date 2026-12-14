@@ -2,20 +2,22 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { course, playableOrder, units } from '../../content/index.ts';
 import { pick } from '../../content/schema.ts';
-import { STAGES, activeNode, nodeStatus, unitStatus } from '../../learn/progress.ts';
-import { useLearnState, useUnitStars } from '../../learn/storage.ts';
+import { unitOrder } from '../../content/schema.ts';
+import { STAGES, activeNode, nodeStatus, unitPercent, unitStatus } from '../../learn/progress.ts';
+import { useLearnState } from '../../learn/storage.ts';
 import { NodeSheet } from './NodeSheet';
 import { PathNode } from './PathNode';
-import { TenseHeading } from './ProgressCards';
 import { UnitBanner } from './UnitBanner';
 import { useLang } from './useLang.ts';
+
+const allUnits = unitOrder(course);
+const unitNumber = (id: string) => allUnits.indexOf(id) + 1;
 
 /** Jalur belajar: tiap unit adalah banner dan tiga titik (Materi, Latihan, Kuis). */
 export function LearnPath() {
   const { t } = useTranslation();
   const lang = useLang();
   const state = useLearnState();
-  const stars = useUnitStars();
   const activeRef = useRef<HTMLButtonElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const active = activeNode(state, playableOrder);
@@ -38,10 +40,8 @@ export function LearnPath() {
     <div className="flex flex-col gap-8">
       {course.tenses.map((tense) => (
         <div key={tense.id} className="flex flex-col gap-6">
-          <TenseHeading tense={tense} />
-
-          {tense.units.map((ref, i) => {
-            const label = t('learn.path.unitLabel', { tense: pick(tense.label, lang), n: i + 1 });
+          {tense.units.map((ref) => {
+            const label = t('learn.path.unitLabel', { n: unitNumber(ref.id) });
             const playable = ref.id in units;
             const status = playable ? unitStatus(state, playableOrder, ref.id) : 'soon';
             const showNodes = status === 'done' || status === 'active';
@@ -50,7 +50,7 @@ export function LearnPath() {
             return (
               <section key={ref.id} aria-label={label} className="flex flex-col items-center gap-3">
                 <div className="mb-1 self-stretch">
-                  <UnitBanner label={label} title={pick(ref.title, lang)} topic={ref.topic} status={status} stars={stars[ref.id]} />
+                  <UnitBanner label={label} title={pick(ref.title, lang)} topic={ref.topic} status={status} percent={unitPercent(state, ref.id, playableOrder)} />
                 </div>
                 {showNodes &&
                   STAGES.map((stage, n) => {

@@ -208,13 +208,13 @@
       "quiz": "Kuis"
     },
     "path": {
-      "unitLabel": "{{tense}}, unit {{n}}",
+      "unitLabel": "Unit {{n}}",
       "start": "Mulai",
       "continue": "Lanjut",
       "done": "{{stage}}, selesai",
       "locked": "Terkunci. Selesaikan langkah sebelumnya.",
       "soon": "Segera hadir",
-      "stars": "{{count}} dari 3 bintang"
+      "percent": "{{count}} persen selesai"
     },
     "stats": {
       "streak": "Streak {{count}} hari",
@@ -265,8 +265,8 @@
     "progress": {
       "session": "Kemajuan unit",
       "quiz": "Soal kuis: {{done}} dari {{total}} selesai",
-      "title": "Kemajuan",
-      "tense": "Kemajuan {{tense}}"
+      "title": "Topik",
+      "topic": "{{topic}}, {{count}} persen"
     },
     "daily": {
       "title": "Hari ini",
@@ -294,11 +294,56 @@
         "cta": "Mulai belajar"
       }
     },
+    "account": {
+      "back": "Kembali",
+      "signup": {
+        "title": "Buat akunmu",
+        "sub": "Cukup email dan password.",
+        "cta": "Buat akun",
+        "switch": "Sudah punya akun? Masuk"
+      },
+      "signin": {
+        "title": "Selamat datang kembali",
+        "sub": "Masuk dengan akunmu.",
+        "cta": "Masuk",
+        "switch": "Belum punya akun? Buat akun"
+      },
+      "email": "Email",
+      "password": "Password",
+      "passwordHelp": "Minimal 8 karakter.",
+      "show": "Tampilkan password",
+      "hide": "Sembunyikan password",
+      "or": "atau",
+      "google": "Lanjut dengan Google",
+      "check": {
+        "title": "Cek emailmu",
+        "body": "Kami kirim tautan ke {{email}}. Ketuk tautan itu untuk memverifikasi akunmu.",
+        "note": "Kamu bisa mulai belajar sambil menunggu.",
+        "resend": "Kirim ulang email",
+        "resent": "Email terkirim lagi.",
+        "later": "Lanjut belajar dulu"
+      },
+      "err": {
+        "required": "Isi kolom ini.",
+        "invalid": "Tulis email dengan benar, misalnya nama@email.com.",
+        "short": "Password minimal 8 karakter."
+      },
+      "fail": {
+        "exists": "Email ini sudah terdaftar. Coba masuk.",
+        "wrong": "Email atau password salah.",
+        "unconfirmed": "Email kamu belum diverifikasi. Cek kotak masukmu.",
+        "rate": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+        "weak": "Password terlalu mudah ditebak. Coba yang lebih panjang.",
+        "network": "Tidak ada koneksi. Periksa internetmu, lalu coba lagi.",
+        "unknown": "Ada yang salah. Coba lagi."
+      }
+    },
     "start": {
       "tagline": "Susun kalimat bahasa Inggris sambil bermain.",
       "sub": "Mulai dari am, is, are, lalu naik pelan-pelan.",
-      "signin": "Sudah pernah main? Masuk",
-      "cta": "Mulai"
+      "create": "Buat akun",
+      "haveAccount": "Saya sudah punya akun",
+      "guest": "Coba dulu tanpa akun"
     },
     "profile": {
       "goal": "Target harian",

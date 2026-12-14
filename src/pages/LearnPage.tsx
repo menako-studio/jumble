@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { LearnLayout } from '../components/learn/LearnLayout';
 import { LearnPath } from '../components/learn/LearnPath';
-import { DailyGoalCard, TenseProgressCard } from '../components/learn/ProgressCards';
+import { DailyGoalCard, TopicProgressCard } from '../components/learn/ProgressCards';
 import { StatsChips } from '../components/learn/StatsChips';
 
 /** Peta belajar: satu jalur, satu titik aktif. */
@@ -14,7 +14,7 @@ export function LearnPage() {
         <>
           <StatsChips />
           <DailyGoalCard />
-          <TenseProgressCard />
+          <TopicProgressCard />
         </>
       }
     >

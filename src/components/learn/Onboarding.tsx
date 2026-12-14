@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, Pencil, Trophy, User } from 'lucide-react';
+import { ArrowLeft, BookOpen, Pencil, Trophy } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { GOAL_CHOICES, STAGES, setGoalUnits } from '../../learn/progress.ts';
 import type { GoalUnits } from '../../learn/progress.ts';
@@ -17,14 +18,16 @@ const title = 'text-center text-[26px] font-black leading-tight outline-none';
 
 interface OnboardingProps {
   onDone: () => void;
-  onOpenProfile: () => void;
+  /** Langkah pembuka. Akun baru melewati sambutan dan mulai dari pilihan bahasa. */
+  startStep?: number;
 }
 
 /** Orientasi pertama: sambutan, bahasa, target harian, cara belajar. Satu hal per layar. */
-export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
+export function Onboarding({ onDone, startStep = 0 }: OnboardingProps) {
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const lang = useLang();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(startStep);
   // Target yang sudah pernah dipilih tetap terpilih bila orientasi dibuka lagi.
   const [goal, setGoal] = useState<GoalUnits | null>(() => readLearnState().goalUnits ?? null);
 
@@ -55,23 +58,20 @@ export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
   };
 
   const blocked = step === 2 && goal === null;
-  const cta = step === 0 ? t('learn.start.cta') : step === LAST ? t('learn.onboard.how.cta') : t('learn.session.next');
+  const cta = step === LAST ? t('learn.onboard.how.cta') : t('learn.session.next');
 
   return (
     <div className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900">
       <header className="mx-auto flex w-full max-w-[560px] items-center gap-3.5 px-4 py-3.5">
         {step === 0 ? (
-          <>
-            <span className="flex-1 text-[26px] font-black tracking-tight">Jumble</span>
-            <button type="button" onClick={onOpenProfile} aria-label={t('learn.nav.profile')} className={roundButton}>
-              <User aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2.4} />
-            </button>
-          </>
+          <span className="flex-1 text-[26px] font-black tracking-tight">Jumble</span>
         ) : (
           <>
-            <button type="button" onClick={() => setStep(step - 1)} aria-label={t('learn.onboard.back')} className={roundButton}>
-              <ArrowLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2.6} />
-            </button>
+            {step > startStep && (
+              <button type="button" onClick={() => setStep(step - 1)} aria-label={t('learn.onboard.back')} className={roundButton}>
+                <ArrowLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2.6} />
+              </button>
+            )}
             <div
               role="progressbar"
               aria-label={t('learn.onboard.progress')}
@@ -164,17 +164,30 @@ export function Onboarding({ onDone, onOpenProfile }: OnboardingProps) {
       </main>
 
       <ActionBar>
-        <PrimaryButton onClick={forward} disabled={blocked} autoFocus={step === 0}>
-          {cta}
-        </PrimaryButton>
-        {step === 0 && (
-          <button
-            type="button"
-            onClick={onOpenProfile}
-            className="min-h-11 self-center rounded-xl px-3 text-base font-extrabold text-sky-800 underline decoration-2 underline-offset-4 hover:bg-sky-50"
-          >
-            {t('learn.start.signin')}
-          </button>
+        {step === 0 ? (
+          <>
+            <PrimaryButton onClick={() => navigate('/akun', { state: { mode: 'signup' } })} autoFocus>
+              {t('learn.start.create')}
+            </PrimaryButton>
+            <button
+              type="button"
+              onClick={() => navigate('/akun', { state: { mode: 'signin' } })}
+              className="min-h-14 w-full rounded-2xl border-2 border-b-4 border-surface-border bg-white px-6 text-[19px] font-black tracking-wider text-sky-800 hover:bg-slate-100"
+            >
+              {t('learn.start.haveAccount')}
+            </button>
+            <button
+              type="button"
+              onClick={forward}
+              className="min-h-11 self-center rounded-xl px-3 text-base font-extrabold text-sky-800 underline decoration-2 underline-offset-4 hover:bg-sky-50"
+            >
+              {t('learn.start.guest')}
+            </button>
+          </>
+        ) : (
+          <PrimaryButton onClick={forward} disabled={blocked}>
+            {cta}
+          </PrimaryButton>
         )}
       </ActionBar>
     </div>
