@@ -356,12 +356,6 @@
     },
     "toast": {
       "day": "Kerja bagus hari ini!"
-    },
-    "sheet": {
-      "learn": "Baca aturannya, lalu coba.",
-      "practice": "Coba dengan petunjuk.",
-      "quiz": "Jawab sendiri.",
-      "close": "Tutup"
     }
   }
 }

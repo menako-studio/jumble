@@ -357,12 +357,6 @@
     },
     "toast": {
       "day": "Nice work today!"
-    },
-    "sheet": {
-      "learn": "Read the rule, then try it.",
-      "practice": "Try it with hints.",
-      "quiz": "Answer on your own.",
-      "close": "Close"
     }
   }
 }
