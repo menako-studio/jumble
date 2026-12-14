@@ -198,14 +198,9 @@ export function isFirstStageToday(before: LearnState, today: string): boolean {
   return dailyCount(before, today) === 0;
 }
 
-/** `playable` membatasi hitungan ke unit yang punya isi, supaya catatan lama unit yang sudah dicabut tidak ikut. */
-export function tenseProgress(
-  s: LearnState,
-  unitIds: string[],
-  playable: readonly string[] = unitIds,
-): { done: number; total: number } {
-  const done = unitIds.filter((id) => playable.includes(id) && stagesDone(s, id) === STAGES.length).length;
-  return { done, total: unitIds.length };
+/** Persentase tahap yang selesai di satu unit. Unit tanpa isi selalu 0, juga bila ada catatan lamanya. */
+export function unitPercent(s: LearnState, unitId: string, playable: readonly string[]): number {
+  return playable.includes(unitId) ? Math.round((stagesDone(s, unitId) / STAGES.length) * 100) : 0;
 }
 
 export function hasStarted(s: LearnState): boolean {

@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Onboarding } from '../components/learn/Onboarding';
-import { ProfileModal } from '../components/profile/ProfileModal';
+import { useAuth } from '../context/AuthContext';
 import { hasStarted } from '../learn/progress.ts';
 import { useLearnState } from '../learn/storage.ts';
 
-/** Layar pertama untuk pengguna baru: orientasi singkat. Yang sudah mulai langsung ke peta. */
+/**
+ * Layar pertama untuk pengguna baru: pilih akun atau coba dulu, lalu orientasi singkat.
+ * Yang sudah mulai atau sudah masuk langsung ke peta. Akun yang baru dibuat membawa
+ * `state.orientation` dan mulai dari pilihan bahasa.
+ */
 export function HomePage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const state = useLearnState();
-  const [profileOpen, setProfileOpen] = useState(false);
+  const { user } = useAuth();
+  const orientation = location.state?.orientation === true;
 
-  if (hasStarted(state)) return <Navigate to="/lessons" replace />;
+  if (!orientation && (hasStarted(state) || !user.isGuest)) return <Navigate to="/lessons" replace />;
 
-  return (
-    <>
-      <Onboarding onDone={() => navigate('/lessons', { replace: true })} onOpenProfile={() => setProfileOpen(true)} />
-      <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
-    </>
-  );
+  return <Onboarding startStep={orientation ? 1 : 0} onDone={() => navigate('/lessons', { replace: true })} />;
 }

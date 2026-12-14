@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import './i18n';
 
 import { AuthProvider } from './context/AuthContext';
+import { AccountPage } from './pages/AccountPage';
 import { HomePage } from './pages/HomePage';
 import { LearnPage } from './pages/LearnPage';
 import { PlayPage } from './pages/PlayPage';
@@ -19,6 +20,7 @@ const App: React.FC = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/akun" element={<AccountPage />} />
           <Route path="/lessons" element={<LearnPage />} />
           <Route path="/play/:id" element={<PlayPage />} />
           {/* Fallback */}

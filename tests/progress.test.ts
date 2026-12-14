@@ -17,7 +17,7 @@ import {
   parseStars,
   parseState,
   resolveEntry,
-  tenseProgress,
+  unitPercent,
   unitStatus,
 } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
@@ -170,10 +170,14 @@ test('dailyCount naik per tahap, termasuk ulangan, dan 0 di hari baru', () => {
   assert.equal(dailyCount(s, '2026-12-03'), 1);
 });
 
-test('tenseProgress menghitung unit yang tuntas', () => {
-  const s = completeStage(finishUnit(emptyState(), 'a'), order, 'b', 'learn', d);
-  assert.deepEqual(tenseProgress(s, ['a', 'b']), { done: 1, total: 2 });
-  assert.deepEqual(tenseProgress(emptyState(), ['a', 'b', 'soon']), { done: 0, total: 3 });
+test('unitPercent naik per tahap dan berhenti di 100', () => {
+  let s = emptyState();
+  assert.equal(unitPercent(s, 'a', ['a']), 0);
+  s = completeStage(s, order, 'a', 'learn', d);
+  assert.equal(unitPercent(s, 'a', ['a']), 33);
+  s = completeStage(s, order, 'a', 'practice', d);
+  assert.equal(unitPercent(s, 'a', ['a']), 67);
+  assert.equal(unitPercent(finishUnit(emptyState(), 'a'), 'a', ['a']), 100);
 });
 
 test('addXp menambah dan tidak pernah mengurangi', () => {
@@ -267,7 +271,7 @@ test('isFirstStageToday: benar sebelum tahap pertama hari itu, salah sesudahnya,
   assert.equal(isFirstStageToday(s, '2026-12-05'), true);
 });
 
-test('tenseProgress mengabaikan catatan lama untuk unit yang belum punya isi', () => {
+test('unitPercent mengabaikan catatan lama untuk unit yang belum punya isi', () => {
   const s = { ...emptyState(), stages: { a: 3, gone: 3 } };
-  assert.deepEqual(tenseProgress(s, ['a', 'gone'], ['a']), { done: 1, total: 2 });
+  assert.equal(unitPercent(s, 'gone', ['a']), 0);
 });

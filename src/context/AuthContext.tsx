@@ -7,6 +7,7 @@
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
+import { authFailure } from '../lib/authForm';
 import { IS_DEMO, getLocalProgress, saveLocalProgress } from '../hooks/useSupabase';
 
 export interface AppUser {
@@ -24,6 +25,10 @@ interface AuthContextType {
   isConfigured: boolean;
   syncStatus: 'synced' | 'saving' | 'offline';
   signInWithGoogle: () => Promise<void>;
+  /** Melempar `Error(kode)`, kode dari `AuthFailure`. `needsVerification` benar bila Supabase belum memberi sesi. */
+  signUpWithEmail: (email: string, password: string) => Promise<{ needsVerification: boolean }>;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  resendVerification: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
   updateSyncStatus: (status: 'synced' | 'saving' | 'offline') => void;
 }
@@ -169,6 +174,65 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
+  const demoEmailUser = (email: string): AppUser => ({
+    id: 'email_demo_' + Math.random().toString(36).substring(2, 8),
+    name: email.split('@')[0],
+    email,
+    isGuest: false,
+    provider: 'email',
+  });
+
+  const signUpWithEmail = async (rawEmail: string, password: string) => {
+    const email = rawEmail.trim();
+    if (IS_DEMO) {
+      // Email berakhiran ".verify" menirukan proyek dengan "Confirm email" menyala.
+      if (email.endsWith('.verify')) return { needsVerification: true };
+      setUser(demoEmailUser(email));
+      return { needsVerification: false };
+    }
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: `${window.location.origin}/lessons` },
+      });
+      if (error) throw error;
+      // Dengan "Confirm email" menyala, email yang sudah terdaftar tidak memberi galat: penggunanya palsu dan tanpa identitas.
+      if (data.user?.identities?.length === 0) throw new Error('exists');
+      return { needsVerification: !data.session };
+    } catch (err) {
+      throw new Error(authFailure(err), { cause: err });
+    }
+  };
+
+  const signInWithEmail = async (rawEmail: string, password: string) => {
+    const email = rawEmail.trim();
+    if (IS_DEMO) {
+      setUser(demoEmailUser(email));
+      return;
+    }
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    } catch (err) {
+      throw new Error(authFailure(err), { cause: err });
+    }
+  };
+
+  const resendVerification = async (rawEmail: string) => {
+    if (IS_DEMO) return;
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: rawEmail.trim(),
+        options: { emailRedirectTo: `${window.location.origin}/lessons` },
+      });
+      if (error) throw error;
+    } catch (err) {
+      throw new Error(authFailure(err), { cause: err });
+    }
+  };
+
   const signOut = async () => {
     if (!IS_DEMO) {
       await supabase.auth.signOut();
@@ -185,6 +249,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         isConfigured,
         syncStatus,
         signInWithGoogle,
+        signUpWithEmail,
+        signInWithEmail,
+        resendVerification,
         signOut,
         updateSyncStatus: setSyncStatus,
       }}
