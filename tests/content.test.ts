@@ -442,6 +442,26 @@ test('kampung: nilai di luar daftar ditolak', () => {
   }
 });
 
+test('kampung: tempat dan pemain yang hilang ditolak', () => {
+  assert.match(sceneErrs('I am happy', { place: undefined }).join('\n'), /^u1: learn 1: .*place/m);
+  const nobody = [{ size: 'kecil' }] as unknown as SceneItem[];
+  assert.match(sceneErrs('The cat is happy', { cast: nobody }).join('\n'), /^u1: learn 1: .*who/m);
+});
+
+test('kampung: isi yang rusak dilaporkan, bukan membuat pemeriksa berhenti', () => {
+  const broken = (patch: object) => patch as never;
+  const [p1] = kampung().practice;
+  const [a, b, d] = kampung().rewards!;
+  const cases: [Partial<Unit>, RegExp][] = [
+    [{ practice: [{ ...p1, scene: broken({ place: 'halaman', subject: 1 }) }] }, /u1-p1.*cast/],
+    [{ practice: [p1, { ...jumble('u1-p2'), scene: sceneI, correctAnswer: broken([]) }] }, /u1-p2.*correctAnswer/],
+    [{ practice: [p1, { ...p1, id: 'u1-p2', correctAnswer: broken({}) }] }, /u1-p2.*correctAnswer/],
+    [{ canDo: broken({ en: 'x' }) }, /canDo/],
+    [{ rewards: [a, b, broken({ item: d.item })] }, /rewards/],
+  ];
+  for (const [over, message] of cases) assert.match(kampungErrs(over).join('\n'), message);
+});
+
 test('kampung: subject harus 1 sampai jumlah pemain', () => {
   for (const subject of [0, 2, 1.5]) {
     assert.match(sceneErrs('I am happy', { subject }).join('\n'), /^u1: learn 1: .*subject/m, String(subject));
@@ -498,6 +518,9 @@ test('kampung: tiap kata salah yang bisa dipilih punya penjelasan', () => {
   const errs = kampungErrs({ practice: [...kampung().practice, spare] });
   assert.equal(errs.length, 1);
   assert.match(errs[0], /^u1: .*wordNotes.*"are"/);
+  // Keping kembar juga bisa dipasang sebagai kata yang salah.
+  const twin = kampungErrs({ practice: [...kampung().practice, { ...spare, jumbledOptions: ['am', 'I', 'am'] }] });
+  assert.match(twin.join('\n'), /^u1: .*wordNotes.*"am"/m);
 });
 
 test('kampung: canDo wajib ada', () => {

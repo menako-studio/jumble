@@ -47,9 +47,11 @@ export type Decor = (typeof DECOR)[number];
 export type Miss = (typeof MISSES)[number];
 
 export interface SceneItem {
+  /** Tinggi tokoh tetap di semua adegan: Bayu selalu lebih tinggi dari Sifa. */
   who: Who;
-  /** Pose dan raut hanya digambar saat kalimatnya benar. */
+  /** Hanya digambar saat kalimatnya benar. `tunjuk` dan `ajak` mengarah ke pemain pertama. */
   pose?: Pose;
+  /** Hanya digambar saat kalimatnya benar. */
   mood?: Mood;
   prop?: Prop;
   size?: (typeof SIZES)[number];
@@ -184,7 +186,7 @@ function questionShapeErrors(q: UnitQuestion): string[] {
 }
 
 function isBlank(text: Text | undefined): boolean {
-  return !text || text.id.trim() === '';
+  return !text?.id?.trim();
 }
 
 /** Siapa yang boleh menjadi pemain untuk subjek kalimatnya. Rani selalu "aku". */
@@ -216,13 +218,14 @@ function castFits({ cast, subject }: Scene, sentence: string): boolean {
 
 function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
   if (!scene) return ['needs a scene'];
+  if (!Array.isArray(scene.cast)) return ['scene needs a cast'];
   const errs: string[] = [];
   const check = (field: string, value: string | undefined, allowed: readonly string[]) => {
     if (value !== undefined && !allowed.includes(value)) errs.push(`scene ${field} "${value}" is not in the list`);
   };
-  check('place', scene.place, PLACES);
+  check('place', scene.place ?? '', PLACES);
   for (const item of scene.cast) {
-    check('who', item.who, WHO);
+    check('who', item.who ?? '', WHO);
     check('pose', item.pose, POSES);
     check('mood', item.mood, MOODS);
     check('prop', item.prop, PROPS);
@@ -241,9 +244,15 @@ function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
 
 /** Kata salah yang bisa dipilih anak di sebuah soal. */
 function wrongWords(q: UnitQuestion): string[] {
-  const answers =
-    q.type === 'jumble' ? (q.jumbledOptions ?? []).map((word) => [word]) : (q.options ?? []);
-  return answers.map((answer) => wrongWord(q, answer)).filter((word) => word !== null);
+  if (Array.isArray(q.correctAnswer)) {
+    const left = [...q.correctAnswer];
+    return (q.jumbledOptions ?? []).filter((word) => {
+      const i = left.indexOf(word);
+      if (i >= 0) left.splice(i, 1);
+      return i < 0;
+    });
+  }
+  return (q.options ?? []).map((option) => wrongWord(q, option)).filter((word) => word !== null);
 }
 
 /** Syarat tambahan untuk unit dengan tampilan baru. */
@@ -261,6 +270,7 @@ function kampungErrors(unit: Unit): string[] {
   const missing = new Set<string>();
   const checks = unit.learn.flatMap((screen) => screen.check ?? []);
   for (const q of [...checks, ...unit.practice, ...unit.quiz]) {
+    if (questionShapeErrors(q).length > 0) continue; // sudah dilaporkan, dan kalimatnya tidak bisa dibaca
     const sentence = correctText(q);
     addSentence(sentence);
     for (const message of sceneErrors(q.scene, sentence)) errs.push(`question "${q.id}": ${message}`);
@@ -276,7 +286,7 @@ function kampungErrors(unit: Unit): string[] {
   }
   for (const { item, sentence } of rewards) {
     if (!WHO.includes(item)) errs.push(`rewards item "${item}" is not in the list`);
-    if (!sentences.has(wordsOf(sentence).join(' '))) {
+    if (!sentences.has(wordsOf(sentence ?? '').join(' '))) {
       errs.push(`rewards sentence "${sentence}" is not a right sentence in this unit`);
     }
   }
