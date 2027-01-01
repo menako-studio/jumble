@@ -1,6 +1,8 @@
 // Bentuk konten kursus dan aturan yang menjaganya.
 // Modul murni: tanpa React, tanpa import.meta, tanpa localStorage, supaya bisa diuji dengan `node --test`.
 import type { Question } from '../types/index.ts';
+import { correctText } from '../learn/session.ts';
+import { subjectOf, wordsOf, wrongWord } from '../learn/scene.ts';
 
 export type Lang = 'id' | 'en';
 
@@ -24,6 +26,53 @@ export interface Course {
   tenses: CourseTense[];
 }
 
+// Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
+export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku'] as const;
+export const PLACES = ['halaman', 'sekolah', 'rumah', 'warung'] as const;
+export const POSES = ['berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut'] as const;
+export const MOODS = ['biasa', 'senang', 'lapar'] as const;
+export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam'] as const;
+/** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
+export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
+const SIZES = ['kecil', 'besar'] as const;
+const FACES = ['kiri', 'kanan'] as const;
+
+export type Who = (typeof WHO)[number];
+export type Place = (typeof PLACES)[number];
+export type Pose = (typeof POSES)[number];
+export type Mood = (typeof MOODS)[number];
+export type Prop = (typeof PROPS)[number];
+export type Decor = (typeof DECOR)[number];
+export type Miss = (typeof MISSES)[number];
+
+export interface SceneItem {
+  /** Tinggi tokoh tetap di semua adegan: Bayu selalu lebih tinggi dari Sifa. */
+  who: Who;
+  /** Hanya digambar saat kalimatnya benar. `tunjuk` dan `ajak` mengarah ke pemain pertama. */
+  pose?: Pose;
+  /** Hanya digambar saat kalimatnya benar. */
+  mood?: Mood;
+  prop?: Prop;
+  size?: (typeof SIZES)[number];
+  face?: (typeof FACES)[number];
+}
+
+export interface Scene {
+  place: Place;
+  /** Digambar dari kiri ke kanan. */
+  cast: SceneItem[];
+  /** Berapa pemain pertama yang menjadi subjek kalimat. */
+  subject: number;
+  decor?: Decor[];
+  /** Kalimat sifat: pemain tetap siluet sampai kalimatnya benar. */
+  hold?: boolean;
+  /** Perkenalan pemain yang baru pertama kali muncul. */
+  meet?: Text;
+  /** Kata salah → reaksi, untuk menimpa aturan umum. */
+  misses?: Record<string, Miss>;
+}
+
 export interface LearnScreenData {
   concept: string;
   /** Judul layar, paling banyak 8 kata. */
@@ -32,11 +81,18 @@ export interface LearnScreenData {
   /** Arti contoh, paling banyak 12 kata. */
   meaning?: Text;
   image?: string;
+  scene?: Scene;
   /** Satu soal "Coba" tepat setelah layar ini: tanpa nilai, hanya menguji konsep layar ini. */
   check: UnitQuestion;
 }
 
-export type UnitQuestion = Question & { concepts: string[]; hint?: Text };
+export type UnitQuestion = Question & {
+  concepts: string[];
+  hint?: Text;
+  scene?: Scene;
+  /** Arti kalimat yang benar, untuk soal yang `prompt_id`-nya bukan arti kalimat. */
+  meaning?: Text;
+};
 
 export interface Unit {
   id: string;
@@ -46,8 +102,14 @@ export interface Unit {
   learn: LearnScreenData[];
   practice: UnitQuestion[];
   quiz: UnitQuestion[];
+  /** Ada berarti unit memakai tampilan baru, dan semua bidang di bawah ini wajib. */
+  look?: 'kampung';
+  /** Penjelasan tiap kata salah untuk umpan balik. Kata di antara tanda bintang digambar tebal. */
+  wordNotes?: Record<string, Text>;
+  /** Kalimat di layar selesai. */
+  canDo?: Text;
   /** Benda yang bisa dipilih sesudah unit selesai, masing-masing dengan kalimat asalnya. */
-  rewards?: { item: string; sentence: string }[];
+  rewards?: { item: Who; sentence: string }[];
 }
 
 const RULE_MAX_WORDS = 8;
@@ -118,6 +180,114 @@ function questionShapeErrors(q: UnitQuestion): string[] {
     }
     if (typeof q.correction !== 'string' || q.correction.trim() === '') {
       errs.push(`question "${q.id}": spot_the_mistake needs a correction to show as the right answer`);
+    }
+  }
+  return errs;
+}
+
+function isBlank(text: Text | undefined): boolean {
+  return !text?.id?.trim();
+}
+
+/** Siapa yang boleh menjadi pemain untuk subjek kalimatnya. Rani selalu "aku". */
+function castFits({ cast, subject }: Scene, sentence: string): boolean {
+  const who = cast.map((item) => item.who);
+  const withRani = who.includes('rani');
+  switch (subjectOf(sentence)) {
+    case 'i':
+      return withRani && cast.length === 1;
+    case 'you':
+      // Lawan bicara Rani di kiri, keduanya berhadapan.
+      return (
+        withRani && cast.length === 2 && subject === 1 && who[0] !== 'rani' &&
+        cast[0].face === 'kanan' && cast[1].face === 'kiri'
+      );
+    case 'we':
+      return subject >= 2 && who[0] !== 'rani' && who.slice(0, subject).includes('rani');
+    case 'they':
+      return subject >= 2 && !withRani;
+    case 'one': {
+      const first = wordsOf(sentence)[0].toLowerCase();
+      if (subject !== 1) return false;
+      if (first === 'he') return who[0] === 'bayu';
+      if (first === 'she') return who[0] === 'sifa' || who[0] === 'guru' || who[0] === 'dokter';
+      return true;
+    }
+  }
+}
+
+function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
+  if (!scene) return ['needs a scene'];
+  if (!Array.isArray(scene.cast)) return ['scene needs a cast'];
+  const errs: string[] = [];
+  const check = (field: string, value: string | undefined, allowed: readonly string[]) => {
+    if (value !== undefined && !allowed.includes(value)) errs.push(`scene ${field} "${value}" is not in the list`);
+  };
+  check('place', scene.place ?? '', PLACES);
+  for (const item of scene.cast) {
+    check('who', item.who ?? '', WHO);
+    check('pose', item.pose, POSES);
+    check('mood', item.mood, MOODS);
+    check('prop', item.prop, PROPS);
+    check('size', item.size, SIZES);
+    check('face', item.face, FACES);
+  }
+  for (const decor of scene.decor ?? []) check('decor', decor, DECOR);
+  for (const miss of Object.values(scene.misses ?? {})) check('misses', miss, MISSES);
+  if (!Number.isInteger(scene.subject) || scene.subject < 1 || scene.subject > scene.cast.length) {
+    errs.push(`scene subject ${scene.subject} must be 1 to ${scene.cast.length}`);
+  } else if (!castFits(scene, sentence)) {
+    errs.push(`scene cast does not fit the subject of "${sentence}"`);
+  }
+  return errs;
+}
+
+/** Kata salah yang bisa dipilih anak di sebuah soal. */
+function wrongWords(q: UnitQuestion): string[] {
+  if (Array.isArray(q.correctAnswer)) {
+    const left = [...q.correctAnswer];
+    return (q.jumbledOptions ?? []).filter((word) => {
+      const i = left.indexOf(word);
+      if (i >= 0) left.splice(i, 1);
+      return i < 0;
+    });
+  }
+  return (q.options ?? []).map((option) => wrongWord(q, option)).filter((word) => word !== null);
+}
+
+/** Syarat tambahan untuk unit dengan tampilan baru. */
+function kampungErrors(unit: Unit): string[] {
+  const errs: string[] = [];
+  const sentences = new Set<string>();
+  const addSentence = (sentence: string) => sentences.add(wordsOf(sentence).join(' '));
+
+  unit.learn.forEach(({ example, scene }, i) => {
+    const sentence = example.words.join(' ');
+    addSentence(sentence);
+    for (const message of sceneErrors(scene, sentence)) errs.push(`learn ${i + 1}: ${message}`);
+  });
+
+  const missing = new Set<string>();
+  const checks = unit.learn.flatMap((screen) => screen.check ?? []);
+  for (const q of [...checks, ...unit.practice, ...unit.quiz]) {
+    if (questionShapeErrors(q).length > 0) continue; // sudah dilaporkan, dan kalimatnya tidak bisa dibaca
+    const sentence = correctText(q);
+    addSentence(sentence);
+    for (const message of sceneErrors(q.scene, sentence)) errs.push(`question "${q.id}": ${message}`);
+    if (q.type === 'multiple_choice' && isBlank(q.meaning)) errs.push(`question "${q.id}": needs a meaning`);
+    for (const word of wrongWords(q)) if (isBlank(unit.wordNotes?.[word])) missing.add(word);
+  }
+  for (const word of missing) errs.push(`wordNotes has no note for "${word}"`);
+
+  if (isBlank(unit.canDo)) errs.push('needs a canDo sentence');
+  const rewards = unit.rewards ?? [];
+  if (rewards.length !== 3 || new Set(rewards.map((reward) => reward.item)).size !== 3) {
+    errs.push('rewards must be three different items');
+  }
+  for (const { item, sentence } of rewards) {
+    if (!WHO.includes(item)) errs.push(`rewards item "${item}" is not in the list`);
+    if (!sentences.has(wordsOf(sentence ?? '').join(' '))) {
+      errs.push(`rewards sentence "${sentence}" is not a right sentence in this unit`);
     }
   }
   return errs;
@@ -208,6 +378,8 @@ export function validateCourse(course: Course, units: Record<string, Unit>): str
         fail(`question "${q.id}": type ${q.type} never appears in practice before this quiz`);
       }
     }
+
+    if (unit.look === 'kampung') for (const message of kampungErrors(unit)) fail(message);
   }
 
   return errs;

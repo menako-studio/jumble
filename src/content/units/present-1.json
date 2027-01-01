@@ -1,10 +1,43 @@
 {
   "id": "present-1",
   "tense": "present",
+  "look": "kampung",
   "intro": {
     "id": "Hari ini kamu belajar am, is, dan are.",
     "en": "Today you learn am, is and are."
   },
+  "wordNotes": {
+    "am": {
+      "id": "Kata *am* dipakai dengan *I*.",
+      "en": "Use *am* with *I*."
+    },
+    "is": {
+      "id": "Kata *is* dipakai dengan *she*, *he*, satu benda, atau satu hewan.",
+      "en": "Use *is* with *she*, *he*, one thing or one animal."
+    },
+    "are": {
+      "id": "Kata *are* dipakai dengan *you*, *we*, dan *they*.",
+      "en": "Use *are* with *you*, *we* and *they*."
+    }
+  },
+  "canDo": {
+    "id": "Sekarang kamu bisa memakai *am*, *is*, dan *are*.",
+    "en": "Now you can use *am*, *is* and *are*."
+  },
+  "rewards": [
+    {
+      "item": "bola",
+      "sentence": "The ball is red."
+    },
+    {
+      "item": "kucing",
+      "sentence": "The cat is small."
+    },
+    {
+      "item": "anjing",
+      "sentence": "The dog is big."
+    }
+  ],
   "learn": [
     {
       "concept": "be-i-am",
@@ -26,6 +59,21 @@
       "meaning": {
         "id": "Aku senang."
       },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "tunjuk-diri",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "meet": {
+          "id": "Ini Rani. Saat bicara tentang dirinya, Rani bilang *I*. *I* artinya aku.",
+          "en": "This is Rani. When she talks about herself, she says *I*."
+        }
+      },
       "check": {
         "id": "present-1-c1",
         "type": "fill_in_blank",
@@ -46,6 +94,22 @@
           "rule": "I → am",
           "detailedReason": "With I, we always use am.",
           "detailedReason_id": "Kalau I, kita selalu pakai am."
+        },
+        "scene": {
+          "place": "sekolah",
+          "cast": [
+            {
+              "who": "rani",
+              "prop": "tas"
+            }
+          ],
+          "subject": 1,
+          "decor": [
+            "papan-sekolah"
+          ],
+          "misses": {
+            "is": "tetap"
+          }
         }
       }
     },
@@ -70,6 +134,24 @@
       "meaning": {
         "id": "Dia temanku."
       },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "lambai"
+          },
+          {
+            "who": "rani",
+            "pose": "tunjuk"
+          }
+        ],
+        "subject": 1,
+        "meet": {
+          "id": "Ini Sifa, teman Rani.",
+          "en": "This is Sifa, Rani's friend."
+        }
+      },
       "check": {
         "id": "present-1-c2",
         "type": "fill_in_blank",
@@ -90,6 +172,23 @@
           "rule": "she, he → is",
           "detailedReason": "With she or he, we use is.",
           "detailedReason_id": "Kalau she atau he, kita pakai is."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "bayu"
+            },
+            {
+              "who": "sifa"
+            }
+          ],
+          "subject": 1,
+          "hold": true,
+          "meet": {
+            "id": "Ini Bayu, saudara laki-laki Rani.",
+            "en": "This is Bayu, Rani's brother."
+          }
         }
       }
     },
@@ -113,6 +212,20 @@
       "meaning": {
         "id": "Kucing itu kecil."
       },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "kucing",
+            "size": "kecil"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "kursi"
+        ],
+        "hold": true
+      },
       "check": {
         "id": "present-1-c3",
         "type": "fill_in_blank",
@@ -133,6 +246,16 @@
           "rule": "one thing → is",
           "detailedReason": "For one thing or one animal, we use is.",
           "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "bola"
+            }
+          ],
+          "subject": 1,
+          "hold": true
         }
       }
     },
@@ -156,6 +279,20 @@
       "meaning": {
         "id": "Kami berteman."
       },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "gandeng"
+          },
+          {
+            "who": "rani",
+            "pose": "gandeng"
+          }
+        ],
+        "subject": 2
+      },
       "check": {
         "id": "present-1-c4",
         "type": "fill_in_blank",
@@ -176,6 +313,22 @@
           "rule": "you, we, they → are",
           "detailedReason": "With you, we or they, we use are.",
           "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "bayu",
+              "pose": "lompat",
+              "mood": "senang"
+            },
+            {
+              "who": "sifa",
+              "pose": "lompat",
+              "mood": "senang"
+            }
+          ],
+          "subject": 2
         }
       }
     }
@@ -202,6 +355,18 @@
         "rule": "I → am",
         "detailedReason": "With I, we always use am.",
         "detailedReason_id": "Kalau I, kita selalu pakai am."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "kue"
+        ]
       }
     },
     {
@@ -225,6 +390,20 @@
         "rule": "she, he → is",
         "detailedReason": "With she or he, we use is.",
         "detailedReason_id": "Kalau she atau he, kita pakai is."
+      },
+      "scene": {
+        "place": "sekolah",
+        "cast": [
+          {
+            "who": "guru",
+            "prop": "kapur"
+          },
+          {
+            "who": "rani",
+            "pose": "tunjuk"
+          }
+        ],
+        "subject": 1
       }
     },
     {
@@ -248,6 +427,26 @@
         "rule": "you, we, they → are",
         "detailedReason": "With you, we or they, we use are.",
         "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+      },
+      "meaning": {
+        "id": "Kami di sekolah."
+      },
+      "scene": {
+        "place": "sekolah",
+        "cast": [
+          {
+            "who": "sifa",
+            "prop": "tas"
+          },
+          {
+            "who": "rani",
+            "prop": "tas"
+          }
+        ],
+        "subject": 2,
+        "decor": [
+          "papan-sekolah"
+        ]
       }
     },
     {
@@ -271,6 +470,20 @@
         "rule": "one thing → is",
         "detailedReason": "For one thing or one animal, we use is.",
         "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "anjing",
+            "size": "besar"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "kandang"
+        ],
+        "hold": true
       }
     },
     {
@@ -299,6 +512,22 @@
         "rule": "you, we, they → are",
         "detailedReason": "With you, we or they, we use are.",
         "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "lompat",
+            "mood": "senang"
+          },
+          {
+            "who": "rani",
+            "pose": "lompat",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2
       }
     }
   ],
@@ -321,6 +550,21 @@
         "rule": "you, we, they → are",
         "detailedReason": "With you, we or they, we use are.",
         "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "pose": "ajak",
+            "face": "kiri"
+          }
+        ],
+        "subject": 1
       }
     },
     {
@@ -341,6 +585,22 @@
         "rule": "she, he → is",
         "detailedReason": "With she or he, we use is.",
         "detailedReason_id": "Kalau she atau he, kita pakai is."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu"
+          },
+          {
+            "who": "rani",
+            "pose": "tunjuk"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "foto"
+        ]
       }
     },
     {
@@ -361,6 +621,20 @@
         "rule": "I → am",
         "detailedReason": "With I, we always use am.",
         "detailedReason_id": "Kalau I, kita selalu pakai am."
+      },
+      "scene": {
+        "place": "warung",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "pegang-perut",
+            "mood": "lapar"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "piring"
+        ]
       }
     },
     {
@@ -381,6 +655,22 @@
         "rule": "one thing → is",
         "detailedReason": "For one thing or one animal, we use is.",
         "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+      },
+      "meaning": {
+        "id": "Buku itu baru."
+      },
+      "scene": {
+        "place": "warung",
+        "cast": [
+          {
+            "who": "buku"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "buku-kusam"
+        ],
+        "hold": true
       }
     },
     {
@@ -408,6 +698,16 @@
         "rule": "she, he → is",
         "detailedReason": "With she or he, we use is.",
         "detailedReason_id": "Kalau she atau he, kita pakai is."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "dokter",
+            "prop": "stetoskop"
+          }
+        ],
+        "subject": 1
       }
     },
     {
@@ -435,6 +735,20 @@
         "rule": "you, we, they → are",
         "detailedReason": "With you, we or they, we use are.",
         "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "lambai"
+          },
+          {
+            "who": "sifa",
+            "pose": "lambai"
+          }
+        ],
+        "subject": 2
       }
     }
   ]
