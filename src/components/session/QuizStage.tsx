@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Pause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -77,6 +77,21 @@ export function QuizStage({ unit, question: q, retry, options, session, dispatch
   // Ketukan ganda tidak boleh ikut menekan tombol yang baru muncul di tempat yang sama.
   const ready = useTapGuard(`${answered}:${held}`);
 
+  // Di layar pendek atau teks besar, "Periksa" ada di bawah gulungan: hasilnya dibawa ke pandangan,
+  // dan yang tidak muat tidak lanjut sendiri karena tombol jedanya tidak terlihat.
+  const table = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const main = table.current?.closest('main');
+    if (!answered || !main || main.scrollHeight <= main.clientHeight) return;
+    if (!right) {
+      table.current!.scrollIntoView({ block: 'start' });
+      return;
+    }
+    main.scrollTo(0, 0);
+    hold();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat hasilnya muncul
+  }, [answered, right]);
+
   const answer = q.type !== 'jumble' ? picked : slots.includes(null) ? null : slots.map((tile) => bank[tile!]);
   const verdict = answered && answer !== null ? verdictOf(unit, q, answer) : null;
 
@@ -110,7 +125,7 @@ export function QuizStage({ unit, question: q, retry, options, session, dispatch
       dark
       right={right}
       status={feedbackText()}
-      instruction={retry ? t('learn.kampung.again') : text.instruction}
+      instruction={retry ? `${t('learn.kampung.again')} ${text.instruction}` : text.instruction}
     />
   );
 
@@ -159,43 +174,45 @@ export function QuizStage({ unit, question: q, retry, options, session, dispatch
         </button>
       }
     >
-      {text.cue && <p className="text-xl font-bold leading-snug">{text.cue}</p>}
-      {q.type === 'jumble' ? (
-        <WordTable
-          bank={bank}
-          slots={slots}
-          wrongTile={verdict?.kind === 'kata' ? slots.find((tile) => tile !== null && bank[tile] === verdict.word) ?? null : null}
-          onChange={arrange}
-          solved={solved}
-        >
-          {message}
-        </WordTable>
-      ) : (
-        <div className="flex flex-col gap-3">
-          <div className="flex min-h-[44px] items-center">{solved || <SentenceBoard parts={open} />}</div>
-          {message}
-          <div className={`flex gap-3 ${picksSentence ? 'flex-col' : 'flex-wrap'}`}>
-            {(options ?? []).map((option, i) => {
-              // Kata yang benar pindah ke papan. Tempatnya tetap ada supaya keping lain tidak bergeser.
-              const moved = answered && option === q.correctAnswer;
-              const tone = option !== picked ? 'siang' : answered && !right ? 'kunyit' : 'kapur';
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  lang="en"
-                  onClick={() => choose(option)}
-                  aria-pressed={option === picked}
-                  aria-disabled={answered}
-                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tone)} ${moved ? 'opacity-0' : ''}`}
-                >
-                  {option}
-                </button>
-              );
-            })}
+      <div ref={table}>
+        {text.cue && <p className="text-xl font-bold leading-snug">{text.cue}</p>}
+        {q.type === 'jumble' ? (
+          <WordTable
+            bank={bank}
+            slots={slots}
+            wrongTile={verdict?.kind === 'kata' ? slots.find((tile) => tile !== null && bank[tile] === verdict.word) ?? null : null}
+            onChange={arrange}
+            solved={solved}
+          >
+            {message}
+          </WordTable>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <div className="flex min-h-[44px] items-center">{solved || <SentenceBoard parts={open} />}</div>
+            {message}
+            <div className={`flex gap-3 ${picksSentence ? 'flex-col' : 'flex-wrap'}`}>
+              {(options ?? []).map((option, i) => {
+                // Kata yang benar pindah ke papan. Tempatnya tetap ada supaya keping lain tidak bergeser.
+                const moved = answered && option === q.correctAnswer;
+                const tone = option !== picked ? 'siang' : answered && !right ? 'kunyit' : 'kapur';
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    lang="en"
+                    onClick={() => choose(option)}
+                    aria-pressed={option === picked}
+                    aria-disabled={answered}
+                    className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tone)} ${moved ? 'invisible' : ''}`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </StageFrame>
   );
 }

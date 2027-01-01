@@ -12,12 +12,12 @@ interface CurtainProps {
   reveal?: boolean;
 }
 
-/** Tirai kertas lipat dari atas layar sampai meja kata. Kalau terbuka, lipatannya merapat ke tepi. */
+/** Tirai kertas lipat dari atas layar sampai sedikit di bawah meja kata, supaya tidak ada celah di antaranya. Kalau terbuka, lipatannya merapat ke tepi. */
 export function Curtain({ open, reveal }: CurtainProps) {
   const reduced = useReducedMotion();
   const id = useId();
   return (
-    <div aria-hidden="true" className="absolute inset-x-0 -top-14 bottom-0">
+    <div aria-hidden="true" className="absolute inset-x-0 -bottom-1 -top-14">
       {(['left', 'right'] as const).map((side) => (
         <motion.div
           key={side}

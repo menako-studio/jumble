@@ -77,7 +77,7 @@ export function DoneStage({ unit, score, onRetake }: DoneStageProps) {
       }
       actions={
         <>
-          <Link to="/lessons" replace onClick={(e) => !ready && e.preventDefault()} className={`flex-1 ${plain}`}>
+          <Link to="/lessons" replace onClick={(e) => !ready && e.preventDefault()} className={`grow whitespace-nowrap ${plain}`}>
             {t('learn.kampung.toMap')}
           </Link>
           {score.low && (

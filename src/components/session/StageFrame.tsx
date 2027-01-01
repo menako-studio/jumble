@@ -10,7 +10,7 @@ interface SessionBarProps {
   phase: Stage;
   done: number;
   total: number;
-  /** Di kuis: tirai sudah terbuka, jadi bar-nya berada di atas langit. */
+  /** Di kuis: tirainya terbuka, jadi bar-nya berada di atas langit. Warnanya berganti sesudah tirai lewat. */
   day?: boolean;
 }
 
@@ -19,7 +19,7 @@ export function SessionBar({ phase, done, total, day }: SessionBarProps) {
   const { t } = useTranslation();
   return (
     <header
-      className={`relative z-10 mx-auto flex w-full max-w-[560px] shrink-0 items-center gap-2 pr-4 transition-colors duration-300 ${day ? 'text-nila [--cincin:theme(colors.nila)]' : ''}`}
+      className={`relative z-10 mx-auto flex w-full max-w-[560px] shrink-0 items-center gap-2 pr-4 ${day ? 'text-nila transition-colors delay-300 duration-200 [--cincin:theme(colors.nila)] motion-reduce:transition-none' : ''}`}
     >
       <Link to="/lessons" aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center">
         <X aria-hidden="true" className="h-7 w-7" strokeWidth={3.4} />

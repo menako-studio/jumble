@@ -176,7 +176,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
                   lang="en"
                   onClick={() => choose(option)}
                   aria-disabled={final || tried.includes(option)}
-                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tried.includes(option) && option !== q.correctAnswer ? 'kunyit' : 'siang')} ${moved ? 'opacity-0' : ''}`}
+                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tried.includes(option) && option !== q.correctAnswer ? 'kunyit' : 'siang')} ${moved ? 'invisible' : ''}`}
                 >
                   {option}
                 </button>

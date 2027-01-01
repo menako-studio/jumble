@@ -1,6 +1,6 @@
 // Tombol dan keping kertas potong. Ukurannya paling kecil 56 px.
 
-const base = 'kertas inline-flex min-h-14 items-center justify-center gap-2 px-5 text-xl font-bold';
+const base = 'kertas inline-flex min-h-14 items-center justify-center gap-2 px-5 py-2 text-center text-xl font-bold';
 
 export const primary = `${base} guntingan-1 text-kapur [--kertas:theme(colors.nila)]`;
 /** Aksi tambahan: tanpa kertas, supaya tidak tertukar dengan keping kata. Warnanya ikut latar. */
