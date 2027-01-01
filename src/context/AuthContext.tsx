@@ -8,7 +8,8 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
 import { authFailure } from '../lib/authForm';
-import { IS_DEMO, getLocalProgress, saveLocalProgress } from '../hooks/useSupabase';
+import { IS_DEMO, getLocalProgress, syncPendingProgress } from '../lib/localProgress.ts';
+import { readItem, writeItem } from '../lib/safeStorage.ts';
 
 export interface AppUser {
   id: string;
@@ -37,12 +38,12 @@ const GUEST_ID_KEY = 'jumble_guest_uid';
 const GUEST_NAME_KEY = 'jumble_guest_name';
 
 function getOrCreateGuestUser(): AppUser {
-  let guestId = localStorage.getItem(GUEST_ID_KEY);
+  let guestId = readItem(GUEST_ID_KEY);
   if (!guestId) {
     guestId = 'guest_' + Math.random().toString(36).substring(2, 11);
-    localStorage.setItem(GUEST_ID_KEY, guestId);
+    writeItem(GUEST_ID_KEY, guestId);
   }
-  const guestName = localStorage.getItem(GUEST_NAME_KEY) || 'Guest Learner';
+  const guestName = readItem(GUEST_NAME_KEY) || 'Guest Learner';
   return {
     id: guestId,
     name: guestName,
@@ -63,25 +64,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (IS_DEMO || !authenticatedUserId) return;
     try {
       setSyncStatus('saving');
-      const local = getLocalProgress();
-      const records = Object.values(local);
-      if (records.length === 0) {
-        setSyncStatus('synced');
-        return;
-      }
-
-      for (const rec of records) {
-        await supabase.from('user_progress').upsert(
-          {
-            user_id: authenticatedUserId,
-            lesson_id: rec.lesson_id,
-            stars_earned: rec.stars_earned,
-          },
-          { onConflict: 'user_id,lesson_id' }
-        );
-        saveLocalProgress(rec.lesson_id, rec.stars_earned, true);
-      }
-      setSyncStatus('synced');
+      await syncPendingProgress(authenticatedUserId);
+      // Catatan yang ditolak server tetap `synced: false` dan dicoba lagi lain kali.
+      const pending = Object.values(getLocalProgress()).some((rec) => !rec.synced);
+      setSyncStatus(pending ? 'offline' : 'synced');
     } catch (err) {
       console.warn('Could not migrate progress to cloud:', err);
       setSyncStatus('offline');

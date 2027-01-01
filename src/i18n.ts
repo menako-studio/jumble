@@ -8,6 +8,7 @@ import { initReactI18next } from 'react-i18next';
 
 import enTranslation from './locales/en/translation.json';
 import idTranslation from './locales/id/translation.json';
+import { readItem } from './lib/safeStorage.ts';
 
 const resources = {
   en: { translation: enTranslation },
@@ -19,7 +20,7 @@ i18n
   .init({
     resources,
     // Bahasa Indonesia unless the learner picked English in their profile
-    lng: localStorage.getItem('jumble_lang') === 'en' ? 'en' : 'id',
+    lng: readItem('jumble_lang') === 'en' ? 'en' : 'id',
     fallbackLng: 'en',
     interpolation: {
       // React already escapes values

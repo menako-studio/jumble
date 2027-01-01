@@ -1,7 +1,8 @@
 // Penyimpanan kemajuan di localStorage dan hook untuk membacanya.
 // Semua aturan ada di progress.ts; berkas ini hanya membaca, menulis, dan memberi tahu React.
 import { useSyncExternalStore } from 'react';
-import { getLocalProgress, saveLocalProgress } from '../hooks/useSupabase';
+import { getLocalProgress, saveLocalProgress } from '../lib/localProgress.ts';
+import { readItem, writeItem } from '../lib/safeStorage.ts';
 import { dayKey, emptyState, parseStars, parseState } from './progress.ts';
 import type { LearnState } from './progress.ts';
 
@@ -13,21 +14,13 @@ export function today(): string {
   return dayKey(new Date());
 }
 
-function readRaw(): string | null {
-  try {
-    return localStorage.getItem(LEARN_KEY);
-  } catch {
-    return null;
-  }
-}
-
 // useSyncExternalStore meminta snapshot yang sama selama datanya sama,
 // jadi hasil urai disimpan bersama string mentahnya.
 let cachedRaw: string | null | undefined;
 let cachedState: LearnState = emptyState();
 
 export function readLearnState(): LearnState {
-  const raw = readRaw();
+  const raw = readItem(LEARN_KEY);
   if (raw !== cachedRaw) {
     cachedRaw = raw;
     cachedState = parseState(raw);
@@ -40,11 +33,7 @@ export function updateLearnState(fn: (s: LearnState) => LearnState): LearnState 
   const current = readLearnState();
   const next = fn(current);
   if (next === current) return current;
-  try {
-    localStorage.setItem(LEARN_KEY, JSON.stringify(next));
-  } catch {
-    // Mode privat atau kuota habis: sesi tetap jalan, hanya tidak tersimpan.
-  }
+  writeItem(LEARN_KEY, JSON.stringify(next));
   window.dispatchEvent(new CustomEvent(LEARN_EVENT));
   return next;
 }
@@ -85,16 +74,7 @@ export function useUnitStars(): Record<string, number> {
   return useSyncExternalStore(subscribeStars, readUnitStars);
 }
 
-/** Simpan bintang unit. Gagal menulis (penyimpanan penuh, catatan lama rusak) tidak boleh menjatuhkan layar selesai. */
+/** Simpan bintang unit. Kalau penyimpanan penuh, bintang baru tidak tersimpan dan yang lama tetap ada. */
 export function saveUnitStars(unitId: string, stars: number): void {
-  try {
-    saveLocalProgress(unitId, stars);
-  } catch {
-    try {
-      localStorage.removeItem('jumble_completed_lessons');
-      saveLocalProgress(unitId, stars);
-    } catch {
-      // Bintang tidak tersimpan; tahap dan XP sudah disimpan terpisah.
-    }
-  }
+  saveLocalProgress(unitId, stars);
 }
