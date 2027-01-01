@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSound } from '../../hooks/useSound';
 import { GOAL_CHOICES, currentStreak, setGoalUnits } from '../../learn/progress.ts';
 import { today, updateLearnState, useLearnState } from '../../learn/storage.ts';
+import { ACCOUNTS_ON } from '../../lib/accounts.ts';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 
@@ -143,7 +144,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           </span>
         </button>
 
-        {user.isGuest ? (
+        {user.isGuest ? ACCOUNTS_ON && (
           <div className="flex flex-col gap-2">
             <button
               type="button"
