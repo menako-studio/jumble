@@ -132,7 +132,7 @@ interface SceneProps {
   label: string;
 }
 
-/** Satu adegan. Mengisi wadahnya: pemain selalu utuh, tempatnya yang meluber sampai ke tepi. */
+/** Satu adegan. Mengisi wadahnya: pemain selalu utuh. Tempatnya meluber ke luar, jadi yang memakai harus memotongnya. */
 export function Scene({ scene, moment, label }: SceneProps) {
   const reduced = useReducedMotion();
   const { decor = [] } = scene;
@@ -141,7 +141,7 @@ export function Scene({ scene, moment, label }: SceneProps) {
   const items = sceneItems(scene, moment);
   const spots = placeItems(scene, items.length);
   return (
-    <div className="h-full w-full overflow-hidden">
+    <div className="h-full w-full">
       <svg
         role="img"
         aria-label={label}

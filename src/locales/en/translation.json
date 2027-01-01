@@ -358,6 +358,20 @@
     },
     "toast": {
       "day": "Nice work today!"
+    },
+    "kampung": {
+      "right": "Yes.",
+      "notYet": "Not yet. {{note}}",
+      "swap": "Not yet. Tap the word you want to change.",
+      "order": "The words are right. Try another order.",
+      "startWith": "Start with *{{word}}*.",
+      "hint": "Hint",
+      "hold": "Stay here",
+      "waiting": "The scene is waiting for the sentence",
+      "learnAgain": "You went over the lesson again.",
+      "practiceAgain": "You went over the practice again.",
+      "toMap": "To the village",
+      "dragHelp": "Press Enter to place or remove a word."
     }
   }
 }

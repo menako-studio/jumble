@@ -14,9 +14,16 @@
 
 @layer components {
   /* Tepi guntingan: sisi lurus, sudut sedikit meleset. */
-  .guntingan-1 { clip-path: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px)); }
-  .guntingan-2 { clip-path: polygon(3px 0, calc(100% - 2px) 3px, 100% calc(100% - 3px), 0 100%); }
-  .guntingan-3 { clip-path: polygon(1px 2px, calc(100% - 3px) 0, 100% 100%, 3px calc(100% - 3px)); }
+  .guntingan-1 { --tepi: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px)); }
+  .guntingan-2 { --tepi: polygon(3px 0, calc(100% - 2px) 3px, 100% calc(100% - 3px), 0 100%); }
+  .guntingan-3 { --tepi: polygon(1px 2px, calc(100% - 3px) 0, 100% 100%, 3px calc(100% - 3px)); }
+  .guntingan-1, .guntingan-2, .guntingan-3 { clip-path: var(--tepi); }
+
+  /* Kertas yang bisa diketuk. Potongannya di lapisan belakang, supaya cincin fokus di luar tepi tidak ikut terpotong. */
+  .kertas { position: relative; isolation: isolate; clip-path: none; }
+  .kertas::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--kertas); clip-path: var(--tepi); }
+
+  .sesi :focus-visible { outline-color: theme(colors.nila); border-radius: 0; }
 }
 
 /* ============================================================

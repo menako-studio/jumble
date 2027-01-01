@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { LearnSession } from '../components/learn/LearnSession';
+import { KampungSession } from '../components/session/KampungSession';
 import { getUnit, playableOrder } from '../content/index.ts';
 import type { Unit } from '../content/schema.ts';
 import { STAGES, resolveEntry } from '../learn/progress.ts';
@@ -32,6 +33,10 @@ function PlayEntry({ unitId, requested }: { unitId: string; requested: Stage | n
   const [entry] = useState(() => resolve(unitId, requested));
 
   if (!entry) return <Navigate to="/lessons" replace />;
+  // Kuis unit kampung masih memakai layar lama.
+  if (entry.unit.look === 'kampung' && entry.start !== 'quiz') {
+    return <KampungSession unit={entry.unit} start={entry.start} />;
+  }
   return <LearnSession unit={entry.unit} start={entry.start} replay={entry.replay} />;
 }
 
@@ -40,5 +45,6 @@ export function PlayPage() {
   const [params] = useSearchParams();
   const requested = toStage(params.get('stage'));
 
-  return <PlayEntry key={`${id}:${requested ?? ''}`} unitId={id} requested={requested} />;
+  // Sesi mengganti `stage` di alamatnya sendiri; itu tidak boleh memulai sesi baru.
+  return <PlayEntry key={id} unitId={id} requested={requested} />;
 }
