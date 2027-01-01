@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGES, completeStage, emptyState } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
-import { chooseReward, owedReward } from '../src/learn/rewards.ts';
+import { chooseReward, landState, owedReward } from '../src/learn/rewards.ts';
 import type { Unit } from '../src/content/schema.ts';
 
 const order = ['a', 'b'];
@@ -59,4 +59,19 @@ test('benda unit lama tetap ada saat benda unit berikutnya dipilih', () => {
   assert.equal(owedReward(s, both, order), 'b');
   s = chooseReward(s, unitB, 'anjing');
   assert.deepEqual(s.kampung, { a: 'bola', b: 'anjing' });
+});
+
+test('keadaan lahan', () => {
+  const plain: Unit = { ...unitA, rewards: undefined };
+  const done = finishUnit(emptyState(), 'a');
+  assert.equal(landState(emptyState(), order, unitA), 'terbuka');
+  assert.equal(landState(emptyState(), order, { ...unitA, id: 'b' }), 'terkunci');
+  assert.equal(landState(done, order, unitA), 'pilih');
+  assert.equal(landState(done, order, plain), 'selesai');
+  assert.equal(landState(chooseReward(done, unitA, 'bola'), order, unitA), 'selesai');
+});
+
+test('unit yang baru sebagian selesai tetap terbuka dan belum menagih benda', () => {
+  const s = completeStage(emptyState(), order, 'a', 'learn', '2027-01-02');
+  assert.equal(landState(s, order, unitA), 'terbuka');
 });

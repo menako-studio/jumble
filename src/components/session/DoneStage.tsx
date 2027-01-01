@@ -9,6 +9,7 @@ import { useSound } from '../../hooks/useSound';
 import { readLearnState } from '../../learn/storage.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
 import { useLang } from '../learn/useLang.ts';
+import { REWARD_SIZE } from '../scene/paper.ts';
 import { Scene } from '../scene/Scene.tsx';
 import { Thing } from '../scene/Things.tsx';
 import { CURTAIN_MS, Curtain } from './Curtain.tsx';
@@ -25,9 +26,6 @@ const VILLAGE: SceneData = {
   ],
   subject: 2,
 };
-
-/** Kucingnya kecil dan anjingnya besar, seperti di kalimatnya. */
-const SCALE: Partial<Record<Who, number>> = { kucing: 0.6, anjing: 0.95 };
 
 interface DoneStageProps {
   unit: Unit;
@@ -66,7 +64,7 @@ export function DoneStage({ unit, score, onRetake }: DoneStageProps) {
                 animate={{ opacity: 1, y: 20 }}
                 transition={{ duration: 0.5 }}
               >
-                <g transform={`scale(${SCALE[item as Who] ?? 1})`}>
+                <g transform={`scale(${REWARD_SIZE[item] ?? 1})`}>
                   <Thing who={item as Who} ink={(color) => color} />
                 </g>
               </motion.g>
@@ -77,7 +75,7 @@ export function DoneStage({ unit, score, onRetake }: DoneStageProps) {
       }
       actions={
         <>
-          <Link to="/lessons" replace onClick={(e) => !ready && e.preventDefault()} className={`grow whitespace-nowrap ${plain}`}>
+          <Link to="/lessons" replace state={{ finished: unit.id }} onClick={(e) => !ready && e.preventDefault()} className={`grow whitespace-nowrap ${plain}`}>
             {t('learn.kampung.toMap')}
           </Link>
           {score.low && (

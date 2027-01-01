@@ -104,3 +104,6 @@ export function mix(a: string, b: string, p: number): string {
       .padStart(2, '0');
   return `#${channel(1)}${channel(3)}${channel(5)}`.toUpperCase();
 }
+
+/** Ukuran benda pilihan di kampung: kucingnya kecil dan anjingnya besar, seperti di kalimatnya. */
+export const REWARD_SIZE: Record<string, number> = { kucing: 0.6, anjing: 0.95 };

@@ -216,10 +216,6 @@
       "soon": "Segera hadir",
       "percent": "{{count}} persen selesai"
     },
-    "stats": {
-      "streak": "Streak {{count}} hari",
-      "xp": "{{count}} XP"
-    },
     "session": {
       "exit": "Keluar ke peta belajar",
       "pickFirst": "Pilih jawaban dulu",
@@ -240,7 +236,11 @@
       "blank": "kosong"
     },
     "fb": {
-      "praise": { "0": "Tepat.", "1": "Bagus.", "2": "Benar!" },
+      "praise": {
+        "0": "Tepat.",
+        "1": "Bagus.",
+        "2": "Benar!"
+      },
       "why": "Kenapa?",
       "help": "Bantu aku",
       "almost": "Hampir. Coba lagi.",
@@ -264,13 +264,9 @@
     },
     "progress": {
       "session": "Kemajuan unit",
-      "quiz": "Soal kuis: {{done}} dari {{total}} selesai",
-      "title": "Topik",
-      "topic": "{{topic}}, {{count}} persen"
+      "quiz": "Soal kuis: {{done}} dari {{total}} selesai"
     },
     "daily": {
-      "title": "Hari ini",
-      "goal": "Selesaikan {{n}} langkah.",
       "label": "Langkah hari ini"
     },
     "onboard": {
@@ -378,7 +374,14 @@
       "score": "{{right}} dari {{total}} benar di percobaan pertama.",
       "reachedEnd": "Kamu sudah sampai akhir unit.",
       "retakeQuiz": "Ulangi kuis",
-      "choose": "Pilih satu untuk kampungmu."
+      "choose": "Pilih satu untuk kampungmu.",
+      "chooseOne": "Pilih satu untuk kampungmu",
+      "today": "Hari ini {{done}} dari {{total}} langkah",
+      "todayDone": "Langkah hari ini sudah cukup.",
+      "lockedBy": "Selesaikan Unit {{n}} dulu.",
+      "days_one": "Kamu sudah belajar {{count}} hari.",
+      "days_other": "Kamu sudah belajar {{count}} hari.",
+      "auto": "Lanjut otomatis kalau jawaban benar"
     }
   }
 }
