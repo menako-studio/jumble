@@ -6,6 +6,7 @@ import { useLang } from './useLang.ts';
 
 interface ChoiceQuestionProps {
   question: UnitQuestion;
+  options: string[];
   disabled: boolean;
   value: string | null;
   onChange: (value: string) => void;
@@ -27,7 +28,7 @@ const tried = 'border-amber-500 bg-amber-50 text-amber-900';
 const faded = 'border-surface-border bg-white text-ink-500';
 
 /** Soal pilihan: isi kalimat rumpang atau pilih jawaban. Pilihan bersusun ke bawah, selebar layar. */
-export function ChoiceQuestion({ question, disabled, value, onChange, verdict, ruledOut, mode }: ChoiceQuestionProps) {
+export function ChoiceQuestion({ question, options, disabled, value, onChange, verdict, ruledOut, mode }: ChoiceQuestionProps) {
   const { t } = useTranslation();
   const lang = useLang();
   const isBlank = question.type === 'fill_in_blank';
@@ -76,7 +77,7 @@ export function ChoiceQuestion({ question, disabled, value, onChange, verdict, r
       </div>
 
       <div className="flex flex-col gap-3">
-        {(question.options ?? []).map((text) => {
+        {options.map((text) => {
           const { className, mark } = look(text);
           return (
             <button

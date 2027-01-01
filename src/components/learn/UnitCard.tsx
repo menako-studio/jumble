@@ -72,7 +72,7 @@ function StageTile({
     <Link
       ref={activeRef}
       to={to}
-      className={`${tile} ${pressable} border-duo-green-ink bg-duo-green-dark text-white hover:bg-duo-green-deep`}
+      className={`${tile} ${pressable} border-duo-green-deeper bg-duo-green-deep text-white hover:bg-duo-green-ink`}
     >
       <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={2.6} />
       <span className="text-base font-black">{name}</span>
@@ -113,7 +113,7 @@ export function UnitCard({ unit, n, playable, state, order, activeRef }: UnitCar
             role="img"
             aria-label={t('learn.path.percent', { count: percent })}
             className={`shrink-0 rounded-xl px-3 py-1 text-lg font-black tabular-nums ${
-              status === 'done' ? 'bg-duo-green-dark text-white' : 'bg-surface-canvas text-ink-700'
+              status === 'done' ? 'bg-duo-green-deep text-white' : 'bg-surface-canvas text-ink-700'
             }`}
           >
             {percent}%
