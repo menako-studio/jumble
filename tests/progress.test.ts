@@ -4,6 +4,7 @@ import {
   STAGES,
   activeNode,
   addXp,
+  autoAdvance,
   completeStage,
   currentStreak,
   dailyGoal,
@@ -13,15 +14,18 @@ import {
   emptyState,
   hasStarted,
   isFirstStageToday,
+  isReplay,
   nodeStatus,
   parseStars,
   parseState,
   resolveEntry,
+  setAuto,
+  touchDay,
   unitPercent,
   unitStatus,
 } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
-import { STREAK_CALLOUTS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
+import { AUTO_ADVANCE_MS, STREAK_CALLOUTS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
 
 const order = ['a', 'b'];
 const d = '2026-12-02';
@@ -35,6 +39,7 @@ test('angka gamifikasi sesuai spesifikasi', () => {
   assert.deepEqual(XP, { firstTry: 10, retry: 5, unitBonus: 20, replayBonus: 5 });
   assert.equal(dailyGoal(emptyState()), 3);
   assert.equal(TAP_GUARD_MS, 300);
+  assert.equal(AUTO_ADVANCE_MS, 1800);
   assert.deepEqual(STREAK_CALLOUTS, [3, 5]);
 });
 
@@ -274,4 +279,45 @@ test('isFirstStageToday: benar sebelum tahap pertama hari itu, salah sesudahnya,
 test('unitPercent mengabaikan catatan lama untuk unit yang belum punya isi', () => {
   const s = { ...emptyState(), stages: { a: 3, gone: 3 } };
   assert.equal(unitPercent(s, 'gone', ['a']), 0);
+});
+
+test('progress lama: hari belajar diambil dari rekor streak, yang lain tidak berubah', () => {
+  const old = { v: 1, stages: { a: 3, b: 1 }, xp: 120, streak: { current: 2, best: 5, lastDay: '2026-12-20' }, daily: { day: null, count: 0 } };
+  const s = parseState(JSON.stringify(old));
+  assert.deepEqual(s.learnDays, { count: 5, last: '2026-12-20' });
+  assert.deepEqual(s.stages, { a: 3, b: 1 });
+  assert.equal(s.xp, 120);
+});
+
+test('bidang baru yang rusak dikosongkan sendiri tanpa menghapus bagian yang selesai', () => {
+  const s = parseState(JSON.stringify({ ...finishUnit(emptyState(), 'a'), kampung: [1], warung: 'x', auto: 'ya', learnDays: -1 }));
+  assert.equal(s.stages.a, 3);
+  assert.deepEqual([s.kampung, s.warung, s.auto], [undefined, undefined, undefined]);
+  assert.deepEqual(s.learnDays, { count: 1, last: d }); // rusak berarti diisi ulang dari rekor streak
+});
+
+test('hari belajar naik sekali sehari dan tidak pernah turun', () => {
+  const s = ['2027-01-02', '2027-01-02', '2027-01-09', '2027-01-03'].reduce(touchDay, emptyState());
+  assert.deepEqual(s.learnDays, { count: 2, last: '2027-01-09' });
+});
+
+test('lanjut otomatis mati bila gerak dikurangi, kecuali dipilih', () => {
+  assert.equal(autoAdvance(emptyState(), false), true);
+  assert.equal(autoAdvance(emptyState(), true), false);
+  assert.equal(autoAdvance(setAuto(emptyState(), true), true), true);
+});
+
+test('ulangan berarti bagian itu sudah selesai, walau unitnya belum', () => {
+  const s = completeStage(emptyState(), ['a'], 'a', 'learn', '2027-01-02');
+  assert.equal(isReplay(s, 'a', 'learn'), true);
+  assert.equal(isReplay(s, 'a', 'practice'), false);
+});
+
+test('bidang baru yang sah ikut terbaca', () => {
+  const s = {
+    ...setAuto(finishUnit(emptyState(), 'a'), false),
+    kampung: { a: 'bola' },
+    warung: { day: d, done: ['q1'] },
+  };
+  assert.deepEqual(parseState(JSON.stringify(s)), s);
 });
