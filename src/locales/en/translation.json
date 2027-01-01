@@ -344,7 +344,8 @@
       "sub": "Start with am, is, are and build up from there.",
       "create": "Create account",
       "haveAccount": "I already have an account",
-      "guest": "Try it first, no account"
+      "guest": "Try it first, no account",
+      "begin": "Start learning"
     },
     "profile": {
       "goal": "Daily goal",

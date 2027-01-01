@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { GOAL_CHOICES, STAGES, setGoalUnits } from '../../learn/progress.ts';
 import type { GoalUnits } from '../../learn/progress.ts';
 import { readLearnState, updateLearnState } from '../../learn/storage.ts';
+import { ACCOUNTS_ON } from '../../lib/accounts.ts';
+import { writeItem } from '../../lib/safeStorage.ts';
 import { ChoiceGroup } from './ChoiceCard';
 import { ActionBar, PrimaryButton } from './PrimaryButton';
 import { useLang } from './useLang.ts';
@@ -44,11 +46,7 @@ export function Onboarding({ onDone, startStep = 0 }: OnboardingProps) {
 
   const setLanguage = (code: 'id' | 'en') => {
     i18n.changeLanguage(code);
-    try {
-      localStorage.setItem('jumble_lang', code);
-    } catch {
-      // Bahasa tetap berganti untuk sesi ini walau tidak tersimpan.
-    }
+    writeItem('jumble_lang', code);
   };
 
   const forward = () => {
@@ -164,7 +162,11 @@ export function Onboarding({ onDone, startStep = 0 }: OnboardingProps) {
       </main>
 
       <ActionBar>
-        {step === 0 ? (
+        {step === 0 && !ACCOUNTS_ON ? (
+          <PrimaryButton onClick={forward} autoFocus>
+            {t('learn.start.begin')}
+          </PrimaryButton>
+        ) : step === 0 ? (
           <>
             <PrimaryButton onClick={() => navigate('/akun', { state: { mode: 'signup' } })} autoFocus>
               {t('learn.start.create')}
