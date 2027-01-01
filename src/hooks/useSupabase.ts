@@ -7,85 +7,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
+import { IS_DEMO, getLocalProgress, saveLocalProgress, syncPendingProgress } from '../lib/localProgress.ts';
 import { GRAMMAR_MODULES } from '../data/grammarModules';
 import type { Lesson, Question, UserProgress } from '../types';
 
-export const IS_DEMO = !import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-const LOCAL_PROGRESS_KEY = 'jumble_completed_lessons';
-
-export interface LocalLessonRecord {
-  lesson_id: string;
-  stars_earned: number;
-  synced: boolean;
-  completed_at: string;
-}
-
-/**
- * Helper to fetch local progress stored in LocalStorage
- */
-export function getLocalProgress(): Record<string, LocalLessonRecord> {
-  if (typeof window === 'undefined') return {};
-  try {
-    const raw = localStorage.getItem(LOCAL_PROGRESS_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
-  }
-}
-
-/**
- * Save progress locally in LocalStorage
- */
-export function saveLocalProgress(lessonId: string, starsEarned: number, synced = false): Record<string, LocalLessonRecord> {
-  const current = getLocalProgress();
-  const existingStars = current[lessonId]?.stars_earned || 0;
-  const bestStars = Math.max(existingStars, starsEarned);
-
-  current[lessonId] = {
-    lesson_id: lessonId,
-    stars_earned: bestStars,
-    synced,
-    completed_at: new Date().toISOString(),
-  };
-
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(current));
-    window.dispatchEvent(new CustomEvent('jumble_progress_updated'));
-  }
-  return current;
-}
-
-/**
- * Flush pending offline progress to Supabase when online
- */
-export async function syncPendingProgress(userId: string): Promise<void> {
-  if (IS_DEMO || !userId) return;
-
-  const current = getLocalProgress();
-  const unsyncedList = Object.values(current).filter((item) => !item.synced);
-
-  if (unsyncedList.length === 0) return;
-
-  for (const item of unsyncedList) {
-    try {
-      const { error } = await supabase.from('user_progress').upsert(
-        {
-          user_id: userId,
-          lesson_id: item.lesson_id,
-          stars_earned: item.stars_earned,
-        },
-        { onConflict: 'user_id,lesson_id' }
-      );
-
-      if (!error) {
-        saveLocalProgress(item.lesson_id, item.stars_earned, true);
-      }
-    } catch {
-      // Ignore network failures gracefully; will retry on next sync pass
-    }
-  }
-}
+// Dipakai halaman lama lewat berkas ini.
+export { IS_DEMO, getLocalProgress, saveLocalProgress, syncPendingProgress };
 
 // ——— Lessons hook ———
 
