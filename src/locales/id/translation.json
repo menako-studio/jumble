@@ -379,6 +379,10 @@
       "today": "Hari ini {{done}} dari {{total}} langkah",
       "todayDone": "Langkah hari ini sudah cukup.",
       "lockedBy": "Selesaikan Unit {{n}} dulu.",
+      "daily": "Kalimat hari ini",
+      "dailyBody": "Susun satu kalimat. Gambarnya ditempel di dinding warung.",
+      "tomorrow": "Besok ada kalimat baru.",
+      "allDone": "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?",
       "days_one": "Kamu sudah belajar {{count}} hari.",
       "days_other": "Kamu sudah belajar {{count}} hari.",
       "auto": "Lanjut otomatis kalau jawaban benar"

@@ -221,6 +221,12 @@ export function isReplay(s: LearnState, unitId: string, start: Stage): boolean {
   return stagesDone(s, unitId) > STAGES.indexOf(start);
 }
 
+/** Kalimat hari ini dimulai sehari sesudah unit pertama selesai. Yang sudah berjalan, juga milik pengguna lama, tidak diubah. */
+function openDaily(s: LearnState, before: LearnState, today: string): LearnState {
+  const finished = ({ stages }: LearnState) => Object.values(stages).some((n) => n >= STAGES.length);
+  return s.warung || finished(before) || !finished(s) ? s : { ...s, warung: { day: today, done: [] } };
+}
+
 /** Mencatat satu tahap selesai. Tidak mengubah apa pun bila tahap itu belum boleh dibuka. */
 export function completeStage(
   s: LearnState,
@@ -231,15 +237,13 @@ export function completeStage(
 ): LearnState {
   if (resolveEntry(s, order, unitId, stage) === null) return s;
   const done = Math.max(stagesDone(s, unitId), STAGES.indexOf(stage) + 1);
-  return touchDay(
-    {
-      ...s,
-      stages: { ...s.stages, [unitId]: done },
-      streak: nextStreak(s.streak, today),
-      daily: { day: today, count: s.daily.day === today ? s.daily.count + 1 : 1 },
-    },
-    today,
-  );
+  const next: LearnState = {
+    ...s,
+    stages: { ...s.stages, [unitId]: done },
+    streak: nextStreak(s.streak, today),
+    daily: { day: today, count: s.daily.day === today ? s.daily.count + 1 : 1 },
+  };
+  return touchDay(openDaily(next, s, today), today);
 }
 
 export function addXp(s: LearnState, amount: number): LearnState {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -6,15 +6,18 @@ import { course, getUnit, playableOrder, units } from '../../content/index.ts';
 import { pick } from '../../content/schema.ts';
 import type { CourseTense } from '../../content/schema.ts';
 import { activeNode } from '../../learn/progress.ts';
-import { landState, owedReward } from '../../learn/rewards.ts';
-import { useLearnState } from '../../learn/storage.ts';
+import { dailyItem, dailyPool, landState, owedReward, pasted } from '../../learn/rewards.ts';
+import type { DailyItem } from '../../learn/rewards.ts';
+import { today, useLearnState } from '../../learn/storage.ts';
 import { useLang } from '../learn/useLang.ts';
 import { dark } from '../session/paperStyles.ts';
 import { RewardPicker } from '../session/RewardPicker.tsx';
 import { Modal } from '../ui/Modal';
+import { DailySentence } from './DailySentence.tsx';
 import { LandArt } from './LandArt.tsx';
-import { lookOf, timeOf } from './landLook.ts';
+import { OPEN_GROUND, lookOf, timeOf } from './landLook.ts';
 import { ModuleLand } from './ModuleLand.tsx';
+import { ShopWall } from './ShopWall.tsx';
 
 /** Topik yang belum punya isi: satu lahan untuk semuanya. */
 function SoonLand({ tense }: { tense: CourseTense }) {
@@ -41,7 +44,7 @@ function SoonLand({ tense }: { tense: CourseTense }) {
   );
 }
 
-/** Peta belajar: kampung yang terisi dari unit selesai. `?pilih=<unitId>` membuka pilihan bendanya. */
+/** Peta belajar: kampung yang terisi dari unit selesai. `?pilih=<unitId>` membuka pilihan bendanya, `?hari-ini=1` membuka kalimat hari ini. */
 export function KampungMap() {
   const { t } = useTranslation();
   const lang = useLang();
@@ -66,12 +69,24 @@ export function KampungMap() {
   const asked = params.get('pilih');
   const choosing = asked ? getUnit(asked) : undefined;
   const picking = choosing && landState(state, playableOrder, choosing) === 'pilih' ? choosing : null;
-  const opened = picking?.id;
+
+  // Diambil sekali saat lembarnya dibuka, supaya tidak tertutup begitu kalimatnya jadi.
+  const wanted = params.has('hari-ini');
+  const [sheet, setSheet] = useState<{ item: DailyItem | null } | null>(null);
+  const [justBuilt, setJustBuilt] = useState<string | null>(null);
+  if (wanted !== (sheet !== null)) {
+    setSheet(wanted ? { item: dailyItem(state, units, playableOrder, today()) } : null);
+    if (wanted) setJustBuilt(null);
+  }
+  const daily = sheet?.item ?? null;
+  const pictures = pasted(state, dailyPool(state, units, playableOrder));
+
+  const opened = picking?.id ?? daily?.id;
   // Tombol tutup masih bisa diketuk selama lembarnya memudar; mundur dua kali akan keluar dari peta.
   const closing = useRef(false);
   useEffect(() => {
     if (opened) closing.current = false;
-  }, [opened]);
+  }, [opened, location.key]);
   const close = () => {
     if (closing.current) return;
     closing.current = true;
@@ -81,22 +96,29 @@ export function KampungMap() {
 
   return (
     <>
-      {asked && !picking && <Navigate to="/lessons" replace />}
+      {((asked && !picking) || (sheet && !daily)) && <Navigate to="/lessons" replace />}
       {course.tenses.map((tense) => {
         const open = tense.units.filter((ref) => getUnit(ref.id));
         if (open.length === 0) return <SoonLand key={tense.id} tense={tense} />;
         return open.map((ref, i) => (
-          <ModuleLand
-            key={ref.id}
-            info={ref}
-            unit={units[ref.id]}
-            n={playableOrder.indexOf(ref.id) + 1}
-            time={i === 0 ? pick(tense.gloss, lang) : undefined}
-            state={state}
-            order={playableOrder}
-            fresh={fresh === ref.id}
-            landRef={ref.id === first ? landRef : undefined}
-          />
+          <Fragment key={ref.id}>
+            <ModuleLand
+              info={ref}
+              unit={units[ref.id]}
+              n={playableOrder.indexOf(ref.id) + 1}
+              time={i === 0 ? pick(tense.gloss, lang) : undefined}
+              state={state}
+              order={playableOrder}
+              fresh={fresh === ref.id}
+              landRef={ref.id === first ? landRef : undefined}
+            />
+            {/* Di luar lahannya, supaya dinding yang makin penuh tidak mendorong tombol unitnya keluar layar. */}
+            {lookOf(tense.id, ref.id).place === 'warung' && pictures.length > 0 && (
+              <div style={{ backgroundColor: OPEN_GROUND }} className="px-4 pb-5 lg:px-7 lg:pb-6">
+                <ShopWall key={daily ? null : justBuilt} items={pictures} fresh={daily ? null : justBuilt} />
+              </div>
+            )}
+          </Fragment>
         ));
       })}
       <Modal
@@ -123,6 +145,16 @@ export function KampungMap() {
             </div>
           </div>
         )}
+      </Modal>
+      <Modal
+        isOpen={daily !== null}
+        onClose={close}
+        label={t('learn.kampung.daily')}
+        showCloseButton={false}
+        variant="fullscreen"
+        className="sesi overflow-y-auto overflow-x-hidden bg-kapur font-atkinson font-medium text-nila"
+      >
+        {daily && <DailySentence item={daily} onDone={setJustBuilt} onClose={close} />}
       </Modal>
     </>
   );

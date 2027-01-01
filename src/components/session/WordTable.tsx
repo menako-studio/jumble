@@ -155,7 +155,7 @@ export function WordTable({ bank, slots, wrongTile, onChange, solved, children }
                 wrong={false}
                 onTap={(e) => {
                   change(placeTile(slots, tile));
-                  focusTile(e, [...waiting.filter((other) => other > tile), ...waiting.filter((other) => other < tile)]);
+                  focusTile(e, [...waiting.filter((other) => other > tile), ...waiting.filter((other) => other < tile), tile]);
                 }}
               />
             ),
