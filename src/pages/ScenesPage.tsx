@@ -2,7 +2,6 @@
 // ?tebak menampilkan contoh Materi tanpa teks, untuk ditebak orang yang belum melihat spec.
 import { useEffect, useState } from 'react';
 import { Scene } from '../components/scene/Scene';
-import { undrawn } from '../components/scene/bodies.ts';
 import { getUnit } from '../content/index.ts';
 import type { Scene as SceneData } from '../content/schema.ts';
 import { missFor, momentFor } from '../learn/scene.ts';
@@ -50,14 +49,9 @@ const PLAY: SceneMoment[] = ['tunggu', 'terpanggil', 'benar'];
 const button = 'guntingan-1 min-h-14 bg-siang px-4 font-bold';
 
 function Stage({ entry, moment, height }: { entry: Entry; moment: SceneMoment; height: number }) {
-  const missing = undrawn(entry.scene);
   return (
     <div style={{ height }} className="guntingan-2 min-w-0 bg-subuh">
-      {missing.length > 0 ? (
-        <p className="p-3 text-base">belum digambar: {missing.join(', ')}</p>
-      ) : (
-        <Scene scene={entry.scene} moment={moment} label={`${entry.id}, ${moment}`} />
-      )}
+      <Scene scene={entry.scene} moment={moment} label={`${entry.id}, ${moment}`} />
     </div>
   );
 }

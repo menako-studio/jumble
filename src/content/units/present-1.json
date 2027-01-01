@@ -100,6 +100,7 @@
           "cast": [
             {
               "who": "rani",
+              "pose": "tunjuk-diri",
               "prop": "tas"
             }
           ],
@@ -184,6 +185,9 @@
             }
           ],
           "subject": 1,
+          "decor": [
+            "pengukur"
+          ],
           "hold": true,
           "meet": {
             "id": "Ini Bayu, saudara laki-laki Rani.",
@@ -360,7 +364,9 @@
         "place": "rumah",
         "cast": [
           {
-            "who": "rani"
+            "who": "rani",
+            "pose": "tunjuk-diri",
+            "mood": "senang"
           }
         ],
         "subject": 1,
@@ -392,10 +398,11 @@
         "detailedReason_id": "Kalau she atau he, kita pakai is."
       },
       "scene": {
-        "place": "sekolah",
+        "place": "kelas",
         "cast": [
           {
             "who": "guru",
+            "pose": "tulis",
             "prop": "kapur"
           },
           {
@@ -436,10 +443,12 @@
         "cast": [
           {
             "who": "sifa",
+            "mood": "senang",
             "prop": "tas"
           },
           {
             "who": "rani",
+            "mood": "senang",
             "prop": "tas"
           }
         ],
@@ -704,6 +713,7 @@
         "cast": [
           {
             "who": "dokter",
+            "pose": "lambai",
             "prop": "stetoskop"
           }
         ],
@@ -745,10 +755,13 @@
           },
           {
             "who": "sifa",
-            "pose": "lambai"
+            "mood": "senang"
           }
         ],
-        "subject": 2
+        "subject": 2,
+        "decor": [
+          "sofa"
+        ]
       }
     }
   ]
