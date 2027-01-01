@@ -44,7 +44,7 @@ test('benda tidak bisa dipilih dua kali, sebelum selesai, atau di luar daftar', 
 });
 
 test('unit tanpa daftar benda tidak pernah menagih pilihan', () => {
-  const { rewards: _, ...plain } = unitA;
+  const plain: Unit = { ...unitA, rewards: undefined };
   const s = finishUnit(emptyState(), 'a');
   assert.equal(owedReward(s, { a: plain }, order), null);
   assert.equal(chooseReward(s, plain, 'bola'), s);

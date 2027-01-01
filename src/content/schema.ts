@@ -46,6 +46,8 @@ export interface Unit {
   learn: LearnScreenData[];
   practice: UnitQuestion[];
   quiz: UnitQuestion[];
+  /** Benda yang bisa dipilih sesudah unit selesai, masing-masing dengan kalimat asalnya. */
+  rewards?: { item: string; sentence: string }[];
 }
 
 const RULE_MAX_WORDS = 8;
