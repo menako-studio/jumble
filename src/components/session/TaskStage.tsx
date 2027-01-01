@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Lightbulb, Pause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -65,6 +65,15 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
     const at = document.activeElement;
     if (final && (at === document.body || at?.matches('[aria-disabled="true"]:focus-visible'))) go.current?.focus();
   }, [final]);
+
+  // Di layar pendek atau teks besar, tombol jeda ada di luar layar: jangan lanjut sendiri.
+  useLayoutEffect(() => {
+    const main = go.current?.closest('main');
+    if (!final || !right || !main || main.scrollHeight <= main.clientHeight) return;
+    main.scrollTo(0, 0);
+    hold();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat hasilnya muncul
+  }, [final, right]);
 
   const placed = slots.flatMap((tile) => (tile === null ? [] : [bank[tile]]));
   const answer = q.type === 'jumble' ? placed : (tried.at(-1) ?? null);
@@ -169,6 +178,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
             {(options ?? []).map((option, i) => {
               // Kata yang benar pindah ke papan. Tempatnya tetap ada supaya keping lain tidak bergeser.
               const moved = final && option === q.correctAnswer;
+              const missed = tried.includes(option) && option !== q.correctAnswer;
               return (
                 <button
                   key={option}
@@ -176,7 +186,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
                   lang="en"
                   onClick={() => choose(option)}
                   aria-disabled={final || tried.includes(option)}
-                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tried.includes(option) && option !== q.correctAnswer ? 'kunyit' : 'siang')} ${moved ? 'invisible' : ''}`}
+                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, missed ? 'kunyit' : 'siang')} ${picksSentence && missed ? '!-rotate-2' : ''} ${moved ? 'invisible' : ''}`}
                 >
                   {option}
                 </button>

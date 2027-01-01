@@ -22,7 +22,7 @@ export function SessionBar({ phase, done, total, day }: SessionBarProps) {
     <header
       className={`relative z-10 mx-auto flex w-full max-w-[560px] shrink-0 items-center gap-2 pr-4 ${day ? 'text-nila transition-colors delay-300 duration-200 [--cincin:theme(colors.nila)] motion-reduce:transition-none' : ''}`}
     >
-      <Link to="/lessons" aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center">
+      <Link to="/lessons" replace aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center [outline-offset:-3px]">
         <X aria-hidden="true" className="h-7 w-7" strokeWidth={3.4} />
       </Link>
       <PaperBar label={t(`learn.stage.${phase}`)} done={done} total={total} />

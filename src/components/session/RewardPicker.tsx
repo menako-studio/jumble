@@ -19,7 +19,8 @@ export function RewardPicker({ unit, onChosen }: RewardPickerProps) {
   const { t } = useTranslation();
   const { playPaper } = useSound();
   const [chosen, setChosen] = useState<string | null>(null);
-  const ready = useTapGuard('benda');
+  // Lebih lama dari biasa: anak yang masih mengetuk saat layar berganti tidak boleh ikut memilih.
+  const ready = useTapGuard('benda', 1200);
 
   const choose = (item: string) => {
     if (!ready || chosen) return;

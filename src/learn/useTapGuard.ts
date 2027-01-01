@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { TAP_GUARD_MS } from './config.ts';
 
 /**
- * `false` selama TAP_GUARD_MS setelah `key` berubah.
+ * `false` selama `ms` setelah `key` berubah.
  * Dipakai supaya ketukan ganda pada satu tombol tidak ikut menekan tombol layar berikutnya.
  */
-export function useTapGuard(key: string | number): boolean {
+export function useTapGuard(key: string | number, ms: number = TAP_GUARD_MS): boolean {
   const [readyKey, setReadyKey] = useState<string | number | null>(null);
 
   useEffect(() => {
-    const id = window.setTimeout(() => setReadyKey(key), TAP_GUARD_MS);
+    const id = window.setTimeout(() => setReadyKey(key), ms);
     return () => window.clearTimeout(id);
-  }, [key]);
+  }, [key, ms]);
 
   return readyKey === key;
 }

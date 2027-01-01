@@ -21,6 +21,8 @@
 
   /* Kertas yang bisa diketuk. Potongannya di lapisan belakang, supaya cincin fokus di luar tepi tidak ikut terpotong. */
   .kertas { position: relative; isolation: isolate; clip-path: none; }
+  /* Tanda bahwa ketukannya sampai. `translate` supaya keping yang miring tidak berubah. */
+  button.kertas:active:not([aria-disabled='true']), a.kertas:active { translate: 0 2px; }
   .kertas::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--kertas); clip-path: var(--tepi); }
 
   .sesi :focus-visible { outline-color: var(--cincin, theme(colors.nila)); border-radius: 0; }

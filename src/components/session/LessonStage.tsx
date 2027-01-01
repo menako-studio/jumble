@@ -94,7 +94,7 @@ export function LessonStage({ screen, onNext, ready }: LessonStageProps) {
         <>
           {isSpeechSupported() && (
             <button type="button" onClick={() => ready && listen()} aria-disabled={speaking} className={plain}>
-              <Volume2 aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
+              <Volume2 aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} fill={speaking ? 'currentColor' : 'none'} />
               {t('learn.session.listen')}
             </button>
           )}

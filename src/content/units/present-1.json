@@ -92,8 +92,8 @@
         },
         "explanation": {
           "rule": "I → am",
-          "detailedReason": "With I, we always use am.",
-          "detailedReason_id": "Kalau I, kita selalu pakai am."
+          "detailedReason": "With *I*, *we* always use *am*.",
+          "detailedReason_id": "Kalau *I*, kita selalu pakai *am*."
         },
         "scene": {
           "place": "sekolah",
@@ -171,8 +171,8 @@
         },
         "explanation": {
           "rule": "she, he → is",
-          "detailedReason": "With she or he, we use is.",
-          "detailedReason_id": "Kalau she atau he, kita pakai is."
+          "detailedReason": "With *she* or *he*, *we* use *is*.",
+          "detailedReason_id": "Kalau *she* atau *he*, kita pakai *is*."
         },
         "scene": {
           "place": "halaman",
@@ -244,12 +244,13 @@
         ],
         "correctAnswer": "is",
         "hint": {
-          "id": "one thing → is"
+          "id": "satu benda atau hewan → is",
+          "en": "one thing or animal → is"
         },
         "explanation": {
           "rule": "one thing → is",
-          "detailedReason": "For one thing or one animal, we use is.",
-          "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+          "detailedReason": "For one thing or one animal, *we* use *is*.",
+          "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai *is*."
         },
         "scene": {
           "place": "halaman",
@@ -315,8 +316,8 @@
         },
         "explanation": {
           "rule": "you, we, they → are",
-          "detailedReason": "With you, we or they, we use are.",
-          "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+          "detailedReason": "With *you*, *we* or *they*, *we* use *are*.",
+          "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
         },
         "scene": {
           "place": "halaman",
@@ -357,8 +358,8 @@
       },
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With I, we always use am.",
-        "detailedReason_id": "Kalau I, kita selalu pakai am."
+        "detailedReason": "With *I*, *we* always use *am*.",
+        "detailedReason_id": "Kalau *I*, kita selalu pakai *am*."
       },
       "scene": {
         "place": "rumah",
@@ -394,8 +395,8 @@
       },
       "explanation": {
         "rule": "she, he → is",
-        "detailedReason": "With she or he, we use is.",
-        "detailedReason_id": "Kalau she atau he, kita pakai is."
+        "detailedReason": "With *she* or *he*, *we* use *is*.",
+        "detailedReason_id": "Kalau *she* atau *he*, kita pakai *is*."
       },
       "scene": {
         "place": "kelas",
@@ -432,8 +433,8 @@
       },
       "explanation": {
         "rule": "you, we, they → are",
-        "detailedReason": "With you, we or they, we use are.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        "detailedReason": "With *you*, *we* or *they*, *we* use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
       },
       "meaning": {
         "id": "Kami di sekolah."
@@ -473,12 +474,13 @@
       ],
       "correctAnswer": "is",
       "hint": {
-        "id": "one thing → is"
+        "id": "satu benda atau hewan → is",
+        "en": "one thing or animal → is"
       },
       "explanation": {
         "rule": "one thing → is",
-        "detailedReason": "For one thing or one animal, we use is.",
-        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+        "detailedReason": "For one thing or one animal, *we* use *is*.",
+        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai *is*."
       },
       "scene": {
         "place": "halaman",
@@ -519,8 +521,8 @@
       },
       "explanation": {
         "rule": "you, we, they → are",
-        "detailedReason": "With you, we or they, we use are.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        "detailedReason": "With *you*, *we* or *they*, *we* use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
       },
       "scene": {
         "place": "halaman",
@@ -557,8 +559,8 @@
       "correctAnswer": "are",
       "explanation": {
         "rule": "you, we, they → are",
-        "detailedReason": "With you, we or they, we use are.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        "detailedReason": "With *you*, *we* or *they*, *we* use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
       },
       "scene": {
         "place": "halaman",
@@ -592,8 +594,8 @@
       "correctAnswer": "is",
       "explanation": {
         "rule": "she, he → is",
-        "detailedReason": "With she or he, we use is.",
-        "detailedReason_id": "Kalau she atau he, kita pakai is."
+        "detailedReason": "With *she* or *he*, *we* use *is*.",
+        "detailedReason_id": "Kalau *she* atau *he*, kita pakai *is*."
       },
       "scene": {
         "place": "rumah",
@@ -628,8 +630,8 @@
       "correctAnswer": "am",
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With I, we always use am.",
-        "detailedReason_id": "Kalau I, kita selalu pakai am."
+        "detailedReason": "With *I*, *we* always use *am*.",
+        "detailedReason_id": "Kalau *I*, kita selalu pakai *am*."
       },
       "scene": {
         "place": "warung",
@@ -662,8 +664,8 @@
       "correctAnswer": "The book is new.",
       "explanation": {
         "rule": "one thing → is",
-        "detailedReason": "For one thing or one animal, we use is.",
-        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai is."
+        "detailedReason": "For one thing or one animal, *we* use *is*.",
+        "detailedReason_id": "Untuk satu benda atau satu hewan, kita pakai *is*."
       },
       "meaning": {
         "id": "Buku itu baru."
@@ -705,8 +707,8 @@
       ],
       "explanation": {
         "rule": "she, he → is",
-        "detailedReason": "With she or he, we use is.",
-        "detailedReason_id": "Kalau she atau he, kita pakai is."
+        "detailedReason": "With *she* or *he*, *we* use *is*.",
+        "detailedReason_id": "Kalau *she* atau *he*, kita pakai *is*."
       },
       "scene": {
         "place": "halaman",
@@ -743,8 +745,8 @@
       ],
       "explanation": {
         "rule": "you, we, they → are",
-        "detailedReason": "With you, we or they, we use are.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are."
+        "detailedReason": "With *you*, *we* or *they*, *we* use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
       },
       "scene": {
         "place": "rumah",

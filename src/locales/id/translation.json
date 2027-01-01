@@ -359,7 +359,7 @@
       "notYet": "Belum pas. {{note}}",
       "swap": "Belum pas. Ketuk kata yang mau kamu tukar.",
       "order": "Katanya sudah benar. Coba ubah urutannya.",
-      "orderShown": "Katanya sudah benar. Urutannya seperti ini.",
+      "orderShown": "Belum pas. Katanya sudah benar, urutannya seperti ini.",
       "startWith": "Mulai dari *{{word}}*.",
       "hint": "Petunjuk",
       "hold": "Jangan lanjut dulu",

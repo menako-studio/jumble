@@ -34,6 +34,16 @@ export function packSession(s: Session): string | null {
   });
 }
 
+/** Cukup untuk tombol peta: unit ini pernah dibuka dan belum tamat. */
+export function hasSavedSession(raw: string | null, unitId: string): boolean {
+  try {
+    const data: unknown = JSON.parse(raw ?? 'null');
+    return isRecord(data) && data.v === 1 && data.unit === unitId;
+  } catch {
+    return false;
+  }
+}
+
 /** `null` bila tidak ada, rusak, kontennya berubah, atau posisinya bukan di `stage`. */
 export function unpackSession(raw: string | null, unit: Unit, stage: Stage): Session | null {
   let data: unknown;

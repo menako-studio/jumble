@@ -16,6 +16,8 @@ import { plain, primary } from '../session/paperStyles.ts';
 import { LandArt } from './LandArt.tsx';
 import { OPEN_GROUND, lookOf, timeOf } from './landLook.ts';
 import { openOnce } from './openOnce.ts';
+import { SESSION_KEY, hasSavedSession } from '../../learn/resume.ts';
+import { readItem } from '../../lib/safeStorage.ts';
 
 interface RewardProps {
   item: string;
@@ -86,7 +88,7 @@ export function ModuleLand({ info, unit, n, time, state, order, fresh, landRef }
   const active = land === 'terbuka';
   const ground = locked ? timeOf(unit.tense).pale : OPEN_GROUND;
   const reward = unit.rewards?.find(({ item }) => item === state.kampung?.[unit.id]);
-  const started = (state.stages[unit.id] ?? 0) > 0;
+  const started = (state.stages[unit.id] ?? 0) > 0 || hasSavedSession(readItem(SESSION_KEY), unit.id);
   const friends = !active && !locked && n === 1;
 
   return (

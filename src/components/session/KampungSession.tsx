@@ -79,7 +79,11 @@ export function KampungSession({ unit, start, onRetake }: KampungSessionProps) {
     }
     const packed = packSession(session);
     if (packed) writeItem(SESSION_KEY, packed);
-    else removeItem(SESSION_KEY);
+    else {
+      removeItem(SESSION_KEY);
+      // Memuat ulang di layar Selesai membuka peta, bukan kuis dari awal. Layarnya sendiri tidak berpindah.
+      window.history.replaceState(window.history.state, '', '/lessons');
+    }
   }, [session, unit.id]);
 
   // Alamatnya mengikuti bagian yang sedang dijalani, supaya memuat ulang tidak kembali ke bagian yang sudah selesai.
@@ -117,7 +121,14 @@ export function KampungSession({ unit, start, onRetake }: KampungSessionProps) {
           <LessonStage key={session.pos} screen={unit.learn[step.i]} ready={ready} onNext={() => dispatch({ type: 'next' })} />
         )}
         {step.kind === 'quizIntro' && <QuizOpening unit={unit} onStart={() => ready && dispatch({ type: 'next' })} />}
-        {score && <DoneStage unit={unit} score={score} onRetake={onRetake} />}
+        {score && <DoneStage
+            unit={unit}
+            score={score}
+            onRetake={() => {
+              setParams({ stage: 'quiz' }, { replace: true });
+              onRetake();
+            }}
+          />}
         {step.kind === 'done' && !score && (
           <StageFrame
             phase="learn"
@@ -132,7 +143,7 @@ export function KampungSession({ unit, start, onRetake }: KampungSessionProps) {
               </div>
             }
             actions={
-              <Link to="/lessons" replace className={`flex-1 ${primary}`}>
+              <Link to="/lessons" replace onClick={(e) => !ready && e.preventDefault()} className={`flex-1 ${primary}`}>
                 {t('learn.kampung.toMap')}
               </Link>
             }

@@ -357,10 +357,10 @@
     },
     "kampung": {
       "right": "Yes.",
-      "notYet": "Not yet. {{note}}",
-      "swap": "Not yet. Tap the word you want to change.",
+      "notYet": "Not quite. {{note}}",
+      "swap": "Not quite. Tap the word you want to change.",
       "order": "The words are right. Try another order.",
-      "orderShown": "The words are right. This is the order.",
+      "orderShown": "Not quite. The words are right, and this is the order.",
       "startWith": "Start with *{{word}}*.",
       "hint": "Hint",
       "hold": "Stay here",

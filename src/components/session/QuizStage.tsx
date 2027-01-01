@@ -120,16 +120,16 @@ export function QuizStage({ unit, question: q, retry, options, session, dispatch
       ? t('learn.kampung.orderShown')
       : t('learn.kampung.notYet', { note: text.reason });
   };
+  const picksSentence = q.type === 'multiple_choice';
   const message = (
     <StatusLine
       dark
       right={right}
       status={feedbackText()}
-      instruction={retry ? `${t('learn.kampung.again')} ${text.instruction}` : text.instruction}
+      instruction={retry ? `${t('learn.kampung.again')} ${text.instruction}${picksSentence ? '' : '.'}` : text.instruction}
     />
   );
 
-  const picksSentence = q.type === 'multiple_choice';
   const [left, rest] = q.prompt.split('_____');
   const open = picksSentence
     ? [{ text: picked, wide: true }]
@@ -203,7 +203,7 @@ export function QuizStage({ unit, question: q, retry, options, session, dispatch
                     onClick={() => choose(option)}
                     aria-pressed={option === picked}
                     aria-disabled={answered}
-                    className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tone)} ${moved ? 'invisible' : ''}`}
+                    className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tone)} ${picksSentence && tone === 'kunyit' ? '!-rotate-2' : ''} ${moved ? 'invisible' : ''}`}
                   >
                     {option}
                   </button>
