@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Who } from '../../content/schema.ts';
 import type { Ink } from './Actor.tsx';
 import { Cut, Fold } from './Cut.tsx';
 import { CLOTH, HAIR, INK, SKIN } from './paper.ts';
@@ -39,6 +40,14 @@ export function Cat({ ink }: { ink: Ink }) {
       <Cut at={[[-7, -65], [-1, -62.5], [6, -65.5], [-0.5, -59.5]]} fill={dark} />
     </>
   );
+}
+
+const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book };
+
+/** Pemain yang bukan orang. */
+export function Thing({ who, ink }: { who: Who; ink: Ink }) {
+  const Art = THINGS[who];
+  return Art ? <Art ink={ink} /> : null;
 }
 
 /** Kursi kayu setinggi orang dewasa, supaya yang di sampingnya terlihat kecil. */

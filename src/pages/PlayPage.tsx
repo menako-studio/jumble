@@ -30,12 +30,16 @@ function resolve(unitId: string, requested: Stage | null): Entry | null {
 
 function PlayEntry({ unitId, requested }: { unitId: string; requested: Stage | null }) {
   // Dihitung sekali saat masuk: kemajuan yang tersimpan selama sesi tidak boleh memulai ulang sesinya.
-  const [entry] = useState(() => resolve(unitId, requested));
+  const [entry, setEntry] = useState(() => resolve(unitId, requested));
+  const [round, setRound] = useState(0);
 
   if (!entry) return <Navigate to="/lessons" replace />;
-  // Kuis unit kampung masih memakai layar lama.
-  if (entry.unit.look === 'kampung' && entry.start !== 'quiz') {
-    return <KampungSession unit={entry.unit} start={entry.start} />;
+  if (entry.unit.look === 'kampung') {
+    const retake = () => {
+      setEntry({ ...entry, start: 'quiz' });
+      setRound(round + 1);
+    };
+    return <KampungSession key={round} unit={entry.unit} start={entry.start} onRetake={retake} />;
   }
   return <LearnSession unit={entry.unit} start={entry.start} replay={entry.replay} />;
 }

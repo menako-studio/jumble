@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Check, Lightbulb, Pause } from 'lucide-react';
+import { Lightbulb, Pause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
-import { boardParts, feedbackKind, tapEvents, verdictOf } from '../../learn/answer.ts';
+import { feedbackKind, tapEvents, verdictOf } from '../../learn/answer.ts';
 import type { Slots } from '../../learn/answer.ts';
 import { momentFor } from '../../learn/scene.ts';
-import { correctText, isCorrect } from '../../learn/session.ts';
+import { isCorrect } from '../../learn/session.ts';
 import type { Session, SessionEvent } from '../../learn/session.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
 import { shuffle } from '../../lib/evaluator';
@@ -18,7 +18,9 @@ import { EnText } from './EnText.tsx';
 import { chip, primary, quiet } from './paperStyles.ts';
 import { SentenceBoard } from './SentenceBoard.tsx';
 import { StageFrame } from './StageFrame.tsx';
+import { StatusLine } from './StatusLine.tsx';
 import { useAutoNext } from './useAutoNext.ts';
+import { useQuestionText } from './useQuestionText.ts';
 import { WordTable } from './WordTable.tsx';
 
 /** Lamanya adegan bergerak. */
@@ -40,6 +42,7 @@ interface TaskStageProps {
 export function TaskStage({ unit, question: q, options, session, dispatch, auto }: TaskStageProps) {
   const { t } = useTranslation();
   const lang = useLang();
+  const text = useQuestionText(unit, q);
   const { playPaper, playWood, playFlip } = useSound();
   const [tried, setTried] = useState<string[]>([]);
   const [bank] = useState(() => shuffle(q.jumbledOptions ?? []));
@@ -93,14 +96,10 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
     }
   };
 
-  const reasonOf = () => {
-    const { detailedReason, detailedReason_id } = q.explanation;
-    return lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason;
-  };
   const feedbackText = () => {
     if (!verdict) return '';
     const kind = feedbackKind(q, verdict, final);
-    if (kind === 'reason') return t('learn.kampung.notYet', { note: reasonOf() });
+    if (kind === 'reason') return t('learn.kampung.notYet', { note: text.reason });
     if (kind === 'note' && verdict.kind === 'kata') return t('learn.kampung.notYet', { note: pick(verdict.note, lang) });
     return t(`learn.kampung.${kind}`);
   };
@@ -108,29 +107,14 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   const status = hinting && !final ? hint : feedbackText();
 
   const picksSentence = q.type === 'multiple_choice';
-  const prompt = (lang === 'id' && q.prompt_id) || q.prompt;
-  const instruction = picksSentence ? prompt : t(`learn.q.${q.type}`);
-  // Arti kalimatnya untuk pembaca berbahasa Indonesia. Dalam bahasa Inggris, soal susun kata tetap butuh maksudnya.
-  const meaning = lang === 'id' ? pick(q.meaning, lang) || q.prompt_id || '' : '';
-  const cue = meaning || (q.type === 'jumble' ? q.prompt : '');
-
-  const [before, verb, after] = boardParts(unit, q);
-  const solved = final && <SentenceBoard parts={[{ text: before }, { text: verb, mark: true }, { text: after }]} />;
+  const solved = final && <SentenceBoard parts={text.solved} />;
   const [left, rest] = q.prompt.split('_____');
   const open = picksSentence ? [{ text: null, wide: true }] : [{ text: left }, { text: null }, { text: rest }];
 
-  const message = (
-    <div className="min-h-[52px] text-lg leading-snug">
-      <p role="status" className={right ? 'flex items-center gap-2 text-2xl font-extrabold text-daun' : undefined}>
-        {right && <Check {...icon} strokeWidth={4} />}
-        {status && <EnText text={status} />}
-      </p>
-      {!status && <p>{instruction}</p>}
-    </div>
-  );
+  const message = <StatusLine right={right} status={status} instruction={text.instruction} />;
 
   const scene = q.scene!;
-  const label = final ? meaning || `${correctText(q).replace(/[.]$/, '')}.` : t('learn.kampung.waiting');
+  const label = final ? text.sceneLabel : t('learn.kampung.waiting');
 
   let action: ReactNode;
   if (!final) {
@@ -166,7 +150,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
           <EnText text={pick(scene.meet, lang)} />
         </p>
       )}
-      {cue && <p className="text-xl font-bold leading-snug">{cue}</p>}
+      {text.cue && <p className="text-xl font-bold leading-snug">{text.cue}</p>}
       {q.type === 'jumble' ? (
         <WordTable
           bank={bank}
@@ -192,7 +176,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
                   lang="en"
                   onClick={() => choose(option)}
                   aria-disabled={final || tried.includes(option)}
-                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tried.includes(option) && option !== q.correctAnswer)} ${moved ? 'opacity-0' : ''}`}
+                  className={`${picksSentence ? '!justify-start' : 'flex-1'} ${chip(i, tried.includes(option) && option !== q.correctAnswer ? 'kunyit' : 'siang')} ${moved ? 'opacity-0' : ''}`}
                 >
                   {option}
                 </button>

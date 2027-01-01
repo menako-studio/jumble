@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import type { Decor, Mood, Scene as SceneData, SceneItem, Who } from '../../content/schema.ts';
+import type { Decor, Mood, Scene as SceneData, SceneItem } from '../../content/schema.ts';
 import { sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { blend, frameTop, height, placeItems, stanceOf } from './bodies.ts';
+import { BODIES, blend, frameTop, height, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
 import { FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Ball, Book, Cake, Cat, Chair, Dog, Kennel, OldBook, Photo, Plate, Sofa, Table, Measure } from './Things.tsx';
+import { Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, Sofa, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = 0.5;
 
@@ -50,7 +50,6 @@ function useMove(target: Look): Look {
   return look;
 }
 
-const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book };
 const SIZE = { kecil: 0.46, biasa: 1, besar: 1.5 };
 
 /** Tinggi meja warung saat bendanya yang menjadi pemain. */
@@ -114,11 +113,10 @@ function Player({ item, side, shoes }: PlayerProps) {
     mood: item.mood ?? 'biasa',
   });
   const ink: Ink = (original) => mix(SILHOUETTE, original, color);
-  const Thing = THINGS[item.who];
-  if (Thing) {
+  if (!BODIES[item.who]) {
     return (
       <g transform={`scale(${SIZE[item.size ?? 'biasa']})`}>
-        <Thing ink={ink} />
+        <Thing who={item.who} ink={ink} />
       </g>
     );
   }
@@ -130,10 +128,12 @@ interface SceneProps {
   moment: SceneMoment;
   /** Dibacakan pembaca layar. */
   label: string;
+  /** Yang datang belakangan, digambar paling depan dengan satuan adegan. */
+  children?: ReactNode;
 }
 
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh. Tempatnya meluber ke luar, jadi yang memakai harus memotongnya. */
-export function Scene({ scene, moment, label }: SceneProps) {
+export function Scene({ scene, moment, label, children }: SceneProps) {
   const reduced = useReducedMotion();
   const { decor = [] } = scene;
   const top = frameTop(scene);
@@ -170,6 +170,7 @@ export function Scene({ scene, moment, label }: SceneProps) {
         {decor.map((d) => (
           <g key={d}>{INFRONT[d]}</g>
         ))}
+        {children}
       </svg>
     </div>
   );

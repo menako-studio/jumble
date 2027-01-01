@@ -23,7 +23,7 @@
   .kertas { position: relative; isolation: isolate; clip-path: none; }
   .kertas::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--kertas); clip-path: var(--tepi); }
 
-  .sesi :focus-visible { outline-color: theme(colors.nila); border-radius: 0; }
+  .sesi :focus-visible { outline-color: var(--cincin, theme(colors.nila)); border-radius: 0; }
 }
 
 /* ============================================================

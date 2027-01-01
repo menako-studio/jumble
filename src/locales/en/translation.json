@@ -372,7 +372,14 @@
       "learnAgain": "You went over the lesson again.",
       "practiceAgain": "You went over the practice again.",
       "toMap": "To the village",
-      "dragHelp": "Press Enter to place or remove a word."
+      "dragHelp": "Press Enter to place or remove a word.",
+      "quizIntro": "{{count}} questions, no hints.",
+      "rightPair": "Yes. *{{pair}}*",
+      "again": "Let's try that one again.",
+      "score": "{{right}} of {{total}} right on the first try.",
+      "reachedEnd": "You reached the end of the unit.",
+      "retakeQuiz": "Retake the quiz",
+      "choose": "Pick one for your village."
     }
   }
 }

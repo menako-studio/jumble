@@ -9,7 +9,7 @@ export interface BoardPart {
   wide?: boolean;
 }
 
-const line = 'border-b-4 border-nila';
+const line = 'border-b-4 border-current';
 
 /** Kalimat Inggris di papan. */
 export function SentenceBoard({ parts }: { parts: BoardPart[] }) {
