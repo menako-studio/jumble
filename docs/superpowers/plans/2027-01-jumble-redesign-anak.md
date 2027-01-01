@@ -670,14 +670,14 @@ test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', ()
 
 | # | Syarat Tahap 4 | Cara mengukur | Dibuktikan di | Bukti |
 |---|---|---|---|---|
-| 1 | Unit 1 bisa dimainkan penuh: semua benar, ada yang salah, keluar lalu lanjut, mengulang | Empat kali main di browser | 8, 9 | |
-| 2 | Ketukan turun paling sedikit 30% dari 62, skenario sama, tanpa mengurangi yang dipelajari | Hitung ketukan: paling banyak 43. Jumlah contoh dan soal tetap 4, 4, 5, 6 | 9 | |
-| 3 | Tiap contoh di Materi punya gambar yang menjelaskan artinya | Gerbang Tugas 6 dan tebakan ulang di Tugas 7: 4 dari 4 lolos | 6, 7 | |
-| 4 | Sesi tidak menggulir di 375x667, target sentuh utama paling kecil 56 px | Ukur tiap layar dan keadaan, dua bahasa | 8, 9 | |
-| 5 | Logic baru ditulis dengan test lebih dulu | Riwayat commit: tes sebelum kode | 4, 5, 8 sampai 11 | |
-| 6 | `npm test` dan `npm run build` lolos, tidak ada error lint baru | Keluaran perintah | semua | |
-| 7 | Foto sebelum dan sesudah di 390 dan 1280 px, dua bahasa | Langkah 2 | 12 | |
-| 8 | unslop-ai dan impeccable dijalankan, temuannya diperbaiki atau dijelaskan | Langkah 1 | 12 | |
+| 1 | Unit 1 bisa dimainkan penuh: semua benar, ada yang salah, keluar lalu lanjut, mengulang | Empat kali main di browser | 8, 9 | Terpenuhi di browser (390x844 dan 375x667): semua benar (6 dari 6), semua salah lalu ulangi kuis (0 lalu 6 dari 6), keluar di tengah kuis lalu lanjut di soal 4, muat ulang. Belum di HP sungguhan |
+| 2 | Ketukan turun paling sedikit 30% dari 62, skenario sama, tanpa mengurangi yang dipelajari | Hitung ketukan: paling banyak 43. Jumlah contoh dan soal tetap 4, 4, 5, 6 | 9 | Terpenuhi: 37 ketukan, dua bahasa, dengan satu jawaban salah. Contoh dan soal tetap 4, 4, 5, 6 |
+| 3 | Tiap contoh di Materi punya gambar yang menjelaskan artinya | Gerbang Tugas 6 dan tebakan ulang di Tugas 7: 4 dari 4 lolos | 6, 7 | Sebagian: gerbang Tugas 6 terpenuhi (laporan Adib: "3 atau 4 lolos"). Jumlah persis dan tebakan ulang gambar yang gagal belum dicatat |
+| 4 | Sesi tidak menggulir di 375x667, target sentuh utama paling kecil 56 px | Ukur tiap layar dan keadaan, dua bahasa | 8, 9 | Terpenuhi: Materi, Coba, Latihan, Kuis, Selesai tanpa gulir, target paling kecil 56 px, dua bahasa. HP mendatar dan teks 200% masih perlu digulir (PR 22) |
+| 5 | Logic baru ditulis dengan test lebih dulu | Riwayat commit: tes sebelum kode | 4, 5, 8 sampai 11 | Terpenuhi untuk logic: commit tes mendahului kode di tiap PR. Perbaikan tampilan dan navigasi di PR 12 dibuktikan di browser, tanpa tes otomatis |
+| 6 | `npm test` dan `npm run build` lolos, tidak ada error lint baru | Keluaran perintah | semua | Terpenuhi: 215 tes lolos, build lolos, lint tetap 9 error lama |
+| 7 | Foto sebelum dan sesudah di 390 dan 1280 px, dua bahasa | Langkah 2 | 12 | Terpenuhi: foto di `docs/audit/pr12/` (lokal). Beda piksel antarbagian pada lebar 49 px paling kecil 52,1% (Materi dan Latihan); aplikasi lama 8,1% sampai 9,3% untuk Latihan dan Kuis |
+| 8 | unslop-ai dan impeccable dijalankan, temuannya diperbaiki atau dijelaskan | Langkah 1 | 12 | Terpenuhi: unslop-ui (pengganti unslop-ai), impeccable, humanizer, dan satu jalur uji anak, 26 temuan, ditambah 2 dari tinjauan ulang atas perbaikannya (keduanya diperbaiki). Tidak diperbaiki: papan susun kata bergeser 72 px, label "Sekarang" pada teks 200%, tata letak HP mendatar, perintah Kalimat hari ini mode Inggris, dan empat teks yang ditetapkan spec atau menunggu guru |
 
 ---
 
