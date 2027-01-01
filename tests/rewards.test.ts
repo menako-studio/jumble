@@ -2,22 +2,44 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STAGES, completeStage, emptyState } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
-import { chooseReward, landState, owedReward } from '../src/learn/rewards.ts';
-import type { Unit } from '../src/content/schema.ts';
+import { chooseReward, completeDaily, dailyItem, dailyPool, landState, newTomorrow, owedReward } from '../src/learn/rewards.ts';
+import type { LearnScreenData, Scene, Unit } from '../src/content/schema.ts';
 
 const order = ['a', 'b'];
 
-function finishUnit(s: LearnState, unitId: string): LearnState {
-  return STAGES.reduce((acc, stage) => completeStage(acc, order, unitId, stage, '2027-01-02'), s);
+const D2 = '2027-01-02';
+const D3 = '2027-01-03';
+const D5 = '2027-01-05';
+
+function finishUnit(s: LearnState, unitId: string, day = D2): LearnState {
+  return STAGES.reduce((acc, stage) => completeStage(acc, order, unitId, stage, day), s);
+}
+
+const scene: Scene = { place: 'halaman', cast: [{ who: 'rani' }], subject: 1 };
+const explanation = { rule: 'I → am', detailedReason: 'With I, we use am.' };
+
+function example(words: string[], meaning: string, drawn: Scene | undefined = scene): LearnScreenData {
+  return {
+    concept: 'x',
+    rule: { id: 'Aturan.' },
+    example: { words, highlight: [1] },
+    meaning: { id: meaning },
+    scene: drawn,
+    check: { id: `c-${words[0]}`, type: 'fill_in_blank', concepts: ['x'], prompt: 'I _____.', options: ['am', 'is'], correctAnswer: 'am', explanation },
+  };
 }
 
 const unitA: Unit = {
   id: 'a',
   tense: 't',
   intro: { id: 'Hari ini: a.' },
-  learn: [],
-  practice: [],
-  quiz: [],
+  learn: [example(['I', 'am', 'happy'], 'Aku senang.'), example(['We', 'are', 'friends'], 'Kami berteman.')],
+  practice: [
+    { id: 'a-p1', type: 'fill_in_blank', concepts: ['x'], prompt: 'I _____.', options: ['am', 'is'], correctAnswer: 'am', explanation, scene },
+  ],
+  quiz: [
+    { id: 'a-q1', type: 'jumble', concepts: ['x'], prompt: 'Say it.', correctAnswer: ['She', 'is', 'tall'], jumbledOptions: ['is', 'She', 'am', 'tall'], explanation, scene },
+  ],
   rewards: [
     { item: 'bola', sentence: 'The ball is red.' },
     { item: 'kucing', sentence: 'The cat is small.' },
@@ -74,4 +96,82 @@ test('keadaan lahan', () => {
 test('unit yang baru sebagian selesai tetap terbuka dan belum menagih benda', () => {
   const s = completeStage(emptyState(), order, 'a', 'learn', '2027-01-02');
   assert.equal(landState(s, order, unitA), 'terbuka');
+});
+
+const fresh = () => finishUnit(emptyState(), 'a');
+
+test('keping contoh Materi urut abjad dan tidak pernah sudah tersusun', () => {
+  const items = dailyPool(fresh(), units, order);
+  assert.deepEqual(items.map((item) => item.id), ['a-m1', 'a-m2', 'a-q1']);
+  assert.deepEqual(items[0].question.jumbledOptions, ['am', 'happy', 'I']);
+  assert.equal(items[0].question.prompt_id, 'Aku senang.');
+  for (const { question: q } of items) assert.notDeepEqual(q.jumbledOptions, q.correctAnswer);
+
+  const sorted = { a: { ...unitA, learn: [example(['Ann', 'is', 'tall'], 'Ann tinggi.')] } };
+  assert.deepEqual(dailyPool(fresh(), sorted, order)[0].question.jumbledOptions, ['tall', 'is', 'Ann']);
+});
+
+test('hanya kalimat bergambar dari unit yang selesai', () => {
+  assert.deepEqual(dailyPool(completeStage(emptyState(), order, 'a', 'learn', D2), units, order), []);
+  const plain = { a: { ...unitA, learn: [{ ...unitA.learn[0], scene: undefined }] } };
+  assert.deepEqual(dailyPool(fresh(), plain, order).map((item) => item.id), ['a-q1']);
+  assert.deepEqual(dailyPool(finishUnit(fresh(), 'b'), units, order).length, 3);
+});
+
+test('kalimat pertama datang sehari sesudah unit pertama selesai', () => {
+  assert.equal(dailyItem(emptyState(), units, order, D2), null);
+  assert.equal(dailyItem(fresh(), units, order, D2), null);
+  assert.equal(dailyItem(fresh(), units, order, D3)?.id, 'a-m1');
+});
+
+test('pengguna lama mendapat kalimat hari ini juga, dan tidak kehilangannya karena mengulang kuis', () => {
+  const old = { ...fresh(), warung: undefined };
+  const first = dailyItem(old, units, order, D3)!;
+  assert.notEqual(first, null);
+  assert.equal(dailyItem(completeStage(old, order, 'a', 'quiz', D3), units, order, D3)?.id, first.id);
+  assert.deepEqual(completeDaily(old, first.id, D3).warung, { day: D3, done: [first.id] });
+});
+
+test('menyelesaikan unit berikutnya tidak menghapus gambar atau menunda kalimat hari ini', () => {
+  const s = completeDaily(fresh(), 'a-m1', D3);
+  const next = finishUnit(s, 'b', D5);
+  assert.deepEqual(next.warung, { day: D3, done: ['a-m1'] });
+  assert.equal(dailyItem(next, units, order, D5)?.id, 'a-m2');
+});
+
+test('sekali sehari, berganti, menghitung hari belajar, dan yang terlewat tidak menumpuk', () => {
+  const first = dailyItem(fresh(), units, order, D3)!;
+  const s = completeDaily(fresh(), first.id, D3);
+  assert.equal(dailyItem(s, units, order, D3), null);
+  assert.notEqual(dailyItem(s, units, order, '2027-01-20')!.id, first.id);
+  assert.equal(s.learnDays.count, 2);
+  assert.equal(newTomorrow(s, units, order), true);
+});
+
+test('sesudah semua pernah disusun, yang paling lama kembali dan tidak ada janji baru', () => {
+  let s = fresh();
+  const seen: string[] = [];
+  for (const day of [D3, '2027-01-04', D5]) {
+    const item = dailyItem(s, units, order, day)!;
+    seen.push(item.id);
+    s = completeDaily(s, item.id, day);
+  }
+  assert.equal(new Set(seen).size, 3);
+  assert.equal(newTomorrow(s, units, order), false);
+  const again = dailyItem(s, units, order, '2027-01-06')!;
+  assert.equal(again.id, seen[0]);
+  const after = completeDaily(s, again.id, '2027-01-06');
+  assert.deepEqual(after.warung!.done, [seen[1], seen[2], seen[0]]);
+});
+
+test('kalimat yang sudah tidak ada di konten dilewati', () => {
+  const s = { ...fresh(), warung: { day: D2, done: ['hilang', 'a-m2', 'a-m1', 'a-q1'] } };
+  assert.equal(dailyItem(s, units, order, D3)?.id, 'a-m2');
+  assert.equal(newTomorrow(s, units, order), false);
+});
+
+test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', () => {
+  const s = completeDaily(fresh(), dailyItem(fresh(), units, order, D5)!.id, D5);
+  assert.equal(dailyItem(s, units, order, D3), null);
+  assert.equal(completeDaily(s, 'apa-saja', D3), s);
 });
