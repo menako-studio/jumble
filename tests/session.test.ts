@@ -7,6 +7,7 @@ import {
   correctText,
   createSession,
   currentStep,
+  firstTryScore,
   isCorrect,
   PRAISE_COUNT,
   praiseIndex,
@@ -14,6 +15,7 @@ import {
   sessionReducer,
   sessionStars,
   sessionXp,
+  settle,
   stageProgress,
   stagesToSave,
   quizProgress,
@@ -505,4 +507,28 @@ test('ruas di bar atas hanya menghitung bagian yang sedang dijalani', () => {
   assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: true, final: true } }), { done: 2, total: 8 });
   assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: false, final: false } }), { done: 1, total: 8 });
   assert.deepEqual(stageProgress({ ...start, pos: 9 }), { done: 0, total: 5 });
+});
+
+test('nilai dihitung dari percobaan pertama, ulangan tidak menaikkannya', () => {
+  const quiz = (wrong: number) => ({
+    ...createSession(u, 'quiz', false),
+    firstTryMistakes: wrong,
+    firstTryCorrect: 3 - wrong,
+    retryCorrect: wrong,
+  });
+  assert.deepEqual(firstTryScore(quiz(0)), { right: 3, total: 3, low: false });
+  assert.deepEqual(firstTryScore(quiz(1)), { right: 2, total: 3, low: false });
+  assert.deepEqual(firstTryScore(quiz(2)), { right: 1, total: 3, low: true });
+  assert.equal(firstTryScore(createSession(u, 'practice', true, 'stage')), null);
+  const half = { ...u, quiz: u.quiz.slice(0, 2) };
+  assert.equal(firstTryScore({ ...createSession(half, 'quiz', false), firstTryCorrect: 1 })!.low, false);
+});
+
+test('XP dan bintang sudah utuh begitu jawaban terakhir tampil, sebelum "Lanjut"', () => {
+  let s = sessionReducer(createSession(u, 'quiz', false), { type: 'next' });
+  for (const correct of [true, false, true]) s = settle(sessionReducer(s, { type: 'answer', correct }));
+  const last = sessionReducer(s, { type: 'answer', correct: true });
+  assert.deepEqual(stagesToSave(last, []), ['quiz']);
+  assert.equal(sessionXp(settle(last)), 45);
+  assert.equal(sessionStars(settle(last)), 2);
 });

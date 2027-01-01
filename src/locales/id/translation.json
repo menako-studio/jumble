@@ -371,7 +371,14 @@
       "learnAgain": "Kamu sudah mengulang Materi.",
       "practiceAgain": "Kamu sudah mengulang Latihan.",
       "toMap": "Ke kampung",
-      "dragHelp": "Tekan Enter untuk memasang atau melepas kata."
+      "dragHelp": "Tekan Enter untuk memasang atau melepas kata.",
+      "quizIntro": "{{count}} soal, tanpa petunjuk.",
+      "rightPair": "Pas. *{{pair}}*",
+      "again": "Sekali lagi yang tadi.",
+      "score": "{{right}} dari {{total}} benar di percobaan pertama.",
+      "reachedEnd": "Kamu sudah sampai akhir unit.",
+      "retakeQuiz": "Ulangi kuis",
+      "choose": "Pilih satu untuk kampungmu."
     }
   }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Who } from '../../content/schema.ts';
 import type { Ink } from './Actor.tsx';
 import { Cut, Fold } from './Cut.tsx';
 import { CLOTH, HAIR, INK, SKIN } from './paper.ts';
@@ -8,7 +9,7 @@ const FUR = ['#E88B3A', '#C96F25'] as const;
 const WOOD = ['#8A5230', '#6E3F22'] as const;
 
 /** Kucing duduk menghadap anak. (0, 0) = tanah di antara kaki depannya. */
-export function Cat({ ink }: { ink: Ink }) {
+function Cat({ ink }: { ink: Ink }) {
   const fur = [ink(FUR[0]), ink(FUR[1])] as const;
   const white = ink('#FFFFFF');
   const dark = ink(INK);
@@ -41,6 +42,14 @@ export function Cat({ ink }: { ink: Ink }) {
   );
 }
 
+const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book };
+
+/** Pemain yang bukan orang. */
+export function Thing({ who, ink }: { who: Who; ink: Ink }) {
+  const Art = THINGS[who];
+  return Art ? <Art ink={ink} /> : null;
+}
+
 /** Kursi kayu setinggi orang dewasa, supaya yang di sampingnya terlihat kecil. */
 export function Chair() {
   return (
@@ -64,7 +73,7 @@ export function Chair() {
 const DOG = ['#7B4A2E', '#5F371F'] as const;
 
 /** Anjing duduk menghadap anak. (0, 0) = tanah di antara kaki depannya. */
-export function Dog({ ink }: { ink: Ink }) {
+function Dog({ ink }: { ink: Ink }) {
   const fur = [ink(DOG[0]), ink(DOG[1])] as const;
   const cream = [ink('#F3E2C8'), ink('#DCC6A3')] as const;
   const dark = ink(INK);
@@ -108,7 +117,7 @@ export function Kennel() {
 }
 
 /** Bola karet merah dengan satu pita putih. */
-export function Ball({ ink }: { ink: Ink }) {
+function Ball({ ink }: { ink: Ink }) {
   return (
     <g transform="scale(0.8)">
       <Fold
@@ -126,7 +135,7 @@ export function Ball({ ink }: { ink: Ink }) {
 }
 
 /** Buku berdiri dengan sampul menghadap anak. Yang baru sudutnya tajam dan masih berlabel harga. */
-export function Book({ ink }: { ink: Ink }) {
+function Book({ ink }: { ink: Ink }) {
   return (
     <>
       <Cut at={[[38, -124], [48, -119], [48, -6], [38, 0]]} fill={ink('#D5DEEC')} bulge={0} />

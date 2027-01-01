@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router-dom';
 import { playableOrder } from '../../content/index.ts';
 import type { Unit } from '../../content/schema.ts';
-import { autoAdvance, completeStage, isReplay } from '../../learn/progress.ts';
+import { addXp, autoAdvance, completeStage, isReplay } from '../../learn/progress.ts';
 import type { Stage } from '../../learn/progress.ts';
 import { SESSION_KEY, packSession, unpackSession } from '../../learn/resume.ts';
 import {
@@ -12,7 +12,11 @@ import {
   completedStages,
   createSession,
   currentStep,
+  firstTryScore,
+  quizProgress,
   sessionReducer,
+  sessionStars,
+  sessionXp,
   settle,
   stageProgress,
   stagesToSave,
@@ -20,13 +24,14 @@ import {
   stepQuestion,
 } from '../../learn/session.ts';
 import type { Session } from '../../learn/session.ts';
-import { readLearnState, today, updateLearnState } from '../../learn/storage.ts';
+import { readLearnState, saveUnitStars, today, updateLearnState } from '../../learn/storage.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
 import { readItem, removeItem, writeItem } from '../../lib/safeStorage.ts';
-import { LearnSession } from '../learn/LearnSession';
 import { Scene } from '../scene/Scene.tsx';
+import { DoneStage } from './DoneStage.tsx';
 import { LessonStage } from './LessonStage.tsx';
-import { primary } from './paperStyles.ts';
+import { dark, primary } from './paperStyles.ts';
+import { QuizOpening, QuizStage } from './QuizStage.tsx';
 import { SessionBar, StageFrame } from './StageFrame.tsx';
 import { TaskStage } from './TaskStage.tsx';
 
@@ -40,8 +45,15 @@ function openSession(unit: Unit, start: Stage): Session {
   return currentStep(fresh).kind === 'intro' ? sessionReducer(fresh, { type: 'next' }) : fresh;
 }
 
-/** Sesi dengan tampilan kampung: Materi, Coba, dan Latihan. Kuisnya masih memakai layar lama. */
-export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
+interface KampungSessionProps {
+  unit: Unit;
+  start: Stage;
+  /** Memulai sesi kuis baru. */
+  onRetake: () => void;
+}
+
+/** Sesi dengan tampilan kampung, dari Materi sampai Selesai. */
+export function KampungSession({ unit, start, onRetake }: KampungSessionProps) {
   const { t } = useTranslation();
   const reduced = useReducedMotion() ?? false;
   const [, setParams] = useSearchParams();
@@ -59,11 +71,16 @@ export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
     for (const done of stagesToSave(session, saved.current)) {
       saved.current.push(done);
       updateLearnState((s) => completeStage(s, playableOrder, unit.id, done, today()));
+      if (done === 'quiz') {
+        const end = settle(session);
+        updateLearnState((s) => addXp(s, sessionXp(end)));
+        saveUnitStars(unit.id, sessionStars(end));
+      }
     }
-    const packed = stage === 'quiz' ? null : packSession(session);
+    const packed = packSession(session);
     if (packed) writeItem(SESSION_KEY, packed);
     else removeItem(SESSION_KEY);
-  }, [session, stage, unit.id]);
+  }, [session, unit.id]);
 
   // Alamatnya mengikuti bagian yang sedang dijalani, supaya memuat ulang tidak kembali ke bagian yang sudah selesai.
   useEffect(() => {
@@ -77,25 +94,31 @@ export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
     main.current?.focus();
   }, [session.pos]);
 
-  // shortcut: kuis dan layar selesainya memakai sesi lama, sampai layar kuis kampung ada.
-  if (step.kind !== 'done' && stepPhase(step) === 'quiz') {
-    return <LearnSession unit={unit} start="quiz" replay={session.replay} />;
-  }
-
   const question = stepQuestion(unit, step);
+  const score = step.kind === 'done' ? firstTryScore(session) : null;
+  const quiz = step.kind !== 'done' && stepPhase(step) === 'quiz';
+  const paper = quiz ? `bg-nila ${dark}` : score ? `bg-daun ${dark}` : `text-nila ${question ? 'bg-kapur' : 'bg-tanah'}`;
   return (
     <main
       ref={main}
       tabIndex={-1}
-      className={`sesi h-dvh overflow-y-auto overflow-x-hidden font-atkinson font-medium text-nila outline-none ${question ? 'bg-kapur' : 'bg-tanah'}`}
+      className={`sesi h-dvh overflow-y-auto overflow-x-hidden font-atkinson font-medium outline-none ${paper}`}
     >
       {/* Latar adegan meluber sampai ke tepi layar dan dipotong di sini. */}
       <div className="relative flex min-h-full flex-col overflow-hidden">
-        {step.kind !== 'done' && <SessionBar phase={stepPhase(step)} {...stageProgress(session)} />}
+        {step.kind !== 'done' && (
+          <SessionBar
+            phase={stepPhase(step)}
+            {...(quiz ? quizProgress(session) : stageProgress(session))}
+            day={quiz && session.feedback?.correct}
+          />
+        )}
         {step.kind === 'learn' && (
           <LessonStage key={session.pos} screen={unit.learn[step.i]} ready={ready} onNext={() => dispatch({ type: 'next' })} />
         )}
-        {step.kind === 'done' && (
+        {step.kind === 'quizIntro' && <QuizOpening unit={unit} onStart={() => ready && dispatch({ type: 'next' })} />}
+        {score && <DoneStage unit={unit} score={score} onRetake={onRetake} />}
+        {step.kind === 'done' && !score && (
           <StageFrame
             phase="learn"
             intro={
@@ -115,7 +138,19 @@ export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
             }
           />
         )}
-        {question && (
+        {question && step.kind === 'quiz' && (
+          <QuizStage
+            key={session.pos}
+            unit={unit}
+            question={question}
+            retry={step.retry}
+            options={orders[question.id]}
+            session={session}
+            dispatch={dispatch}
+            auto={auto}
+          />
+        )}
+        {question && step.kind !== 'quiz' && (
           <TaskStage
             key={session.pos}
             unit={unit}

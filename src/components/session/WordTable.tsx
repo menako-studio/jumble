@@ -29,7 +29,7 @@ function Tile({ tile, word, wrong, onTap }: TileProps) {
       lang="en"
       data-tile={tile}
       onClick={onTap}
-      className={`touch-none select-none ${chip(tile, wrong)} ${isDragging ? 'opacity-0' : ''}`}
+      className={`touch-none select-none ${chip(tile, wrong ? 'kunyit' : 'siang')} ${isDragging ? 'opacity-0' : ''}`}
     >
       {word}
     </button>
@@ -40,10 +40,10 @@ function Slot({ index, bank, children }: { index: number; bank: string[]; childr
   const { t } = useTranslation();
   const { setNodeRef, isOver } = useDroppable({ id: index });
   return (
-    <span ref={setNodeRef} className={`relative grid justify-items-center border-b-4 border-nila ${isOver ? 'bg-siang/40' : ''}`}>
+    <span ref={setNodeRef} className={`relative grid justify-items-center border-b-4 border-current ${isOver ? 'bg-siang/40' : ''}`}>
       {/* Semua tempat selebar kata terpanjang, supaya melepas satu kata tidak menggeser yang lain di bawah jari. */}
       {bank.map((word, i) => (
-        <span key={i} aria-hidden="true" className={`invisible col-start-1 row-start-1 ${chip(i, false)}`}>
+        <span key={i} aria-hidden="true" className={`invisible col-start-1 row-start-1 ${chip(i)}`}>
           {word}
         </span>
       ))}
@@ -64,7 +64,7 @@ function Bank({ children }: { children: ReactNode }) {
 interface WordTableProps {
   bank: string[];
   slots: Slots;
-  /** Keping di papan yang membuat kalimatnya belum pas. */
+  /** Keping yang membuat kalimatnya belum pas. Sesudah kalimat benar tampil, keping ini terlihat di meja. */
   wrongTile: number | null;
   onChange: (slots: Slots) => void;
   /** Kalimat jadi, menggantikan papan. */
@@ -140,7 +140,11 @@ export function WordTable({ bank, slots, wrongTile, onChange, solved, children }
           {bank.map((word, tile) =>
             solved || slots.includes(tile) ? (
               // Tempatnya tetap ada, supaya keping lain tidak bergeser di bawah jari.
-              <span key={tile} aria-hidden="true" className={`invisible ${chip(tile, false)}`}>
+              <span
+                key={tile}
+                aria-hidden="true"
+                className={solved && tile === wrongTile ? chip(tile, 'kunyit') : `invisible ${chip(tile)}`}
+              >
                 {word}
               </span>
             ) : (
@@ -160,7 +164,7 @@ export function WordTable({ bank, slots, wrongTile, onChange, solved, children }
       </div>
       <DragOverlay dropAnimation={null}>
         {dragged !== null && (
-          <span lang="en" className={chip(dragged, dragged === wrongTile)}>
+          <span lang="en" className={chip(dragged, dragged === wrongTile ? 'kunyit' : 'siang')}>
             {bank[dragged]}
           </span>
         )}

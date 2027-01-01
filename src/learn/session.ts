@@ -241,6 +241,13 @@ export function sessionXp(s: Session): number {
   return finished ? earned + XP.unitBonus : earned;
 }
 
+/** Nilai untuk layar Selesai. `null` bila sesinya tidak memuat kuis. `low` berarti kurang dari separuh. */
+export function firstTryScore(s: Session): { right: number; total: number; low: boolean } | null {
+  if (!s.steps.some((step) => step.kind === 'quiz')) return null;
+  const total = s.unit.quiz.length;
+  return { right: s.firstTryCorrect, total, low: s.firstTryCorrect * 2 < total };
+}
+
 /** Menyelesaikan kuis selalu memberi paling sedikit satu bintang. */
 export function sessionStars(s: Session): number {
   return Math.max(1, calculateStars(s.firstTryMistakes, s.unit.quiz.length).stars);
