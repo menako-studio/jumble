@@ -13,12 +13,15 @@ import {
   sessionReducer,
   sessionStars,
   sessionXp,
+  stagesToSave,
   quizProgress,
   stepFace,
   stepPhase,
   stepQuestion,
 } from '../src/learn/session.ts';
 import type { Session, SessionEvent } from '../src/learn/session.ts';
+import { packSession, unpackSession } from '../src/learn/resume.ts';
+import type { Stage } from '../src/learn/progress.ts';
 import type { Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
@@ -381,4 +384,113 @@ test('choiceOrders mengacak tiap soal pilihan tanpa menambah atau menghilangkan 
   for (const q of [...mixed.learn.map((l) => l.check), ...mixed.practice, ...mixed.quiz]) {
     if (q.options) assert.deepEqual([...orders[q.id]].sort(), [...q.options].sort());
   }
+});
+
+const at = (start: Stage, pos: number, feedback: Session['feedback'] = null): Session =>
+  ({ ...createSession(u, start, false), pos, feedback });
+const pas = { correct: true, final: true };
+
+test('mengulang satu bagian berhenti sesudah bagian itu, dan bar-nya penuh', () => {
+  const s = createSession(u, 'practice', true, 'stage');
+  assert.deepEqual(s.steps.map((x) => x.kind), ['practice', 'practice', 'done']);
+  assert.deepEqual(sessionProgress(s), { done: 0, total: 2 });
+  assert.deepEqual(sessionProgress({ ...s, pos: 2 }), { done: 2, total: 2 });
+  assert.deepEqual(completedStages({ ...s, pos: 2 }), ['practice']);
+});
+
+test('bagian tercatat begitu soal terakhirnya final, walau "Lanjut" belum ditekan', () => {
+  assert.deepEqual(stagesToSave(at('learn', 4, pas), []), ['learn']);
+  assert.deepEqual(stagesToSave(at('practice', 1, pas), []), ['practice']);
+  assert.deepEqual(stagesToSave(at('quiz', 3, pas), []), ['quiz']);
+  assert.deepEqual(stagesToSave(at('practice', 1, { correct: false, final: false }), []), []);
+});
+
+test('sesi yang ditutup saat umpan balik dilanjutkan dari langkah sesudahnya', () => {
+  const back = (s: Session, stage: Stage) => unpackSession(packSession(s), u, stage);
+  assert.equal(back(at('practice', 0, pas), 'practice')?.pos, 1);
+  assert.equal(back(at('practice', 0, { correct: false, final: false }), 'practice')?.attempt, 1);
+  assert.equal(back(at('learn', 4, pas), 'practice')?.pos, 5);
+  assert.equal(packSession(at('quiz', 3, pas)), null);
+});
+
+test('salah final di kuis: sesudah dipulihkan soalnya tetap diulang tepat sekali', () => {
+  const wrong = sessionReducer(at('quiz', 1), { type: 'answer', correct: false });
+  const s = unpackSession(packSession(wrong), u, 'quiz')!;
+  assert.equal(s.pos, 2);
+  assert.equal(s.firstTryMistakes, 1);
+  assert.equal(s.steps.filter((x) => x.kind === 'quiz' && x.retry).length, 1);
+});
+
+test('sesi yang dipulihkan tidak mencatat ulang bagian yang sudah selesai', () => {
+  const s = unpackSession(packSession(at('learn', 6)), u, 'practice')!;
+  assert.deepEqual(completedStages(s), ['learn']);
+  assert.deepEqual(stagesToSave(s, completedStages(s)), []);
+});
+
+test('sesi tersimpan yang tidak cocok diabaikan', () => {
+  const raw = packSession(at('practice', 1));
+  assert.equal(unpackSession('x', u, 'practice'), null);
+  assert.equal(unpackSession(raw, { ...u, id: 'lain' }, 'practice'), null);
+  assert.equal(unpackSession(raw, { ...u, practice: u.practice.slice(0, 1) }, 'practice'), null);
+  assert.equal(unpackSession(raw, u, 'quiz'), null);
+});
+
+test('mengulang Materi atau Kuis saja memuat layar bagian itu', () => {
+  const learn = createSession(u, 'learn', true, 'stage');
+  assert.deepEqual(learn.steps.map((x) => x.kind), ['intro', 'learn', 'try', 'learn', 'try', 'done']);
+  assert.deepEqual(sessionProgress(learn), { done: 0, total: 4 });
+  const quiz = createSession(u, 'quiz', true, 'stage');
+  assert.deepEqual(quiz.steps.map((x) => x.kind), ['quizIntro', 'quiz', 'quiz', 'quiz', 'done']);
+  assert.deepEqual(sessionProgress(quiz), { done: 0, total: 3 });
+});
+
+test('kuis yang dilanjutkan berakhir sama dengan kuis yang tidak terputus', () => {
+  const events = [next, right, go, wrong, go, right, go, right, go];
+  const whole = run(createSession(u, 'quiz', false), ...events);
+  // Putus sesudah jawaban terakhir berarti sudah selesai; itu diuji terpisah.
+  for (let cut = 1; cut < events.length - 1; cut++) {
+    const half = run(createSession(u, 'quiz', false), ...events.slice(0, cut));
+    const back = unpackSession(packSession(half), u, 'quiz')!;
+    // Umpan balik yang sempat tampil sudah diterima, jadi "Lanjut" sesudahnya tidak berlaku lagi.
+    const end = run(back, ...events.slice(cut));
+    assert.equal(currentStep(end).kind, 'done', `putus di ${cut}`);
+    assert.deepEqual(end, whole, `putus di ${cut}`);
+  }
+});
+
+test('lingkup dan ulangan ikut dipulihkan', () => {
+  const s = createSession(u, 'practice', true, 'stage');
+  assert.deepEqual(unpackSession(packSession(s), u, 'practice'), s);
+});
+
+test('sesi tersimpan yang isinya rusak diabaikan, bukan dipakai setengah', () => {
+  const raw = packSession(run(atQuiz(), wrong, go))!;
+  assert.ok(unpackSession(raw, u, 'quiz'));
+  const broken = [
+    { pos: -1 }, { pos: 99 }, { pos: 1.5 }, { pos: null }, { start: 'x' }, { scope: 'x' }, { replay: 'ya' },
+    { attempt: 2 }, { retries: [7] }, { retries: [0, 0] }, { retries: 'x' }, { firstTryCorrect: '1' },
+    { retryCorrect: -1 }, { run: null }, { questions: [] }, { v: 2 },
+    // Menunjuk layar selesai, atau hitungan yang tidak cocok dengan posisinya.
+    { pos: 5 }, { firstTryCorrect: 999 }, { retryCorrect: 1 }, { retries: [] },
+  ];
+  for (const patch of broken) {
+    assert.equal(unpackSession(JSON.stringify({ ...JSON.parse(raw), ...patch }), u, 'quiz'), null, JSON.stringify(patch));
+  }
+  for (const text of [null, '', 'null', '[]', '5']) assert.equal(unpackSession(text, u, 'quiz'), null);
+});
+
+test('ulangan Latihan tidak bisa membawa soal kuis', () => {
+  const raw = JSON.parse(packSession(createSession(u, 'practice', true, 'stage'))!);
+  assert.equal(unpackSession(JSON.stringify({ ...raw, retries: [0] }), u, 'practice'), null);
+});
+
+test('soal yang berubah atau pindah bagian membuat sesi lama diabaikan', () => {
+  const raw = packSession(run(atQuiz(), right, go));
+  assert.ok(unpackSession(raw, u, 'quiz'));
+  const changed: Unit[] = [
+    { ...u, quiz: [q('q1'), q('q2'), q('baru')] },
+    { ...u, learn: [u.learn[0], { ...u.learn[1], check: q('baru') }] },
+    { ...u, practice: [q('p1')], quiz: [q('p2'), ...u.quiz] },
+  ];
+  for (const unit of changed) assert.equal(unpackSession(raw, unit, 'quiz'), null);
 });

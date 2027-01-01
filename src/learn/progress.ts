@@ -16,6 +16,14 @@ export interface LearnState {
   daily: { day: string | null; count: number };
   /** Target harian pilihan pengguna, dalam unit. Kosong berarti 1. */
   goalUnits?: GoalUnits;
+  /** Hari belajar: hanya bertambah, paling banyak satu per hari. */
+  learnDays: { count: number; last: string | null };
+  /** unitId → benda yang dipilih anak untuk kampungnya */
+  kampung?: Record<string, string>;
+  /** Kalimat hari ini: hari terakhir dikerjakan, dan id kalimat yang sudah ditempel. */
+  warung?: { day: string; done: string[] };
+  /** Lanjut otomatis sesudah benar. Kosong berarti ikut setelan gerak perangkat. */
+  auto?: boolean;
 }
 
 export type GoalUnits = 1 | 2 | 3;
@@ -34,19 +42,50 @@ export function emptyState(): LearnState {
     xp: 0,
     streak: { current: 0, best: 0, lastDay: null },
     daily: { day: null, count: 0 },
+    learnDays: { count: 0, last: null },
   };
 }
 
-function isRecord(v: unknown): v is Record<string, unknown> {
+export function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
 
-function isCount(v: unknown): v is number {
+export function isCount(v: unknown): v is number {
   return typeof v === 'number' && Number.isInteger(v) && v >= 0;
 }
 
+function isDay(v: unknown): v is string {
+  return typeof v === 'string' && DAY.test(v);
+}
+
 function isDayOrNull(v: unknown): v is string | null {
-  return v === null || (typeof v === 'string' && DAY.test(v));
+  return v === null || isDay(v);
+}
+
+function isText(v: unknown): v is string {
+  return typeof v === 'string';
+}
+
+/** Bidang yang ditambahkan belakangan. Yang rusak dikosongkan sendiri, tanpa menyentuh bagian yang selesai. */
+function parseExtras(data: Record<string, unknown>): Pick<LearnState, 'goalUnits' | 'kampung' | 'warung' | 'auto'> {
+  const { goalUnits, kampung, warung, auto } = data;
+  return {
+    ...(isGoal(goalUnits) ? { goalUnits } : {}),
+    ...(isRecord(kampung) && Object.values(kampung).every(isText)
+      ? { kampung: kampung as Record<string, string> }
+      : {}),
+    ...(isRecord(warung) && isDay(warung.day) && Array.isArray(warung.done) && warung.done.every(isText)
+      ? { warung: { day: warung.day, done: warung.done } }
+      : {}),
+    ...(typeof auto === 'boolean' ? { auto } : {}),
+  };
+}
+
+/** Progress lama belum punya hari belajar. Rekor streak adalah jumlah yang pasti pernah terjadi. */
+function parseLearnDays(v: unknown, streak: LearnState['streak']): LearnState['learnDays'] {
+  return isRecord(v) && isCount(v.count) && isDayOrNull(v.last)
+    ? { count: v.count, last: v.last }
+    : { count: streak.best, last: streak.lastDay };
 }
 
 /** Membaca keadaan tersimpan. Apa pun yang tidak sah menghasilkan keadaan kosong. */
@@ -59,7 +98,7 @@ export function parseState(raw: string | null): LearnState {
     return emptyState();
   }
   if (!isRecord(data) || data.v !== 1) return emptyState();
-  const { stages, xp, streak, daily, goalUnits } = data;
+  const { stages, xp, streak, daily } = data;
   if (!isRecord(stages) || !isRecord(streak) || !isRecord(daily)) return emptyState();
   if (!Object.values(stages).every((n) => isCount(n) && n <= STAGES.length)) return emptyState();
   if (!isCount(xp)) return emptyState();
@@ -67,13 +106,15 @@ export function parseState(raw: string | null): LearnState {
     return emptyState();
   }
   if (!isCount(daily.count) || !isDayOrNull(daily.day)) return emptyState();
+  const savedStreak = { current: streak.current, best: streak.best, lastDay: streak.lastDay };
   return {
     v: 1,
     stages: stages as Record<string, number>,
     xp,
-    streak: { current: streak.current, best: streak.best, lastDay: streak.lastDay },
+    streak: savedStreak,
     daily: { day: daily.day, count: daily.count },
-    ...(isGoal(goalUnits) ? { goalUnits } : {}),
+    learnDays: parseLearnDays(data.learnDays, savedStreak),
+    ...parseExtras(data),
   };
 }
 
@@ -86,6 +127,15 @@ export function setGoalUnits(s: LearnState, n: number): LearnState {
 /** Target harian dalam tahap: satu unit berarti tiga tahap. */
 export function dailyGoal(s: LearnState): number {
   return (s.goalUnits ?? 1) * STAGES.length;
+}
+
+export function setAuto(s: LearnState, on: boolean): LearnState {
+  return { ...s, auto: on };
+}
+
+/** Lanjut otomatis menyala kecuali perangkat meminta gerak dikurangi. Pilihan anak selalu menang. */
+export function autoAdvance(s: LearnState, reducedMotion: boolean): boolean {
+  return s.auto ?? !reducedMotion;
 }
 
 export function dayKey(d: Date): string {
@@ -159,6 +209,18 @@ function nextStreak(streak: LearnState['streak'], today: string): LearnState['st
   return { current: next, best: Math.max(best, next), lastDay: today };
 }
 
+/** Menghitung hari ini sebagai hari belajar. Hari yang sama atau jam yang mundur tidak mengubah apa pun. */
+export function touchDay(s: LearnState, today: string): LearnState {
+  const { count, last } = s.learnDays;
+  if (last !== null && today <= last) return s;
+  return { ...s, learnDays: { count: count + 1, last: today } };
+}
+
+/** Bagian ini sudah pernah selesai, walau unitnya belum. */
+export function isReplay(s: LearnState, unitId: string, start: Stage): boolean {
+  return stagesDone(s, unitId) > STAGES.indexOf(start);
+}
+
 /** Mencatat satu tahap selesai. Tidak mengubah apa pun bila tahap itu belum boleh dibuka. */
 export function completeStage(
   s: LearnState,
@@ -169,12 +231,15 @@ export function completeStage(
 ): LearnState {
   if (resolveEntry(s, order, unitId, stage) === null) return s;
   const done = Math.max(stagesDone(s, unitId), STAGES.indexOf(stage) + 1);
-  return {
-    ...s,
-    stages: { ...s.stages, [unitId]: done },
-    streak: nextStreak(s.streak, today),
-    daily: { day: today, count: s.daily.day === today ? s.daily.count + 1 : 1 },
-  };
+  return touchDay(
+    {
+      ...s,
+      stages: { ...s.stages, [unitId]: done },
+      streak: nextStreak(s.streak, today),
+      daily: { day: today, count: s.daily.day === today ? s.daily.count + 1 : 1 },
+    },
+    today,
+  );
 }
 
 export function addXp(s: LearnState, amount: number): LearnState {
