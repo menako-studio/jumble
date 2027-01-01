@@ -1,14 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BODIES, blend, height, placeCast, placeItems, stanceOf, undrawn } from '../src/components/scene/bodies.ts';
+import { BODIES, blend, height, frameTop, placeCast, placeItems, stanceOf } from '../src/components/scene/bodies.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
 import { sceneItems } from '../src/learn/scene.ts';
 import type { SceneMoment } from '../src/learn/scene.ts';
-import type { Scene, Unit } from '../src/content/schema.ts';
+import { PLACES, POSES } from '../src/content/schema.ts';
+import type { Unit } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
 const examples = unit1.learn.map((screen) => screen.scene!);
+const questions = [...unit1.learn.map((screen) => screen.check), ...unit1.practice, ...unit1.quiz];
+const scenes = [...examples, ...questions.map((q) => q.scene!)];
+const sceneOf = (id: string) => questions.find((q) => q.id === `present-1-${id}`)!.scene!;
 const distance = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
 test('ruas tidak pernah memanjang, sejauh apa pun tujuannya', () => {
@@ -65,21 +69,79 @@ test('pemain tidak bergeser saat keadaannya berganti, dan tamu tetap di dalam bi
   assert.ok(guest + 50 <= FRAME.width / 2);
 });
 
-test('tidak ada rambut atau tangan yang terpotong bingkai', () => {
-  const questions = [...unit1.learn.map((screen) => screen.check), ...unit1.practice, ...unit1.quiz];
-  const scenes = [...examples, ...questions.map((q) => q.scene!)].filter((scene) => undrawn(scene).length === 0);
-  assert.ok(scenes.length >= 6);
+test('19 adegan: tidak ada rambut atau tangan yang terpotong bingkai', () => {
+  assert.equal(scenes.length, 19);
   for (const scene of scenes) {
     placeCast(scene).forEach((x, i) => {
       const { who, pose = 'berdiri' } = scene.cast[i];
       if (!BODIES[who]) return;
-      assert.ok(FRAME.top + height(who) + 6 <= 0, `${who} terlalu tinggi`);
       const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan');
+      assert.ok(frameTop(scene) + height(who) + stance.lift + 6 <= 0, `${who} ${pose} terlalu tinggi`);
       for (const arm of [stance.left, stance.right]) {
         assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `tangan ${who} ${pose}`);
       }
     });
   }
+});
+
+test('bingkai hanya meninggi untuk pemain jangkung yang melompat', () => {
+  assert.equal(frameTop(examples[0]), FRAME.top);
+  assert.ok(frameTop(sceneOf('c4')) < FRAME.top);
+});
+
+test('melompat: kedua kaki lepas dari tanah, dan tangan dua pelompat tidak bersilang', () => {
+  for (const id of ['c4', 'p5']) {
+    const scene = sceneOf(id);
+    const [a, b] = placeCast(scene);
+    const left = stanceOf(scene.cast[0].who, 'lompat', 'kiri');
+    const right = stanceOf(scene.cast[1].who, 'lompat', 'kanan');
+    assert.ok(left.lift > 0);
+    for (const foot of left.feet) assert.ok(foot.y >= 0);
+    assert.ok(b + right.left.at[0] - (a + left.right.at[0]) >= 24, id);
+  }
+  for (const foot of stanceOf('sifa', 'berdiri', 'kiri').feet) assert.equal(foot.y, 0);
+});
+
+test('tangan tidak menempel di wajah', () => {
+  for (const who of ['rani', 'bayu', 'sifa', 'guru', 'dokter'] as const) {
+    const { size } = BODIES[who]!;
+    const face = [0, -(size.thigh + size.shin + size.ankle + size.torso + 31 * size.head)];
+    for (const pose of POSES) {
+      for (const side of ['kiri', 'kanan'] as const) {
+        const { left, right } = stanceOf(who, pose, side);
+        for (const arm of [left, right]) assert.ok(distance(arm.at, face) > 44 * size.head, `${who} ${pose}`);
+      }
+    }
+  }
+});
+
+test('mengajak dan menunjuk mengarah ke kiri, ke pemain pertama', () => {
+  for (const pose of ['ajak', 'tunjuk'] as const) {
+    const { left, turn } = stanceOf('rani', pose, 'kanan');
+    assert.ok(left.at[0] < -BODIES.rani!.size.shoulder - 20, pose);
+    assert.ok(turn < 0, pose);
+  }
+});
+
+test('memegang perut: kedua tangan di bawah dada', () => {
+  const { left, right } = stanceOf('rani', 'pegang-perut', 'kiri');
+  const chest = stanceOf('rani', 'tunjuk-diri', 'kiri').right.at[1];
+  for (const arm of [left, right]) {
+    assert.ok(arm.front && arm.at[1] > chest + 8);
+    assert.ok(Math.abs(arm.at[0]) < BODIES.rani!.size.shoulder);
+  }
+});
+
+test('Bu guru dan dokter orang dewasa', () => {
+  assert.ok(height('guru') > height('rani') * 1.15);
+  assert.ok(height('dokter') > height('rani') * 1.08);
+});
+
+test('Bu guru mengajar di kelas, bukan di halaman sekolah', () => {
+  assert.ok(PLACES.includes('kelas'));
+  const scene = sceneOf('p2');
+  assert.equal(scene.place, 'kelas');
+  assert.deepEqual(scene.cast[0], { who: 'guru', pose: 'tulis', prop: 'kapur' });
 });
 
 test('peralihan pose: mulai dan berakhir tepat di kedua pose', () => {
@@ -89,10 +151,4 @@ test('peralihan pose: mulai dan berakhir tepat di kedua pose', () => {
   assert.deepEqual(blend(a, b, 1), b);
   const half = blend(a, b, 0.5).right.at;
   assert.ok(Math.abs(half[0] - (a.right.at[0] + b.right.at[0]) / 2) < 0.01);
-});
-
-test('empat contoh Materi sudah bisa digambar, yang belum disebut namanya', () => {
-  for (const scene of examples) assert.deepEqual(undrawn(scene), []);
-  const later: Scene = { place: 'warung', cast: [{ who: 'rani', pose: 'pegang-perut', mood: 'lapar' }], subject: 1, decor: ['piring'] };
-  assert.deepEqual(undrawn(later), ['warung', 'pegang-perut', 'lapar', 'piring']);
 });
