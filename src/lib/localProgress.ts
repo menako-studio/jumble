@@ -20,9 +20,8 @@ export interface LocalLessonRecord {
 export function getLocalProgress(): Record<string, LocalLessonRecord> {
   try {
     const data: unknown = JSON.parse(readItem(LOCAL_PROGRESS_KEY) ?? '{}');
-    return typeof data === 'object' && data !== null && !Array.isArray(data)
-      ? (data as Record<string, LocalLessonRecord>)
-      : {};
+    if (typeof data !== 'object' || data === null || Array.isArray(data)) return {};
+    return Object.fromEntries(Object.entries(data).filter(([, record]) => record !== null));
   } catch {
     return {};
   }
@@ -70,7 +69,8 @@ export async function syncPendingProgress(userId: string): Promise<void> {
         { onConflict: 'user_id,lesson_id' }
       );
 
-      if (!error) {
+      // Bintang bisa naik selama pengiriman. Yang baru itu belum terkirim, jadi jangan ditandai.
+      if (!error && getLocalProgress()[item.lesson_id]?.stars_earned === item.stars_earned) {
         saveLocalProgress(item.lesson_id, item.stars_earned, true);
       }
     } catch {

@@ -23,6 +23,7 @@ function fakeStorage(start: Record<string, string>, full = false): Map<string, s
 
 Object.defineProperty(globalThis, 'window', { configurable: true, value: new EventTarget() });
 const { saveUnitStars } = await import('../src/learn/storage.ts');
+const { getLocalProgress } = await import('../src/lib/localProgress.ts');
 
 test('penyimpanan penuh tidak menghapus bintang yang sudah ada', () => {
   const before = JSON.stringify({ 'present-1': record('present-1', 3) });
@@ -43,4 +44,9 @@ test('bintang terbaik dipertahankan saat unit diulang', () => {
   const data = fakeStorage({ [KEY]: JSON.stringify({ 'present-1': record('present-1', 3) }) });
   saveUnitStars('present-1', 1);
   assert.equal(JSON.parse(data.get(KEY)!)['present-1'].stars_earned, 3);
+});
+
+test('satu catatan kosong tidak ikut terbaca dan tidak mengganggu yang lain', () => {
+  fakeStorage({ [KEY]: JSON.stringify({ a: record('a', 3), x: null, b: record('b', 2) }) });
+  assert.deepEqual(Object.keys(getLocalProgress()), ['a', 'b']);
 });
