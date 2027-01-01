@@ -30,7 +30,7 @@ test('guntingan tertutup dan tanpa angka rusak', () => {
 
 test('Bayu lebih tinggi dari Sifa dan Rani', () => {
   assert.ok(height('bayu') > height('sifa') * 1.1);
-  assert.equal(height('rani'), height('sifa'));
+  assert.ok(height('bayu') > height('rani') * 1.1);
 });
 
 test('bergandengan: kedua pergelangan bertemu', () => {
@@ -55,6 +55,23 @@ test('pemain berada di dalam bingkai dan di tempat yang sama di semua keadaan', 
     assert.equal(spots.length, scene.cast.length);
     for (const x of spots) assert.ok(Math.abs(x) + 40 <= FRAME.width / 2, `${scene.place} ${x}`);
     assert.deepEqual([...spots].sort((a, b) => a - b), spots, 'urutan kiri ke kanan');
+  }
+});
+
+test('tidak ada rambut atau tangan yang terpotong bingkai', () => {
+  const questions = [...unit1.learn.map((screen) => screen.check), ...unit1.practice, ...unit1.quiz];
+  const scenes = [...examples, ...questions.map((q) => q.scene!)].filter((scene) => undrawn(scene).length === 0);
+  assert.ok(scenes.length >= 6);
+  for (const scene of scenes) {
+    placeCast(scene).forEach((x, i) => {
+      const { who, pose = 'berdiri' } = scene.cast[i];
+      if (!BODIES[who]) return;
+      assert.ok(FRAME.top + height(who) + 6 <= 0, `${who} terlalu tinggi`);
+      const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan');
+      for (const arm of [stance.left, stance.right]) {
+        assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `tangan ${who} ${pose}`);
+      }
+    });
   }
 });
 

@@ -9,9 +9,23 @@ export default {
       // ——— Nunito font ———
       fontFamily: {
         nunito: ['Nunito', 'sans-serif'],
+        atkinson: ['"Atkinson Hyperlegible Next"', 'Verdana', 'sans-serif'],
       },
       // ——— Duolingo-Inspired Bright & Playful Color Palette ———
       colors: {
+        // ——— Kertas potong: unit dengan look "kampung" ———
+        siang: '#A8DCEB',
+        sore: '#F2A65A',
+        subuh: '#B7B2E3',
+        nila: '#22346B',
+        kapur: '#FFFFFF',
+        daun: '#2F7D5B',
+        'daun-muda': '#8FD3A6',
+        kunyit: '#F2B233',
+        rumput: '#9CCB8A',
+        tanah: '#EBC48E',
+        siluet: '#2B6480', // sama dengan SILHOUETTE di components/scene/paper.ts
+        seragam: '#C9303E', // hanya di gambar, tidak pernah berarti salah
         // Bright Duolingo Green
         duo: {
           green: {
