@@ -571,3 +571,16 @@ test('konten nyata: benda dan hewan digambar sesuai kalimatnya', () => {
   assert.equal(who(u.practice[3].scene), 'anjing');
   assert.equal(who(u.quiz[3].scene), 'buku');
 });
+
+const english = /\b(I|am|is|are|you|we|they|she|he)\b/gi;
+
+test('Unit 1: kata Inggris di alasan ditandai, dan petunjuk Indonesia tidak berbahasa Inggris', () => {
+  const unit = JSON.parse(readFileSync(new URL('../src/content/units/present-1.json', import.meta.url), 'utf8')) as Unit;
+  for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+    for (const reason of [q.explanation.detailedReason, q.explanation.detailedReason_id!]) {
+      // Yang tersisa sesudah bagian bertanda dibuang tidak boleh memuat kata yang diajarkan.
+      assert.deepEqual(reason.replace(/\*[^*]+\*/g, '').match(english), null, `${q.id}: ${reason}`);
+    }
+    if (q.hint) assert.doesNotMatch(pick(q.hint, 'id'), /\b(one|thing)\b/, q.id);
+  }
+});

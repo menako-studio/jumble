@@ -24,7 +24,7 @@ import {
   stepQuestion,
 } from '../src/learn/session.ts';
 import type { Session, SessionEvent } from '../src/learn/session.ts';
-import { packSession, unpackSession } from '../src/learn/resume.ts';
+import { hasSavedSession, packSession, unpackSession } from '../src/learn/resume.ts';
 import type { Stage } from '../src/learn/progress.ts';
 import type { Unit, UnitQuestion } from '../src/content/schema.ts';
 
@@ -531,4 +531,11 @@ test('XP dan bintang sudah utuh begitu jawaban terakhir tampil, sebelum "Lanjut"
   assert.deepEqual(stagesToSave(last, []), ['quiz']);
   assert.equal(sessionXp(settle(last)), 45);
   assert.equal(sessionStars(settle(last)), 2);
+});
+
+test('sesi tersimpan dikenali per unit, dan data rusak dianggap tidak ada', () => {
+  const raw = JSON.stringify({ v: 1, unit: 'present-1' });
+  assert.equal(hasSavedSession(raw, 'present-1'), true);
+  assert.equal(hasSavedSession(raw, 'present-2'), false);
+  for (const bad of [null, '', 'rusak', 'null', '{"unit":"present-1"}']) assert.equal(hasSavedSession(bad, 'present-1'), false);
 });
