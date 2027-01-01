@@ -24,6 +24,8 @@ function Tile({ tile, word, wrong, onTap }: TileProps) {
       type="button"
       {...attributes}
       {...listeners}
+      // Bawaan dnd-kit selalu berbahasa Inggris.
+      aria-roledescription={undefined}
       lang="en"
       data-tile={tile}
       onClick={onTap}
@@ -34,11 +36,18 @@ function Tile({ tile, word, wrong, onTap }: TileProps) {
   );
 }
 
-function Slot({ index, children }: { index: number; children: ReactNode }) {
-  const { setNodeRef } = useDroppable({ id: index });
+function Slot({ index, bank, children }: { index: number; bank: string[]; children: ReactNode }) {
+  const { t } = useTranslation();
+  const { setNodeRef, isOver } = useDroppable({ id: index });
   return (
-    <span ref={setNodeRef} className="flex min-h-[60px] min-w-16 justify-center border-b-4 border-nila">
-      {children}
+    <span ref={setNodeRef} className={`relative grid justify-items-center border-b-4 border-nila ${isOver ? 'bg-siang/40' : ''}`}>
+      {/* Semua tempat selebar kata terpanjang, supaya melepas satu kata tidak menggeser yang lain di bawah jari. */}
+      {bank.map((word, i) => (
+        <span key={i} aria-hidden="true" className={`invisible col-start-1 row-start-1 ${chip(i, false)}`}>
+          {word}
+        </span>
+      ))}
+      <span className="col-start-1 row-start-1">{children || <span className="sr-only">{t('learn.q.blank')}</span>}</span>
     </span>
   );
 }
@@ -104,12 +113,12 @@ export function WordTable({ bank, slots, wrongTile, onChange, solved, children }
       onDragCancel={() => setDragged(null)}
       onDragEnd={onDragEnd}
     >
-      <div ref={root} className="flex flex-col gap-3">
+      <div ref={root} className="flex flex-col gap-3 pt-2">
         <div className="flex min-h-[60px] items-center">
           {solved || (
             <div role="group" aria-label={t('learn.q.jumble')} className="flex flex-wrap gap-3">
               {slots.map((tile, i) => (
-                <Slot key={i} index={i}>
+                <Slot key={i} index={i} bank={bank}>
                   {tile !== null && (
                     <Tile
                       tile={tile}
@@ -128,30 +137,30 @@ export function WordTable({ bank, slots, wrongTile, onChange, solved, children }
         </div>
         {children}
         <Bank>
-            {bank.map((word, tile) =>
-              solved || slots.includes(tile) ? (
-                // Tempatnya tetap ada, supaya keping lain tidak bergeser di bawah jari.
-                <span key={tile} aria-hidden="true" className={`invisible ${chip(tile, false)}`}>
-                  {word}
-                </span>
-              ) : (
-                <Tile
-                  key={tile}
-                  tile={tile}
-                  word={word}
-                  wrong={false}
-                  onTap={(e) => {
-                    change(placeTile(slots, tile));
-                    focusTile(e, [...waiting.filter((other) => other > tile), ...waiting.filter((other) => other < tile)]);
-                  }}
-                />
-              ),
-            )}
+          {bank.map((word, tile) =>
+            solved || slots.includes(tile) ? (
+              // Tempatnya tetap ada, supaya keping lain tidak bergeser di bawah jari.
+              <span key={tile} aria-hidden="true" className={`invisible ${chip(tile, false)}`}>
+                {word}
+              </span>
+            ) : (
+              <Tile
+                key={tile}
+                tile={tile}
+                word={word}
+                wrong={false}
+                onTap={(e) => {
+                  change(placeTile(slots, tile));
+                  focusTile(e, [...waiting.filter((other) => other > tile), ...waiting.filter((other) => other < tile)]);
+                }}
+              />
+            ),
+          )}
         </Bank>
       </div>
       <DragOverlay dropAnimation={null}>
         {dragged !== null && (
-          <span lang="en" className={chip(dragged, false)}>
+          <span lang="en" className={chip(dragged, dragged === wrongTile)}>
             {bank[dragged]}
           </span>
         )}

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Check, Lightbulb, Pause } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
-import { boardParts, tapEvents, verdictOf } from '../../learn/answer.ts';
+import { boardParts, feedbackKind, tapEvents, verdictOf } from '../../learn/answer.ts';
 import type { Slots } from '../../learn/answer.ts';
 import { momentFor } from '../../learn/scene.ts';
 import { correctText, isCorrect } from '../../learn/session.ts';
@@ -45,6 +45,8 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   const [bank] = useState(() => shuffle(q.jumbledOptions ?? []));
   const [slots, setSlots] = useState<Slots>(() => (q.type === 'jumble' ? Array(q.correctAnswer.length).fill(null) : []));
   const [hinting, setHinting] = useState(false);
+  /** Kata pertama, sesudah anak keliru urutan. Tetap ada selama anak memperbaikinya. */
+  const [startWith, setStartWith] = useState<string | null>(null);
 
   const { feedback } = session;
   const final = feedback?.final ?? false;
@@ -53,6 +55,13 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   const { held, hold } = useAutoNext(auto && final && right, q.id, MOVE_MS, next);
   // Ketukan ganda tidak boleh ikut menekan tombol yang baru muncul di tempat yang sama.
   const ready = useTapGuard(`${final}:${held}`);
+
+  // Keping yang baru diketuk hilang atau mati sesudah jawaban terakhir, jadi fokus keyboard pindah ke tombol bawah.
+  const go = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const at = document.activeElement;
+    if (final && (at === document.body || at?.matches('[aria-disabled="true"]:focus-visible'))) go.current?.focus();
+  }, [final]);
 
   const placed = slots.flatMap((tile) => (tile === null ? [] : [bank[tile]]));
   const answer = q.type === 'jumble' ? placed : (tried.at(-1) ?? null);
@@ -63,6 +72,8 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
     if (correct) playWood();
     else playFlip();
     setHinting(false);
+    const result = verdictOf(unit, q, value);
+    setStartWith(result.kind === 'urutan' ? result.first : null);
     tapEvents(session, correct).forEach(dispatch);
   };
 
@@ -88,12 +99,12 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   };
   const feedbackText = () => {
     if (!verdict) return '';
-    if (verdict.kind === 'pas') return t('learn.kampung.right');
-    if (final) return t('learn.kampung.notYet', { note: reasonOf() });
-    if (verdict.kind === 'urutan') return t('learn.kampung.order');
-    return q.type === 'jumble' ? t('learn.kampung.swap') : t('learn.kampung.notYet', { note: pick(verdict.note, lang) });
+    const kind = feedbackKind(q, verdict, final);
+    if (kind === 'reason') return t('learn.kampung.notYet', { note: reasonOf() });
+    if (kind === 'note' && verdict.kind === 'kata') return t('learn.kampung.notYet', { note: pick(verdict.note, lang) });
+    return t(`learn.kampung.${kind}`);
   };
-  const hint = verdict?.kind === 'urutan' ? t('learn.kampung.startWith', { word: verdict.first }) : pick(q.hint, lang);
+  const hint = startWith ? t('learn.kampung.startWith', { word: startWith }) : pick(q.hint, lang);
   const status = hinting && !final ? hint : feedbackText();
 
   const picksSentence = q.type === 'multiple_choice';
@@ -124,21 +135,21 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   let action: ReactNode;
   if (!final) {
     action = (
-      <button type="button" aria-pressed={hinting} onClick={() => setHinting(!hinting)} className={quiet}>
+      <button type="button" aria-pressed={hinting} onClick={() => ready && setHinting(!hinting)} className={quiet}>
         <Lightbulb {...icon} fill={hinting ? 'currentColor' : 'none'} />
         {t('learn.kampung.hint')}
       </button>
     );
   } else if (auto && right && !held) {
     action = (
-      <button type="button" onClick={() => ready && hold()} className={quiet}>
+      <button ref={go} type="button" onClick={() => ready && hold()} className={quiet}>
         <Pause {...icon} fill="currentColor" />
         {t('learn.kampung.hold')}
       </button>
     );
   } else {
     action = (
-      <button type="button" onClick={() => ready && next()} className={`flex-1 ${primary}`}>
+      <button ref={go} type="button" onClick={() => ready && next()} className={`flex-1 ${primary}`}>
         {t('learn.session.next')}
       </button>
     );
@@ -170,7 +181,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
         <div className="flex flex-col gap-3">
           <div className="flex min-h-[44px] items-center">{solved || <SentenceBoard parts={open} />}</div>
           {message}
-          <div className={`flex gap-3 ${picksSentence ? 'flex-col' : ''}`}>
+          <div className={`flex gap-3 ${picksSentence ? 'flex-col' : 'flex-wrap'}`}>
             {(options ?? []).map((option, i) => {
               // Kata yang benar pindah ke papan. Tempatnya tetap ada supaya keping lain tidak bergeser.
               const moved = final && option === q.correctAnswer;

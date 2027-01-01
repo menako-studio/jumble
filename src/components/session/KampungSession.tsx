@@ -72,10 +72,7 @@ export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
 
   // Fokus pindah ke isi layar baru supaya pembaca layar membacanya dari atas.
   const main = useRef<HTMLElement>(null);
-  const shown = useRef(session.pos);
   useEffect(() => {
-    if (shown.current === session.pos) return;
-    shown.current = session.pos;
     main.current?.scrollTo(0, 0);
     main.current?.focus();
   }, [session.pos]);
@@ -96,7 +93,7 @@ export function KampungSession({ unit, start }: { unit: Unit; start: Stage }) {
       <div className="relative flex min-h-full flex-col overflow-hidden">
         {step.kind !== 'done' && <SessionBar phase={stepPhase(step)} {...stageProgress(session)} />}
         {step.kind === 'learn' && (
-          <LessonStage key={session.pos} screen={unit.learn[step.i]} onNext={() => ready && dispatch({ type: 'next' })} />
+          <LessonStage key={session.pos} screen={unit.learn[step.i]} ready={ready} onNext={() => dispatch({ type: 'next' })} />
         )}
         {step.kind === 'done' && (
           <StageFrame

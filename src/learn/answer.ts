@@ -20,6 +20,14 @@ export function verdictOf(unit: Unit, q: UnitQuestion, answer: string | string[]
   return word === null ? { kind: 'urutan', first: q.correctAnswer[0] } : { kind: 'kata', word, note: unit.wordNotes![word] };
 }
 
+/** Umpan balik yang ditampilkan. `reason` memakai alasan dari soal, jadi hanya untuk kata yang salah. */
+export function feedbackKind(q: UnitQuestion, verdict: Verdict, final: boolean) {
+  if (verdict.kind === 'pas') return 'right';
+  if (verdict.kind === 'urutan') return final ? 'orderShown' : 'order';
+  if (final) return 'reason';
+  return q.type === 'jumble' ? 'swap' : 'note';
+}
+
 /** Kalimat benar sampai kata yang sedang dipelajari: "I am", "The dog is". */
 export function pairText(unit: Unit, q: UnitQuestion): string {
   const words = correctText(q).split(' ');
@@ -49,10 +57,10 @@ export function clearSlot(slots: Slots, index: number): Slots {
   return slots[index] === null ? slots : slots.map((current, i) => (i === index ? null : current));
 }
 
-/** Hasil menyeret. `target` null berarti kembali ke meja; tempat yang sudah terisi bertukar dengan asalnya. */
+/** Hasil menyeret. `target` null berarti kembali ke meja. Kata yang tergeser juga kembali ke meja, supaya papan tidak diperiksa di tengah perbaikan. */
 export function moveTile(slots: Slots, tile: number, target: number | null): Slots {
   const from = slots.indexOf(tile);
   if (target === null) return from < 0 ? slots : clearSlot(slots, from);
   if (from === target) return slots;
-  return slots.map((current, i) => (i === target ? tile : i === from ? slots[target] : current));
+  return slots.map((current, i) => (i === target ? tile : i === from ? null : current));
 }

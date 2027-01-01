@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 import type { Stage } from '../../learn/progress.ts';
 
 const column = 'mx-auto w-full max-w-[560px] px-4';
-const CUTS = ['guntingan-1', 'guntingan-2', 'guntingan-3'];
 
 /** Keluar ke peta, dan satu ruas kertas untuk tiap langkah di bagian ini. */
 export function SessionBar({ phase, done, total }: { phase: Stage; done: number; total: number }) {
@@ -24,7 +23,7 @@ export function SessionBar({ phase, done, total }: { phase: Stage; done: number;
         className="flex flex-1 gap-1.5"
       >
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`h-3 flex-1 ${CUTS[i % CUTS.length]} ${i < done ? 'bg-nila' : 'bg-kapur'}`} />
+          <span key={i} className={`h-3 flex-1 [clip-path:polygon(0_1px,100%_0,calc(100%-2px)_100%,2px_calc(100%-1px))] ${i < done ? 'bg-nila' : 'bg-nila/40'}`} />
         ))}
       </div>
     </header>
@@ -51,7 +50,7 @@ export function StageFrame({ phase, intro, scene, children, actions }: StageFram
       </div>
       <div className={`relative z-10 shrink-0 ${learn ? '' : 'bg-kapur pt-3'}`}>
         {children && <div className={column}>{children}</div>}
-        <div className={`flex min-h-20 items-center gap-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 ${column}`}>
+        <div className={`flex min-h-20 flex-wrap items-center gap-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 ${column}`}>
           {actions}
         </div>
       </div>

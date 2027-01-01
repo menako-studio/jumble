@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { boardParts, clearSlot, moveTile, pairText, placeTile, tapEvents, verdictOf } from '../src/learn/answer.ts';
+import { boardParts, clearSlot, feedbackKind, moveTile, pairText, placeTile, tapEvents, verdictOf } from '../src/learn/answer.ts';
 import { createSession, sessionReducer } from '../src/learn/session.ts';
 import type { Unit } from '../src/content/schema.ts';
 
@@ -61,9 +61,31 @@ test('ketukan yang tidak mengubah apa pun mengembalikan susunan yang sama', () =
   assert.equal(moveTile(some, 2, null), some);
 });
 
-test('menyeret: masuk ke tempat tujuan, bertukar, menggantikan, atau kembali ke meja', () => {
+test('umpan balik menyebut apa yang salah, juga di percobaan terakhir', () => {
+  const pick = q('p1');
+  const order = q('p5');
+  const kind = (question: typeof pick, answer: string | string[], final: boolean) =>
+    feedbackKind(question, verdictOf(unit1, question, answer), final);
+  assert.equal(kind(pick, 'am', true), 'right');
+  assert.equal(kind(pick, 'is', false), 'note');
+  assert.equal(kind(pick, 'is', true), 'reason');
+  assert.equal(kind(order, ['We', 'is', 'happy'], false), 'swap');
+  assert.equal(kind(order, ['We', 'is', 'happy'], true), 'reason');
+  assert.equal(kind(order, ['are', 'We', 'happy'], false), 'order');
+  // Anak sudah memakai are, jadi alasan "pakai are" tidak menjelaskan salahnya.
+  assert.equal(kind(order, ['are', 'We', 'happy'], true), 'orderShown');
+});
+
+test('menyeret ke tempat yang terisi mengembalikan kata di sana ke meja, jadi papan belum penuh dan belum diperiksa', () => {
+  const bank = ['are', 'happy', 'We', 'is'];
+  const moved = moveTile([0, 1, 2], 2, 0);
+  assert.deepEqual(moved, [2, 1, null]);
+  assert.deepEqual(moved.map((i) => (i === null ? null : bank[i])), ['We', 'happy', null]);
+});
+
+test('menyeret: masuk ke tempat tujuan, menggantikan, atau kembali ke meja', () => {
   assert.deepEqual(moveTile([null, null, null], 2, 1), [null, 2, null]);
-  assert.deepEqual(moveTile([0, 1, 2], 0, 2), [2, 1, 0]);
+  assert.deepEqual(moveTile([0, 1, 2], 0, 2), [null, 1, 0]);
   assert.deepEqual(moveTile([0, null, null], 0, 2), [null, null, 0]);
   assert.deepEqual(moveTile([0, 1, 2], 3, 1), [0, 3, 2]);
   assert.deepEqual(moveTile([0, 1, 2], 1, null), [0, null, 2]);

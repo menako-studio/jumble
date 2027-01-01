@@ -60,10 +60,12 @@ function useListen(text: string) {
 interface LessonStageProps {
   screen: LearnScreenData;
   onNext: () => void;
+  /** `false` sesaat sesudah layar berganti. */
+  ready: boolean;
 }
 
 /** Satu contoh Materi: aturan di atas, kalimatnya kejadian di tengah, papan di atas tanah. */
-export function LessonStage({ screen, onNext }: LessonStageProps) {
+export function LessonStage({ screen, onNext, ready }: LessonStageProps) {
   const { t } = useTranslation();
   const lang = useLang();
   const scene = screen.scene!;
@@ -91,12 +93,12 @@ export function LessonStage({ screen, onNext }: LessonStageProps) {
       actions={
         <>
           {isSpeechSupported() && (
-            <button type="button" onClick={listen} aria-disabled={speaking} className={plain}>
+            <button type="button" onClick={() => ready && listen()} aria-disabled={speaking} className={plain}>
               <Volume2 aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
               {t('learn.session.listen')}
             </button>
           )}
-          <button type="button" onClick={onNext} className={`flex-1 ${primary}`}>
+          <button type="button" onClick={() => ready && onNext()} className={`flex-1 ${primary}`}>
             {t('learn.session.next')}
           </button>
         </>
@@ -109,7 +111,7 @@ export function LessonStage({ screen, onNext }: LessonStageProps) {
             { text: i === words.length - 1 ? `${word}.` : word, mark: highlight.includes(i) },
           ])}
         />
-        {meaning && <p className="text-xl">{meaning}</p>}
+        {meaning && <p className="mt-2 text-xl">{meaning}</p>}
       </div>
     </StageFrame>
   );
