@@ -7,6 +7,7 @@ import { ActionBar, PrimaryButton } from '../components/learn/PrimaryButton';
 import { useAuth } from '../context/AuthContext';
 import { authFailure, validateCredentials } from '../lib/authForm';
 import type { AuthFailure, FieldError } from '../lib/authForm';
+import { ACCOUNTS_ON } from '../lib/accounts.ts';
 
 type Mode = 'signup' | 'signin' | 'check';
 
@@ -46,6 +47,7 @@ export function AccountPage() {
   // Setelah daftar atau masuk, tujuan ditentukan di sini, bukan oleh pengalihan pengguna yang sudah masuk.
   const [leaving, setLeaving] = useState(false);
 
+  if (!ACCOUNTS_ON) return <Navigate to="/" replace />;
   if (!user.isGuest && !leaving) return <Navigate to="/lessons" replace />;
 
   const goOrientation = () => navigate('/', { replace: true, state: { orientation: true } });
