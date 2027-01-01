@@ -3,6 +3,7 @@ import type { Mood, Prop, Who } from '../../content/schema.ts';
 import { BODIES, hipHeight, onBody, shoulderAt } from './bodies.ts';
 import type { Arm, Body, Stance } from './bodies.ts';
 import { Cut, Fold } from './Cut.tsx';
+import { BUN, BUN_BACK, BUN_FRINGE, FRINGE, LEFT_TAIL, RIGHT_TAIL, SCARF, SHORT_HAIR, SHORT_SCARF } from './heads.ts';
 import { CLOTH, HAIR, INK, MOUTH, SKIN, bend, hull, segment } from './paper.ts';
 import type { Limb, Point, Tones } from './paper.ts';
 
@@ -37,36 +38,29 @@ const SMILE = {
   senang: [[-9, -15.4], [3, -13.4], [16, -16], [12.4, -6], [4, -1.6], [-4.6, -5.4]],
 } satisfies Record<string, Point[]>;
 const BROW_TILT = { biasa: [-7, 6], senang: [-11, 11], lapar: [-20, 20] };
-// Lapar: mulut terbuka dan lidah terjulur.
-const HUNGRY: Point[] = [[-6, -13], [13, -13.8], [11, -6.6], [3.4, -3.6], [-3.6, -6.4]];
-const TONGUE: Point[] = [[4, -9.4], [13, -11.4], [18, -3], [13.6, 1.4], [7.4, -1.6]];
+const MOUTH_SHAPE = { ...SMILE, lapar: [[-4, -12], [3, -14.6], [10, -12.6], [11, -6], [4, -3.4], [-3, -5.6]] satisfies Point[] };
 
-const SCARF: Point[] = [[-16, -78], [13, -81], [34, -64], [39, -36], [35, -10], [45, 13], [7, 41], [-46, 18], [-34, -10], [-38, -36], [-34, -62]];
-const SHORT_SCARF: Point[] = [[-16, -78], [13, -81], [34, -64], [39, -36], [33, -8], [33, 8], [2, 22], [-30, 7], [-31, -10], [-38, -36], [-34, -62]];
-const SHORT_HAIR: Point[] = [[-34, -32], [-38, -58], [-28, -77], [-9, -84], [7, -97], [11, -86], [24, -90], [28, -77], [38, -58], [35, -31], [29, -48], [20, -60], [12, -51], [3, -63], [-7, -51], [-16, -61], [-28, -47]];
-const FRINGE: Point[] = [[-33, -36], [-36, -60], [-22, -79], [9, -83], [30, -72], [37, -50], [35, -34], [27, -52], [13, -66], [-8, -53], [-29, -47]];
-const BUN: Point[] = [[2, -78], [6, -96], [22, -104], [37, -95], [38, -79], [26, -68]];
-const BUN_BACK: Point[] = [[-35, -30], [-36, -58], [36, -58], [36, -26], [26, -14], [-27, -16]];
-const BUN_FRINGE: Point[] = [[-34, -30], [-37, -58], [-23, -78], [8, -82], [30, -71], [37, -52], [34, -28], [28, -48], [-4, -65], [-28, -46]];
-const LEFT_TAIL: Point[] = [[-26, -58], [-38, -77], [-57, -79], [-70, -62], [-66, -38], [-58, -46], [-53, -32], [-45, -44], [-34, -46]];
-const RIGHT_TAIL: Point[] = [[27, -52], [43, -66], [60, -58], [66, -36], [57, -14], [52, -26], [43, -15], [40, -32], [30, -40]];
+/** Menoleh: sisi yang dituju menyempit dan sisi lainnya melebar, jadi mata tidak keluar dari muka. */
+const turned = (x: number, turn: number) => x + turn * (x * turn > 0 ? 0.4 : 1.3);
 
-function Face({ mood, ink }: { mood: Mood; ink: Ink }) {
+
+function Face({ mood, turn, ink }: { mood: Mood; turn: number; ink: Ink }) {
   const smiling = mood === 'senang';
   return (
     <>
       {[-14, 18].map((x) => (
-        <At key={x} x={x} y={-31}>
+        <At key={x} x={turned(x, turn)} y={-31}>
           <Cut at={EYE[smiling ? 'senang' : 'biasa']} fill={ink(INK)} bulge={smiling ? 0 : undefined} />
         </At>
       ))}
       {[-15, 18.6].map((x, i) => (
-        <At key={x} x={x} y={mood === 'biasa' ? -43.8 : -45} turn={BROW_TILT[mood][i]}>
+        <At key={x} x={turned(x, turn)} y={mood === 'biasa' ? -43.8 : -45} turn={BROW_TILT[mood][i]}>
           <Cut at={BROW} fill={ink(INK)} />
         </At>
       ))}
-      <Cut at={mood === 'lapar' ? HUNGRY : SMILE[mood]} fill={ink(MOUTH)} />
-      {mood === 'lapar' && <Cut at={TONGUE} fill={ink(CLOTH.merah[0])} />}
+      <At x={turn * 0.7}>
+        <Cut at={MOUTH_SHAPE[mood]} fill={ink(MOUTH)} />
+      </At>
     </>
   );
 }
@@ -74,13 +68,9 @@ function Face({ mood, ink }: { mood: Mood; ink: Ink }) {
 function Head({ body, mood, turn, ink }: { body: Body; mood: Mood; turn: number; ink: Ink }) {
   const skin = both(ink, SKIN[body.skin]);
   const hair = both(ink, HAIR);
-  const nose = NOSE.map(([x, y]): Point => [x + turn, y]);
+  const nose = NOSE.map(([x, y]): Point => [x + turn * 0.7, y]);
   const face = <Fold at={FACE[body.hair]} from={1} to={5} crease={nose} fill={skin} />;
-  const features = (
-    <At x={turn}>
-      <Face mood={mood} ink={ink} />
-    </At>
-  );
+  const features = <Face mood={mood} turn={turn} ink={ink} />;
 
   if (body.hair === 'kerudung' || body.hair === 'kerudung-pendek') {
     const long = body.hair === 'kerudung';
@@ -172,7 +162,7 @@ function ArmCut({ body, stance, side, ink, part, chalk }: ArmProps) {
 
 const SHOE: Point[] = [[-9, -4], [9, -5], [11, 0], [19, 3], [21, 9], [-10, 9]];
 
-function Leg({ body, limb, toe, side, ink }: { body: Body; limb: Limb; toe: number; side: 0 | 1; ink: Ink }) {
+function Leg({ body, limb, toe, side, shoes, ink }: { body: Body; limb: Limb; toe: number; side: 0 | 1; shoes: boolean; ink: Ink }) {
   const { thigh, shin } = body.size;
   const trousers = body.bottom.kind === 'celana-panjang';
   const skin = ink(trousers ? CLOTH[body.bottom.color][side] : SKIN[body.skin][side]);
@@ -184,7 +174,7 @@ function Leg({ body, limb, toe, side, ink }: { body: Body; limb: Limb; toe: numb
           <Cut at={[[-7, shin * 0.55], [7, shin * 0.5], [6.5, shin + 3], [-6.5, shin + 3]]} fill={ink(CLOTH.putih[side])} />
         )}
         <At y={shin} turn={toe - limb.lower} flip={side === 0}>
-          <Cut at={SHOE} fill={ink(INK)} bulge={0.03} />
+          <Cut at={SHOE} fill={ink(shoes ? INK : CLOTH.putih[side])} bulge={0.03} />
         </At>
       </At>
       <Cut at={trousers ? segment(thigh, 20, 17) : segment(thigh, 15, 13)} fill={skin} bulge={0.01} />
@@ -227,18 +217,15 @@ function Skirt({ body, legs, lean, hem, flare, fill }: SkirtProps) {
 /** Potongan kunyit di baju batik Bu guru. */
 const BATIK: Point[] = [[-18, -34], [-8, -43], [2, -52], [-17, -15], [-7, -24], [3, -33], [13, -42], [4, -13], [14, -22]];
 
-/** Stetoskop: benda yang memang tipis, jadi boleh berupa pita. */
+/** Stetoskop: dua selang dari leher bertemu, lalu satu selang turun ke kepalanya. Selang boleh berupa pita. */
 function Stethoscope({ top, ink }: { top: number; ink: Ink }) {
+  const tube = { fill: 'none', stroke: ink(INK), strokeWidth: 4.5, strokeLinejoin: 'bevel' } as const;
   return (
     <>
-      <path
-        d={`M-15,${top + 4}L-14,${top + 32}L-2,${top + 40}L12,${top + 31}L15,${top + 4}`}
-        fill="none"
-        stroke={ink(INK)}
-        strokeWidth={4.5}
-        strokeLinejoin="bevel"
-      />
-      <Cut at={[[-9, top + 37], [5, top + 36], [8, top + 47], [-2, top + 53], [-11, top + 48]]} fill={ink(CLOTH.merah[0])} />
+      <path d={`M-16,${top + 4}L-13,${top + 27}L-2,${top + 35}L10,${top + 27}L14,${top + 4}`} {...tube} />
+      <path d={`M-2,${top + 34}L-3,${top + 44}L-13,${top + 53}`} {...tube} />
+      <Cut at={[[-22, top + 48], [-12, top + 45], [-4, top + 53], [-7, top + 64], [-18, top + 66], [-25, top + 58]]} fill={ink(INK)} />
+      <Cut at={[[-18, top + 52], [-12, top + 50], [-8, top + 55], [-10, top + 61], [-17, top + 62], [-21, top + 57]]} fill={ink('#A8DCEB')} />
     </>
   );
 }
@@ -248,11 +235,13 @@ interface ActorProps {
   stance: Stance;
   mood: Mood;
   prop?: Prop;
+  /** Di dalam rumah anak hanya memakai kaus kaki. */
+  shoes: boolean;
   ink: Ink;
 }
 
 /** Satu orang. (0, 0) = tanah di antara kedua telapak kakinya. */
-export function Actor({ who, stance, mood, prop, ink }: ActorProps) {
+export function Actor({ who, stance, mood, prop, shoes, ink }: ActorProps) {
   const body = BODIES[who];
   if (!body) return null;
   const { size } = body;
@@ -269,7 +258,7 @@ export function Actor({ who, stance, mood, prop, ink }: ActorProps) {
   const neck = onBody(size, lean, [0, -size.torso]);
   const top = -size.torso;
   const wide = size.shoulder + 3;
-  const arm = (side: -1 | 1, part: ArmProps['part']) => <ArmCut body={body} stance={stance} side={side} ink={ink} part={part} chalk={prop === 'kapur' && side < 0} />;
+  const arm = (side: -1 | 1, part: ArmProps['part']) => <ArmCut body={body} stance={stance} side={side} ink={ink} part={part} chalk={prop === 'kapur' && side > 0} />;
 
   return (
     <At y={-stance.lift}>
@@ -278,8 +267,8 @@ export function Actor({ who, stance, mood, prop, ink }: ActorProps) {
           <Fold at={[[-38, top + 2], [34, top], [50, top + 13], [53, -4], [44, 7], [-46, 7], [-54, -4], [-51, top + 14]]} from={1} to={4} crease={[[24, -20]]} fill={both(ink, CLOTH.daun)} />
         </At>
       )}
-      <Leg body={body} limb={legs[1]} toe={stance.feet[1].toe} side={1} ink={ink} />
-      <Leg body={body} limb={legs[0]} toe={stance.feet[0].toe} side={0} ink={ink} />
+      <Leg body={body} limb={legs[1]} toe={stance.feet[1].toe} side={1} shoes={shoes} ink={ink} />
+      <Leg body={body} limb={legs[0]} toe={stance.feet[0].toe} side={0} shoes={shoes} ink={ink} />
       {body.bottom.kind === 'rok' ? (
         <Skirt body={body} legs={legs} lean={lean} hem={body.bottom.hem} flare={body.bottom.hem > 0.3 ? 17 : 20} fill={both(ink, CLOTH[body.bottom.color])} />
       ) : (
@@ -288,6 +277,11 @@ export function Actor({ who, stance, mood, prop, ink }: ActorProps) {
         </At>
       )}
       {body.coat && <Skirt body={body} legs={legs} lean={lean} hem={0.16} flare={21} fill={shirt} />}
+      {body.coat && (
+        <At y={-hipHeight(size)} turn={lean}>
+          <Cut at={[[0, -4], [5, -4], [13, size.thigh + 9], [-7, size.thigh + 9]]} fill={ink(CLOTH.nila[1])} bulge={0} />
+        </At>
+      )}
       <At x={neck[0]} y={neck[1]} turn={lean}>
         <Cut at={[[-9, -8], [9, -8], [10, 5], [0, 10], [-9, 5]]} fill={ink(SKIN[body.skin][1])} />
       </At>
@@ -313,8 +307,13 @@ export function Actor({ who, stance, mood, prop, ink }: ActorProps) {
           ))}
         {body.coat && <Cut at={[[-10, top], [10, top], [2, -16]]} fill={ink('#7FC3D8')} />}
         {prop === 'tas' &&
-          [-17, 17].map((x, i) => (
-            <Cut key={x} at={[[x - 4, top + 2], [x + 4, top + 2], [x + 3, -8], [x - 3, -8]]} fill={ink(CLOTH.daun[i])} bulge={0} />
+          [-1, 1].map((s, i) => (
+            <Cut
+              key={s}
+              at={[[s * 13, top + 2], [s * 21, top + 2], [s * 20, -25], [s * 30, -14], [s * 30, -5], [s * 13, -19]]}
+              fill={ink(CLOTH.daun[i])}
+              bulge={0}
+            />
           ))}
       </At>
       {!stance.left.front && arm(-1, 'bawah')}

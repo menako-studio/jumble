@@ -6,11 +6,11 @@ import { sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { blend, frameTop, placeItems, stanceOf } from './bodies.ts';
+import { blend, frameTop, height, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
 import { FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Ball, Book, Cake, Cat, Chair, Dog, Kennel, OldBook, Photo, Plate, Table } from './Things.tsx';
+import { Ball, Book, Cake, Cat, Chair, Dog, Kennel, OldBook, Photo, Plate, Sofa, Table, Measure } from './Things.tsx';
 
 const MOVE_SECONDS = 0.5;
 
@@ -60,7 +60,13 @@ const at = (x: number, y: number, art: ReactNode) => <g transform={`translate(${
 
 const BEHIND: Partial<Record<Decor, ReactNode>> = {
   'papan-sekolah': <Gate />,
-  foto: at(0, -190, <Photo />),
+  foto: (
+    <g transform="translate(3 -212) scale(0.9)">
+      <Photo />
+    </g>
+  ),
+  sofa: at(0, -14, <Sofa />),
+  pengukur: at(0, -4, <Measure left={height('bayu') - 4} right={height('sifa') - 4} />),
   kursi: (
     <g transform="translate(66 -6) scale(1.13)">
       <Chair />
@@ -69,7 +75,7 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
   kandang: at(104, -10, <Kennel />),
   'buku-kusam': (
     <>
-      {at(0, -COUNTER, <Table width={1400} height={120} />)}
+      {at(0, -COUNTER, <Table width={3200} height={120} />)}
       {at(66, -COUNTER, <OldBook />)}
     </>
   ),
@@ -79,9 +85,9 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
 const INFRONT: Partial<Record<Decor, ReactNode>> = {
   kue: at(
     82,
-    -70,
+    -50,
     <>
-      <Table width={112} height={76} />
+      <Table width={112} height={56} />
       <Cake />
     </>,
   ),
@@ -98,9 +104,10 @@ const INFRONT: Partial<Record<Decor, ReactNode>> = {
 interface PlayerProps {
   item: SceneItem & { look: 'warna' | 'siluet' };
   side: Side;
+  shoes: boolean;
 }
 
-function Player({ item, side }: PlayerProps) {
+function Player({ item, side, shoes }: PlayerProps) {
   const { color, stance, mood } = useMove({
     color: item.look === 'warna' ? 1 : 0,
     stance: stanceOf(item.who, item.pose ?? 'berdiri', side, item.face),
@@ -115,7 +122,7 @@ function Player({ item, side }: PlayerProps) {
       </g>
     );
   }
-  return <Actor who={item.who} stance={stance} mood={mood} prop={item.prop} ink={ink} />;
+  return <Actor who={item.who} stance={stance} mood={mood} prop={item.prop} shoes={shoes} ink={ink} />;
 }
 
 interface SceneProps {
@@ -156,7 +163,7 @@ export function Scene({ scene, moment, label }: SceneProps) {
               animate={{ x, y: ground, opacity: 1 }}
               transition={{ duration: reduced ? 0 : MOVE_SECONDS }}
             >
-              <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} />
+              <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} shoes={scene.place !== 'rumah'} />
             </motion.g>
           );
         })}

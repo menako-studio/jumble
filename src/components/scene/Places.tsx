@@ -85,7 +85,7 @@ function Home({ decor }: PlaceProps) {
   );
 }
 
-/** Gedung sekolah dengan bendera, dilihat dari halamannya. */
+/** Gedung sekolah, dilihat dari halamannya. */
 function School() {
   return (
     <>
@@ -139,13 +139,13 @@ function Classroom() {
 
 const JAR = ['#F2B233', '#C9303E', '#8FD3A6'];
 
-/** Di dalam warung: rak toples dan renteng jajanan. Mejanya digambar bersama bendanya. */
+/** Di dalam warung: rak toples. Mejanya digambar bersama bendanya. */
 function Stall() {
   return (
     <>
-      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#9C683B" />
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#E3C795" />
       <Repeat every={40}>
-        <Cut at={[[-20, -EDGE], [-18, -EDGE], [-18, 0], [-20, 0]]} fill="#8A5730" bulge={0} />
+        <Cut at={[[-20, -EDGE], [-18, -EDGE], [-18, 0], [-20, 0]]} fill="#D3B37C" bulge={0} />
       </Repeat>
       <Cut at={[[-EDGE, -196], [EDGE, -197], [EDGE, -187], [-EDGE, -186]]} fill="#6E3F22" bulge={0} />
       <Repeat every={44}>

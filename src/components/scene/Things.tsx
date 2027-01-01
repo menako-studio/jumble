@@ -84,9 +84,9 @@ export function Dog({ ink }: { ink: Ink }) {
       />
       <Cut at={[[-22, -144], [-42, -134], [-53, -106], [-44, -86], [-31, -98], [-28, -122]]} fill={fur[1]} />
       <Cut at={[[22, -146], [43, -135], [54, -106], [45, -85], [32, -98], [28, -122]]} fill={fur[1]} />
-      <Cut at={[[-13, -102], [12, -103], [20, -88], [11, -76], [-10, -76], [-19, -88]]} fill={cream[0]} />
-      <Cut at={[[-19, -117], [-10, -118], [-8, -107], [-13, -102], [-19, -107]]} fill={dark} />
-      <Cut at={[[11, -118], [20, -117], [21, -107], [16, -102], [10, -107]]} fill={dark} />
+      <Cut at={[[-13, -102], [12, -103], [20, -88], [12, -72], [-11, -72], [-19, -88]]} fill={cream[0]} />
+      <Cut at={[[-20, -122], [-11, -123], [-9, -112], [-14, -107], [-20, -112]]} fill={dark} />
+      <Cut at={[[12, -123], [21, -122], [22, -112], [17, -107], [11, -112]]} fill={dark} />
       <Cut at={[[-9, -103], [8, -103], [6, -94], [0, -90], [-7, -94]]} fill={dark} />
       <Cut at={[[-9, -85], [0, -82], [9, -86], [1, -78]]} fill={dark} />
     </>
@@ -109,9 +109,8 @@ export function Kennel() {
 
 /** Bola karet merah dengan satu pita putih. */
 export function Ball({ ink }: { ink: Ink }) {
-  const white: Tones = [ink('#FFFFFF'), ink('#D5DEEC')];
   return (
-    <>
+    <g transform="scale(0.8)">
       <Fold
         at={[[-19, -101], [15, -102], [39, -84], [52, -56], [47, -27], [27, -5], [-5, 0], [-33, -11], [-50, -36], [-46, -75]]}
         from={1}
@@ -120,9 +119,9 @@ export function Ball({ ink }: { ink: Ink }) {
         fill={[ink(CLOTH.merah[0]), ink(CLOTH.merah[1])]}
         bulge={0.09}
       />
-      <Cut at={[[-49, -56], [-12, -44], [25, -50], [21, -36], [-13, -29], [-48, -41]]} fill={white[0]} bulge={0} />
-      <Cut at={[[25, -50], [52, -63], [51, -46], [21, -36]]} fill={white[1]} bulge={0} />
-    </>
+      <Cut at={[[-51, -48], [24, -62], [22, -47], [-49, -34]]} fill={ink('#FFFFFF')} bulge={0} />
+      <Cut at={[[24, -62], [51, -66], [52.5, -52], [22, -47]]} fill={ink('#D5DEEC')} bulge={0} />
+    </g>
   );
 }
 
@@ -131,10 +130,11 @@ export function Book({ ink }: { ink: Ink }) {
   return (
     <>
       <Cut at={[[38, -124], [48, -119], [48, -6], [38, 0]]} fill={ink('#D5DEEC')} bulge={0} />
-      <Cut at={[[-40, -126], [40, -126], [40, 0], [-40, 0]]} fill={ink(CLOTH.merah[0])} bulge={0} />
-      <Cut at={[[-40, -126], [-27, -126], [-27, 0], [-40, 0]]} fill={ink(CLOTH.merah[1])} bulge={0} />
-      <Cut at={[[-16, -106], [29, -106], [29, -74], [-16, -74]]} fill={ink('#FFFFFF')} bulge={0} />
-      <Cut at={[[26, -132], [29, -132], [44, -98], [40, -97]]} fill={ink('#FFFFFF')} bulge={0} />
+      <Cut at={[[-40, -126], [30, -126], [30, 0], [-40, 0]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+      <Cut at={[[30, -126], [40, -126], [40, 0], [30, 0]]} fill={ink(CLOTH.merah[1])} bulge={0} />
+      <Cut at={[[-31, -126], [-26, -126], [-26, 0], [-31, 0]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      <Cut at={[[-16, -106], [22, -106], [22, -74], [-16, -74]]} fill={ink('#FFFFFF')} bulge={0} />
+      <Cut at={[[27, -120], [31, -121], [44, -98], [40, -97]]} fill={ink('#FFFFFF')} bulge={0} />
       <Cut at={[[32, -96], [42, -102], [54, -94], [54, -58], [32, -58]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
     </>
   );
@@ -146,7 +146,7 @@ export function OldBook() {
     <g transform="rotate(-5)">
       <Cut at={[[34, -112], [48, -104], [44, -84], [52, -66], [45, -40], [51, -12], [36, 2]]} fill="#E2D3AE" bulge={0} />
       <Cut at={[[-38, -116], [-10, -119], [14, -113], [22, -116], [38, -98], [36, -62], [40, -34], [35, -2], [6, 3], [-18, -3], [-40, 1], [-37, -40], [-42, -78]]} fill="#A08A6C" bulge={0} />
-      <Cut at={[[-38, -116], [-26, -117], [-29, -76], [-25, -38], [-28, -2], [-40, 1], [-37, -40], [-42, -78]]} fill="#84704F" bulge={0} />
+      <Cut at={[[20, -96], [38, -98], [36, -62], [40, -34], [36, -22], [27, -24], [25, -60]]} fill="#84704F" bulge={0} />
       <Cut at={[[22, -116], [38, -98], [20, -96]]} fill="#E2D3AE" bulge={0} />
       <Cut at={[[35, -2], [6, 3], [30, -26]]} fill="#E2D3AE" bulge={0} />
       <Cut at={[[-16, -98], [12, -101], [15, -76], [-14, -72]]} fill="#BBA888" bulge={0} />
@@ -193,7 +193,7 @@ export function Cake() {
   );
 }
 
-/** Piring kosong dengan sendok. (0, 0) = tengah piring. */
+/** Piring kosong. (0, 0) = tengah piring. */
 export function Plate() {
   return (
     <>
@@ -208,7 +208,7 @@ export function Photo() {
   const face: Point[] = [[-6, -8], [5, -8], [7, 1], [1, 8], [-5, 5], [-7, -1]];
   const person = (x: number, y: number, skin: Tones, shirt: string, head: ReactNode) => (
     <g transform={`translate(${x} ${y})`}>
-      <Cut at={[[-11, 9], [11, 9], [13, 34], [-13, 34]]} fill={shirt} bulge={0} />
+      <Cut at={[[-11, 9], [11, 9], [13, 36 - y], [-13, 36 - y]]} fill={shirt} bulge={0} />
       {head}
       <Cut at={face} fill={skin[0]} />
     </g>
@@ -222,6 +222,38 @@ export function Photo() {
       {person(-14, 9, SKIN.tua, '#D5DEEC', <Cut at={[[-9, 0], [-9, -11], [1, -15], [9, -11], [9, 0]]} fill={HAIR[0]} />)}
       {person(14, 12, SKIN.terang, '#FFFFFF', scarf('#FFFFFF'))}
       <Cut at={[[-35, 36], [35, 36], [35, 42], [-35, 42]]} fill={WOOD[1]} bulge={0} />
+    </>
+  );
+}
+
+/** Sofa di ruang tamu, di belakang pemain. (0, 0) = lantai di tengahnya. */
+export function Sofa() {
+  const [light, dark] = ['#F3E6C4', '#D9C38F'];
+  return (
+    <>
+      <Cut at={[[-122, -100], [-4, -104], [-4, -44], [-122, -44]]} fill={light} bulge={0} />
+      <Cut at={[[4, -104], [122, -100], [122, -44], [4, -44]]} fill={light} bulge={0} />
+      <Cut at={[[-4, -102], [4, -102], [4, -44], [-4, -44]]} fill={dark} bulge={0} />
+      <Cut at={[[-122, -50], [122, -50], [122, -12], [-122, -12]]} fill={dark} bulge={0} />
+      <Cut at={[[-152, -74], [-118, -76], [-118, -12], [-152, -12]]} fill={light} bulge={0} />
+      <Cut at={[[118, -76], [152, -74], [152, -12], [118, -12]]} fill={dark} bulge={0} />
+      {[-140, 126].map((x) => (
+        <Cut key={x} at={[[x, -12], [x + 14, -12], [x + 11, 0], [x + 3, 0]]} fill={WOOD[1]} bulge={0} />
+      ))}
+    </>
+  );
+}
+
+/** Papan pengukur tinggi. Penunjuknya setinggi `left` dan `right`. (0, 0) = tanah di tengahnya. */
+export function Measure({ left, right }: { left: number; right: number }) {
+  return (
+    <>
+      <Cut at={[[-15, -266], [15, -266], [15, 0], [-15, 0]]} fill={CLOTH.kunyit[0]} bulge={0} />
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect key={i} x={-7} y={-22 * (i + 1) - 1.5} width={14} height={3} fill={CLOTH.nila[0]} />
+      ))}
+      <Cut at={[[-46, -left - 5], [15, -left - 5], [15, -left + 2], [-46, -left + 2]]} fill={CLOTH.merah[0]} bulge={0} />
+      <Cut at={[[-15, -right - 5], [46, -right - 5], [46, -right + 2], [-15, -right + 2]]} fill={CLOTH.merah[0]} bulge={0} />
     </>
   );
 }

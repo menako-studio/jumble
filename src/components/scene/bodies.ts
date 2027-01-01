@@ -1,6 +1,7 @@
 // Ukuran badan, pose, dan letak pemain. Modul murni; gambarnya ada di Actor.tsx.
 // Pose ditulis sebagai tujuan pergelangan tangan. Siku dihitung, jadi tangan tidak pernah lepas.
 import type { Decor, Pose, Scene, Who } from '../../content/schema.ts';
+import { BUN, FRINGE, SCARF, SHORT_HAIR, SHORT_SCARF } from './heads.ts';
 import { FRAME, lerp } from './paper.ts';
 import type { Point } from './paper.ts';
 
@@ -42,8 +43,15 @@ export const BODIES: Partial<Record<Who, Body>> = {
   dokter: { size: ADULT, skin: 'terang', hair: 'kerudung-pendek', shirt: 'putih', sleeves: 'panjang', bottom: { kind: 'celana-panjang', color: 'nila', hem: 1 }, coat: true },
 };
 
-/** Dari leher sampai ujung rambut atau kerudung. */
-const HEAD: Record<Body['hair'], number> = { kerudung: 83, 'kerudung-pendek': 83, pendek: 99, kuncir: 85, sanggul: 106 };
+const topOf = (...shapes: Point[][]) => Math.max(...shapes.flat().map(([, y]) => -y));
+/** Dari leher sampai ujung rambut atau kerudung, ditambah jarak leher ke badan. */
+const HEAD: Record<Body['hair'], number> = {
+  kerudung: topOf(SCARF) + 2,
+  'kerudung-pendek': topOf(SHORT_SCARF) + 2,
+  pendek: topOf(SHORT_HAIR) + 2,
+  kuncir: topOf(FRINGE) + 2,
+  sanggul: topOf(BUN) + 2,
+};
 
 const sizeOf = (who: Who) => BODIES[who]?.size ?? CHILD;
 const armOf = (size: BodySize) => size.upperArm + size.forearm;
@@ -123,38 +131,43 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
   tunjuk: () => ({
     turn: -4,
     head: -3,
-    left: { out: [0.84, 0.06], hand: 'tunjuk', palm: 24, front: true },
+    left: { out: [0.62, 0.06], hand: 'tunjuk', palm: 42, front: true },
     right: { chest: [13, -2], hand: 'buka', palm: 22, front: true },
   }),
-  lambai: () => ({ head: -3, left: { out: [0.7, -0.62], hand: 'buka', palm: 30, thumb: -1, front: true }, right: HANG }),
+  lambai: () => ({ head: -3, left: { out: [0.8, -0.34], hand: 'buka', palm: 75, thumb: -1, front: true }, right: HANG }),
   // shortcut: tinggi genggaman dihitung dari ukuran sendiri, jadi hanya bertemu untuk dua pemain seukuran.
   gandeng: (side) =>
     side === 'kiri'
       ? { left: HANG, right: { out: HOLD, hand: 'genggam', palm: 30 } }
       : { left: { out: HOLD, hand: 'genggam', palm: -30 }, right: HANG },
   ajak: () => ({
-    turn: -8,
+    turn: -11,
     left: { out: [0.82, 0.16], hand: 'buka', palm: 14, thumb: -1, front: true },
     right: { chest: [13, -2], hand: 'buka', palm: 22, front: true },
   }),
-  lompat: () => ({
-    lift: 22,
-    feet: [{ x: -0.52, y: 0.16, toe: 35 }, { x: 0.5, y: 0.28, toe: -30 }],
-    head: -4,
-    left: { out: [0.62, -0.74], hand: 'buka', palm: 10, thumb: -1, front: true },
-    right: { out: [0.56, -0.8], hand: 'buka', palm: -10, thumb: -1, front: true },
-  }),
+  // Tangan luar terangkat, tangan dalam terbuka ke bawah, jadi tangan dua pelompat tidak bertabrakan.
+  lompat: (side) => {
+    const up: ArmGoal = { out: [0.7, -0.38], hand: 'buka', palm: side === 'kiri' ? 60 : -60, thumb: -1, front: true };
+    const low: ArmGoal = { out: [0.6, 0.3], hand: 'buka' };
+    return {
+      lift: 22,
+      feet: [{ x: -0.52, y: 0.16, toe: 35 }, { x: 0.5, y: 0.28, toe: -30 }],
+      head: -4,
+      left: side === 'kiri' ? up : low,
+      right: side === 'kiri' ? low : up,
+    };
+  },
   'pegang-perut': () => ({
     lean: 3,
     head: 7,
-    turn: 2,
+    turn: 10,
     left: { chest: [-7, 15], palm: -10, front: true },
     right: { chest: [10, 18], palm: 10, front: true },
   }),
-  tulis: () => ({ turn: 2, left: { out: [0.66, -0.62], hand: 'genggam', palm: 20, front: true }, right: HANG }),
+  tulis: () => ({ left: HANG, right: { out: [0.5, -0.76], hand: 'genggam', palm: -20, front: true } }),
 };
 
-const TURN = { kiri: -6, kanan: 6 } as const;
+const TURN = { kiri: -10, kanan: 10 } as const;
 
 export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance {
   const size = sizeOf(who);
@@ -197,15 +210,18 @@ export function blend(a: Stance, b: Stance, p: number): Stance {
   };
 }
 
-/** Batas atas bidang gambar: sama di semua keadaan satu adegan, dan meninggi kalau pelompatnya jangkung. */
-export function frameTop({ cast }: Scene): number {
+/** Papan pengukur lebih tinggi dari Bayu. */
+const MEASURE_TOP = -284;
+
+/** Batas atas bidang gambar: sama di semua keadaan satu adegan, dan meninggi kalau isinya lebih tinggi. */
+export function frameTop({ cast, decor }: Scene): number {
   const tops = cast.map(({ who, pose = 'berdiri' }) => height(who) + stanceOf(who, pose, 'kiri').lift + 7);
-  return Math.min(FRAME.top, ...tops.map((top) => -top));
+  return Math.min(decor?.includes('pengukur') ? MEASURE_TOP : FRAME.top, ...tops.map((top) => -top));
 }
 
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
 const GAP = 144;
-const JUMP_GAP = 164;
+const JUMP_GAP = 156;
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
 const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
 
