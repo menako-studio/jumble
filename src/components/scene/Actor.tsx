@@ -112,7 +112,16 @@ const HAND: Record<Arm['hand'], Point[]> = {
   tunjuk: [[-5, -4], [5, -4], [9.4, 3], [7.6, 11], [2.4, 11.6], [1.6, 27], [-4.4, 27], [-7.4, 10], [-7.4, 2]],
 };
 
-function ArmCut({ body, stance, side, ink }: { body: Body; stance: Stance; side: -1 | 1; ink: Ink }) {
+interface ArmProps {
+  body: Body;
+  stance: Stance;
+  side: -1 | 1;
+  ink: Ink;
+  part: 'atas' | 'bawah';
+}
+
+/** Lengan atas dan bawah digambar terpisah: pangkalnya selalu di belakang kepala dan kerudung. */
+function ArmCut({ body, stance, side, ink, part }: ArmProps) {
   const { size } = body;
   const arm = side < 0 ? stance.left : stance.right;
   const limb = bend(shoulderAt(size, stance.lean, side), arm.at, size.upperArm, size.forearm, -side);
@@ -120,14 +129,18 @@ function ArmCut({ body, stance, side, ink }: { body: Body; stance: Stance; side:
   const sleeve = ink(CLOTH[body.shirt][side < 0 ? 1 : 0]);
   const skin = ink(SKIN[body.skin][side < 0 ? 0 : 1]);
   const long = body.sleeves === 'panjang';
-  return (
-    <At x={limb.start[0]} y={limb.start[1]} turn={limb.upper}>
-      <At y={size.upperArm} turn={limb.lower - limb.upper}>
+  if (part === 'bawah') {
+    return (
+      <At x={limb.joint[0]} y={limb.joint[1]} turn={limb.lower}>
         <At y={size.forearm} turn={arm.palm} flip={arm.thumb * -side < 0}>
           <Cut at={HAND[arm.hand]} fill={skin} />
         </At>
         <Cut at={segment(size.forearm * (long ? 0.86 : 1), long ? 15 : 11, long ? 13 : 9)} fill={long ? sleeve : skin} bulge={0.01} />
       </At>
+    );
+  }
+  return (
+    <At x={limb.start[0]} y={limb.start[1]} turn={limb.upper}>
       <Cut at={segment(size.upperArm, long ? 16 : 12, long ? 15 : 11)} fill={long ? sleeve : skin} bulge={0.01} />
       {!long && (
         <Cut at={[[-9, -6], [2, -10], [9, -5], [11, size.upperArm * 0.62], [-11, size.upperArm * 0.7]]} fill={sleeve} />
@@ -202,7 +215,7 @@ export function Actor({ who, stance, mood, ink }: ActorProps) {
   const neck = onBody(size, lean, [0, -size.torso]);
   const top = -size.torso;
   const wide = size.shoulder + 3;
-  const arm = (side: -1 | 1) => <ArmCut body={body} stance={stance} side={side} ink={ink} />;
+  const arm = (side: -1 | 1, part: ArmProps['part']) => <ArmCut body={body} stance={stance} side={side} ink={ink} part={part} />;
 
   return (
     <>
@@ -233,13 +246,15 @@ export function Actor({ who, stance, mood, ink }: ActorProps) {
           />
         )}
       </At>
-      {!stance.left.front && arm(-1)}
-      {!stance.right.front && arm(1)}
+      {!stance.left.front && arm(-1, 'bawah')}
+      {arm(-1, 'atas')}
+      {!stance.right.front && arm(1, 'bawah')}
+      {arm(1, 'atas')}
       <At x={neck[0]} y={neck[1] - 2} turn={lean * 0.4 + stance.head}>
         <Head body={body} mood={mood} turn={stance.turn} ink={ink} />
       </At>
-      {stance.left.front && arm(-1)}
-      {stance.right.front && arm(1)}
+      {stance.left.front && arm(-1, 'bawah')}
+      {stance.right.front && arm(1, 'bawah')}
     </>
   );
 }

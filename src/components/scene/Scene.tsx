@@ -5,7 +5,7 @@ import { sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { GAP, blend, placeCast, stanceOf } from './bodies.ts';
+import { blend, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
 import { FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { PlaceArt } from './Places.tsx';
@@ -33,6 +33,7 @@ function useMove(target: Look): Look {
   const now = useRef(look);
   const key = JSON.stringify(target);
   useEffect(() => {
+    if (JSON.stringify(now.current) === key) return;
     const from = now.current;
     const to = JSON.parse(key) as Look;
     const move = animate(0, 1, {
@@ -62,7 +63,7 @@ function Player({ item, side }: PlayerProps) {
   const ink: Ink = (original) => mix(SILHOUETTE, original, color);
   if (item.who === 'kucing') {
     return (
-      <g transform={`scale(${item.size === 'kecil' ? 0.62 : 1})`}>
+      <g transform={`scale(${item.size === 'kecil' ? 0.46 : 1})`}>
         <Cat ink={ink} />
       </g>
     );
@@ -80,7 +81,8 @@ interface SceneProps {
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh, tempatnya yang meluber sampai ke tepi. */
 export function Scene({ scene, moment, label }: SceneProps) {
   const reduced = useReducedMotion();
-  const spots = placeCast(scene);
+  const items = sceneItems(scene, moment);
+  const spots = placeItems(scene, items.length);
   return (
     <div className="h-full w-full overflow-hidden">
       <svg
@@ -92,13 +94,13 @@ export function Scene({ scene, moment, label }: SceneProps) {
       >
         <PlaceArt place={scene.place} />
         {scene.decor?.includes('kursi') && (
-          <g transform="translate(62 -6)">
+          <g transform="translate(66 -6) scale(1.13)">
             <Chair />
           </g>
         )}
-        {sceneItems(scene, moment).map((item, i) => {
-          const guest = i >= spots.length;
-          const x = guest ? spots[spots.length - 1] + GAP * 0.8 : spots[i];
+        {items.map((item, i) => {
+          const guest = i >= scene.cast.length;
+          const x = spots[i];
           return (
             <motion.g
               key={`${i}-${item.who}`}

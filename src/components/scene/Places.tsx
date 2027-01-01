@@ -58,11 +58,11 @@ function Home() {
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#CDE6CF" />
       <Repeat every={420}>
-        <g transform="translate(-76 0)">
-          <Cut at={[[-46, -226], [40, -228], [41, -126], [-45, -125]]} fill="#F7FBF4" bulge={0} />
-          <Cut at={[[-38, -218], [33, -220], [33, -134], [-37, -133]]} fill="#A8DCEB" bulge={0} />
-          <Cut at={[[-6, -220], [1, -220], [1, -133], [-6, -133]]} fill="#F7FBF4" bulge={0} />
-          <Cut at={[[-52, -126], [47, -127], [47, -117], [-52, -116]]} fill="#DDE9DC" bulge={0} />
+        <g transform="translate(-66 -24)">
+          <Cut at={[[-46, -226], [41, -226], [41, -126], [-46, -126]]} fill="#F7FBF4" bulge={0} />
+          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill="#A8DCEB" bulge={0} />
+          <Cut at={[[-6, -218], [1, -218], [1, -134], [-6, -134]]} fill="#F7FBF4" bulge={0} />
+          <Cut at={[[-52, -126], [47, -126], [47, -117], [-52, -117]]} fill="#DDE9DC" bulge={0} />
         </g>
       </Repeat>
       <Cut at={[[-EDGE, -48], [EDGE, -50], [EDGE, -34], [-EDGE, -34]]} fill="#8DBE9B" bulge={0} />

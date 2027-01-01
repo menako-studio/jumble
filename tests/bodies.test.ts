@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BODIES, blend, height, placeCast, stanceOf, undrawn } from '../src/components/scene/bodies.ts';
+import { BODIES, blend, height, placeCast, placeItems, stanceOf, undrawn } from '../src/components/scene/bodies.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
+import { sceneItems } from '../src/learn/scene.ts';
+import type { SceneMoment } from '../src/learn/scene.ts';
 import type { Scene, Unit } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
@@ -49,13 +51,18 @@ test('menunjuk mengarah ke pemain pertama tanpa menyentuhnya', () => {
   assert.ok(wrist - 27 > sifa + BODIES.sifa!.size.shoulder, 'ujung telunjuk di luar badan Sifa');
 });
 
-test('pemain berada di dalam bingkai dan di tempat yang sama di semua keadaan', () => {
+test('pemain tidak bergeser saat keadaannya berganti, dan tamu tetap di dalam bingkai', () => {
+  const moments: SceneMoment[] = ['tunggu', 'terpanggil', 'benar', 'satu', 'orang-lain', 'tetap'];
   for (const scene of examples) {
-    const spots = placeCast(scene);
-    assert.equal(spots.length, scene.cast.length);
-    for (const x of spots) assert.ok(Math.abs(x) + 40 <= FRAME.width / 2, `${scene.place} ${x}`);
-    assert.deepEqual([...spots].sort((a, b) => a - b), spots, 'urutan kiri ke kanan');
+    for (const moment of moments) {
+      const spots = placeItems(scene, sceneItems(scene, moment).length);
+      assert.equal(spots.length, sceneItems(scene, moment).length);
+      assert.deepEqual(spots.slice(0, scene.cast.length), placeCast(scene), moment);
+    }
   }
+  const [me, guest] = placeItems(examples[0], 2);
+  assert.ok(guest - me >= 80, 'tamu tidak menutupi pemain');
+  assert.ok(guest + 50 <= FRAME.width / 2);
 });
 
 test('tidak ada rambut atau tangan yang terpotong bingkai', () => {

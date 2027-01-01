@@ -92,25 +92,26 @@ interface PoseGoal {
   right: ArmGoal;
 }
 
+const HOLD: Point = [0.64, 0.72];
 const HANG: ArmGoal = { out: [0.2, 0.95] };
 
 // `tunjuk` dan `ajak` mengarah ke pemain pertama, yang selalu ada di kiri.
 const POSES: Partial<Record<Pose, (side: Side) => PoseGoal>> = {
   berdiri: () => ({ lean: 1, left: HANG, right: { out: [0.32, 0.9] } }),
-  'tunjuk-diri': () => ({ left: HANG, right: { chest: [18, -1], hand: 'tunjuk', palm: -34, thumb: -1, front: true } }),
+  'tunjuk-diri': () => ({ left: HANG, right: { chest: [13, -2], hand: 'buka', palm: 22, front: true } }),
   // Tangan di dada berarti "-ku": my friend, my teacher, my brother.
   tunjuk: () => ({
     turn: -4,
     head: -3,
     left: { out: [0.84, 0.06], hand: 'tunjuk', palm: 24, front: true },
-    right: { chest: [12, 2], palm: -20, front: true },
+    right: { chest: [13, -2], hand: 'buka', palm: 22, front: true },
   }),
   lambai: () => ({ head: -3, left: { out: [0.7, -0.62], hand: 'buka', palm: 30, thumb: -1, front: true }, right: HANG }),
   // shortcut: tinggi genggaman dihitung dari ukuran sendiri, jadi hanya bertemu untuk dua pemain seukuran.
   gandeng: (side) =>
     side === 'kiri'
-      ? { left: HANG, right: { out: [0.58, 0.68] } }
-      : { left: { out: [0.58, 0.68], hand: 'genggam' }, right: HANG },
+      ? { left: HANG, right: { out: HOLD, hand: 'genggam', palm: 30 } }
+      : { left: { out: HOLD, hand: 'genggam', palm: -30 }, right: HANG },
 };
 
 const TURN = { kiri: -6, kanan: 6 } as const;
@@ -157,10 +158,16 @@ export const GAP = 144;
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
 export function placeCast({ cast, decor }: Scene): number[] {
   const holding = cast.length === 2 && cast.every((item) => item.pose === 'gandeng');
-  const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * 0.58);
+  const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
   const gap = holding ? halves[0] + halves[1] - 4 : GAP;
   const middle = decor?.includes('kursi') ? -66 : 0;
   return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
+}
+
+/** Letak semua yang tampil. Yang datang di luar daftar pemain (`orang-lain`) berdiri di kanan. */
+export function placeItems(scene: Scene, count: number): number[] {
+  const spots = placeCast(scene);
+  return Array.from({ length: count }, (_, i) => spots[i] ?? spots[spots.length - 1] + GAP * 0.8);
 }
 
 // Yang sudah ada gambarnya. Sisanya ditambah bersama gambarnya.

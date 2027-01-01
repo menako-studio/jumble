@@ -1,6 +1,6 @@
 // Halaman pemeriksaan gambar (/adegan), hanya ada saat pengembangan. Karena itu teksnya tidak diterjemahkan.
 // ?tebak menampilkan contoh Materi tanpa teks, untuk ditebak orang yang belum melihat spec.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Scene } from '../components/scene/Scene';
 import { undrawn } from '../components/scene/bodies.ts';
 import { getUnit } from '../content/index.ts';
@@ -64,11 +64,11 @@ function Stage({ entry, moment, height }: { entry: Entry; moment: SceneMoment; h
 
 function Row({ entry, text, height }: { entry: Entry; text: boolean; height: number }) {
   const [step, setStep] = useState<number | null>(null);
-  const play = () => {
-    setStep(0);
-    setTimeout(() => setStep(1), 900);
-    setTimeout(() => setStep(2), 1900);
-  };
+  useEffect(() => {
+    if (step === null || step === PLAY.length - 1) return;
+    const timer = setTimeout(() => setStep(step + 1), 1000);
+    return () => clearTimeout(timer);
+  }, [step]);
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-3">
@@ -76,7 +76,7 @@ function Row({ entry, text, height }: { entry: Entry; text: boolean; height: num
           {entry.id}
           {text && <span lang="en"> {entry.sentence}</span>}
         </h2>
-        <button type="button" className={button} onClick={play}>
+        <button type="button" className={button} onClick={() => setStep(0)}>
           Mainkan
         </button>
       </div>
