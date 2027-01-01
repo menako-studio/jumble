@@ -42,9 +42,9 @@ function Switch({ on, onToggle, label }: { on: boolean; onToggle: () => void; la
       role="switch"
       aria-checked={on}
       onClick={onToggle}
-      className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border-2 border-surface-border bg-white px-4 py-2 text-left hover:bg-slate-100"
+      className="flex min-h-14 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl border-2 border-surface-border bg-white px-4 py-2 text-left hover:bg-slate-100"
     >
-      <span className="text-lg font-black leading-tight text-ink-900">{label}</span>
+      <span className="min-w-0 flex-1 basis-32 text-lg font-black leading-tight text-ink-900">{label}</span>
       <span
         aria-hidden="true"
         className={`flex h-8 w-14 shrink-0 items-center rounded-full p-1 ${on ? 'justify-end bg-duo-green-dark' : 'justify-start bg-slate-300'}`}

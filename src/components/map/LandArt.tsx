@@ -53,9 +53,9 @@ function SchoolYard() {
     <>
       <SchoolHouse />
       <g transform="translate(-196 0)">
-        <Rod a={[-66, -206]} b={[-66, 0]} w={7} fill="#F7FBF4" />
-        <Cut at={[[-62, -204], [2, -200], [0, -180], [-62, -182]]} fill={CLOTH.merah[0]} bulge={0} />
-        <Cut at={[[-62, -182], [0, -180], [-2, -160], [-62, -161]]} fill="#FFFFFF" bulge={0} />
+        <Rod a={[-66, -184]} b={[-66, 0]} w={7} fill="#F7FBF4" />
+        <Cut at={[[-62, -182], [2, -178], [0, -158], [-62, -160]]} fill={CLOTH.merah[0]} bulge={0} />
+        <Cut at={[[-62, -160], [0, -158], [-2, -138], [-62, -139]]} fill="#FFFFFF" bulge={0} />
       </g>
     </>
   );

@@ -43,7 +43,7 @@ function LandReward({ item, sentence, fresh }: RewardProps) {
           setOpen(true);
           void speak(sentence);
         }}
-        className="h-24 w-24 shrink-0"
+        className="h-[96px] w-[96px] shrink-0 [outline-offset:-3px]"
       >
         <svg viewBox="-80 -156 160 160" aria-hidden="true" className="h-full w-full">
           <g transform={`scale(${REWARD_SIZE[item] ?? 1})`}>
@@ -51,8 +51,8 @@ function LandReward({ item, sentence, fresh }: RewardProps) {
           </g>
         </svg>
       </button>
-      <p role="status" lang="en" className="mb-5">
-        {open && <span className="kertas guntingan-2 block px-4 py-2 text-xl font-extrabold [--kertas:theme(colors.kapur)]">{sentence}</span>}
+      <p role="status" lang="en" className="mb-5 min-w-0">
+        {open && <span className="kertas guntingan-2 block px-3 py-2 text-xl font-extrabold [--kertas:theme(colors.kapur)]">{sentence}</span>}
       </p>
     </div>
   );
@@ -89,7 +89,7 @@ export function ModuleLand({ info, unit, n, time, state, order, fresh, landRef }
   const friends = !active && !locked && n === 1;
 
   return (
-    <section ref={landRef} aria-labelledby={`lahan-${unit.id}`} style={{ backgroundColor: ground }}>
+    <section ref={landRef} tabIndex={-1} className="outline-none" aria-labelledby={`lahan-${unit.id}`} style={{ backgroundColor: ground }}>
       <div className={`relative overflow-hidden ${locked ? 'h-32 lg:h-40' : 'h-44 lg:h-52'}`}>
         <LandArt look={lookOf(unit.tense, unit.id)} ground={ground} locked={locked} people={active ? ['rani'] : friends ? ['sifa', 'bayu'] : []} />
         <p className="absolute left-4 top-3 text-lg font-bold lg:left-7">{t('learn.path.unitLabel', { n })}</p>

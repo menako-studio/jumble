@@ -56,12 +56,28 @@ export function KampungMap() {
 
   useEffect(() => {
     landRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    // Datang dari layar lain: fokus ikut pindah ke lahannya. 'default' berarti halaman baru dibuka.
+    if (location.key !== 'default') landRef.current?.focus({ preventScroll: true });
+    // Dipakai sekali, supaya muat ulang membuka unit yang sedang berjalan.
+    if (location.state?.finished) navigate('/lessons', { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- hanya saat peta dibuka
   }, []);
 
   const asked = params.get('pilih');
   const choosing = asked ? getUnit(asked) : undefined;
   const picking = choosing && landState(state, playableOrder, choosing) === 'pilih' ? choosing : null;
-  const close = () => (location.state?.fromMap ? navigate(-1) : navigate('/lessons', { replace: true }));
+  const opened = picking?.id;
+  // Tombol tutup masih bisa diketuk selama lembarnya memudar; mundur dua kali akan keluar dari peta.
+  const closing = useRef(false);
+  useEffect(() => {
+    if (opened) closing.current = false;
+  }, [opened]);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    if (location.state?.fromMap) navigate(-1);
+    else navigate('/lessons', { replace: true });
+  };
 
   return (
     <>
@@ -93,7 +109,7 @@ export function KampungMap() {
       >
         {picking && (
           <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-col px-4 pb-6">
-            <button type="button" onClick={close} aria-label={t('ui.close')} className="-ml-4 grid h-14 w-14 place-items-center">
+            <button type="button" onClick={close} aria-label={t('ui.close')} className="-ml-4 grid h-14 w-14 place-items-center [outline-offset:-3px]">
               <X aria-hidden="true" className="h-7 w-7" strokeWidth={3.4} />
             </button>
             <div className="my-auto [&_svg]:h-24 [&_svg]:w-24 sm:[&_svg]:h-36 sm:[&_svg]:w-36">
