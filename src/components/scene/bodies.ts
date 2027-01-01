@@ -1,7 +1,7 @@
 // Ukuran badan, pose, dan letak pemain. Modul murni; gambarnya ada di Actor.tsx.
 // Pose ditulis sebagai tujuan pergelangan tangan. Siku dihitung, jadi tangan tidak pernah lepas.
-import type { Decor, Mood, Place, Pose, Scene, SceneItem, Who } from '../../content/schema.ts';
-import { lerp } from './paper.ts';
+import type { Decor, Pose, Scene, Who } from '../../content/schema.ts';
+import { FRAME, lerp } from './paper.ts';
 import type { Point } from './paper.ts';
 
 interface BodySize {
@@ -13,30 +13,37 @@ interface BodySize {
   shoulder: number;
   upperArm: number;
   forearm: number;
+  /** Skala kepala. Kepala orang dewasa lebih kecil dibanding badannya. */
+  head: number;
 }
 
 export interface Body {
   size: BodySize;
   skin: 'terang' | 'sedang' | 'tua';
-  hair: 'kerudung' | 'pendek' | 'kuncir';
-  shirt: 'putih' | 'kunyit';
+  hair: 'kerudung' | 'kerudung-pendek' | 'pendek' | 'kuncir' | 'sanggul';
+  shirt: 'putih' | 'kunyit' | 'nila';
   sleeves: 'panjang' | 'pendek';
-  bottom: { kind: 'rok' | 'celana'; color: 'merah' | 'nila'; /** Kelim: bagian betis yang tertutup. */ hem: number };
+  bottom: { kind: 'rok' | 'celana' | 'celana-panjang'; color: 'merah' | 'nila' | 'biru'; /** Kelim: bagian betis yang tertutup. */ hem: number };
   tie?: boolean;
+  batik?: boolean;
+  coat?: boolean;
 }
 
-const CHILD: BodySize = { thigh: 33, shin: 32, ankle: 9, hip: 11, torso: 58, shoulder: 24, upperArm: 30, forearm: 28 };
+const CHILD: BodySize = { thigh: 33, shin: 32, ankle: 9, hip: 11, torso: 58, shoulder: 24, upperArm: 30, forearm: 28, head: 1 };
 // Bayu lebih tinggi di semua adegan, bukan hanya di "He is tall". Kepalanya tetap seukuran anak lain.
 const TALL: BodySize = { ...CHILD, thigh: 43, shin: 42, torso: 66, upperArm: 34, forearm: 32 };
+const ADULT: BodySize = { thigh: 43, shin: 43, ankle: 9, hip: 12, torso: 68, shoulder: 25, upperArm: 37, forearm: 34, head: 0.92 };
 
 export const BODIES: Partial<Record<Who, Body>> = {
   rani: { size: CHILD, skin: 'terang', hair: 'kerudung', shirt: 'putih', sleeves: 'panjang', bottom: { kind: 'rok', color: 'merah', hem: 0.66 } },
   bayu: { size: TALL, skin: 'tua', hair: 'pendek', shirt: 'putih', sleeves: 'pendek', bottom: { kind: 'celana', color: 'merah', hem: 0 }, tie: true },
   sifa: { size: CHILD, skin: 'sedang', hair: 'kuncir', shirt: 'kunyit', sleeves: 'pendek', bottom: { kind: 'rok', color: 'nila', hem: 0.1 } },
+  guru: { size: ADULT, skin: 'sedang', hair: 'sanggul', shirt: 'nila', sleeves: 'panjang', bottom: { kind: 'rok', color: 'biru', hem: 0.62 }, batik: true },
+  dokter: { size: ADULT, skin: 'terang', hair: 'kerudung-pendek', shirt: 'putih', sleeves: 'panjang', bottom: { kind: 'celana-panjang', color: 'nila', hem: 1 }, coat: true },
 };
 
 /** Dari leher sampai ujung rambut atau kerudung. */
-const HEAD: Record<Body['hair'], number> = { kerudung: 83, pendek: 99, kuncir: 85 };
+const HEAD: Record<Body['hair'], number> = { kerudung: 83, 'kerudung-pendek': 83, pendek: 99, kuncir: 85, sanggul: 106 };
 
 const sizeOf = (who: Who) => BODIES[who]?.size ?? CHILD;
 const armOf = (size: BodySize) => size.upperArm + size.forearm;
@@ -44,7 +51,7 @@ export const hipHeight = (size: BodySize) => size.thigh + size.shin + size.ankle
 
 export function height(who: Who): number {
   const size = sizeOf(who);
-  return hipHeight(size) + size.torso + HEAD[BODIES[who]?.hair ?? 'kuncir'];
+  return hipHeight(size) + size.torso + HEAD[BODIES[who]?.hair ?? 'kuncir'] * size.head;
 }
 
 /** Titik badan yang ikut miring bersama badan, diukur dari pinggul. */
@@ -66,7 +73,17 @@ export interface Arm {
   front: boolean;
 }
 
+export interface Foot {
+  /** [ke kanan, ke atas] dari titik di antara kedua kaki, dalam satuan panjang kaki. */
+  x: number;
+  y: number;
+  toe: number;
+}
+
 export interface Stance {
+  /** Seberapa tinggi seluruh badan terangkat dari tanah. */
+  lift: number;
+  feet: readonly [Foot, Foot];
   lean: number;
   head: number;
   /** Ke mana wajah menoleh: negatif ke kiri, positif ke kanan. */
@@ -85,6 +102,8 @@ interface ArmGoal extends Partial<Omit<Arm, 'at'>> {
 }
 
 interface PoseGoal {
+  lift?: number;
+  feet?: readonly [Foot, Foot];
   lean?: number;
   head?: number;
   turn?: number;
@@ -94,9 +113,10 @@ interface PoseGoal {
 
 const HOLD: Point = [0.64, 0.72];
 const HANG: ArmGoal = { out: [0.2, 0.95] };
+const STAND: readonly [Foot, Foot] = [{ x: -0.2, y: 0, toe: 0 }, { x: 0.25, y: 0, toe: 0 }];
 
 // `tunjuk` dan `ajak` mengarah ke pemain pertama, yang selalu ada di kiri.
-const POSES: Partial<Record<Pose, (side: Side) => PoseGoal>> = {
+const POSES: Record<Pose, (side: Side) => PoseGoal> = {
   berdiri: () => ({ lean: 1, left: HANG, right: { out: [0.32, 0.9] } }),
   'tunjuk-diri': () => ({ left: HANG, right: { chest: [13, -2], hand: 'buka', palm: 22, front: true } }),
   // Tangan di dada berarti "-ku": my friend, my teacher, my brother.
@@ -112,13 +132,33 @@ const POSES: Partial<Record<Pose, (side: Side) => PoseGoal>> = {
     side === 'kiri'
       ? { left: HANG, right: { out: HOLD, hand: 'genggam', palm: 30 } }
       : { left: { out: HOLD, hand: 'genggam', palm: -30 }, right: HANG },
+  ajak: () => ({
+    turn: -8,
+    left: { out: [0.82, 0.16], hand: 'buka', palm: 14, thumb: -1, front: true },
+    right: { chest: [13, -2], hand: 'buka', palm: 22, front: true },
+  }),
+  lompat: () => ({
+    lift: 22,
+    feet: [{ x: -0.52, y: 0.16, toe: 35 }, { x: 0.5, y: 0.28, toe: -30 }],
+    head: -4,
+    left: { out: [0.62, -0.74], hand: 'buka', palm: 10, thumb: -1, front: true },
+    right: { out: [0.56, -0.8], hand: 'buka', palm: -10, thumb: -1, front: true },
+  }),
+  'pegang-perut': () => ({
+    lean: 3,
+    head: 7,
+    turn: 2,
+    left: { chest: [-7, 15], palm: -10, front: true },
+    right: { chest: [10, 18], palm: 10, front: true },
+  }),
+  tulis: () => ({ turn: 2, left: { out: [0.66, -0.62], hand: 'genggam', palm: 20, front: true }, right: HANG }),
 };
 
 const TURN = { kiri: -6, kanan: 6 } as const;
 
 export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance {
   const size = sizeOf(who);
-  const goal = (POSES[pose] ?? POSES.berdiri!)(side);
+  const goal = POSES[pose](side);
   const lean = goal.lean ?? 0;
   const arm = (a: ArmGoal, s: -1 | 1): Arm => {
     const shoulder = shoulderAt(size, lean, s);
@@ -128,6 +168,8 @@ export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance 
     return { at, palm: a.palm ?? 0, hand: a.hand ?? 'santai', thumb: a.thumb ?? 1, front: a.front ?? false };
   };
   return {
+    lift: goal.lift ?? 0,
+    feet: goal.feet ?? STAND,
     lean,
     head: goal.head ?? 0,
     turn: goal.turn ?? (face ? TURN[face] : 0),
@@ -143,7 +185,10 @@ export function blend(a: Stance, b: Stance, p: number): Stance {
     at: [lerp(x.at[0], y.at[0], p), lerp(x.at[1], y.at[1], p)],
     palm: lerp(x.palm, y.palm, p),
   });
+  const foot = (x: Foot, y: Foot): Foot => ({ x: lerp(x.x, y.x, p), y: lerp(x.y, y.y, p), toe: lerp(x.toe, y.toe, p) });
   return {
+    lift: lerp(a.lift, b.lift, p),
+    feet: [foot(a.feet[0], b.feet[0]), foot(a.feet[1], b.feet[1])],
     lean: lerp(a.lean, b.lean, p),
     head: lerp(a.head, b.head, p),
     turn: lerp(a.turn, b.turn, p),
@@ -152,15 +197,24 @@ export function blend(a: Stance, b: Stance, p: number): Stance {
   };
 }
 
+/** Batas atas bidang gambar: sama di semua keadaan satu adegan, dan meninggi kalau pelompatnya jangkung. */
+export function frameTop({ cast }: Scene): number {
+  const tops = cast.map(({ who, pose = 'berdiri' }) => height(who) + stanceOf(who, pose, 'kiri').lift + 7);
+  return Math.min(FRAME.top, ...tops.map((top) => -top));
+}
+
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
-export const GAP = 144;
+const GAP = 144;
+const JUMP_GAP = 164;
+/** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
+const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
 
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
-export function placeCast({ cast, decor }: Scene): number[] {
-  const holding = cast.length === 2 && cast.every((item) => item.pose === 'gandeng');
+export function placeCast({ cast, decor = [] }: Scene): number[] {
+  const together = (pose: Pose) => cast.length === 2 && cast.every((item) => item.pose === pose);
   const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
-  const gap = holding ? halves[0] + halves[1] - 4 : GAP;
-  const middle = decor?.includes('kursi') ? -66 : 0;
+  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : GAP;
+  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : 0;
   return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
 }
 
@@ -168,24 +222,4 @@ export function placeCast({ cast, decor }: Scene): number[] {
 export function placeItems(scene: Scene, count: number): number[] {
   const spots = placeCast(scene);
   return Array.from({ length: count }, (_, i) => spots[i] ?? spots[spots.length - 1] + GAP * 0.8);
-}
-
-// Yang sudah ada gambarnya. Sisanya ditambah bersama gambarnya.
-const PLACES_DRAWN: readonly Place[] = ['halaman', 'rumah'];
-const MOODS_DRAWN: readonly Mood[] = ['biasa', 'senang'];
-const DECOR_DRAWN: readonly Decor[] = ['kursi'];
-const isDrawn = ({ who }: SceneItem) => who in BODIES || who === 'kucing';
-
-/** Bagian adegan yang belum digambar. */
-export function undrawn({ place, cast, decor = [] }: Scene): string[] {
-  return [
-    ...(PLACES_DRAWN.includes(place) ? [] : [place]),
-    ...cast.flatMap((item) => [
-      ...(isDrawn(item) ? [] : [item.who]),
-      ...(!item.pose || item.pose in POSES ? [] : [item.pose]),
-      ...(!item.mood || MOODS_DRAWN.includes(item.mood) ? [] : [item.mood]),
-      ...(item.prop ? [item.prop] : []),
-    ]),
-    ...decor.filter((d) => !DECOR_DRAWN.includes(d)),
-  ];
 }

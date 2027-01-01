@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import type { Decor, Place } from '../../content/schema.ts';
 import { Cut } from './Cut.tsx';
+import { CLOTH } from './paper.ts';
 import type { Point } from './paper.ts';
 
 // Tempat meluber jauh ke luar bidang pandang, supaya adegan mengisi layar selebar apa pun.
@@ -31,15 +33,21 @@ function House() {
   );
 }
 
+interface PlaceProps {
+  decor: readonly Decor[];
+}
+
 /** Halaman rumah: pagar bambu, rumput, lalu tanah tempat pemain berdiri. */
-function Yard() {
+function Yard({ decor }: PlaceProps) {
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
       {/* Di kanan, supaya tangan di antara dua pemain terlihat di depan langit. */}
-      <g transform="translate(122 -56) scale(1.12)">
-        <House />
-      </g>
+      {!decor.includes('kandang') && (
+        <g transform="translate(122 -56) scale(1.12)">
+          <House />
+        </g>
+      )}
       <Cut at={[[-EDGE, -88], [EDGE, -90], [EDGE, -83], [-EDGE, -81]]} fill="#D9B45F" bulge={0} />
       <Cut at={[[-EDGE, -70], [EDGE, -69], [EDGE, -62], [-EDGE, -63]]} fill="#BD9747" bulge={0} />
       <Repeat every={34}>
@@ -53,18 +61,20 @@ function Yard() {
 }
 
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
-function Home() {
+function Home({ decor }: PlaceProps) {
+  // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
+  const window = decor.includes('foto') || decor.includes('kue') ? null : decor.includes('kursi') ? -66 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#CDE6CF" />
-      <Repeat every={420}>
-        <g transform="translate(-66 -24)">
+      {window !== null && (
+        <g transform={`translate(${window} -24)`}>
           <Cut at={[[-46, -226], [41, -226], [41, -126], [-46, -126]]} fill="#F7FBF4" bulge={0} />
           <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill="#A8DCEB" bulge={0} />
           <Cut at={[[-6, -218], [1, -218], [1, -134], [-6, -134]]} fill="#F7FBF4" bulge={0} />
           <Cut at={[[-52, -126], [47, -126], [47, -117], [-52, -117]]} fill="#DDE9DC" bulge={0} />
         </g>
-      </Repeat>
+      )}
       <Cut at={[[-EDGE, -48], [EDGE, -50], [EDGE, -34], [-EDGE, -34]]} fill="#8DBE9B" bulge={0} />
       <rect x={-EDGE} y={-36} width={EDGE * 2} height={DEEP} fill="#EBC48E" />
       <Cut at={[[-EDGE, -9], [EDGE, -10], [EDGE, -7], [-EDGE, -6]]} fill="#DDB279" bulge={0} />
@@ -75,9 +85,96 @@ function Home() {
   );
 }
 
-const PLACE = { halaman: Yard, rumah: Home } as const;
+/** Gedung sekolah dengan bendera, dilihat dari halamannya. */
+function School() {
+  return (
+    <>
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
+      <Cut at={[[-210, -126], [210, -126], [210, -54], [-210, -54]]} fill="#E9DDBB" bulge={0} />
+      <Cut at={[[-226, -122], [-196, -170], [196, -170], [226, -122]]} fill="#C77E5B" bulge={0} />
+      {[-180, -128, -76, 46, 98, 150].map((x) => (
+        <Cut key={x} at={[[x, -108], [x + 34, -108], [x + 34, -80], [x, -80]]} fill="#3F7A94" bulge={0} />
+      ))}
+      <Cut at={[[-18, -112], [18, -112], [18, -54], [-18, -54]]} fill="#3F7A94" bulge={0} />
+      <Cut at={band(-56, -54)} fill="#9CCB8A" bulge={0} />
+      <Cut at={band(-26, -24)} fill="#EBC48E" bulge={0} />
+    </>
+  );
+}
 
-export function PlaceArt({ place }: { place: string }) {
-  const Art = PLACE[place as keyof typeof PLACE];
-  return Art ? <Art /> : null;
+/** Gapura dengan papan nama. Tingginya melewati kepala anak, jadi tulisannya tidak pernah tertutup. */
+export function Gate() {
+  return (
+    <>
+      {[-152, 140].map((x) => (
+        <g key={x}>
+          <Cut at={[[x, -226], [x + 8, -226], [x + 8, -8], [x, -8]]} fill={CLOTH.nila[0]} bulge={0} />
+          <Cut at={[[x + 6, -226], [x + 12, -226], [x + 12, -8], [x + 6, -8]]} fill={CLOTH.nila[1]} bulge={0} />
+        </g>
+      ))}
+      <Cut at={[[-160, -262], [161, -264], [160, -222], [-158, -221]]} fill={CLOTH.nila[0]} bulge={0} />
+      <text x={0} y={-231} textAnchor="middle" fontSize={34} fontWeight={800} className="font-atkinson" fill="#FFFFFF">
+        Sekolah
+      </text>
+    </>
+  );
+}
+
+/** Ruang kelas: papan tulis dengan huruf kapur. */
+function Classroom() {
+  return (
+    <>
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#F3E6C4" />
+      <Cut at={[[-166, -256], [166, -258], [166, -92], [-166, -90]]} fill="#8A5230" bulge={0} />
+      <Cut at={[[-158, -248], [158, -250], [158, -100], [-158, -98]]} fill="#2F5D4E" bulge={0} />
+      <text x={74} y={-222} textAnchor="middle" fontSize={32} letterSpacing={10} fontWeight={700} className="font-atkinson" fill="#FFFFFF">
+        ABC
+      </text>
+      <Cut at={[[-EDGE, -48], [EDGE, -50], [EDGE, -34], [-EDGE, -34]]} fill="#D9C38F" bulge={0} />
+      <rect x={-EDGE} y={-36} width={EDGE * 2} height={DEEP} fill="#EBC48E" />
+      <Cut at={[[-EDGE, -9], [EDGE, -10], [EDGE, -7], [-EDGE, -6]]} fill="#DDB279" bulge={0} />
+    </>
+  );
+}
+
+const JAR = ['#F2B233', '#C9303E', '#8FD3A6'];
+
+/** Di dalam warung: rak toples dan renteng jajanan. Mejanya digambar bersama bendanya. */
+function Stall() {
+  return (
+    <>
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#9C683B" />
+      <Repeat every={40}>
+        <Cut at={[[-20, -EDGE], [-18, -EDGE], [-18, 0], [-20, 0]]} fill="#8A5730" bulge={0} />
+      </Repeat>
+      <Cut at={[[-EDGE, -196], [EDGE, -197], [EDGE, -187], [-EDGE, -186]]} fill="#6E3F22" bulge={0} />
+      <Repeat every={44}>
+        <g transform="translate(22 -196)">
+          <Cut at={[[-15, -42], [15, -42], [16, 0], [-16, 0]]} fill="#DDEFF4" bulge={0} />
+          <Cut at={[[-17, -51], [17, -51], [16, -41], [-16, -41]]} fill="#C9303E" bulge={0} />
+        </g>
+      </Repeat>
+      {JAR.map((fill, j) => (
+        <Repeat key={fill} every={132}>
+          <g transform={`translate(${22 + (j - 1) * 44} -196)`}>
+            <Cut at={[[-12, -28], [12, -30], [12, -3], [-12, -3]]} fill={fill} bulge={0} />
+          </g>
+        </Repeat>
+      ))}
+      <rect x={-EDGE} y={-36} width={EDGE * 2} height={DEEP} fill="#CFA36B" />
+    </>
+  );
+}
+
+const PLACE: Record<Place, (props: PlaceProps) => ReactNode> = {
+  halaman: Yard,
+  sekolah: School,
+  kelas: Classroom,
+  rumah: Home,
+  warung: Stall,
+};
+
+export function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {
+  const Art = PLACE[place];
+  return <Art decor={decor} />;
 }

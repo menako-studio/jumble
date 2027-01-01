@@ -22,6 +22,8 @@ export const CLOTH = {
   merah: ['#C9303E', '#A3232F'],
   kunyit: ['#F2B233', '#D8951C'],
   nila: ['#22346B', '#182650'],
+  biru: ['#3E5AA6', '#31498C'],
+  daun: ['#2F7D5B', '#22624A'],
 } as const satisfies Record<string, Tones>;
 export const HAIR: Tones = ['#2D2834', INK];
 

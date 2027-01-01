@@ -392,10 +392,11 @@
         "detailedReason_id": "Kalau she atau he, kita pakai is."
       },
       "scene": {
-        "place": "sekolah",
+        "place": "kelas",
         "cast": [
           {
             "who": "guru",
+            "pose": "tulis",
             "prop": "kapur"
           },
           {

@@ -28,8 +28,8 @@ export interface Course {
 
 // Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
 export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku'] as const;
-export const PLACES = ['halaman', 'sekolah', 'rumah', 'warung'] as const;
-export const POSES = ['berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut'] as const;
+export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung'] as const;
+export const POSES = ['berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis'] as const;
 export const MOODS = ['biasa', 'senang', 'lapar'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
 export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam'] as const;

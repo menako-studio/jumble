@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
-import type { Mood, Scene as SceneData, SceneItem } from '../../content/schema.ts';
+import type { ReactNode } from 'react';
+import type { Decor, Mood, Scene as SceneData, SceneItem, Who } from '../../content/schema.ts';
 import { sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { blend, placeItems, stanceOf } from './bodies.ts';
+import { blend, frameTop, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
 import { FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
-import { PlaceArt } from './Places.tsx';
-import { Cat, Chair } from './Things.tsx';
+import { Gate, PlaceArt } from './Places.tsx';
+import { Ball, Book, Cake, Cat, Chair, Dog, Kennel, OldBook, Photo, Plate, Table } from './Things.tsx';
 
 const MOVE_SECONDS = 0.5;
 
@@ -49,6 +50,51 @@ function useMove(target: Look): Look {
   return look;
 }
 
+const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book };
+const SIZE = { kecil: 0.46, biasa: 1, besar: 1.5 };
+
+/** Tinggi meja warung saat bendanya yang menjadi pemain. */
+const COUNTER = 62;
+
+const at = (x: number, y: number, art: ReactNode) => <g transform={`translate(${x} ${y})`}>{art}</g>;
+
+const BEHIND: Partial<Record<Decor, ReactNode>> = {
+  'papan-sekolah': <Gate />,
+  foto: at(0, -190, <Photo />),
+  kursi: (
+    <g transform="translate(66 -6) scale(1.13)">
+      <Chair />
+    </g>
+  ),
+  kandang: at(104, -10, <Kennel />),
+  'buku-kusam': (
+    <>
+      {at(0, -COUNTER, <Table width={1400} height={120} />)}
+      {at(66, -COUNTER, <OldBook />)}
+    </>
+  ),
+};
+
+// Di depan pemain, supaya orang yang muncul di kanan berdiri di belakang mejanya.
+const INFRONT: Partial<Record<Decor, ReactNode>> = {
+  kue: at(
+    82,
+    -70,
+    <>
+      <Table width={112} height={76} />
+      <Cake />
+    </>,
+  ),
+  piring: at(
+    82,
+    -84,
+    <>
+      <Table width={112} height={90} />
+      <Plate />
+    </>,
+  ),
+};
+
 interface PlayerProps {
   item: SceneItem & { look: 'warna' | 'siluet' };
   side: Side;
@@ -61,14 +107,15 @@ function Player({ item, side }: PlayerProps) {
     mood: item.mood ?? 'biasa',
   });
   const ink: Ink = (original) => mix(SILHOUETTE, original, color);
-  if (item.who === 'kucing') {
+  const Thing = THINGS[item.who];
+  if (Thing) {
     return (
-      <g transform={`scale(${item.size === 'kecil' ? 0.46 : 1})`}>
-        <Cat ink={ink} />
+      <g transform={`scale(${SIZE[item.size ?? 'biasa']})`}>
+        <Thing ink={ink} />
       </g>
     );
   }
-  return <Actor who={item.who} stance={stance} mood={mood} ink={ink} />;
+  return <Actor who={item.who} stance={stance} mood={mood} prop={item.prop} ink={ink} />;
 }
 
 interface SceneProps {
@@ -81,6 +128,9 @@ interface SceneProps {
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh, tempatnya yang meluber sampai ke tepi. */
 export function Scene({ scene, moment, label }: SceneProps) {
   const reduced = useReducedMotion();
+  const { decor = [] } = scene;
+  const top = frameTop(scene);
+  const ground = scene.cast[0].who === 'buku' ? -COUNTER : 0;
   const items = sceneItems(scene, moment);
   const spots = placeItems(scene, items.length);
   return (
@@ -88,30 +138,31 @@ export function Scene({ scene, moment, label }: SceneProps) {
       <svg
         role="img"
         aria-label={label}
-        viewBox={`${-FRAME.width / 2} ${FRAME.top} ${FRAME.width} ${FRAME.bottom - FRAME.top}`}
+        viewBox={`${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`}
         preserveAspectRatio="xMidYMax meet"
         className="block h-full w-full overflow-visible"
       >
-        <PlaceArt place={scene.place} />
-        {scene.decor?.includes('kursi') && (
-          <g transform="translate(66 -6) scale(1.13)">
-            <Chair />
-          </g>
-        )}
+        <PlaceArt place={scene.place} decor={decor} />
+        {decor.map((d) => (
+          <g key={d}>{BEHIND[d]}</g>
+        ))}
         {items.map((item, i) => {
           const guest = i >= scene.cast.length;
           const x = spots[i];
           return (
             <motion.g
               key={`${i}-${item.who}`}
-              initial={guest && !reduced ? { x: x + 40, opacity: 0 } : false}
-              animate={{ x, opacity: 1 }}
+              initial={guest && !reduced ? { x: x + 40, y: ground, opacity: 0 } : false}
+              animate={{ x, y: ground, opacity: 1 }}
               transition={{ duration: reduced ? 0 : MOVE_SECONDS }}
             >
               <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} />
             </motion.g>
           );
         })}
+        {decor.map((d) => (
+          <g key={d}>{INFRONT[d]}</g>
+        ))}
       </svg>
     </div>
   );
