@@ -305,6 +305,7 @@ test('lanjut otomatis mati bila gerak dikurangi, kecuali dipilih', () => {
   assert.equal(autoAdvance(emptyState(), false), true);
   assert.equal(autoAdvance(emptyState(), true), false);
   assert.equal(autoAdvance(setAuto(emptyState(), true), true), true);
+  assert.equal(autoAdvance(setAuto(emptyState(), false), false), false);
 });
 
 test('ulangan berarti bagian itu sudah selesai, walau unitnya belum', () => {
@@ -320,4 +321,16 @@ test('bidang baru yang sah ikut terbaca', () => {
     warung: { day: d, done: ['q1'] },
   };
   assert.deepEqual(parseState(JSON.stringify(s)), s);
+});
+
+test('menyelesaikan bagian menghitung hari belajar', () => {
+  assert.deepEqual(completeStage(emptyState(), order, 'a', 'learn', d).learnDays, { count: 1, last: d });
+});
+
+test('isi bidang baru yang rusak juga dikosongkan', () => {
+  const read = (patch: object) => parseState(JSON.stringify({ ...finishUnit(emptyState(), 'a'), ...patch }));
+  assert.equal(read({ kampung: { a: 1 } }).kampung, undefined);
+  assert.equal(read({ warung: { day: 'x', done: [] } }).warung, undefined);
+  assert.equal(read({ warung: { day: d, done: [1] } }).warung, undefined);
+  assert.deepEqual(read({ learnDays: { count: 3, last: 'x' } }).learnDays, { count: 1, last: d });
 });

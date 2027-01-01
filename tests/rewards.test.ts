@@ -49,3 +49,14 @@ test('unit tanpa daftar benda tidak pernah menagih pilihan', () => {
   assert.equal(owedReward(s, { a: plain }, order), null);
   assert.equal(chooseReward(s, plain, 'bola'), s);
 });
+
+test('benda unit lama tetap ada saat benda unit berikutnya dipilih', () => {
+  const unitB: Unit = { ...unitA, id: 'b' };
+  const both = { a: unitA, b: unitB };
+  let s = finishUnit(finishUnit(emptyState(), 'a'), 'b');
+  assert.equal(owedReward(s, both, order), 'a');
+  s = chooseReward(s, unitA, 'bola');
+  assert.equal(owedReward(s, both, order), 'b');
+  s = chooseReward(s, unitB, 'anjing');
+  assert.deepEqual(s.kampung, { a: 'bola', b: 'anjing' });
+});

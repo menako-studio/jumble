@@ -4,13 +4,13 @@ import type { Unit } from '../content/schema.ts';
 import { STAGES, isCount, isRecord } from './progress.ts';
 import type { Stage } from './progress.ts';
 import { createSession, currentStep, settle, stepPhase, withRetry } from './session.ts';
-import type { Session } from './session.ts';
+import type { Session, Step } from './session.ts';
 
 export const SESSION_KEY = 'jumble_session_v1';
 
-/** Id semua soal menurut urutannya. Berbeda berarti kontennya sudah berubah. */
-function questionIds(unit: Unit): string[] {
-  return [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz].map((q) => q.id);
+/** Id soal per bagian menurut urutannya. Berbeda berarti kontennya sudah berubah. */
+function questionIds(unit: Unit): string[][] {
+  return [unit.learn.map((screen) => screen.check), unit.practice, unit.quiz].map((list) => list.map((q) => q.id));
 }
 
 /** Jawaban yang umpan baliknya sedang tampil dihitung sudah diterima. `null` bila sesinya sudah selesai. */
@@ -54,7 +54,12 @@ export function unpackSession(raw: string | null, unit: Unit, stage: Stage): Ses
   if (!retries.every((i) => isCount(i) && i < unit.quiz.length)) return null;
 
   const fresh = createSession(unit, start, replay, scope);
-  const steps = retries.reduce(withRetry, fresh.steps);
+  const steps: Step[] = retries.reduce(withRetry, fresh.steps);
+  // Hitungan harus cocok dengan soal kuis yang sudah lewat.
+  const passed = steps.slice(0, pos).filter((step) => step.kind === 'quiz');
+  const retried = passed.filter((step) => step.retry).length;
+  if (firstTryCorrect + retries.length !== passed.length - retried || retryCorrect > retried) return null;
+
   const session: Session = {
     ...fresh,
     steps,

@@ -470,9 +470,27 @@ test('sesi tersimpan yang isinya rusak diabaikan, bukan dipakai setengah', () =>
     { pos: -1 }, { pos: 99 }, { pos: 1.5 }, { pos: null }, { start: 'x' }, { scope: 'x' }, { replay: 'ya' },
     { attempt: 2 }, { retries: [7] }, { retries: [0, 0] }, { retries: 'x' }, { firstTryCorrect: '1' },
     { retryCorrect: -1 }, { run: null }, { questions: [] }, { v: 2 },
+    // Menunjuk layar selesai, atau hitungan yang tidak cocok dengan posisinya.
+    { pos: 5 }, { firstTryCorrect: 999 }, { retryCorrect: 1 }, { retries: [] },
   ];
   for (const patch of broken) {
     assert.equal(unpackSession(JSON.stringify({ ...JSON.parse(raw), ...patch }), u, 'quiz'), null, JSON.stringify(patch));
   }
   for (const text of [null, '', 'null', '[]', '5']) assert.equal(unpackSession(text, u, 'quiz'), null);
+});
+
+test('ulangan Latihan tidak bisa membawa soal kuis', () => {
+  const raw = JSON.parse(packSession(createSession(u, 'practice', true, 'stage'))!);
+  assert.equal(unpackSession(JSON.stringify({ ...raw, retries: [0] }), u, 'practice'), null);
+});
+
+test('soal yang berubah atau pindah bagian membuat sesi lama diabaikan', () => {
+  const raw = packSession(run(atQuiz(), right, go));
+  assert.ok(unpackSession(raw, u, 'quiz'));
+  const changed: Unit[] = [
+    { ...u, quiz: [q('q1'), q('q2'), q('baru')] },
+    { ...u, learn: [u.learn[0], { ...u.learn[1], check: q('baru') }] },
+    { ...u, practice: [q('p1')], quiz: [q('p2'), ...u.quiz] },
+  ];
+  for (const unit of changed) assert.equal(unpackSession(raw, unit, 'quiz'), null);
 });
