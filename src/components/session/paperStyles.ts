@@ -3,6 +3,8 @@
 const base = 'kertas inline-flex min-h-14 items-center justify-center gap-2 px-5 py-2 text-center text-xl font-bold';
 
 export const primary = `${base} guntingan-1 text-kapur [--kertas:theme(colors.nila)]`;
+/** Ajakan di samping tombol utama, di atas kapur. */
+export const soft = `${base} guntingan-2 text-nila [--kertas:theme(colors.siang)]`;
 /** Aksi tambahan: tanpa kertas, supaya tidak tertukar dengan keping kata. Warnanya ikut latar. */
 export const quiet = '-ml-2 inline-flex min-h-14 items-center gap-2 px-2 text-xl font-bold';
 /** Di atas tanah atau langit, dan tombol utama di atas nila atau daun. */

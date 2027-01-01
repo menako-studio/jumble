@@ -380,6 +380,10 @@
       "today": "{{done}} of {{total}} steps today",
       "todayDone": "That's enough steps for today.",
       "lockedBy": "Finish Unit {{n}} first.",
+      "daily": "Today's sentence",
+      "dailyBody": "Build one sentence. Its picture goes up on the shop wall.",
+      "tomorrow": "A new sentence comes tomorrow.",
+      "allDone": "You're done for today. Want to go over a unit again?",
       "days_one": "You have studied on {{count}} day so far.",
       "days_other": "You have studied on {{count}} days so far.",
       "auto": "Continue automatically after a right answer"

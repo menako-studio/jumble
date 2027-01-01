@@ -15,6 +15,7 @@ import { Thing } from '../scene/Things.tsx';
 import { plain, primary } from '../session/paperStyles.ts';
 import { LandArt } from './LandArt.tsx';
 import { OPEN_GROUND, lookOf, timeOf } from './landLook.ts';
+import { openOnce } from './openOnce.ts';
 
 interface RewardProps {
   item: string;
@@ -162,7 +163,7 @@ export function ModuleLand({ info, unit, n, time, state, order, fresh, landRef }
           </Link>
         )}
         {land === 'pilih' && (
-          <Link to={`/lessons?pilih=${unit.id}`} state={{ fromMap: true }} className={`${plain} lg:min-w-72 lg:self-start`}>
+          <Link to={`/lessons?pilih=${unit.id}`} state={{ fromMap: true }} onClick={openOnce} className={`${plain} lg:min-w-72 lg:self-start`}>
             {t('learn.kampung.chooseOne')}
           </Link>
         )}

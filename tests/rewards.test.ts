@@ -36,6 +36,7 @@ const unitA: Unit = {
   learn: [example(['I', 'am', 'happy'], 'Aku senang.'), example(['We', 'are', 'friends'], 'Kami berteman.')],
   practice: [
     { id: 'a-p1', type: 'fill_in_blank', concepts: ['x'], prompt: 'I _____.', options: ['am', 'is'], correctAnswer: 'am', explanation, scene },
+    { id: 'a-p2', type: 'jumble', concepts: ['x'], prompt: 'Say it.', correctAnswer: ['He', 'is', 'tall'], jumbledOptions: ['is', 'He', 'am', 'tall'], explanation },
   ],
   quiz: [
     { id: 'a-q1', type: 'jumble', concepts: ['x'], prompt: 'Say it.', correctAnswer: ['She', 'is', 'tall'], jumbledOptions: ['is', 'She', 'am', 'tall'], explanation, scene },
@@ -122,6 +123,18 @@ test('kalimat pertama datang sehari sesudah unit pertama selesai', () => {
   assert.equal(dailyItem(emptyState(), units, order, D2), null);
   assert.equal(dailyItem(fresh(), units, order, D2), null);
   assert.equal(dailyItem(fresh(), units, order, D3)?.id, 'a-m1');
+
+  // Unit yang dikerjakan beberapa hari dihitung dari hari selesainya.
+  const begun = completeStage(completeStage(emptyState(), order, 'a', 'learn', D2), order, 'a', 'practice', D2);
+  const finished = completeStage(begun, order, 'a', 'quiz', D3);
+  assert.equal(dailyItem(finished, units, order, D3), null);
+  assert.equal(dailyItem(finished, units, order, D5)?.id, 'a-m1');
+});
+
+test('soal susun kata dari Latihan ikut, asal bergambar', () => {
+  const [pick, jumble] = unitA.practice;
+  const drawn = { a: { ...unitA, practice: [pick, { ...jumble, scene }] } };
+  assert.deepEqual(dailyPool(fresh(), drawn, order).map((item) => item.id), ['a-m1', 'a-m2', 'a-p2', 'a-q1']);
 });
 
 test('pengguna lama mendapat kalimat hari ini juga, dan tidak kehilangannya karena mengulang kuis', () => {
@@ -143,6 +156,7 @@ test('sekali sehari, berganti, menghitung hari belajar, dan yang terlewat tidak 
   const first = dailyItem(fresh(), units, order, D3)!;
   const s = completeDaily(fresh(), first.id, D3);
   assert.equal(dailyItem(s, units, order, D3), null);
+  assert.equal(completeDaily(s, 'a-m2', D3), s);
   assert.notEqual(dailyItem(s, units, order, '2027-01-20')!.id, first.id);
   assert.equal(s.learnDays.count, 2);
   assert.equal(newTomorrow(s, units, order), true);

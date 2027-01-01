@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { TodayBar, TodayPanel } from '../map/TodayPanel.tsx';
+import { DailyInvite, TodayBar, TodayPanel } from '../map/TodayPanel.tsx';
 import { ProfileModal } from '../profile/ProfileModal';
 
 const navItem =
@@ -41,11 +41,12 @@ export function LearnLayout({ children }: { children: ReactNode }) {
 
         <div className="min-w-0">
           {/* Menempel hanya kalau layarnya cukup tinggi untuk ukuran huruf pilihan pengguna. */}
-          <header className="z-20 flex flex-wrap items-center gap-x-5 gap-y-1 bg-kapur px-4 py-3 lg:hidden [@media(min-height:36em)]:sticky [@media(min-height:36em)]:top-0">
+          <header className="z-20 flex flex-wrap items-center gap-x-5 gap-y-1 bg-kapur px-4 py-3 lg:hidden [@media(min-height:32em)]:sticky [@media(min-height:32em)]:top-0">
             <span className="text-2xl font-extrabold">Jumble</span>
             <TodayBar />
+            <DailyInvite />
           </header>
-          <main className="pb-[4.5rem] lg:pb-0 [&_a]:scroll-my-24 [&_button]:scroll-my-24">{children}</main>
+          <main className="pb-[4.5rem] lg:pb-0 [&_a]:scroll-my-24 [&_button]:scroll-my-24 [@media(min-height:32em)]:max-lg:[&_a]:scroll-mt-64 [@media(min-height:32em)]:max-lg:[&_button]:scroll-mt-64">{children}</main>
         </div>
 
         <aside className="hidden lg:block">

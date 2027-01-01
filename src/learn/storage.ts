@@ -14,6 +14,22 @@ export function today(): string {
   return dayKey(new Date());
 }
 
+/** Peta bisa terbuka semalaman, jadi harinya diperiksa saat layar dilihat lagi dan tiap menit. */
+function subscribeDay(onChange: () => void) {
+  const timer = setInterval(onChange, 60_000);
+  document.addEventListener('visibilitychange', onChange);
+  window.addEventListener('focus', onChange);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', onChange);
+    window.removeEventListener('focus', onChange);
+  };
+}
+
+export function useToday(): string {
+  return useSyncExternalStore(subscribeDay, today);
+}
+
 // useSyncExternalStore meminta snapshot yang sama selama datanya sama,
 // jadi hasil urai disimpan bersama string mentahnya.
 let cachedRaw: string | null | undefined;
