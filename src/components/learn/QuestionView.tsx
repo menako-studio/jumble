@@ -11,6 +11,8 @@ export type QuestionMode = 'try' | 'practice' | 'quiz';
 
 interface QuestionViewProps {
   question: UnitQuestion;
+  /** Pilihan jawaban menurut urutan tampil; kosong untuk soal susun kata. */
+  options: string[];
   disabled: boolean;
   value: string | string[] | null;
   onChange: (value: string | string[]) => void;
@@ -20,7 +22,7 @@ interface QuestionViewProps {
 }
 
 /** Memilih tampilan soal menurut jenisnya. */
-export function QuestionView({ question, disabled, value, onChange, verdict = null, ruledOut = null, mode = 'practice' }: QuestionViewProps) {
+export function QuestionView({ question, options, disabled, value, onChange, verdict = null, ruledOut = null, mode = 'practice' }: QuestionViewProps) {
   if (question.type === 'jumble') {
     return <JumbleQuestion question={question} disabled={disabled} onChange={onChange} verdict={verdict} mode={mode} />;
   }
@@ -43,6 +45,7 @@ export function QuestionView({ question, disabled, value, onChange, verdict = nu
   return (
     <ChoiceQuestion
       question={question}
+      options={options}
       disabled={disabled}
       value={selected}
       onChange={onChange}

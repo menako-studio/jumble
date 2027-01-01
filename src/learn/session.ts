@@ -1,6 +1,6 @@
 // Jalannya satu sesi: materi, latihan, jeda, kuis, selesai.
 // Modul murni. Komponen hanya mengirim event dan menggambar langkah saat ini.
-import { checkAnswer } from '../lib/evaluator.ts';
+import { checkAnswer, shuffle } from '../lib/evaluator.ts';
 import { calculateStars } from '../lib/starCalculator.ts';
 import type { Unit, UnitQuestion } from '../content/schema.ts';
 import { XP } from './config.ts';
@@ -146,6 +146,18 @@ export function stepQuestion(unit: Unit, step: Step): UnitQuestion | null {
   if (step.kind === 'practice') return unit.practice[step.i] ?? null;
   if (step.kind === 'quiz') return unit.quiz[step.i] ?? null;
   return null;
+}
+
+/** Urutan tampil pilihan untuk tiap soal pilihan di unit, supaya letak jawaban benar tidak bisa ditebak. */
+export function choiceOrders(
+  unit: Unit,
+  mix: (options: string[]) => string[] = shuffle,
+): Record<string, string[]> {
+  const orders: Record<string, string[]> = {};
+  for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+    if (q.options) orders[q.id] = mix(q.options);
+  }
+  return orders;
 }
 
 /** Soal kuis yang sudah tuntas. Soal yang salah di putaran pertama baru dihitung lewat ulangannya. */
