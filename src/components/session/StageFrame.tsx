@@ -1,7 +1,8 @@
-import type { ReactNode } from 'react';
+import { useRef } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { Stage } from '../../learn/progress.ts';
 import { PaperBar } from './PaperBar.tsx';
 
@@ -18,11 +19,22 @@ interface SessionBarProps {
 /** Keluar ke peta, dan satu ruas kertas untuk tiap langkah di bagian ini. Warnanya ikut latar. */
 export function SessionBar({ phase, done, total, day }: SessionBarProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const left = useRef(false);
+  // Peta ada tepat di belakang, jadi mundur saja: tombol kembali tidak menemui sesi lagi atau peta yang ganda.
+  // Dari alamat langsung tidak ada apa-apa di belakang, jadi tautannya yang bekerja.
+  const leave = (e: MouseEvent) => {
+    if (!(window.history.state?.idx > 0)) return;
+    e.preventDefault();
+    if (left.current) return;
+    left.current = true;
+    navigate(-1);
+  };
   return (
     <header
       className={`relative z-10 mx-auto flex w-full max-w-[560px] shrink-0 items-center gap-2 pr-4 ${day ? 'text-nila transition-colors delay-300 duration-200 [--cincin:theme(colors.nila)] motion-reduce:transition-none' : ''}`}
     >
-      <Link to="/lessons" replace aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center [outline-offset:-3px]">
+      <Link to="/lessons" replace onClick={leave} aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center [outline-offset:-3px]">
         <X aria-hidden="true" className="h-7 w-7" strokeWidth={3.4} />
       </Link>
       <PaperBar label={t(`learn.stage.${phase}`)} done={done} total={total} />
