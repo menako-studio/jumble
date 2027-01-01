@@ -215,6 +215,16 @@ export function sessionProgress(s: Session): { done: number; total: number } {
   return { done, total };
 }
 
+/** Langkah di bagian yang sedang dijalani, untuk ruas di bar atas. */
+export function stageProgress(s: Session): { done: number; total: number } {
+  const phase = stepPhase(currentStep(s));
+  const counted = (step: Step) =>
+    (step.kind === 'learn' || step.kind === 'try' || step.kind === 'practice' || step.kind === 'quiz') &&
+    stepPhase(step) === phase;
+  const settled = s.feedback?.final ? s.pos + 1 : s.pos;
+  return { done: s.steps.slice(0, settled).filter(counted).length, total: s.steps.filter(counted).length };
+}
+
 /** Jumlah varian ucapan saat jawaban benar. */
 export const PRAISE_COUNT = 3;
 

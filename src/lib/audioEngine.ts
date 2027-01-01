@@ -6,6 +6,9 @@
  *   - playMistake()     → soft, encouraging wooden thud (never punishing)
  *   - playTilePop()     → light "pop" click when a word tile is placed
  *   - playTileRemove()  → softer, lower click when a tile is sent back
+ *   - playPaper()       → paper sliding, when a word is placed or taken back
+ *   - playWood()        → soft double wood knock, when the sentence is right
+ *   - playFlip()        → paper turned over, when it is not right yet
  *   - playWin()         → a slightly longer triumphant flourish for level clears
  *
  * The AudioContext is created lazily on first use (required by browser
@@ -239,5 +242,31 @@ export function playWin(): void {
         release: 0.22,
       });
     });
+  });
+}
+
+/** Paper sliding: a word is placed on or taken off the board. */
+export function playPaper(): void {
+  withAudio((audio) => {
+    noiseBurst(audio, { startTime: audio.currentTime, duration: 0.09, peakGain: 0.14, filterFreq: 2600, filterType: 'bandpass' });
+  });
+}
+
+/** Two soft knocks on wood: the sentence is right. */
+export function playWood(): void {
+  withAudio((audio) => {
+    const now = audio.currentTime;
+    [330, 440].forEach((freq, i) => {
+      tone(audio, { freq, startTime: now + i * 0.11, duration: 0.05, type: 'triangle', peakGain: 0.22, attack: 0.002, release: 0.09 });
+    });
+  });
+}
+
+/** Paper turned over: not right yet. Two strokes, no falling pitch. */
+export function playFlip(): void {
+  withAudio((audio) => {
+    const now = audio.currentTime;
+    noiseBurst(audio, { startTime: now, duration: 0.07, peakGain: 0.12, filterFreq: 1500, filterType: 'bandpass' });
+    noiseBurst(audio, { startTime: now + 0.09, duration: 0.1, peakGain: 0.14, filterFreq: 1000, filterType: 'bandpass' });
   });
 }

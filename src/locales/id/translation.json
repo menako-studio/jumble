@@ -357,6 +357,21 @@
     },
     "toast": {
       "day": "Kerja bagus hari ini!"
+    },
+    "kampung": {
+      "right": "Pas.",
+      "notYet": "Belum pas. {{note}}",
+      "swap": "Belum pas. Ketuk kata yang mau kamu tukar.",
+      "order": "Katanya sudah benar. Coba ubah urutannya.",
+      "orderShown": "Katanya sudah benar. Urutannya seperti ini.",
+      "startWith": "Mulai dari *{{word}}*.",
+      "hint": "Petunjuk",
+      "hold": "Jangan lanjut dulu",
+      "waiting": "Adegan menunggu kalimat",
+      "learnAgain": "Kamu sudah mengulang Materi.",
+      "practiceAgain": "Kamu sudah mengulang Latihan.",
+      "toMap": "Ke kampung",
+      "dragHelp": "Tekan Enter untuk memasang atau melepas kata."
     }
   }
 }
