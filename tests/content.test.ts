@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { pick, unitOrder, unitRules, validateCourse } from '../src/content/schema.ts';
-import type { Course, Unit, UnitQuestion } from '../src/content/schema.ts';
+import type { Course, Scene, SceneItem, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
 
@@ -362,4 +362,189 @@ test('unit wajib punya kalimat pembuka', () => {
 test('id soal check tidak boleh kembar dengan soal lain', () => {
   const dup = { ...u1, learn: [{ ...u1.learn[0], check: fib('u1-p1') }] };
   assert.match(validateCourse(c, { u1: dup }).join('\n'), /duplicate question id "u1-p1"/);
+});
+
+// --- Unit yang memakai adegan (look: 'kampung') ---
+
+const rani: SceneItem = { who: 'rani' };
+const sceneI: Scene = { place: 'halaman', cast: [rani], subject: 1 };
+
+/** Unit beradegan yang sah. Semua kalimatnya "I am happy". */
+function kampung(over: Partial<Unit> = {}): Unit {
+  const withScene = (id: string): UnitQuestion => ({ ...fib(id), scene: sceneI });
+  return unit('u1', {
+    look: 'kampung',
+    learn: [
+      {
+        concept: 'a',
+        rule: { id: 'Kalau I, pakai am.' },
+        example: { words: ['I', 'am', 'happy'], highlight: [1] },
+        scene: sceneI,
+        check: withScene('u1-c1'),
+      },
+    ],
+    practice: [withScene('u1-p1')],
+    quiz: [withScene('u1-q1')],
+    wordNotes: { is: { id: 'Kata *is* dipakai dengan *she*.' } },
+    canDo: { id: 'Sekarang kamu bisa memakai *am*.' },
+    rewards: [
+      { item: 'bola', sentence: 'I am happy' },
+      { item: 'kucing', sentence: 'I am happy.' },
+      { item: 'anjing', sentence: 'I am happy' },
+    ],
+    ...over,
+  });
+}
+
+const kampungErrs = (over: Partial<Unit> = {}) => validateCourse(c, { u1: kampung(over) });
+
+/** Galat bila contoh Materi berbunyi `sentence` dan digambar dengan `scene`. */
+function sceneErrs(sentence: string, scene: Partial<Scene>): string[] {
+  const words = sentence.split(' ');
+  const [screen] = kampung().learn;
+  return kampungErrs({ learn: [{ ...screen, example: { words, highlight: [0] }, scene: { ...sceneI, ...scene } }] });
+}
+
+test('kampung: unit beradegan yang lengkap lolos', () => {
+  assert.deepEqual(kampungErrs(), []);
+});
+
+test('kampung: adegan wajib di contoh, Coba, Latihan, dan Kuis', () => {
+  const [screen] = kampung().learn;
+  const cases: [Partial<Unit>, RegExp][] = [
+    [{ learn: [{ ...screen, scene: undefined }] }, /^u1: learn 1: .*scene/],
+    [{ learn: [{ ...screen, check: fib('u1-c1') }] }, /^u1: .*u1-c1.*scene/],
+    [{ practice: [fib('u1-p1')] }, /^u1: .*u1-p1.*scene/],
+    [{ quiz: [fib('u1-q1')] }, /^u1: .*u1-q1.*scene/],
+  ];
+  for (const [over, message] of cases) {
+    const errs = kampungErrs(over);
+    assert.equal(errs.length, 1, errs.join('\n'));
+    assert.match(errs[0], message);
+  }
+});
+
+test('kampung: nilai di luar daftar ditolak', () => {
+  const odd = (patch: object) => patch as Partial<Scene>;
+  const cases: [Partial<Scene>, string][] = [
+    [odd({ place: 'pantai' }), 'pantai'],
+    [odd({ decor: ['awan'] }), 'awan'],
+    [odd({ misses: { is: 'hilang' } }), 'hilang'],
+    [odd({ cast: [{ ...rani, pose: 'terbang' }] }), 'terbang'],
+    [odd({ cast: [{ ...rani, mood: 'marah' }] }), 'marah'],
+    [odd({ cast: [{ ...rani, prop: 'topi' }] }), 'topi'],
+    [odd({ cast: [{ ...rani, size: 'raksasa' }] }), 'raksasa'],
+    [odd({ cast: [{ ...rani, face: 'atas' }] }), 'atas'],
+    [odd({ cast: [{ who: 'naga' }] }), 'naga'],
+  ];
+  for (const [scene, value] of cases) {
+    assert.ok(sceneErrs('I am happy', scene).some((e) => e.includes(`"${value}"`)), value);
+  }
+});
+
+test('kampung: subject harus 1 sampai jumlah pemain', () => {
+  for (const subject of [0, 2, 1.5]) {
+    assert.match(sceneErrs('I am happy', { subject }).join('\n'), /^u1: learn 1: .*subject/m, String(subject));
+  }
+});
+
+test('kampung: pemain harus cocok dengan subjek kalimat', () => {
+  const sifa: SceneItem = { who: 'sifa' };
+  const bayu: SceneItem = { who: 'bayu' };
+  const right = { face: 'kanan' } as const;
+  const left = { face: 'kiri' } as const;
+  const ok: [string, SceneItem[], number][] = [
+    ['You are happy', [{ ...sifa, ...right }, { ...rani, ...left }], 1],
+    ['We are happy', [sifa, rani], 2],
+    ['They are happy', [bayu, sifa], 2],
+    ['He is happy', [bayu, rani], 1],
+    ['She is happy', [{ who: 'guru' }, rani], 1],
+    ['She is happy', [{ who: 'dokter' }], 1],
+    ['The cat is happy', [{ who: 'kucing' }], 1],
+  ];
+  for (const [sentence, cast, subject] of ok) assert.deepEqual(sceneErrs(sentence, { cast, subject }), [], sentence);
+
+  const bad: [string, SceneItem[], number][] = [
+    ['I am happy', [sifa], 1],
+    ['I am happy', [rani, sifa], 1],
+    ['You are happy', [sifa], 1],
+    ['You are happy', [{ ...rani, ...right }, { ...sifa, ...left }], 1],
+    ['You are happy', [sifa, rani], 1],
+    ['You are happy', [{ ...sifa, ...right }, { ...rani, ...right }], 1],
+    ['You are happy', [{ ...sifa, ...left }, { ...rani, ...right }], 1],
+    ['We are happy', [sifa, bayu], 2],
+    ['We are happy', [rani, sifa], 2],
+    ['We are happy', [sifa, rani], 1],
+    ['They are happy', [bayu, rani], 2],
+    ['They are happy', [bayu, sifa, rani], 2],
+    ['They are happy', [bayu], 1],
+    ['They are happy', [bayu, sifa], 1],
+    ['He is happy', [sifa], 1],
+    ['He is happy', [bayu, sifa], 2],
+    ['She is happy', [bayu], 1],
+    ['She is happy', [rani], 1],
+    ['The cat is happy', [{ who: 'kucing' }, { who: 'anjing' }], 2],
+  ];
+  for (const [sentence, cast, subject] of bad) {
+    const label = `${sentence}: ${cast.map((i) => i.who + (i.face ?? '')).join('+')} ${subject}`;
+    assert.match(sceneErrs(sentence, { cast, subject }).join('\n'), /^u1: learn 1: .*cast/m, label);
+  }
+});
+
+test('kampung: tiap kata salah yang bisa dipilih punya penjelasan', () => {
+  assert.match(kampungErrs({ wordNotes: {} }).join('\n'), /^u1: .*wordNotes.*"is"/m);
+  assert.match(kampungErrs({ wordNotes: { is: { id: ' ' } } }).join('\n'), /^u1: .*wordNotes.*"is"/m);
+  const spare: UnitQuestion = { ...jumble('u1-p2'), jumbledOptions: ['am', 'I', 'are'], scene: sceneI };
+  const errs = kampungErrs({ practice: [...kampung().practice, spare] });
+  assert.equal(errs.length, 1);
+  assert.match(errs[0], /^u1: .*wordNotes.*"are"/);
+});
+
+test('kampung: canDo wajib ada', () => {
+  for (const canDo of [undefined, { id: ' ' }]) assert.match(kampungErrs({ canDo }).join('\n'), /^u1: .*canDo/m);
+});
+
+test('kampung: soal pilih kalimat wajib punya arti', () => {
+  const mc: UnitQuestion = {
+    ...fib('u1-p2'),
+    type: 'multiple_choice',
+    prompt: 'Which sentence is right?',
+    options: ['I am happy.', 'I is happy.'],
+    correctAnswer: 'I am happy.',
+    scene: sceneI,
+  };
+  const [first] = kampung().practice;
+  const errs = kampungErrs({ practice: [first, mc] });
+  assert.equal(errs.length, 1);
+  assert.match(errs[0], /^u1: .*u1-p2.*meaning/);
+  assert.deepEqual(kampungErrs({ practice: [first, { ...mc, meaning: { id: 'Aku senang.' } }] }), []);
+});
+
+test('kampung: tiga benda berbeda, masing-masing dari kalimat benar di unit itu', () => {
+  const [a, b, d] = kampung().rewards!;
+  for (const rewards of [undefined, [a, b], [a, b, b]]) {
+    assert.match(kampungErrs({ rewards }).join('\n'), /^u1: .*rewards/m);
+  }
+  const wrong = kampungErrs({ rewards: [a, b, { ...d, sentence: 'I is happy.' }] });
+  assert.equal(wrong.length, 1);
+  assert.match(wrong[0], /^u1: .*I is happy/);
+  const odd = { ...d, item: 'naga' } as unknown as typeof d;
+  assert.match(kampungErrs({ rewards: [a, b, odd] }).join('\n'), /^u1: .*"naga"/m);
+});
+
+test('unit tanpa look tidak butuh bidang baru', () => {
+  for (const u of Object.values(realUnits)) {
+    if (u.id === 'present-1') continue;
+    assert.equal(u.look, undefined, u.id);
+  }
+  assert.equal(realUnits['present-1'].look, 'kampung');
+});
+
+test('konten nyata: benda dan hewan digambar sesuai kalimatnya', () => {
+  const u = realUnits['present-1'];
+  const who = (s: Scene | undefined) => s?.cast[0].who;
+  assert.equal(who(u.learn[2].scene), 'kucing');
+  assert.equal(who(u.learn[2].check.scene), 'bola');
+  assert.equal(who(u.practice[3].scene), 'anjing');
+  assert.equal(who(u.quiz[3].scene), 'buku');
 });
