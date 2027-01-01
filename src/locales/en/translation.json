@@ -216,10 +216,6 @@
       "soon": "Coming soon",
       "percent": "{{count}} percent done"
     },
-    "stats": {
-      "streak": "{{count}}-day streak",
-      "xp": "{{count}} XP"
-    },
     "session": {
       "exit": "Back to the map",
       "pickFirst": "Pick an answer first",
@@ -240,7 +236,11 @@
       "blank": "blank"
     },
     "fb": {
-      "praise": { "0": "Spot on.", "1": "Nice.", "2": "Correct!" },
+      "praise": {
+        "0": "Spot on.",
+        "1": "Nice.",
+        "2": "Correct!"
+      },
       "why": "Why?",
       "help": "Help me",
       "almost": "Almost. Try again.",
@@ -265,13 +265,9 @@
     },
     "progress": {
       "session": "Unit progress",
-      "quiz": "Quiz questions: {{done}} of {{total}} done",
-      "title": "Topics",
-      "topic": "{{topic}}, {{count}} percent"
+      "quiz": "Quiz questions: {{done}} of {{total}} done"
     },
     "daily": {
-      "title": "Today",
-      "goal": "Finish {{n}} steps.",
       "label": "Steps today"
     },
     "onboard": {
@@ -379,7 +375,14 @@
       "score": "{{right}} of {{total}} right on the first try.",
       "reachedEnd": "You reached the end of the unit.",
       "retakeQuiz": "Retake the quiz",
-      "choose": "Pick one for your village."
+      "choose": "Pick one for your village.",
+      "chooseOne": "Pick one for your village",
+      "today": "{{done}} of {{total}} steps today",
+      "todayDone": "That's enough steps for today.",
+      "lockedBy": "Finish Unit {{n}} first.",
+      "days_one": "You have studied on {{count}} day so far.",
+      "days_other": "You have studied on {{count}} days so far.",
+      "auto": "Continue automatically after a right answer"
     }
   }
 }

@@ -19,8 +19,8 @@ function Repeat({ every, children }: { every: number; children: ReactNode }) {
   ));
 }
 
-/** Rumah kampung di kejauhan. (0, 0) = tengah dasarnya. */
-function House() {
+/** Rumah kampung. (0, 0) = tengah dasarnya. */
+export function House() {
   return (
     <>
       <Cut at={[[-72, -66], [40, -66], [40, 0], [-72, 0]]} fill="#E9DDBB" bulge={0} />
@@ -85,17 +85,28 @@ function Home({ decor }: PlaceProps) {
   );
 }
 
-/** Gedung sekolah, dilihat dari halamannya. */
+/** Gedung sekolah. (0, 0) = tengah dasarnya. */
+export function SchoolHouse() {
+  return (
+    <>
+      <Cut at={[[-210, -72], [210, -72], [210, 0], [-210, 0]]} fill="#E9DDBB" bulge={0} />
+      <Cut at={[[-226, -68], [-196, -116], [196, -116], [226, -68]]} fill="#C77E5B" bulge={0} />
+      {[-180, -128, -76, 46, 98, 150].map((x) => (
+        <Cut key={x} at={[[x, -54], [x + 34, -54], [x + 34, -26], [x, -26]]} fill="#8FC3D4" bulge={0} />
+      ))}
+      <Cut at={[[-18, -58], [18, -58], [18, 0], [-18, 0]]} fill="#8FC3D4" bulge={0} />
+    </>
+  );
+}
+
+/** Sekolah, dilihat dari halamannya. */
 function School() {
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
-      <Cut at={[[-210, -126], [210, -126], [210, -54], [-210, -54]]} fill="#E9DDBB" bulge={0} />
-      <Cut at={[[-226, -122], [-196, -170], [196, -170], [226, -122]]} fill="#C77E5B" bulge={0} />
-      {[-180, -128, -76, 46, 98, 150].map((x) => (
-        <Cut key={x} at={[[x, -108], [x + 34, -108], [x + 34, -80], [x, -80]]} fill="#8FC3D4" bulge={0} />
-      ))}
-      <Cut at={[[-18, -112], [18, -112], [18, -54], [-18, -54]]} fill="#8FC3D4" bulge={0} />
+      <g transform="translate(0 -54)">
+        <SchoolHouse />
+      </g>
       <Cut at={band(-56, -54)} fill="#9CCB8A" bulge={0} />
       <Cut at={band(-26, -24)} fill="#EBC48E" bulge={0} />
     </>

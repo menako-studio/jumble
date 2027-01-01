@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { Stage } from '../../learn/progress.ts';
+import { PaperBar } from './PaperBar.tsx';
 
 const column = 'mx-auto w-full max-w-[560px] px-4';
 
@@ -24,18 +25,7 @@ export function SessionBar({ phase, done, total, day }: SessionBarProps) {
       <Link to="/lessons" aria-label={t('learn.session.exit')} className="grid h-14 w-14 shrink-0 place-items-center">
         <X aria-hidden="true" className="h-7 w-7" strokeWidth={3.4} />
       </Link>
-      <div
-        role="progressbar"
-        aria-label={t(`learn.stage.${phase}`)}
-        aria-valuemin={0}
-        aria-valuenow={done}
-        aria-valuemax={total}
-        className="flex flex-1 gap-1.5"
-      >
-        {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`h-3 flex-1 [clip-path:polygon(0_1px,100%_0,calc(100%-2px)_100%,2px_calc(100%-1px))] bg-current ${i < done ? '' : 'opacity-40'}`} />
-        ))}
-      </div>
+      <PaperBar label={t(`learn.stage.${phase}`)} done={done} total={total} />
     </header>
   );
 }
