@@ -579,7 +579,9 @@ test('Unit 1: kata Inggris di alasan ditandai, dan petunjuk Indonesia tidak berb
   for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
     for (const reason of [q.explanation.detailedReason, q.explanation.detailedReason_id!]) {
       // Yang tersisa sesudah bagian bertanda dibuang tidak boleh memuat kata yang diajarkan.
-      assert.deepEqual(reason.replace(/\*[^*]+\*/g, '').match(english), null, `${q.id}: ${reason}`);
+      // "we" milik si penjelas ("we use") bukan kata yang diajarkan, jadi tidak ditandai.
+      assert.doesNotMatch(reason, /\*we\* (always )?use/i, q.id);
+      assert.deepEqual(reason.replace(/\*[^*]+\*/g, '').replace(/\bwe (always )?use\b/gi, '').match(english), null, `${q.id}: ${reason}`);
     }
     if (q.hint) assert.doesNotMatch(pick(q.hint, 'id'), /\b(one|thing)\b/, q.id);
   }
