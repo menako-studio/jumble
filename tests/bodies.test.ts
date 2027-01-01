@@ -7,7 +7,7 @@ import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper
 import { sceneItems } from '../src/learn/scene.ts';
 import type { SceneMoment } from '../src/learn/scene.ts';
 import { PLACES, POSES } from '../src/content/schema.ts';
-import type { Pose, Unit } from '../src/content/schema.ts';
+import type { Pose, Scene, Unit } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
 const examples = unit1.learn.map((screen) => screen.scene!);
@@ -91,8 +91,13 @@ test('tangan Sifa tidak menutupi kuncirnya saat melambai dan melompat', () => {
 });
 
 test('setiap adegan berubah saat kalimatnya benar', () => {
-  for (const q of questions) {
-    assert.notDeepEqual(sceneItems(q.scene!, 'benar'), sceneItems(q.scene!, 'terpanggil'), q.id);
+  const drawn = (scene: Scene, moment: SceneMoment) =>
+    sceneItems(scene, moment).map(({ who, look, face, pose = 'berdiri', mood = 'biasa' }, i) => [
+      look,
+      ...(BODIES[who] ? [stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face), mood] : []),
+    ]);
+  for (const scene of scenes) {
+    assert.notDeepEqual(drawn(scene, 'benar'), drawn(scene, scene.hold ? 'tunggu' : 'terpanggil'), JSON.stringify(scene));
   }
 });
 
@@ -122,6 +127,7 @@ test('19 adegan: tidak ada rambut atau tangan yang terpotong bingkai', () => {
       assert.ok(frameTop(scene) + height(who) + stance.lift + 6 <= 0, `${who} ${pose} terlalu tinggi`);
       for (const arm of [stance.left, stance.right]) {
         assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `tangan ${who} ${pose}`);
+        assert.ok(arm.at[1] - 27 - stance.lift >= frameTop(scene), `tangan ${who} ${pose} terlalu tinggi`);
       }
     });
   }
@@ -157,6 +163,22 @@ test('tangan tidak menempel di wajah', () => {
         for (const arm of [left, right]) assert.ok(distance(arm.at, face) > 44 * size.head, `${who} ${pose}`);
       }
     }
+  }
+});
+
+test('siku lengan yang terangkat berada di luar kepala', () => {
+  for (const scene of scenes) {
+    scene.cast.forEach(({ who, pose = 'berdiri' }, i) => {
+      if (!BODIES[who]) return;
+      const { size } = BODIES[who]!;
+      const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan');
+      for (const [arm, s] of [[stance.left, -1], [stance.right, 1]] as const) {
+        const shoulder = shoulderAt(size, stance.lean, s);
+        if (arm.at[1] > shoulder[1]) continue;
+        const elbow = bend(shoulder, arm.at, size.upperArm, size.forearm, -s).joint;
+        assert.ok(Math.abs(elbow[0]) > 42, `${who} ${pose}`);
+      }
+    });
   }
 });
 

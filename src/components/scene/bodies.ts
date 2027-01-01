@@ -147,8 +147,8 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
   }),
   // Tangan luar terangkat, tangan dalam terbuka ke bawah, jadi tangan dua pelompat tidak bertabrakan.
   lompat: (side) => {
-    const up: ArmGoal = { out: [0.7, -0.38], hand: 'buka', palm: side === 'kiri' ? 60 : -60, thumb: -1, front: true };
-    const low: ArmGoal = { out: [0.6, 0.3], hand: 'buka' };
+    const up: ArmGoal = { out: [0.84, -0.3], hand: 'buka', palm: side === 'kiri' ? 60 : -60, thumb: -1, front: true };
+    const low: ArmGoal = { out: [0.45, 0.55], hand: 'buka' };
     return {
       lift: 22,
       feet: [{ x: -0.52, y: 0.16, toe: 35 }, { x: 0.5, y: 0.28, toe: -30 }],
@@ -164,7 +164,7 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
     left: { chest: [-7, 15], palm: -10, front: true },
     right: { chest: [10, 18], palm: 10, front: true },
   }),
-  tulis: () => ({ left: HANG, right: { out: [0.5, -0.76], hand: 'genggam', palm: -20, front: true } }),
+  tulis: () => ({ left: HANG, right: { out: [0.72, -0.6], hand: 'genggam', palm: -20, front: true } }),
 };
 
 const TURN = { kiri: -10, kanan: 10 } as const;
@@ -221,7 +221,7 @@ export function frameTop({ cast, decor }: Scene): number {
 
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
 const GAP = 144;
-const JUMP_GAP = 156;
+const JUMP_GAP = 140;
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
 const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
 
@@ -237,5 +237,5 @@ export function placeCast({ cast, decor = [] }: Scene): number[] {
 /** Letak semua yang tampil. Yang datang di luar daftar pemain (`orang-lain`) berdiri di kanan. */
 export function placeItems(scene: Scene, count: number): number[] {
   const spots = placeCast(scene);
-  return Array.from({ length: count }, (_, i) => spots[i] ?? spots[spots.length - 1] + GAP * 0.8);
+  return Array.from({ length: count }, (_, i) => spots[i] ?? spots[spots.length - 1] + GAP * 0.67);
 }

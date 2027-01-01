@@ -25,8 +25,8 @@ function House() {
     <>
       <Cut at={[[-72, -66], [40, -66], [40, 0], [-72, 0]]} fill="#E9DDBB" bulge={0} />
       <Cut at={[[40, -66], [76, -66], [76, 0], [40, 0]]} fill="#CDBD93" bulge={0} />
-      <Cut at={[[-26, -46], [0, -47], [0, 0], [-26, 0]]} fill="#3F7A94" bulge={0} />
-      <Cut at={[[-60, -46], [-38, -46], [-38, -24], [-60, -24]]} fill="#3F7A94" bulge={0} />
+      <Cut at={[[-26, -46], [0, -47], [0, 0], [-26, 0]]} fill="#8FC3D4" bulge={0} />
+      <Cut at={[[-60, -46], [-38, -46], [-38, -24], [-60, -24]]} fill="#8FC3D4" bulge={0} />
       <Cut at={[[-92, -62], [-50, -118], [34, -120], [50, -62]]} fill="#C77E5B" bulge={0} />
       <Cut at={[[34, -120], [58, -118], [96, -62], [50, -62]]} fill="#A9623F" bulge={0} />
     </>
@@ -44,7 +44,7 @@ function Yard({ decor }: PlaceProps) {
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
       {/* Di kanan, supaya tangan di antara dua pemain terlihat di depan langit. */}
       {!decor.includes('kandang') && (
-        <g transform="translate(122 -56) scale(1.12)">
+        <g transform="translate(122 -56) scale(0.85)">
           <House />
         </g>
       )}
@@ -93,9 +93,9 @@ function School() {
       <Cut at={[[-210, -126], [210, -126], [210, -54], [-210, -54]]} fill="#E9DDBB" bulge={0} />
       <Cut at={[[-226, -122], [-196, -170], [196, -170], [226, -122]]} fill="#C77E5B" bulge={0} />
       {[-180, -128, -76, 46, 98, 150].map((x) => (
-        <Cut key={x} at={[[x, -108], [x + 34, -108], [x + 34, -80], [x, -80]]} fill="#3F7A94" bulge={0} />
+        <Cut key={x} at={[[x, -108], [x + 34, -108], [x + 34, -80], [x, -80]]} fill="#8FC3D4" bulge={0} />
       ))}
-      <Cut at={[[-18, -112], [18, -112], [18, -54], [-18, -54]]} fill="#3F7A94" bulge={0} />
+      <Cut at={[[-18, -112], [18, -112], [18, -54], [-18, -54]]} fill="#8FC3D4" bulge={0} />
       <Cut at={band(-56, -54)} fill="#9CCB8A" bulge={0} />
       <Cut at={band(-26, -24)} fill="#EBC48E" bulge={0} />
     </>
@@ -126,7 +126,7 @@ function Classroom() {
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#F3E6C4" />
       <Cut at={[[-166, -256], [166, -258], [166, -92], [-166, -90]]} fill="#8A5230" bulge={0} />
-      <Cut at={[[-158, -248], [158, -250], [158, -100], [-158, -98]]} fill="#2F5D4E" bulge={0} />
+      <Cut at={[[-158, -248], [158, -250], [158, -100], [-158, -98]]} fill="#5E9A83" bulge={0} />
       <text x={74} y={-222} textAnchor="middle" fontSize={32} letterSpacing={10} fontWeight={700} className="font-atkinson" fill="#FFFFFF">
         ABC
       </text>

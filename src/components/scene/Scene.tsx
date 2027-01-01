@@ -54,7 +54,7 @@ const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucin
 const SIZE = { kecil: 0.46, biasa: 1, besar: 1.5 };
 
 /** Tinggi meja warung saat bendanya yang menjadi pemain. */
-const COUNTER = 62;
+const COUNTER = 54;
 
 const at = (x: number, y: number, art: ReactNode) => <g transform={`translate(${x} ${y})`}>{art}</g>;
 
@@ -84,7 +84,7 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
 // Di depan pemain, supaya orang yang muncul di kanan berdiri di belakang mejanya.
 const INFRONT: Partial<Record<Decor, ReactNode>> = {
   kue: at(
-    82,
+    106,
     -50,
     <>
       <Table width={112} height={56} />

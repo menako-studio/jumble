@@ -140,17 +140,18 @@ export function Book({ ink }: { ink: Ink }) {
   );
 }
 
-/** Buku tua: pudar, sudutnya terlipat dan sobek, lembarannya keluar, ditambal. */
+/** Buku tua: bentuknya sama dengan buku baru, tetapi pudar, terlipat, ditambal, dan lembarannya keluar. */
 export function OldBook() {
+  const [cover, worn, page] = ['#A08A6C', '#84704F', '#E2D3AE'];
   return (
     <g transform="rotate(-5)">
-      <Cut at={[[34, -112], [48, -104], [44, -84], [52, -66], [45, -40], [51, -12], [36, 2]]} fill="#E2D3AE" bulge={0} />
-      <Cut at={[[-38, -116], [-10, -119], [14, -113], [22, -116], [38, -98], [36, -62], [40, -34], [35, -2], [6, 3], [-18, -3], [-40, 1], [-37, -40], [-42, -78]]} fill="#A08A6C" bulge={0} />
-      <Cut at={[[20, -96], [38, -98], [36, -62], [40, -34], [36, -22], [27, -24], [25, -60]]} fill="#84704F" bulge={0} />
-      <Cut at={[[22, -116], [38, -98], [20, -96]]} fill="#E2D3AE" bulge={0} />
-      <Cut at={[[35, -2], [6, 3], [30, -26]]} fill="#E2D3AE" bulge={0} />
-      <Cut at={[[-16, -98], [12, -101], [15, -76], [-14, -72]]} fill="#BBA888" bulge={0} />
-      <Cut at={[[-41, -58], [-14, -66], [-11, -54], [-39, -45]]} fill="#E2D3AE" bulge={0} />
+      <Cut at={[[30, -115], [45, -110], [42, -82], [49, -60], [43, -36], [47, -6], [30, 1]]} fill={page} bulge={0} />
+      <Cut at={[[-40, -118], [16, -120], [36, -98], [35, -1], [6, 1], [-4, -7], [-14, 1], [-40, 0]]} fill={cover} bulge={0} />
+      <Cut at={[[26, -98], [36, -98], [35, -1], [26, 0]]} fill={worn} bulge={0} />
+      <Cut at={[[-31, -118], [-26, -118], [-26, 0], [-31, 0]]} fill={worn} bulge={0} />
+      <Cut at={[[16, -120], [36, -98], [14, -96]]} fill={page} bulge={0} />
+      <Cut at={[[-18, -84], [14, -88], [16, -62], [-16, -58]]} fill={page} bulge={0} />
+      <Cut at={[[-42, -34], [-12, -44], [-9, -32], [-40, -21]]} fill={page} bulge={0} />
     </g>
   );
 }
