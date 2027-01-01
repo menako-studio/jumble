@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  choiceOrders,
   completedStages,
   correctText,
   createSession,
@@ -370,4 +371,14 @@ test('stepFace: Coba memakai wajah latihan, tetapi tetap bagian dari tahap Mater
   assert.equal(stepPhase({ kind: 'try', i: 0 }), 'learn');
   assert.equal(stepFace({ kind: 'practice', i: 0 }), 'practice');
   assert.equal(stepFace({ kind: 'quiz', i: 0, retry: false }), 'quiz');
+});
+
+test('choiceOrders mengacak tiap soal pilihan tanpa menambah atau menghilangkan pilihan', () => {
+  const mixed: Unit = { ...u, practice: [fib, mc, jumble] };
+  const orders = choiceOrders(mixed, (a) => [...a].reverse());
+  assert.deepEqual(orders[fib.id], [...fib.options!].reverse());
+  assert.equal(jumble.id in orders, false);
+  for (const q of [...mixed.learn.map((l) => l.check), ...mixed.practice, ...mixed.quiz]) {
+    if (q.options) assert.deepEqual([...orders[q.id]].sort(), [...q.options].sort());
+  }
 });

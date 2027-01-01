@@ -9,6 +9,7 @@ import { STREAK_CALLOUTS, XP } from '../../learn/config.ts';
 import { addXp, completeStage, isFirstStageToday } from '../../learn/progress.ts';
 import type { Stage } from '../../learn/progress.ts';
 import {
+  choiceOrders,
   completedStages,
   correctText,
   createSession,
@@ -58,6 +59,8 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
   const reduceMotion = useReducedMotion();
   const { playCorrect, playMistake } = useSound();
   const [session, dispatch] = useReducer(sessionReducer, null, () => createSession(unit, start, replay));
+  // Diacak sekali per sesi: urutannya tetap sama saat soal dicoba lagi.
+  const [orders] = useState(() => choiceOrders(unit));
   const [value, setValue] = useState<Answer>(null);
   const [ruledOut, setRuledOut] = useState<string | null>(null);
   // Kunci lembar umpan balik yang alasannya sudah dibuka lewat "Kenapa?" atau "Bantu aku".
@@ -212,6 +215,7 @@ export function LearnSession({ unit, start, replay }: LearnSessionProps) {
               )}
               <QuestionView
                 question={question}
+                options={orders[question.id] ?? []}
                 mode={step.kind === 'try' ? 'try' : step.kind === 'quiz' ? 'quiz' : 'practice'}
                 disabled={feedback !== null}
                 value={value}
