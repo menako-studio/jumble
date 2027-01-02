@@ -26,5 +26,9 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // HP mendatar: pendek tetapi cukup lebar untuk dua kolom. Bukan `screens`, supaya `max-lg:` tetap jalan.
+    ({ addVariant }) =>
+      addVariant('datar', '@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px)'),
+  ],
 }

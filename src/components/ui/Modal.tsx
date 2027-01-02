@@ -97,20 +97,19 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, label, className 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <motion.div
+          <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={labelId}
             tabIndex={-1}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
             className={`relative h-dvh w-full outline-none ${className}`}
           >
             <span id={labelId} className="sr-only">
               {label}
             </span>
             {children}
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>,

@@ -55,20 +55,20 @@ interface StageFrameProps {
   tall?: boolean;
 }
 
-/** Kerangka isi sebuah langkah. Kalau layarnya pendek, adegannya yang mengecil. */
+/** Kerangka isi sebuah langkah. Kalau layarnya pendek, adegannya yang mengecil; di HP mendatar (`datar`) ia pindah ke kiri. */
 export function StageFrame({ phase, intro, scene, children, actions, tall }: StageFrameProps) {
   return (
-    <>
-      {intro && <div className={`relative z-10 flex shrink-0 flex-col gap-1 pb-2 ${column}`}>{intro}</div>}
-      <div className={`relative flex-1 ${tall ? 'min-h-[280px]' : phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
+    <div className="flex flex-1 flex-col datar:grid datar:grid-cols-2 datar:grid-rows-[auto_1fr]">
+      {intro && <div className={`relative z-10 flex shrink-0 flex-col gap-1 pb-2 datar:col-start-2 ${column}`}>{intro}</div>}
+      <div className={`relative flex-1 datar:col-start-1 datar:row-span-2 datar:row-start-1 datar:h-[calc(100dvh-3.5rem)] datar:self-start ${tall ? 'min-h-[280px]' : phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
         <div className="absolute inset-0">{scene}</div>
       </div>
-      <div className={`relative z-10 shrink-0 ${TABLE[phase]}`}>
+      <div className={`relative z-10 shrink-0 datar:col-start-2 datar:row-start-2 datar:self-end ${TABLE[phase]}`}>
         {children && <div className={column}>{children}</div>}
         <div className={`flex min-h-20 flex-wrap items-center gap-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 ${column}`}>
           {actions}
         </div>
       </div>
-    </>
+    </div>
   );
 }
