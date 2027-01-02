@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { pick, unitOrder, unitRules, validateCourse } from '../src/content/schema.ts';
 import type { Course, Scene, SceneItem, Unit, UnitQuestion } from '../src/content/schema.ts';
 import { wordsOf } from '../src/learn/scene.ts';
 import { correctText } from '../src/learn/session.ts';
+import { ownUnits as realUnits, realCourse, realUnits as loaded } from './loadUnits.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
 
@@ -221,16 +222,8 @@ test('unitOrder mengikuti urutan tense lalu unit', () => {
   assert.deepEqual(unitOrder(course), ['a1', 'b1']);
 });
 
-const realCourse: Course = JSON.parse(readFileSync('src/content/course.json', 'utf8'));
-const realUnits: Record<string, Unit> = Object.fromEntries(
-  readdirSync('src/content/units').map((f) => {
-    const u = JSON.parse(readFileSync(`src/content/units/${f}`, 'utf8'));
-    return [u.id, u];
-  }),
-);
-
 test('konten repo sah', () => {
-  assert.deepEqual(validateCourse(realCourse, realUnits), []);
+  assert.deepEqual(validateCourse(realCourse, loaded), []);
   assert.equal(unitOrder(realCourse).length, 9);
   assert.ok(realUnits['present-1'], 'present-1 harus ada');
 });
@@ -581,7 +574,7 @@ test('konten nyata: benda dan hewan digambar sesuai kalimatnya', () => {
 const english = /\b(I|am|is|are|you|we|they|she|he)\b/gi;
 
 test('Unit 1: kata Inggris di alasan ditandai, dan petunjuk Indonesia tidak berbahasa Inggris', () => {
-  const unit = JSON.parse(readFileSync(new URL('../src/content/units/present-1.json', import.meta.url), 'utf8')) as Unit;
+  const unit = realUnits['present-1'];
   for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
     for (const reason of [q.explanation.detailedReason, q.explanation.detailedReason_id!]) {
       // Yang tersisa sesudah bagian bertanda dibuang tidak boleh memuat kata yang diajarkan.

@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { boardParts, clearSlot, feedbackKind, moveTile, pairText, placeTile, tapEvents, verdictOf } from '../src/learn/answer.ts';
 import { createSession, sessionReducer } from '../src/learn/session.ts';
 import type { Unit } from '../src/content/schema.ts';
+import { ownUnits, realUnits } from './loadUnits.ts';
 
-const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
+const unit1: Unit = realUnits['present-1'];
 const questions = [...unit1.learn.map((screen) => screen.check), ...unit1.practice, ...unit1.quiz];
 const q = (id: string) => questions.find((x) => x.id === `present-1-${id}`)!;
 
@@ -23,8 +23,9 @@ test('pasangan kata untuk ketiga jenis soal', () => {
 
 test('tiap soal punya pasangan kata, dan di soal isian berakhir di kata yang diisi, juga di Unit 3 yang punya dua kata berpenjelasan', () => {
   for (const id of ['present-1', 'present-2', 'present-3', 'past-1', 'past-2', 'past-3']) {
-    const unit: Unit = JSON.parse(readFileSync(`src/content/units/${id}.json`, 'utf8'));
-    for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+    const unit: Unit = realUnits[id];
+    // Soal pilih gambar tidak menampilkan papan kalimat.
+    for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice.filter((x) => x.type !== 'pick_scene'), ...unit.quiz]) {
       assert.notEqual(pairText(unit, item), '', item.id);
       if (item.type === 'fill_in_blank') assert.equal(pairText(unit, item).split(' ').pop(), item.correctAnswer, item.id);
     }
@@ -104,7 +105,7 @@ test('menyeret: masuk ke tempat tujuan, menggantikan, atau kembali ke meja', () 
 });
 
 test('keping bertanda tanya yang salah tempat dihitung salah urutan, bukan salah kata', () => {
-  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  const unit6: Unit = realUnits['past-3'];
   const q5 = unit6.quiz[4];
   for (const answer of [['home?', 'Did', 'he', 'go'], ['Did', 'he', 'home?', 'go']]) {
     assert.deepEqual(verdictOf(unit6, q5, answer), { kind: 'urutan', first: 'Did' }, answer.join(' '));
@@ -112,7 +113,7 @@ test('keping bertanda tanya yang salah tempat dihitung salah urutan, bukan salah
 });
 
 test('contoh Materi yang jadi kalimat harian juga punya kata bergaris bawah', () => {
-  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  const unit6: Unit = realUnits['past-3'];
   for (const { example, check } of unit6.learn) {
     const daily = { ...check, type: 'jumble' as const, correctAnswer: example.words };
     assert.notEqual(pairText(unit6, daily), '', example.words.join(' '));
@@ -120,7 +121,7 @@ test('contoh Materi yang jadi kalimat harian juga punya kata bergaris bawah', ()
 });
 
 test('papan kalimat tanya berakhir dengan tanda tanya saja', () => {
-  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  const unit6: Unit = ownUnits['past-3'];
   assert.equal(boardParts(unit6, unit6.practice[2]).join(''), 'Did you see the bird?');
   assert.equal(boardParts(unit6, unit6.learn[2].check).join(''), 'Did she go to school?');
   assert.equal(boardParts(unit6, unit6.practice[4]).join(''), 'She did not go home.');

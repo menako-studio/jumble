@@ -16,6 +16,7 @@ import { useLang } from '../learn/useLang.ts';
 import { Scene } from '../scene/Scene.tsx';
 import { EnText } from './EnText.tsx';
 import { chip, primary, quiet } from './paperStyles.ts';
+import { PictureChoices } from './PictureChoices.tsx';
 import { SentenceBoard } from './SentenceBoard.tsx';
 import { StageFrame } from './StageFrame.tsx';
 import { StatusLine } from './StatusLine.tsx';
@@ -107,11 +108,17 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   const feedbackText = () => {
     if (!verdict) return '';
     const kind = feedbackKind(q, verdict, final);
+    if (kind === 'pictureSays' && verdict.kind === 'gambar') {
+      return t('learn.kampung.notYet', { note: t('learn.kampung.pictureSays', { sentence: verdict.sentence }) });
+    }
     if (kind === 'reason') return t('learn.kampung.notYet', { note: text.reason });
     if (kind === 'note' && verdict.kind === 'kata') return t('learn.kampung.notYet', { note: pick(verdict.note, lang) });
     return t(`learn.kampung.${kind}`);
   };
-  const hint = startWith ? t('learn.kampung.startWith', { word: startWith }) : pick(q.hint, lang);
+  const picksPicture = q.type === 'pick_scene';
+  // Petunjuk soal gambar adalah arti kalimatnya, yang hanya ada dalam bahasa Indonesia.
+  const ownHint = picksPicture && lang !== 'id' ? '' : pick(q.hint, lang);
+  const hint = startWith ? t('learn.kampung.startWith', { word: startWith }) : ownHint;
   const status = hinting && !final ? hint : feedbackText();
 
   const picksSentence = q.type === 'multiple_choice';
@@ -125,7 +132,7 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
 
   let action: ReactNode;
   if (!final) {
-    action = (
+    action = picksPicture && !hint ? null : (
       <button type="button" aria-pressed={hinting} onClick={() => ready && setHinting(!hinting)} className={quiet}>
         <Lightbulb {...icon} fill={hinting ? 'currentColor' : 'none'} />
         {t('learn.kampung.hint')}
@@ -149,16 +156,30 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   return (
     <StageFrame
       phase="practice"
-      scene={<Scene scene={scene} moment={final ? 'benar' : momentFor(q, answer)} label={label} />}
+      tall={picksPicture}
+      scene={
+        picksPicture ? (
+          <PictureChoices question={q} options={options!} tried={tried} final={final} onChoose={choose} />
+        ) : (
+          <Scene scene={scene} moment={final ? 'benar' : momentFor(q, answer)} label={label} />
+        )
+      }
       actions={action}
     >
-      {scene.meet && (
+      {scene.meet && !picksPicture && (
         <p className="pb-1 text-lg leading-snug">
           <EnText text={pick(scene.meet, lang)} />
         </p>
       )}
       {text.cue && <p className="text-xl font-bold leading-snug">{text.cue}</p>}
-      {q.type === 'jumble' ? (
+      {picksPicture ? (
+        <div className="flex flex-col gap-2 pt-1">
+          <p lang="en" className="text-[1.75rem] font-extrabold leading-tight">
+            {q.prompt}
+          </p>
+          {message}
+        </div>
+      ) : q.type === 'jumble' ? (
         <WordTable
           bank={bank}
           slots={slots}

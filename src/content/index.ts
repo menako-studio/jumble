@@ -1,15 +1,16 @@
 // Pemuat konten: menggabungkan course.json dengan semua berkas di units/.
 // Menambah unit cukup dengan menaruh berkas JSON baru; tidak ada komponen yang perlu diubah.
 import courseJson from './course.json';
-import { unitOrder, validateCourse } from './schema.ts';
-import type { Course, CourseUnitRef, Unit } from './schema.ts';
+import { expandUnits, unitOrder, validateCourse } from './schema.ts';
+import type { Course, CourseUnitRef, RawUnit, Unit } from './schema.ts';
 
 export const course = courseJson as Course;
 
-const files = import.meta.glob<Unit>('./units/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<RawUnit>('./units/*.json', { eager: true, import: 'default' });
 
-export const units: Record<string, Unit> = Object.fromEntries(
-  Object.values(files).map((unit) => [unit.id, unit]),
+export const units: Record<string, Unit> = expandUnits(
+  course,
+  Object.fromEntries(Object.values(files).map((unit) => [unit.id, unit])),
 );
 
 /** Unit yang sudah punya isi, dalam urutan kursus. Unit lain tampil sebagai "segera". */

@@ -8,21 +8,27 @@ import type { Session, SessionEvent } from './session.ts';
 export type Verdict =
   | { kind: 'pas' }
   | { kind: 'urutan'; first: string }
+  | { kind: 'gambar'; sentence: string }
   | { kind: 'kata'; word: string; note: Text };
 
 /** Indeks keping di meja kata untuk tiap tempat di papan. */
 export type Slots = (number | null)[];
 
+/** Soal ulangan membawa penjelasan unit asalnya: kata yang sama bisa punya alasan lain di unit ini. */
+const notesFor = (unit: Unit, q: UnitQuestion) => q.wordNotes ?? unit.wordNotes;
+
 export function verdictOf(unit: Unit, q: UnitQuestion, answer: string | string[]): Verdict {
   if (isCorrect(q, answer)) return { kind: 'pas' };
+  if (q.type === 'pick_scene') return { kind: 'gambar', sentence: String(answer) };
   const word = wrongWord(q, answer);
   // validateCourse menjamin tiap kata salah punya penjelasan.
-  return word === null ? { kind: 'urutan', first: q.correctAnswer[0] } : { kind: 'kata', word, note: unit.wordNotes![word] };
+  return word === null ? { kind: 'urutan', first: q.correctAnswer[0] } : { kind: 'kata', word, note: notesFor(unit, q)![word] };
 }
 
 /** Umpan balik yang ditampilkan. `reason` memakai alasan dari soal, jadi hanya untuk kata yang salah. */
 export function feedbackKind(q: UnitQuestion, verdict: Verdict, final: boolean) {
   if (verdict.kind === 'pas') return 'right';
+  if (verdict.kind === 'gambar') return final ? 'pictureShown' : 'pictureSays';
   if (verdict.kind === 'urutan') return final ? 'orderShown' : 'order';
   if (final) return 'reason';
   if (q.type === 'jumble') return 'swap';
@@ -35,7 +41,8 @@ export function pairText(unit: Unit, q: UnitQuestion): string {
   // Di soal isian, yang dipelajari adalah kata yang diisi.
   if (q.type === 'fill_in_blank') return q.prompt.slice(0, q.prompt.indexOf('_____')) + q.correctAnswer;
   const words = wordsOf(correctText(q));
-  return words.slice(0, words.findIndex((word) => unit.wordNotes && word in unit.wordNotes) + 1).join(' ');
+  const notes = notesFor(unit, q);
+  return words.slice(0, words.findIndex((word) => notes && word in notes) + 1).join(' ');
 }
 
 /** Kalimat benar untuk papan: sebelum, kata yang digarisbawahi, dan sesudahnya. */

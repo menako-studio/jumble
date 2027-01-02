@@ -278,7 +278,8 @@
       "prompt_id": "Tadi aku tidak makan.",
       "options": [
         "no",
-        "not"
+        "not",
+        "was"
       ],
       "correctAnswer": "not",
       "hint": {
@@ -355,7 +356,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "Did you saw the bird?",
-        "Did you see the bird?"
+        "Did you see the bird?",
+        "Did you sees the bird?"
       ],
       "correctAnswer": "Did you see the bird?",
       "hint": {
@@ -402,7 +404,8 @@
       "prompt_id": "Apakah mereka bermain kemarin?",
       "options": [
         "Were",
-        "Did"
+        "Did",
+        "Was"
       ],
       "correctAnswer": "Did",
       "hint": {
@@ -439,6 +442,21 @@
         },
         "hold": true
       }
+    },
+    {
+      "review": "past-2-p3"
+    },
+    {
+      "id": "past-3-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "did-not"
+      ],
+      "sentences": [
+        "He did not play football.",
+        "He played football yesterday.",
+        "Did you play?"
+      ]
     },
     {
       "id": "past-3-p5",
@@ -504,7 +522,8 @@
       "prompt_id": "Kemarin mereka tidak melihat burung.",
       "options": [
         "saw",
-        "see"
+        "see",
+        "sees"
       ],
       "correctAnswer": "see",
       "explanation": {
@@ -541,7 +560,8 @@
       "prompt_id": "Apakah tadi kamu menonton TV?",
       "options": [
         "Was",
-        "Did"
+        "Did",
+        "Were"
       ],
       "correctAnswer": "Did",
       "explanation": {
@@ -581,7 +601,8 @@
       "prompt_id": "Kemarin kami tidak bermain.",
       "options": [
         "did",
-        "was"
+        "was",
+        "were"
       ],
       "correctAnswer": "did",
       "explanation": {
@@ -621,7 +642,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "She did not went to school.",
-        "She did not go to school."
+        "She did not go to school.",
+        "She did not goes to school."
       ],
       "correctAnswer": "She did not go to school.",
       "explanation": {
@@ -762,8 +784,8 @@
       "en": "*Were* asks how something was. For an action, start with *Did*."
     },
     "no": {
-      "id": "Kata *no* untuk menjawab. Di dalam kalimat, pakai *did not*.",
-      "en": "*No* is an answer. Inside a sentence, use *did not*."
+      "id": "Kata *no* tidak dipakai di depan kata kerja. Sesudah *did*, pakai *not*.",
+      "en": "Do not use *no* before a verb. After *did*, use *not*."
     },
     "went": {
       "id": "Sesudah *did*, pakai *go*, bukan *went*.",
@@ -800,6 +822,18 @@
     "play": {
       "id": "Sesudah *did*, kata *play* tetap *play*.",
       "en": "After *did*, *play* stays *play*."
+    },
+    "sees": {
+      "id": "Sesudah *did*, pakai *see*, tanpa s.",
+      "en": "After *did*, use *see*, without s."
+    },
+    "goes": {
+      "id": "Sesudah *did*, pakai *go*, tanpa es.",
+      "en": "After *did*, use *go*, without es."
+    },
+    "were": {
+      "id": "Kata *were* untuk bercerita tentang keadaan. Untuk kegiatan yang tidak terjadi, pakai *did not*.",
+      "en": "*Were* tells how something was. For an action that did not happen, use *did not*."
     }
   },
   "canDo": {
