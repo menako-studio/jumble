@@ -810,11 +810,19 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 - `subjectOf` membaca kata sesudah *Did*. `ended(sentence)` menambahkan titik hanya kalau belum ada tanda di ujungnya.
 
 **Langkah**
-- [ ] **1. Tes yang gagal, di-commit dulu.**
-- [ ] **2. Data dan gambar** sampai semua tes lolos.
-- [ ] **3. Periksa di `/adegan?unit=past-3`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
-- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks, lalu memilih "terjadi", "tidak terjadi", atau "ditanyakan" dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
-- [ ] **5. Buka PR, berhenti.**
+- [x] **1. Tes yang gagal, di-commit dulu.**
+- [x] **2. Data dan gambar** sampai semua tes lolos.
+- [x] **3. Periksa di `/adegan?unit=past-3`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [x] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks, lalu memilih "terjadi", "tidak terjadi", atau "ditanyakan" dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
+- [x] **5. Buka PR, berhenti.**
+
+**Hasil (2 Januari 2027):** di putaran pertama, tiga penebak AI memilih jenisnya dengan benar di semua 22 gambar (17 Unit 6, 5 Unit 5) dan menyebut kegiatan yang benar di semua 17 gambar Unit 6. Sesudah foto *Did he/she/they* diubah, tiga penebak baru menebak siapa yang ditanyakan dari enam foto pertanyaan, dan semuanya benar. Dihitung bersama tombol Mulai, Unit 6 selesai dalam 36 ketukan bila semua benar. Tidak ada layar yang menggulir di 375x667, dan target terkecil 56 px. Keluar lalu lanjut dan mengulang diperiksa sebelum perbaikan tinjauan; kode bagian itu tidak berubah. 634 gambar Unit 1 sampai 5 sama persis dengan sebelumnya. Belum diuji ke orang dewasa sungguhan atau anak, dan belum ditinjau guru.
+
+**Diperbaiki sesudah main dan tinjauan:** kalimat susun kata yang menggulir di ponsel kecil diganti, dan dijaga tes; nasi terlihat di kartu putih; foto *Did he/she/they* terbaca sebagai *Did you*, jadi Rani kini bertanya kepada teman lain dengan wajah orang yang ditanyakan di balon; ikon bola merah terbaca seperti tanda dilarang, diganti bola sepak; semua arti bahasa Indonesia menyebut waktunya; soal dua pilihan menjelaskan bedanya dengan *was/were* dan *no*; q1 tidak lagi membocorkan jawaban q6; keping bertanda tanya yang salah tempat dihitung salah urutan; data balon yang tidak lengkap ditolak.
+
+**Dibiarkan:** soal kuis masih mirip latihan (q4 dengan Materi 2, q5 dengan p5, q6 dengan p1), karena hanya enam kegiatan yang punya gambar.
+
+**Kalimat yang berubah:** m2, p3, p5, q1, q4, dan q6. Alasannya di bagian 12 spec.
 
 ## Cakupan brief
 
