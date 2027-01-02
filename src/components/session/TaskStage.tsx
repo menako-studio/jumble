@@ -7,7 +7,7 @@ import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { useSound } from '../../hooks/useSound';
 import { feedbackKind, tapEvents, verdictOf } from '../../learn/answer.ts';
 import type { Slots } from '../../learn/answer.ts';
-import { momentFor } from '../../learn/scene.ts';
+import { momentFor, moveMsOf } from '../../learn/scene.ts';
 import { isCorrect } from '../../learn/session.ts';
 import type { Session, SessionEvent } from '../../learn/session.ts';
 import { useTapGuard } from '../../learn/useTapGuard.ts';
@@ -23,8 +23,6 @@ import { useAutoNext } from './useAutoNext.ts';
 import { useQuestionText } from './useQuestionText.ts';
 import { WordTable } from './WordTable.tsx';
 
-/** Lamanya adegan bergerak. */
-const MOVE_MS = 500;
 const icon = { 'aria-hidden': true, className: 'h-6 w-6 shrink-0', strokeWidth: 2.4 } as const;
 
 interface TaskStageProps {
@@ -54,8 +52,9 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
   const { feedback } = session;
   const final = feedback?.final ?? false;
   const right = feedback?.correct ?? false;
+  const scene = q.scene!;
   const next = () => dispatch({ type: 'continue' });
-  const { held, hold } = useAutoNext(auto && final && right, q.id, MOVE_MS, next);
+  const { held, hold } = useAutoNext(auto && final && right, q.id, moveMsOf(scene), next);
   // Ketukan ganda tidak boleh ikut menekan tombol yang baru muncul di tempat yang sama.
   const ready = useTapGuard(`${final}:${held}`);
 
@@ -122,7 +121,6 @@ export function TaskStage({ unit, question: q, options, session, dispatch, auto 
 
   const message = <StatusLine right={right} status={status} instruction={text.instruction} />;
 
-  const scene = q.scene!;
   const label = final ? text.sceneLabel : t('learn.kampung.waiting');
 
   let action: ReactNode;

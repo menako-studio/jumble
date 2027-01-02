@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { missFor, momentFor, sceneItems, subjectOf, wrongWord } from '../src/learn/scene.ts';
+import { MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, wrongWord } from '../src/learn/scene.ts';
 import type { Scene, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
@@ -122,4 +122,10 @@ test('kata kerja berakhiran s dengan we atau they menyisakan satu orang, sama se
   // Sebaliknya tidak ada gambar yang jujur untuk "She play" atau "I plays".
   assert.equal(missFor(ask('She _____ football.', ['plays', 'play'], 'plays'), 'play'), 'tetap');
   assert.equal(missFor(ask('I _____ football.', ['plays', 'play'], 'play'), 'plays'), 'tetap');
+});
+
+test('lanjut otomatis menunggu lembar hari terakhir selesai bergerak', () => {
+  const scene = q('present-1-p1').scene!;
+  assert.equal(moveMsOf(scene), MOVE_MS);
+  assert.equal(moveMsOf({ ...scene, habit: true }), 900);
 });

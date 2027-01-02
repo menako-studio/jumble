@@ -6,6 +6,14 @@ import { correctText, isCorrect } from './session.ts';
 export type Subject = 'i' | 'you' | 'we' | 'they' | 'one';
 export type SceneMoment = 'tunggu' | 'terpanggil' | 'benar' | Miss;
 
+/** Lamanya satu panggung bergerak. */
+export const MOVE_MS = 500;
+/** Kebiasaan: Senin, Selasa, lalu Rabu, supaya kegiatannya terlihat berulang. */
+export const DAY_MS = 200;
+
+/** Lamanya seluruh adegan bergerak. */
+export const moveMsOf = (scene: Scene) => MOVE_MS + (scene.habit ? 2 * DAY_MS : 0);
+
 /** Kata-kata sebuah kalimat, tanpa tanda baca di akhirnya. */
 export function wordsOf(sentence: string): string[] {
   return sentence.trim().replace(/[.?!]$/, '').split(/\s+/);

@@ -3,7 +3,7 @@ import { animate, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 import type { Decor, Mood, Scene as SceneData, SceneItem } from '../../content/schema.ts';
-import { sceneItems } from '../../learn/scene.ts';
+import { DAY_MS, MOVE_MS, sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
@@ -14,9 +14,7 @@ import { Cut } from './Cut.tsx';
 import { Gate, PlaceArt } from './Places.tsx';
 import { Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, Sofa, Speech, Table, Thing } from './Things.tsx';
 
-const MOVE_SECONDS = 0.5;
-/** Senin, Selasa, lalu Rabu: kegiatannya terlihat berulang. */
-const DAY_SECONDS = 0.2;
+const MOVE_SECONDS = MOVE_MS / 1000;
 
 interface Look {
   /** 0 = siluet, 1 = berwarna. */
@@ -140,7 +138,7 @@ function Player({ item, side, shoes, day }: PlayerProps) {
     stance: stanceOf(item.who, item.pose ?? 'berdiri', side, item.face),
     mood: item.mood ?? 'biasa',
   };
-  const { color, stance, mood } = useMove(target, day * DAY_SECONDS);
+  const { color, stance, mood } = useMove(target, (day * DAY_MS) / 1000);
   const ink: Ink = (original) => mix(SILHOUETTE, original, color);
   if (!BODIES[item.who]) {
     return (
@@ -199,10 +197,14 @@ const SHEET = { width: PANEL.width + 10, head: 36, gap: 12 } as const;
 const WEEK = { left: -258 - 6, width: 516 + 12, top: -(SHEET.head + PANEL.height + 17), bottom: 12 } as const;
 const MONDAY = Date.UTC(2027, 0, 4);
 
+/** Senin, Selasa, dan Rabu dalam bahasa yang sedang dipakai. */
+function dayNames(lang: string): string[] {
+  const name = new Intl.DateTimeFormat(lang, { weekday: 'long', timeZone: 'UTC' });
+  return [0, 1, 2].map((day) => name.format(MONDAY + day * 86_400_000));
+}
+
 /** Kebiasaan: kegiatan yang sama di tiga lembar kalender. */
-function Calendar({ scene, moment }: { scene: SceneData; moment: SceneMoment }) {
-  const { i18n } = useTranslation();
-  const name = new Intl.DateTimeFormat(i18n.language, { weekday: 'long', timeZone: 'UTC' });
+function Calendar({ scene, moment, days }: { scene: SceneData; moment: SceneMoment; days: string[] }) {
   const wide = panelWidth(scene);
   const tall = (PANEL.height * wide) / PANEL.width;
   const high = SHEET.head + PANEL.height + 5;
@@ -210,13 +212,13 @@ function Calendar({ scene, moment }: { scene: SceneData; moment: SceneMoment }) 
     <>
       <rect x={-1600} y={-1600} width={3200} height={1600 + WEEK.bottom} fill="#A8DCEB" />
       <rect x={-1600} y={WEEK.bottom - 0.5} width={3200} height={900} fill="#EBC48E" />
-      {[0, 1, 2].map((day) => (
-        <g key={day} transform={`translate(${(day - 1) * (SHEET.width + SHEET.gap)} ${-high}) rotate(${[-0.8, 0.5, -0.4][day]})`}>
+      {days.map((name, day) => (
+        <g key={name} transform={`translate(${(day - 1) * (SHEET.width + SHEET.gap)} ${-high}) rotate(${[-0.8, 0.5, -0.4][day]})`}>
           <Cut at={[[-82, 0], [82, -1], [81, high], [-82, high - 1]]} fill="#FFFFFF" bulge={0} />
           <Cut at={[[-82, 0], [82, -1], [82, 31], [-82, 32]]} fill={CLOTH.nila[0]} bulge={0} />
-          {/* Di soal pilih kalimat adegannya paling pendek, dan hurufnya tetap 16 px. */}
+          {/* Di soal pilih kalimat adegannya paling pendek, dan hurufnya tetap 16 px di layar 375x667. */}
           <text y={24} textAnchor="middle" fontSize={27.5} fontWeight={800} className="font-atkinson" fill="#FFFFFF">
-            {name.format(MONDAY + day * 86_400_000)}
+            {name}
           </text>
           <svg
             x={-PANEL.width / 2}
@@ -235,14 +237,18 @@ function Calendar({ scene, moment }: { scene: SceneData; moment: SceneMoment }) 
 
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh. Tempatnya meluber ke luar, jadi yang memakai harus memotongnya. */
 export function Scene({ scene, moment, label, children }: SceneProps) {
+  const { i18n } = useTranslation();
+  const days = dayNames(i18n.language);
+  // Yang tidak melihat gambarnya juga tahu kegiatannya berulang.
+  const title = scene.habit && moment === 'benar' && label ? `${days.join(', ')}: ${label}` : label;
   const top = frameTop(scene);
   const view = scene.habit
     ? `${WEEK.left} ${WEEK.top} ${WEEK.width} ${WEEK.bottom - WEEK.top}`
     : `${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`;
   return (
     <div className="h-full w-full">
-      <svg role="img" aria-label={label} viewBox={view} preserveAspectRatio="xMidYMax meet" className="block h-full w-full overflow-visible">
-        {scene.habit ? <Calendar scene={scene} moment={moment} /> : <Stage scene={scene} moment={moment} />}
+      <svg role="img" aria-label={title} viewBox={view} preserveAspectRatio="xMidYMax meet" className="block h-full w-full overflow-visible">
+        {scene.habit ? <Calendar scene={scene} moment={moment} days={days} /> : <Stage scene={scene} moment={moment} />}
         {children}
       </svg>
     </div>
