@@ -311,6 +311,12 @@
       "show": "Show password",
       "hide": "Hide password",
       "or": "or",
+      "parent": {
+        "title": "Ask a parent for help",
+        "body": "An account uses an email address. Ask a parent or guardian to fill it in.",
+        "cta": "I am a parent or guardian",
+        "later": "Learn without an account for now"
+      },
       "google": "Continue with Google",
       "check": {
         "title": "Check your email",
@@ -350,7 +356,7 @@
       "best": "Best streak",
       "language": "Language",
       "sound": "Sound",
-      "google": "Sign in with Google"
+      "account": "Create an account or sign in"
     },
     "toast": {
       "day": "Nice work today!"

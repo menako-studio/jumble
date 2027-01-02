@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { LearnScreenData } from '../../content/schema.ts';
 import { ended } from '../../learn/scene.ts';
-import type { SceneMoment } from '../../learn/scene.ts';
 import { isSpeechSupported, speak, stopSpeech } from '../../lib/speech';
 import { useLang } from '../learn/useLang.ts';
 import { Scene } from '../scene/Scene.tsx';
@@ -13,27 +11,10 @@ import { EnText } from './EnText.tsx';
 import { plain, primary } from './paperStyles.ts';
 import { SentenceBoard } from './SentenceBoard.tsx';
 import { StageFrame } from './StageFrame.tsx';
+import { usePlay } from './usePlay.ts';
 
-const STEP_MS = 900;
-/** Perkenalannya dibaca dulu, baru adegannya dimainkan. */
-const MEET_MS = 1600;
 /** Sebagian browser tidak pernah mengabarkan suaranya gagal. */
 const LISTEN_LIMIT_MS = 3000;
-
-/** Adegan dimainkan sekali: pemain dipanggil, lalu kalimatnya kejadian. */
-function usePlay(hold: boolean, meet: boolean): SceneMoment {
-  const reduced = useReducedMotion();
-  const [moment, setMoment] = useState<SceneMoment>('tunggu');
-  useEffect(() => {
-    const first = meet ? MEET_MS : STEP_MS;
-    const timers = [
-      ...(hold ? [] : [window.setTimeout(() => setMoment('terpanggil'), first)]),
-      window.setTimeout(() => setMoment('benar'), hold ? first : first + STEP_MS),
-    ];
-    return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [hold, meet]);
-  return reduced ? 'benar' : moment;
-}
 
 function useListen(text: string) {
   const [speaking, setSpeaking] = useState(false);

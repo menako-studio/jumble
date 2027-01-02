@@ -9,6 +9,7 @@ interface ChoiceGroupProps<T extends string | number> {
   onChange: (value: T) => void;
 }
 
+const CUTS = ['guntingan-1', 'guntingan-2', 'guntingan-3'];
 const KEY_STEP: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 
 /** Pilihan tunggal berupa kartu besar. Panah berpindah pilihan, seperti tombol radio. */
@@ -27,7 +28,7 @@ export function ChoiceGroup<T extends string | number>({ labelledBy, options, va
 
   return (
     <div role="radiogroup" aria-labelledby={labelledBy} onKeyDown={onKeyDown} className="flex w-full flex-col gap-3">
-      {options.map((option) => {
+      {options.map((option, index) => {
         const selected = option.value === value;
         return (
           <button
@@ -37,24 +38,17 @@ export function ChoiceGroup<T extends string | number>({ labelledBy, options, va
             aria-checked={selected}
             tabIndex={option.value === tabStop ? 0 : -1}
             onClick={() => onChange(option.value)}
-            className={`flex min-h-[72px] w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-5 py-3 text-left ${
-              selected ? 'border-duo-blue bg-sky-50 text-sky-900' : 'border-surface-border bg-white text-ink-900 hover:bg-slate-50'
+            className={`kertas ${CUTS[index % CUTS.length]} flex min-h-[72px] w-full items-center gap-3 px-5 py-3 text-left ${
+              selected ? 'text-kapur [--kertas:theme(colors.nila)]' : '[--kertas:theme(colors.siang/45%)]'
             }`}
           >
             <span className="flex min-w-0 flex-1 flex-col">
-              <span lang={option.lang} className="text-xl font-black leading-tight">
+              <span lang={option.lang} className="text-xl font-extrabold leading-tight">
                 {option.label}
               </span>
-              {option.sub && <span className="text-base font-bold text-ink-500">{option.sub}</span>}
+              {option.sub && <span className="text-lg">{option.sub}</span>}
             </span>
-            <span
-              aria-hidden="true"
-              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 ${
-                selected ? 'border-duo-blue bg-duo-blue text-white' : 'border-surface-border bg-white text-transparent'
-              }`}
-            >
-              <Check className="h-5 w-5" strokeWidth={3.2} />
-            </span>
+            <Check aria-hidden="true" className={`h-7 w-7 shrink-0 ${selected ? '' : 'invisible'}`} strokeWidth={3.4} />
           </button>
         );
       })}

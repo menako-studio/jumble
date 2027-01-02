@@ -13,6 +13,7 @@ import {
   dayKey,
   emptyState,
   hasStarted,
+  answeredIntro,
   isFirstStageToday,
   isReplay,
   nodeStatus,
@@ -217,6 +218,12 @@ test('parseState: null, "x", "{}", versi lain, stages negatif → emptyState()',
 test('parseState: keadaan sah dikembalikan utuh', () => {
   const valid = addXp(finishUnit(emptyState(), 'a'), 55);
   assert.deepEqual(parseState(JSON.stringify(valid)), valid);
+});
+
+test('pertanyaan awal tidak diulang sesudah target dipilih, juga kalau berhenti di Materi pertama', () => {
+  assert.equal(answeredIntro(emptyState()), false);
+  assert.equal(answeredIntro(setGoalUnits(emptyState(), 1)), true);
+  assert.equal(answeredIntro(completeStage(emptyState(), order, 'a', 'learn', d)), true);
 });
 
 test('hasStarted', () => {
