@@ -48,7 +48,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 |---|---|---|
 | K1 | Arah A | Diputuskan Adib |
 | K2 | Urutan materi, latihan, kuis; tiga tense; Future "Segera hadir"; kartu modul; tiga kolom di desktop; tanpa hati, liga, hitung mundur, paywall | Diputuskan sebelumnya |
-| K3 | Hadiah "Kampung hidup" (bagian 8) menggantikan XP, bintang, dan streak di layar | Ikut Arah A. **XP dan streak menunggu Allan.** Sampai dijawab, keduanya tetap dicatat dan tetap tampil di Profil, tetapi tidak di peta dan Unit 1 |
+| K3 | Hadiah "Kampung hidup" (bagian 8) menggantikan XP, bintang, dan streak di layar | Ikut Arah A. **XP dan streak menunggu Allan**, lewat demo sesudah desain ini tayang (Adib, 2 Januari 2027). Sampai dijawab, keduanya tetap dicatat dan tetap tampil di Profil, tetapi tidak di peta dan Unit 1 |
 | K4 | Kelas utama 4 sampai 6: kalimat pendek, teks isi paling kecil 18 px | Anggapan saya, **menunggu Adib** |
 | K5 | Tidak ada karakter pemandu. Rani, Bayu, dan Sifa adalah pemain di dalam kalimat; mereka tidak berbicara kepada anak | Anggapan saya, **menunggu Adib dan Allan** |
 | K6 | Judul ramah anak di atas, nama topik grammar di bawahnya | **Menunggu Allan.** Sampai dijawab, nama topik tetap jadi judul. Catatan untuk Allan: angka Romawi di "To be form I" sama bentuknya dengan kata *I* yang diajarkan unit itu |
@@ -58,7 +58,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 | K10 | Waktu lampau ditandai bingkai foto, bukan warna langit | Berubah dari mockup Arah A. Alasannya di bagian 3. **Menunggu Adib** |
 | K11 | Selama layanan akun belum tersambung, layar pertama hanya punya satu tombol, "Mulai belajar" | Menunda tiga pilihan dari Allan. **Menunggu Adib, Allan diberi tahu** |
 | K12 | Dihapus dari sesi: kartu pembuka unit, toast "Kerja bagus hari ini!", dan ucapan "3 benar berturut-turut". Rangkuman aturan sebelum kuis tetap ada | Mengubah R1 dan R2 di revisi 3. **Menunggu Adib** |
-| K13 | Topik yang masih terkunci tampil dengan nama saja, tanpa 0% | Mengubah panel per topik dari Allan. **Menunggu Allan.** Sampai dijawab, hanya ada di branch Tahap 4, tidak di `main` |
+| K13 | Topik yang masih terkunci tampil dengan nama saja, tanpa 0% | Mengubah panel per topik dari Allan. Ditunjukkan ke Allan lewat demo sesudah desain ini tayang, jadi tidak lagi menahan `main` (Adib, 2 Januari 2027) |
 | K14 | "Kalimat hari ini" menempelkan gambar kalimatnya di dinding warung, bukan menambah barang | Berubah dari mockup Arah A. Alasannya di bagian 8. **Menunggu Adib** |
 | K15 | Tahap 5 menambah ragam soal: pilih gambar yang cocok, kata salah ketiga untuk soal dua pilihan, dan satu soal dari unit sebelumnya | Usulan saya, belum dirancang di spec ini. **Menunggu Adib** |
 
@@ -166,33 +166,35 @@ Adegan ditulis di JSON unit, terpisah dari komponen, supaya guru bisa meninjau d
 
 Pose dan raut dari JSON hanya dipakai di keadaan `benar`, jadi gambar tidak pernah merayakan kalimat yang salah.
 
-Dari 13 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang mengubah adegan. Sisanya dijelaskan lewat teks, karena gambar yang jujur untuk *I are* atau *The ball am* tidak ada. Aturan untuk kata kerja, *-ing*, dan waktu lampau ditambah saat unitnya dikerjakan di Tahap 5.
+Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang mengubah adegan. Sisanya dijelaskan lewat teks, karena gambar yang jujur untuk *I are* atau *The ball am* tidak ada. Aturan untuk kata kerja, *-ing*, dan waktu lampau ditambah saat unitnya dikerjakan di Tahap 5.
 
-**Yang dijaga tes:** *I* selalu Rani sendirian; *you* adalah lawan bicara Rani, keduanya berhadapan; *we* memuat Rani tetapi tidak di urutan pertama; *they* tanpa Rani; *he* Bayu; *she* Sifa, Bu guru, atau dokter.
+**Yang dijaga tes:** *I* selalu Rani sendirian; *you* adalah lawan bicara Rani, keduanya berhadapan, dengan balon ucapan yang ekornya ke Rani; tangan di dada berarti *my* dan hanya dipakai di kalimat yang memuatnya; *we* memuat Rani tetapi tidak di urutan pertama; *they* tanpa Rani; *he* Bayu; *she* Sifa, Bu guru, atau dokter.
 
-**Sembilan belas adegan Unit 1.** Nilai diambil dari gambar jadi (PR 7): tebakan pertama tiga penebak AI yang hanya melihat gambarnya. "Jelas" berarti tiga dari tiga benar. Ini bukan bukti untuk anak; itu menunggu uji anak.
+**Dua puluh satu adegan Unit 1.** Nilai diambil dari gambar jadi (PR 7; m2, m4, c4, q1, dan q6 ditebak ulang di PR 12b dengan pilihan kalimat): tebakan pertama tiga penebak AI yang hanya melihat gambarnya. "Jelas" berarti tiga dari tiga benar. Ini bukan bukti untuk anak; itu menunggu uji anak.
 
 | Id | Kalimat | Tempat | Yang terlihat saat benar | Nilai |
 |---|---|---|---|---|
 | m1 | I am happy | halaman | Rani menunjuk diri, senang | jelas |
 | c1 | I am a student | sekolah | Rani bertas di depan papan nama sekolah, menunjuk diri. *is* ditimpa jadi `tetap`, karena Bayu belum diperkenalkan | jelas |
-| m2 | She is my friend | halaman | Rani menghadap anak dan menunjuk Sifa di sampingnya, Sifa melambai | lemah (2 dari 3, *we* atau *she*) |
+| m2 | She is my friend | halaman | Rani menghadap anak dan menunjuk Sifa di sampingnya, Sifa melambai | jelas di tebakan ulang, sebelumnya 2 dari 3. *We are friends* selalu jadi tebakan kedua |
 | c2 | He is tall | halaman | Bayu dan Sifa di kedua sisi papan pengukur tinggi | jelas |
 | m3 | The cat is small | rumah | Kucing kecil di samping kursi besar | jelas |
 | c3 | The ball is red | halaman | Bola merah | jelas |
-| m4 | We are friends | halaman | Sifa dan Rani bergandengan | jelas |
-| c4 | They are happy | halaman | Bayu dan Sifa melompat | jelas |
+| m4 | You are happy | halaman | Sifa melompat, Rani berbicara kepadanya lewat balon ucapan | jelas |
+| c4 | You are a student | sekolah | Sifa bertas, Rani berbicara kepadanya di depan papan nama sekolah | jelas, tebakan kedua *We are at school* |
+| m5 | We are friends | halaman | Sifa dan Rani bergandengan | jelas |
+| c5 | They are happy | halaman | Bayu dan Sifa melompat | jelas |
 | p1 | I am ten years old | rumah | Rani senang, menunjuk diri, di samping kue berlilin angka 10 | jelas |
 | p2 | She is my teacher | kelas | Bu guru menulis di papan tulis, Rani menunjuknya | jelas |
 | p3 | We are at school | sekolah | Sifa dan Rani bertas dan senang di depan papan nama sekolah | jelas |
 | p4 | The dog is big | halaman | Anjing lebih besar dari kandangnya | jelas |
 | p5 | We are happy | halaman | Sifa dan Rani melompat | jelas |
-| q1 | You are my friend | halaman | Rani dan Sifa berhadapan, tangan Rani terbuka ke arah Sifa | lemah (0 dari 3, terbaca *She is my friend*) |
+| q1 | You are my friend | halaman | Rani dan Sifa berhadapan, balon ucapan dari Rani, tangannya terbuka ke arah Sifa | jelas di tebakan ulang, sebelumnya 0 dari 3 |
 | q2 | He is my brother | rumah | Rani menunjuk Bayu, foto keluarga di dinding | jelas |
 | q3 | I am hungry | warung | Rani memegang perut dan menatap piring kosong | jelas |
 | q4 | The book is new | warung | Buku mulus di samping buku kusam yang berlipat | jelas |
 | q5 | She is a doctor | halaman | Dokter berjas dengan stetoskop, melambai | jelas |
-| q6 | They are at home | rumah | Bayu melambai dan Sifa senang di depan sofa | lemah (2 dari 3) |
+| q6 | They are at home | rumah | Bayu dan Sifa berdiri tenang di depan sofa | jelas di tebakan ulang, sebelumnya 2 dari 3 |
 
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
@@ -259,10 +261,11 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Pemain baru (Coba c2) | Satu kalimat perkenalan di atas papan. Tetap tampil sesudah dijawab, jadi terbaca juga saat Bayu sudah berwarna |
 | Benar | Kata masuk ke papan, adegan `benar`, "Pas.", lalu lanjut otomatis |
 | Belum pas, pertama | Keping kunyit dan miring, reaksi adegan, "Belum pas. Kata **is** dipakai dengan **she**, **he**, satu benda, atau satu hewan." Anak langsung mengetuk kata lain; tidak ada tombol "Coba lagi" |
+| Belum pas, soal dua pilihan (Coba) | Sama, tetapi memakai alasan soalnya ("Kalau I, kita selalu pakai am."), supaya layar pertama tidak menyebut *she* dan *he* yang belum diajarkan |
 | Belum pas, kedua (Latihan) | Kalimat benar di papan, adegan `benar`, alasan dari data ("Kalau I, kita selalu pakai am."), tombol "Lanjut" |
 | Belum pas lagi (Coba) | Sama dengan yang pertama. Boleh diulang tanpa batas |
-| Susun: kata benar, urutan salah | "Katanya sudah benar. Coba ubah urutannya." Petunjuk: "Mulai dari **We**." |
-| Susun: ada kata salah | Keping itu kunyit. "Belum pas. Ketuk kata yang mau kamu tukar." |
+| Susun: kata benar, urutan salah | "Kata-katanya sudah benar. Coba ubah urutannya." Petunjuk: "Mulai dari **We**." |
+| Susun: ada kata salah | Keping itu kunyit. "Belum pas. Ketuk kata yang mau kamu ganti." |
 
 Papan susun kata punya tempat sebanyak jumlah kata jawabannya. Kata yang dilepas meninggalkan tempat kosong di posisinya, dan keping berikutnya mengisi tempat kosong paling kiri. Di Latihan papan diperiksa sendiri begitu penuh, sesudah ketukan atau sesudah keping dilepas, tidak pernah saat masih diseret.
 
@@ -276,7 +279,7 @@ Petunjuk "Ingat" pindah ke balik tombol "Petunjuk".
 | Kosong | Tirai tertutup, kalimat kapur, keping, "Periksa" mati dengan tulisan "Pilih jawaban dulu" atau "Susun kalimatnya dulu" |
 | Benar | Tirai terbuka ke siang hari, adegan `benar`, "Pas. **I am**", lalu lanjut otomatis |
 | Salah | Tirai tetap tertutup. Keping pilihan anak kunyit. **Papan menampilkan kalimat yang benar**, alasan dari data, "Lanjut". Tidak ada merah |
-| Diulang di akhir | "Sekali lagi yang tadi." Soal yang sama. Kalau benar, tirainya terbuka |
+| Diulang di akhir | "Coba lagi soal yang tadi." Soal yang sama. Kalau benar, tirainya terbuka |
 | Salah lagi di ulangan | Sama dengan "Salah". Soal itu tidak diulang lagi |
 
 Progres kuis satu ruas per soal.
@@ -285,8 +288,8 @@ Progres kuis satu ruas per soal.
 
 | Keadaan | Tampilan |
 |---|---|
-| Kuis, paling sedikit separuh benar | "Sekarang kamu bisa memakai am, is, dan are." "5 dari 6 benar di percobaan pertama." |
-| Kuis, kurang dari separuh benar | "Kamu sudah sampai akhir unit." "2 dari 6 benar di percobaan pertama." Tombol kedua: "Ulangi kuis" |
+| Kuis, paling sedikit separuh benar | "Sekarang kamu bisa memakai am, is, dan are." "5 dari 6 soal langsung benar." |
+| Kuis, kurang dari separuh benar | "Kamu sudah sampai akhir unit." "2 dari 6 soal langsung benar." Tombol kedua: "Ulangi kuis" |
 | Benda belum dipilih | Di bawah ringkasan: pilih satu dari tiga benda, benda itu masuk ke lahan. Berlaku juga saat mengulang kuis, dan tidak bergantung pada nilai |
 | Benda sudah dipilih | Ringkasan tanpa pilihan |
 | Ditutup sebelum memilih | Tidak hilang. Peta menampilkan tombol memilih |
@@ -383,8 +386,13 @@ interface Unit {
 | `wordNotes.is` | Kata \*is\* dipakai dengan \*she\*, \*he\*, satu benda, atau satu hewan. | Use \*is\* with \*she\*, \*he\*, one thing or one animal. |
 | `wordNotes.are` | Kata \*are\* dipakai dengan \*you\*, \*we\*, dan \*they\*. | Use \*are\* with \*you\*, \*we\* and \*they\*. |
 | m1 `meet` | Ini Rani. Saat bicara tentang dirinya, Rani bilang \*I\*. \*I\* artinya aku. | This is Rani. When she talks about herself, she says \*I\*. |
-| m2 `meet` | Ini Sifa, teman Rani. | This is Sifa, Rani's friend. |
-| c2 `meet` | Ini Bayu, saudara laki-laki Rani. | This is Bayu, Rani's brother. |
+| m2 `meet` | Ini Sifa, teman Rani. \*She\* artinya dia, untuk perempuan. | This is Sifa, Rani's friend. Use \*she\* for a girl or a woman. |
+| c2 `meet` | Ini Bayu, saudara laki-laki Rani. \*He\* artinya dia, untuk laki-laki. | This is Bayu, Rani's brother. Use \*he\* for a boy or a man. |
+| m4 `meet` | Saat bicara dengan Sifa, Rani bilang \*you\*. \*You\* artinya kamu. | When Rani talks to Sifa, she says \*you\*. |
+| m3 `rule` | Untuk satu benda atau satu hewan, pakai is. | For one thing or one animal, use is. |
+| m4 `rule` | Kalau you, pakai are. | With you, use are. |
+| m5 `rule` | We dan they pakai are. | We and they use are. |
+| `intro` | (tetap) | Today you will learn am, is and are. |
 | `canDo` | Sekarang kamu bisa memakai \*am\*, \*is\*, dan \*are\*. | Now you can use \*am\*, \*is\* and \*are\*. |
 | p3 `meaning` | Kami di sekolah. | |
 | q4 `meaning` | Buku itu baru. | |
@@ -429,12 +437,23 @@ Nomor versi tidak dinaikkan karena kode sekarang mengosongkan seluruh progress b
 
 ## 12. Untuk ditinjau guru
 
-**Kalimat Inggris yang diajarkan di Unit 1: tidak ada yang baru atau diubah.** Yang baru adalah teks mengajar di bagian 9. Teks itu harus ditinjau sebelum uji anak.
+**Kalimat Inggris baru di Unit 1 (PR 12b):** *You are happy.* (Kamu senang.) di Materi dan *You are a student.* (Kamu seorang murid.) di Coba. Kalimat lain tidak berubah. Yang juga baru adalah teks mengajar di bagian 9, dan tiga perintah susun kata dalam bahasa Inggris (p5, q5, q6) yang tadinya memuat jawabannya.
+
+Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi tinjauan guru tidak lagi menahan uji anak. **Belum ada guru yang meninjau kalimat dan teks ini.** Yang memeriksanya dua peninjau AI.
+
+**Yang diputuskan untuk Unit 1**
+
+| Hal | Keputusan |
+|---|---|
+| *You are* baru muncul di kuis | Dapat satu layar Materi dan satu Coba sendiri, sebelum *we* dan *they* |
+| *The ball are red* dan benda jamak | Tidak dijelaskan di Unit 1, karena benda lebih dari satu belum diajarkan. Coba c3 kini menawarkan *am* dan *is*, bukan *are* yang baru diajarkan sesudahnya |
+| Gambar yang sulit ditebak (m2, q1, q6) | Balon ucapan untuk *you*, kepala lebih menoleh, pose tenang untuk *They are at home* |
+| Aturan tanpa "dan" ("You, we, they pakai are.") | Hilang karena layarnya dipecah. Unit lain menunggu Tahap 5 |
+| "Katanya sudah benar" | "Kata-katanya sudah benar", karena "katanya" terbaca "kata orang" |
+| "Today you learn" dan "Satu benda atau hewan: pakai is." | Lihat `intro` dan m3 `rule` di bagian 9 |
 
 **Pertanyaan yang tidak menahan Tahap 4**
-1. *You are* baru diuji di kuis (q1), sedangkan di Materi *you* hanya ada di teks aturan. Perlu contoh sendiri?
-2. *Yesterday he was tired* (past-1-q5) juga benar, tetapi data hanya menerima satu urutan. Terima keduanya?
-3. Kalau anak menulis *The ball are red*, bolehkah gambar menampilkan beberapa bola dan teksnya berkata "*are* juga untuk benda yang lebih dari satu"? Hal itu belum diajarkan di Unit 1.
+1. *Yesterday he was tired* (past-1-q5) juga benar, tetapi data hanya menerima satu urutan. Terima keduanya?
 
 **Kalimat yang gambarnya gagal dan perlu keputusan sebelum Tahap 5**
 
@@ -458,15 +477,15 @@ Syarat Tahap 4 ditulis sebagai tabel di Tugas 12 rencana. Perkiraan ketukan Unit
 | | Sekarang | Baru |
 |---|---|---|
 | Pembuka | 1 | 0 |
-| Materi | 4 | 4 |
-| Coba | 12 | 4 |
+| Materi | 4 | 5 |
+| Coba | 12 | 5 |
 | Latihan | 17 | 7 |
 | Pembuka kuis | 1 | 1 |
 | Kuis | 24 | 18 |
-| **Semua benar** | **59** | **34** |
-| **Satu salah di kuis** | **62** | **37** (turun 40%) |
+| **Semua benar** | **59** | **36** |
+| **Satu salah di kuis** | **62** | **39** (turun 37%) |
 
-Kalau lanjut otomatis dimatikan, tiap jawaban benar menambah satu ketukan: 49 dan 52. Target 43 hanya berlaku untuk setelan bawaan.
+Kalau lanjut otomatis dimatikan, tiap jawaban benar menambah satu ketukan: 52 dan 55. Target 43 hanya berlaku untuk setelan bawaan.
 
 **Arah ini dihentikan dan dibicarakan lagi kalau:**
 - Kurang dari 3 dari 4 gambar contoh Materi Unit 1 lolos. Satu gambar lolos kalau paling sedikit 2 dari 3 orang dewasa yang belum melihat spec menyebut artinya dengan benar, tanpa teks. Ini diperiksa sebelum 15 adegan lain digambar.

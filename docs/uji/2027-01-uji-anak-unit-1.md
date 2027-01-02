@@ -4,8 +4,9 @@
 
 ## Jangan mulai sebelum
 
-- [ ] Guru sudah menjawab tentang teks mengajar Unit 1 dan foto 19 adegan. Jawabannya: *belum ada*.
 - [ ] Tiap anak punya izin orang tua atau wali (bagian "Izin").
+
+Kalimat dan teks mengajar Unit 1 sudah diputuskan (spec bagian 12), tetapi belum ditinjau guru. Kalau ada guru yang sempat membacanya sebelum uji, lebih baik.
 
 ## Data anak
 
@@ -26,7 +27,7 @@ Ke anak: "Kami mau tahu bagian mana dari aplikasi ini yang membingungkan. Ini bu
 Desain baru belum ada di situs utama. Jalankan dari laptop, HP di Wi-Fi yang sama:
 
 ```bash
-git switch feat/anak-bukti
+git switch feat/anak-isi-unit-1
 ```
 
 ```bash
@@ -68,7 +69,8 @@ Isi satu kolom per anak. Catat apa yang anak lakukan dan katakan, bukan tafsiran
 | "Jangan lanjut dulu" | Dipakai atau tidak | | | | | |
 | 1,8 detik cukup? | Bilang "tunggu", terlihat bingung, atau mengetuk layar yang sudah berganti | | | | | |
 | "Rani = *I*" | Lihat pertanyaan 2 | | | | | |
-| "Katanya sudah benar" | Kalau muncul: apakah anak menukar urutan, atau mengganti kata | | | | | |
+| *You* = yang diajak bicara | Di "You are happy": siapa yang senang, menurut anak | | | | | |
+| "Kata-katanya sudah benar" | Kalau muncul: apakah anak menukar urutan, atau mengganti kata | | | | | |
 | Macet | Layar dan berapa lama | | | | | |
 | Selesai sampai benda | Ya/tidak, dan menit ke berapa | | | | | |
 

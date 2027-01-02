@@ -52,11 +52,12 @@
 | 9 | Sesi: Kuis, Selesai, pilih benda | `feat/anak-kuis` | PR 8 | |
 | 10 | Peta | `feat/anak-peta` | PR 9 | |
 | 11 | Kalimat hari ini | `feat/anak-kalimat-harian` | PR 10 | K14 |
-| 12 | Bukti Tahap 4 dan skrip uji anak | `feat/anak-bukti` | PR 11 | Guru: teks mengajar di spec bagian 9 |
+| 12 | Bukti Tahap 4 dan skrip uji anak | `feat/anak-bukti` | PR 11 | |
+| 12b | Keputusan isi Unit 1: *you* punya layar sendiri, balon ucapan, teks yang membingungkan | `feat/anak-isi-unit-1` | PR 12 | |
 
-K3, K6, K8, dan K13 tidak menahan pengerjaan: sampai dijawab, yang dipakai adalah pilihan bawaan di spec. K3 dan K13 harus dijawab Allan sebelum PR 10 masuk `main`. K7, K10, dan K15 menahan PR di Tahap 5.
+K3, K6, K8, dan K13 tidak menahan pengerjaan: sampai dijawab, yang dipakai adalah pilihan bawaan di spec. K3 dan K13 tidak lagi menahan `main`: Adib menunjukkannya ke Allan lewat demo sesudah desain ini tayang (2 Januari 2027). K7, K10, dan K15 menahan PR di Tahap 5.
 
-PR 1 sampai 3 memperbaiki aplikasi yang sekarang dan tidak bergantung pada desain baru. PR 4 dimulai dengan `git merge origin/main` ke `feat/redesign-anak`, karena PR 4 dan 8 memakai kode dari PR 2 dan 3. Kalau Adib belum menggabungkan PR 1 sampai 3, gabungkan branch-nya ke `feat/redesign-anak`. PR 4 sampai 12 ditumpuk dan **tidak masuk `main` sebelum uji anak**.
+PR 1 sampai 3 memperbaiki aplikasi yang sekarang dan tidak bergantung pada desain baru. PR 4 dimulai dengan `git merge origin/main` ke `feat/redesign-anak`, karena PR 4 dan 8 memakai kode dari PR 2 dan 3. Kalau Adib belum menggabungkan PR 1 sampai 3, gabungkan branch-nya ke `feat/redesign-anak`. PR 4 sampai 12b ditumpuk dan **tidak masuk `main` sebelum uji anak**.
 
 Spec dan rencana ini ikut PR pertama yang dibuka sesudah PR 1 terpasang, paling cepat PR 4.
 
@@ -477,8 +478,8 @@ test('menukar kata di tengah: kata baru masuk ke tempat yang sama', () => {
 |---|---|---|
 | `right` | Pas. | Yes. |
 | `notYet` | Belum pas. {{note}} | Not yet. {{note}} |
-| `swap` | Belum pas. Ketuk kata yang mau kamu tukar. | Not yet. Tap the word you want to change. |
-| `order` | Katanya sudah benar. Coba ubah urutannya. | The words are right. Try another order. |
+| `swap` | Belum pas. Ketuk kata yang mau kamu ganti. | Not yet. Tap the word you want to change. |
+| `order` | Kata-katanya sudah benar. Coba ubah urutannya. | The words are right. Try another order. |
 | `startWith` | Mulai dari *{{word}}*. | Start with *{{word}}*. |
 | `hint` | Petunjuk | Hint |
 | `hold` | Jangan lanjut dulu | Stay here |
@@ -521,8 +522,8 @@ test('nilai dihitung dari percobaan pertama, ulangan tidak menaikkannya', () => 
 |---|---|---|
 | `quizIntro` | {{count}} soal, tanpa petunjuk. | {{count}} questions, no hints. |
 | `rightPair` | Pas. *{{pair}}* | Yes. *{{pair}}* |
-| `again` | Sekali lagi yang tadi. | Let's try that one again. |
-| `score` | {{right}} dari {{total}} benar di percobaan pertama. | {{right}} of {{total}} right on the first try. |
+| `again` | Coba lagi soal yang tadi. | Let's try that one again. |
+| `score` | {{right}} dari {{total}} soal langsung benar. | {{right}} of {{total}} right on the first try. |
 | `reachedEnd` | Kamu sudah sampai akhir unit. | You reached the end of the unit. |
 | `retakeQuiz` | Ulangi kuis | Retake the quiz |
 | `choose` | Pilih satu untuk kampungmu. | Pick one for your village. |
@@ -664,18 +665,18 @@ test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', ()
 - [ ] **Langkah 1:** Jalankan unslop-ui (pengganti unslop-ai) dan impeccable pada peta dan Unit 1, humanizer pada teks dua bahasa. Perbaiki atau jelaskan tiap temuan.
 - [ ] **Langkah 2:** Foto sebelum dan sesudah di 390 dan 1280 px, dua bahasa: peta, Materi, Coba, Latihan benar dan belum pas, Kuis, Selesai. Lampirkan di PR, jangan di repo.
 - [ ] **Langkah 3:** Kecilkan foto Materi, Latihan, Kuis, dan Selesai ke lebar 49 px, lalu hitung selisih piksel antarbagian. Paling sedikit 50% untuk tiap pasangan (aplikasi sekarang: Latihan dan Kuis hanya 9,8%).
-- [ ] **Langkah 4:** Catat jawaban guru untuk teks mengajar dan foto 19 adegan. Uji anak tidak dimulai sebelum ini ada.
+- [x] **Langkah 4:** Keputusan isi Unit 1 dicatat di spec bagian 12 (PR 12b). Adib menyerahkannya pada 2 Januari 2027. Belum ditinjau guru.
 - [ ] **Langkah 5:** Tulis skrip uji 15 menit untuk 3 sampai 5 anak: izin orang tua; tugas bebas di Unit 1; yang diamati (tebakan acak, waktu membaca, apakah "Jangan lanjut dulu" dipakai, apakah 1,8 detik cukup, apakah anak bisa menjelaskan kenapa adegan berubah, apakah "Rani = *I*" dipahami); pertanyaan penutup; dan tanda gagal dari spec bagian 13. Nama, sekolah, usia persis, rekaman, dan lembar izin disimpan di luar repo; yang boleh di-commit hanya skrip dan ringkasan tanpa data anak.
 - [ ] **Langkah 6:** Isi kolom Bukti. **Berhenti sampai Adib membawa hasil uji.**
 
 | # | Syarat Tahap 4 | Cara mengukur | Dibuktikan di | Bukti |
 |---|---|---|---|---|
 | 1 | Unit 1 bisa dimainkan penuh: semua benar, ada yang salah, keluar lalu lanjut, mengulang | Empat kali main di browser | 8, 9 | Terpenuhi di browser (390x844 dan 375x667): semua benar (6 dari 6), semua salah lalu ulangi kuis (0 lalu 6 dari 6), keluar di tengah kuis lalu lanjut di soal 4, muat ulang. Belum di HP sungguhan |
-| 2 | Ketukan turun paling sedikit 30% dari 62, skenario sama, tanpa mengurangi yang dipelajari | Hitung ketukan: paling banyak 43. Jumlah contoh dan soal tetap 4, 4, 5, 6 | 9 | Terpenuhi: 37 ketukan, dua bahasa, dengan satu jawaban salah. Contoh dan soal tetap 4, 4, 5, 6 |
+| 2 | Ketukan turun paling sedikit 30% dari 62, skenario sama, tanpa mengurangi yang dipelajari | Hitung ketukan: paling banyak 43. Jumlah contoh dan soal tidak berkurang dari 4, 4, 5, 6 | 9 | Terpenuhi: 39 ketukan dengan satu jawaban salah, 36 kalau semua benar. Contoh dan soal kini 5, 5, 5, 6 (PR 12b) |
 | 3 | Tiap contoh di Materi punya gambar yang menjelaskan artinya | Gerbang Tugas 6 dan tebakan ulang di Tugas 7: 4 dari 4 lolos | 6, 7 | Sebagian: gerbang Tugas 6 terpenuhi (laporan Adib: "3 atau 4 lolos"). Jumlah persis dan tebakan ulang gambar yang gagal belum dicatat |
 | 4 | Sesi tidak menggulir di 375x667, target sentuh utama paling kecil 56 px | Ukur tiap layar dan keadaan, dua bahasa | 8, 9 | Terpenuhi: Materi, Coba, Latihan, Kuis, Selesai tanpa gulir, target paling kecil 56 px, dua bahasa. HP mendatar dan teks 200% masih perlu digulir (PR 22) |
 | 5 | Logic baru ditulis dengan test lebih dulu | Riwayat commit: tes sebelum kode | 4, 5, 8 sampai 11 | Terpenuhi untuk logic: commit tes mendahului kode di tiap PR. Perbaikan tampilan dan navigasi di PR 12 dibuktikan di browser, tanpa tes otomatis |
-| 6 | `npm test` dan `npm run build` lolos, tidak ada error lint baru | Keluaran perintah | semua | Terpenuhi: 215 tes lolos, build lolos, lint tetap 9 error lama |
+| 6 | `npm test` dan `npm run build` lolos, tidak ada error lint baru | Keluaran perintah | semua | Terpenuhi: 224 tes lolos, build lolos, lint tetap 9 error lama |
 | 7 | Foto sebelum dan sesudah di 390 dan 1280 px, dua bahasa | Langkah 2 | 12 | Terpenuhi: foto di `docs/audit/pr12/` (lokal). Beda piksel antarbagian pada lebar 49 px paling kecil 52,1% (Materi dan Latihan); aplikasi lama 8,1% sampai 9,3% untuk Latihan dan Kuis |
 | 8 | unslop-ai dan impeccable dijalankan, temuannya diperbaiki atau dijelaskan | Langkah 1 | 12 | Terpenuhi: unslop-ui (pengganti unslop-ai), impeccable, humanizer, dan satu jalur uji anak, 26 temuan, ditambah 2 dari tinjauan ulang atas perbaikannya (keduanya diperbaiki). Tidak diperbaiki: papan susun kata bergeser 72 px, label "Sekarang" pada teks 200%, tata letak HP mendatar, perintah Kalimat hari ini mode Inggris, dan empat teks yang ditetapkan spec atau menunggu guru |
 
