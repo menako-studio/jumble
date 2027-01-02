@@ -164,6 +164,18 @@ export function Bed() {
   );
 }
 
+/** Kasur yang sudah rapi, di kamar yang sedang dibersihkan. */
+export function MadeBed() {
+  return (
+    <>
+      <Bed />
+      <Cut at={[[-86, -102], [86, -102], [92, -8], [-92, -8]]} fill={CLOTH.daun[0]} bulge={0} />
+      <Cut at={[[58, -102], [86, -102], [92, -8], [70, -8]]} fill={CLOTH.daun[1]} bulge={0} />
+      <Cut at={[[-87, -106], [87, -107], [89, -86], [-89, -85]]} fill="#FFFFFF" bulge={0} />
+    </>
+  );
+}
+
 /** Tanda tidur: dua huruf z dari kertas yang naik turun bersama napasnya. */
 export function Snore() {
   const swing = useSwing();
@@ -260,9 +272,73 @@ function HungBlanket({ ink }: { ink: Ink }) {
   );
 }
 
+/** Burung di atas tiang. (0, 0) = tanah di bawah tiangnya. */
+function Bird({ ink }: { ink: Ink }) {
+  const [light, dark] = [ink(CLOTH.biru[0]), ink(CLOTH.biru[1])];
+  return (
+    <>
+      <Rod a={[0, -76]} b={[0, 0]} w={11} fill={ink(WOOD[0])} />
+      <Rod a={[-34, -76]} b={[36, -77]} w={9} fill={ink(WOOD[1])} />
+      {[-8, 8].map((x) => (
+        <Rod key={x} a={[x, -96]} b={[x, -79]} w={4} fill={ink(CLOTH.kunyit[1])} />
+      ))}
+      <Cut at={[[22, -112], [64, -94], [58, -82], [18, -92]]} fill={dark} bulge={0} />
+      <Cut at={[[-28, -108], [-16, -130], [10, -134], [30, -116], [32, -98], [14, -88], [-12, -88]]} fill={light} />
+      <Cut at={[[-27, -110], [-10, -116], [2, -100], [-4, -89], [-14, -89]]} fill={ink('#FFFFFF')} />
+      <Cut at={[[-36, -128], [-30, -147], [-12, -153], [4, -142], [5, -122], [-14, -112], [-31, -117]]} fill={light} />
+      <Cut at={[[-35, -137], [-54, -128], [-34, -121]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      <Cut at={[[-4, -118], [22, -116], [42, -98], [12, -96]]} fill={dark} />
+      <Cut at={[[-23, -139], [-16, -140], [-14, -132], [-19, -129], [-24, -132]]} fill={ink(INK)} />
+    </>
+  );
+}
+
+/** Sapu, tegak ke bawah dari `from` sampai lantai di `to`. */
+export function Broom({ from, to, ink }: { from: number; to: number; ink: Ink }) {
+  const neck = to - 46;
+  return (
+    <>
+      <Rod a={[0, from]} b={[0, neck + 4]} w={7} fill={ink(WOOD[0])} />
+      <Cut at={[[-11, neck], [11, neck], [27, to], [-27, to]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      <Cut at={[[5, neck], [11, neck], [27, to], [11, to]]} fill={ink(CLOTH.kunyit[1])} bulge={0} />
+      <Cut at={[[-13, neck - 4], [13, neck - 4], [15, neck + 7], [-15, neck + 7]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+    </>
+  );
+}
+
+/** Satu apel. (0, 0) = tengahnya. */
+export function Apple({ bitten, ink }: { bitten?: boolean; ink: Ink }) {
+  return (
+    <>
+      <Fold at={[[-13, -17], [0, -13], [13, -17], [21, -4], [15, 13], [5, 19], [-6, 19], [-16, 12], [-21, -4]]} from={2} to={5} crease={[[6, 2]]} fill={[ink(CLOTH.merah[0]), ink(CLOTH.merah[1])]} />
+      <Rod a={[1, -25]} b={[0, -12]} w={4} fill={ink(WOOD[1])} />
+      <Cut at={[[2, -19], [9, -28], [19, -27], [12, -18]]} fill={ink(CLOTH.daun[0])} />
+      {bitten && <Cut at={[[-22, -9], [-11, -11], [-7, -3], [-9, 6], [-20, 6]]} fill={ink('#F7E0B5')} />}
+    </>
+  );
+}
+
+/** Keranjang apel. */
+function AppleBasket({ ink }: { ink: Ink }) {
+  return (
+    <>
+      {[[0, -82], [-28, -60], [28, -60], [0, -56]].map(([x, y]) => (
+        <g key={`${x} ${y}`} transform={`translate(${x} ${y}) scale(1.25)`}>
+          <Apple ink={ink} />
+        </g>
+      ))}
+      <Cut at={[[-60, -50], [60, -51], [46, 0], [-46, 0]]} fill={ink(WOOD[0])} bulge={0} />
+      <Cut at={[[36, -51], [60, -51], [46, 0], [28, 0]]} fill={ink(WOOD[1])} bulge={0} />
+      <Cut at={[[-64, -54], [64, -55], [62, -42], [-62, -41]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      <Cut at={[[-54, -24], [54, -25], [51, -15], [-51, -14]]} fill={ink(CLOTH.kunyit[1])} bulge={0} />
+    </>
+  );
+}
+
 const THINGS: Partial<Record<Who, (props: ThingProps) => ReactNode>> = {
   kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish, air: Jug, panci: Pot,
   ayunan: Swing, mangkuk: ({ ink }) => <Bowl ink={ink} full />, selimut: HungBlanket,
+  burung: Bird, sapu: ({ ink }) => <Broom from={-152} to={0} ink={ink} />, apel: AppleBasket,
 };
 
 /** Pemain yang bukan orang. */

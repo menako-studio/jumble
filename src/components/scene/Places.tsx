@@ -65,15 +65,18 @@ function Yard({ decor }: PlaceProps) {
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
 function Home({ decor }: PlaceProps) {
   const night = decor.includes('malam');
+  const morning = decor.includes('pagi');
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') ? null : decor.includes('kursi') ? -66 : night ? 84 : 0;
+  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') || decor.includes('kamar') ? null : decor.includes('kursi') ? -66 : night || morning ? 84 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill={night ? '#8DBE9B' : '#CDE6CF'} />
       {window !== null && (
         <g transform={`translate(${window} -24)`}>
           <Cut at={[[-46, -226], [41, -226], [41, -126], [-46, -126]]} fill="#F7FBF4" bulge={0} />
-          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill={night ? CLOTH.nila[0] : '#A8DCEB'} bulge={0} />
+          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill={night ? CLOTH.nila[0] : morning ? '#F8CB9B' : '#A8DCEB'} bulge={0} />
+          {/* Matahari terbit. */}
+          {morning && <Cut at={[[-30, -134], [-27, -153], [-14, -166], [6, -166], [20, -153], [24, -134]]} fill={CLOTH.kunyit[0]} />}
           {/* Bulan sabit. */}
           {night && <Cut at={[[16, -208], [25, -198], [26, -184], [17, -174], [6, -176], [14, -182], [17, -191], [15, -200]]} fill={CLOTH.kunyit[0]} />}
           <Cut at={[[-6, -218], [1, -218], [1, -134], [-6, -134]]} fill="#F7FBF4" bulge={0} />
@@ -153,20 +156,66 @@ function Classroom() {
   );
 }
 
-/** Jalan ke sekolah: sekolahnya di kanan, di ujung jalan, dengan tiang bendera. */
-function Road() {
+/** Jalan ke sekolah, ke taman, atau pulang. Tujuannya selalu di kanan, di ujung jalan. */
+function Road({ decor }: PlaceProps) {
+  const school = !decor.includes('ke-taman') && !decor.includes('ke-rumah');
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
-      <g transform="translate(58 -60) scale(0.3)">
-        <Cut at={[[-12, -300], [-4, -300], [-4, -110], [-12, -110]]} fill={CLOTH.nila[0]} bulge={0} />
-        <Cut at={[[-4, -298], [76, -300], [76, -272], [-4, -270]]} fill={CLOTH.merah[0]} bulge={0} />
-        <Cut at={[[-4, -270], [76, -272], [76, -244], [-4, -242]]} fill="#FFFFFF" bulge={0} />
-        <SchoolHouse />
-      </g>
+      {school && (
+        <g transform="translate(58 -60) scale(0.3)">
+          <Cut at={[[-12, -300], [-4, -300], [-4, -110], [-12, -110]]} fill={CLOTH.nila[0]} bulge={0} />
+          <Cut at={[[-4, -298], [76, -300], [76, -272], [-4, -270]]} fill={CLOTH.merah[0]} bulge={0} />
+          <Cut at={[[-4, -270], [76, -272], [76, -244], [-4, -242]]} fill="#FFFFFF" bulge={0} />
+          <SchoolHouse />
+        </g>
+      )}
+      {decor.includes('ke-taman') && (
+        <g transform="translate(114 -56) scale(0.58)">
+          <Tree />
+          <g transform="translate(-36 0)">
+            <Thing who="ayunan" ink={(color) => color} />
+          </g>
+          <g transform="translate(66 0)">
+            <Slide />
+          </g>
+        </g>
+      )}
+      {decor.includes('ke-rumah') && (
+        <g transform="translate(112 -56) scale(0.66)">
+          <House />
+        </g>
+      )}
       <Cut at={band(-62, -60)} fill="#9CCB8A" bulge={0} />
       <Cut at={band(-26, -24)} fill="#EBC48E" bulge={0} />
-      <Cut at={[[52, -61], [64, -61], [58, -22], [-2, -22]]} fill="#EBC48E" bulge={0} />
+      <g transform={`translate(${school ? 0 : 46} 0)`}>
+        <Cut at={[[52, -61], [64, -61], [58, -22], [-2, -22]]} fill="#EBC48E" bulge={0} />
+      </g>
+    </>
+  );
+}
+
+/** Pohon. (0, 0) = pangkal batangnya. */
+function Tree() {
+  return (
+    <>
+      <Cut at={[[-7, -60], [7, -60], [9, 0], [-9, 0]]} fill="#8A5230" bulge={0} />
+      <Cut at={[[-46, -62], [-40, -110], [-4, -140], [36, -116], [48, -68], [6, -48]]} fill="#5E9A4E" />
+    </>
+  );
+}
+
+/** Perosotan, tangganya di kiri. */
+function Slide() {
+  return (
+    <>
+      {[-34, -14].map((x) => (
+        <Rod key={x} a={[x, -124]} b={[x, 0]} w={6} fill={CLOTH.biru[1]} />
+      ))}
+      {[-96, -72, -48, -24].map((y) => (
+        <Rod key={y} a={[-34, y]} b={[-14, y]} w={5} fill={CLOTH.biru[0]} />
+      ))}
+      <Cut at={[[-36, -106], [-4, -106], [30, -24], [52, -12], [52, 0], [24, -6], [-12, -92], [-36, -94]]} fill={CLOTH.kunyit[0]} bulge={0} />
     </>
   );
 }
@@ -177,21 +226,16 @@ function Park() {
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
       <Repeat every={150}>
-        <Cut at={[[-7, -110], [7, -110], [9, -50], [-9, -50]]} fill="#8A5230" bulge={0} />
-        <Cut at={[[-46, -112], [-40, -160], [-4, -190], [36, -166], [48, -118], [6, -98]]} fill="#5E9A4E" />
+        <g transform="translate(0 -50)">
+          <Tree />
+        </g>
       </Repeat>
       <Cut at={band(-60, -58)} fill="#9CCB8A" bulge={0} />
       <g transform="translate(-102 -26) scale(0.86)">
         <Thing who="ayunan" ink={(color) => color} />
       </g>
       <g transform="translate(112 -26)">
-        {[-34, -14].map((x) => (
-          <Rod key={x} a={[x, -124]} b={[x, 0]} w={6} fill={CLOTH.biru[1]} />
-        ))}
-        {[-96, -72, -48, -24].map((y) => (
-          <Rod key={y} a={[-34, y]} b={[-14, y]} w={5} fill={CLOTH.biru[0]} />
-        ))}
-        <Cut at={[[-36, -106], [-4, -106], [30, -24], [52, -12], [52, 0], [24, -6], [-12, -92], [-36, -94]]} fill={CLOTH.kunyit[0]} bulge={0} />
+        <Slide />
       </g>
     </>
   );

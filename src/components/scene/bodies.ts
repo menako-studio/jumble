@@ -90,7 +90,7 @@ export interface Foot {
 }
 
 /** Benda yang baru ada bersama posenya. */
-export type Held = 'bola' | 'gelas' | 'buku' | 'game' | 'karet' | 'air' | 'mangkuk' | 'sendok' | 'sarung';
+export type Held = 'bola' | 'gelas' | 'buku' | 'game' | 'karet' | 'air' | 'mangkuk' | 'sendok' | 'sarung' | 'sapu' | 'apel';
 
 export interface Stance {
   /** Seberapa tinggi seluruh badan terangkat dari tanah. */
@@ -271,6 +271,17 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
     right: { chest: [9, 9], hand: 'genggam', palm: 40, front: true },
     holds: 'sarung',
   }),
+  // Yang dilihat ada di kanan.
+  lihat: () => ({ turn: 14, head: 3, left: HANG, right: { out: [0.72, -0.16], hand: 'tunjuk', palm: -42, front: true } }),
+  sapu: () => ({
+    lean: 4,
+    head: 5,
+    turn: 8,
+    left: { chest: [3, -6], hand: 'genggam', palm: -50, front: true },
+    right: { out: [0.06, 0.7], hand: 'genggam', palm: -10, front: true },
+    holds: 'sapu',
+  }),
+  'makan-apel': () => ({ left: HANG, right: { chest: [18, -9], hand: 'genggam', palm: 20, front: true }, holds: 'apel' }),
 };
 
 /** Kaki terangkat selama badan turun, jadi tidak menembus lantai di tengah gerakan. */
@@ -356,18 +367,22 @@ export function frameTop({ cast, decor }: Scene): number {
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
 const GAP = 144;
 const JUMP_GAP = 140;
+/** Berjalan berdua: yang di belakang tetap utuh, dan tujuannya masih terlihat di kanan. */
+const WALK_GAP = 100;
+/** Kucing besar di samping yang melihatnya. */
+const LOOK_GAP = 168;
 /** Berdua di lembar kalender yang sempit. Kuncir Sifa masih utuh. */
 const CLOSE_GAP = 100;
 /** Jarak bola dari penendangnya: bola dua pemain yang berhadapan jatuh di titik yang sama. */
 export const BALL_X = CLOSE_GAP / 2;
 const CLOSE: readonly Pose[] = ['tendang', 'baca', 'main-game'];
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
-const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam', 'malam'];
+const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam', 'malam', 'pagi', 'kamar', 'burung'];
 
 /** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
 const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air', 'mangkuk-kosong'];
-/** Di panggung besar benda itu bergeser sejauh ini ke kanan, karena tempatnya lebih lebar. */
-export const nearShift = ({ now }: Scene, decor: Decor) => (now && NEAR.includes(decor) ? 46 : 0);
+/** Di panggung besar, dan di foto berdua, benda itu bergeser sejauh ini ke kanan, karena tempatnya lebih lebar. */
+export const nearShift = ({ now, past, cast }: Scene, decor: Decor) => ((now || (past && cast.length > 1)) && NEAR.includes(decor) ? 46 : 0);
 const hasNear = (decor: readonly Decor[]) => decor.some((d) => NEAR.includes(d));
 
 /** Gambar di satu lembar kalender, dalam satuan tiga lembar berjajar. */
@@ -376,11 +391,11 @@ export const PANEL = { width: 154, height: 245 } as const;
 export const panelWidth = ({ cast, decor = [] }: Scene) => (cast.length > 1 || hasNear(decor) || cast[0].pose === 'jalan' ? 242 : 188);
 
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
-export function placeCast({ cast, decor = [], now }: Scene): number[] {
+export function placeCast({ cast, decor = [], now, past }: Scene): number[] {
   const together = (pose: Pose) => cast.length === 2 && cast.every((item) => item.pose === pose);
   const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
-  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : now && hasNear(decor) ? 96 : !now && CLOSE.some(together) ? CLOSE_GAP : GAP;
-  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : decor.includes('panci') ? -50 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
+  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : together('jalan') ? WALK_GAP : cast[0].pose === 'lihat' ? LOOK_GAP : (now || past) && hasNear(decor) ? 96 : !now && CLOSE.some(together) ? CLOSE_GAP : GAP;
+  const middle = cast.length === 1 && decor.some((d) => BESIDE.includes(d)) ? -66 : decor.includes('panci') ? -50 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
   return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
 }
 
