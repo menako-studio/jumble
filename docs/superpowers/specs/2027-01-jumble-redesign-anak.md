@@ -52,7 +52,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 | K4 | Kelas utama 4 sampai 6: kalimat pendek, teks isi paling kecil 18 px | Anggapan saya, **menunggu Adib** |
 | K5 | Tidak ada karakter pemandu. Rani, Bayu, dan Sifa adalah pemain di dalam kalimat; mereka tidak berbicara kepada anak | Anggapan saya, **menunggu Adib dan Allan** |
 | K6 | Judul ramah anak di atas, nama topik grammar di bawahnya | **Menunggu Allan.** Sampai dijawab, nama topik tetap jadi judul. Catatan untuk Allan: angka Romawi di "To be form I" sama bentuknya dengan kata *I* yang diajarkan unit itu |
-| K7 | "Coba dulu" di atas "Buat akun", tiga pilihan tetap ada begitu akun tersambung (K11) | **Menunggu Allan.** Dikerjakan di Tahap 5 |
+| K7 | "Coba dulu" di atas "Buat akun", tiga pilihan tetap ada begitu akun tersambung (K11) | Saya putuskan atas permintaan Adib (2 Januari 2027) dan diterapkan di PR 19. Ditunjukkan ke Allan lewat demo |
 | K8 | Font Atkinson Hyperlegible Next disimpan di repo (lisensi OFL) | **Disetujui Adib** bersama spec, 1 Januari 2027. Berkasnya masuk repo di PR 6 |
 | K9 | Latihan memeriksa tanpa tombol "Periksa"; jawaban benar lanjut otomatis | Mengubah aturan tombol "Periksa" di bagian R1 revisi 3. **Menunggu Adib** |
 | K10 | Waktu lampau ditandai bingkai foto, bukan warna langit | Berubah dari mockup Arah A. Alasannya di bagian 3. Diterapkan di Unit 4 (PR 16) |
@@ -61,6 +61,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 | K13 | Topik yang masih terkunci tampil dengan nama saja, tanpa 0% | Mengubah panel per topik dari Allan. Ditunjukkan ke Allan lewat demo sesudah desain ini tayang, jadi tidak lagi menahan `main` (Adib, 2 Januari 2027) |
 | K14 | "Kalimat hari ini" menempelkan gambar kalimatnya di dinding warung, bukan menambah barang | Berubah dari mockup Arah A. Alasannya di bagian 8. **Menunggu Adib** |
 | K15 | Tahap 5 menambah ragam soal: pilih gambar yang cocok, kata salah ketiga untuk soal dua pilihan, dan satu soal dari unit sebelumnya | Usulan saya, belum dirancang di spec ini. **Menunggu Adib** |
+| K16 | Sebelum email diminta, ada satu layar untuk orang tua ("Saya orang tua atau wali"). Ini ajakan, bukan pemeriksaan umur atau izin hukum, dan tidak ada data baru yang disimpan. Tombol akun di Profil juga lewat layar ini | Saya putuskan, diterapkan di PR 19. **Persetujuan orang tua secara hukum untuk akun anak tetap keputusan Allan** |
 
 ## 3. Hasil uji Arah A di atas kertas
 
@@ -432,6 +433,14 @@ Terbuka sebagai lembar di atas peta. Bentuknya sama dengan susun kata di Latihan
 |---|---|
 | Layar pertama, pertanyaan awal, `/akun` | Tampilan tetap seperti sekarang. Hanya K11 yang berlaku |
 | Profil | Tampilan tetap, termasuk XP dan streak sampai Allan menjawab K3. Ditambah "Kamu sudah belajar 4 hari." dan sakelar "Lanjut otomatis kalau jawaban benar" |
+
+Di Tahap 5 (PR 19), layar pertama, pertanyaan awal, dan `/akun` pindah ke gaya kertas potong:
+
+- Layar pertama memakai adegan *I am happy* dari Unit 1. Katanya berubah urutan sekali, lalu Rani melakukan kalimatnya. Katanya teks di atas papan, bukan keping, supaya tidak dikira tombol.
+- "Coba dulu tanpa akun" tombol utama, lalu "Buat akun" dan "Saya sudah punya akun" (K7). Tanpa layanan akun hanya "Mulai belajar" (K11).
+- Pertanyaan awal tidak ditanyakan lagi sesudah target harian dipilih atau ada bagian yang selesai.
+- `/akun` dibuka dengan langkah untuk orang tua (K16). Layar itu tanpa gambar: tidak ada tokoh yang terbaca sebagai orang tua.
+- Pesan galat berwarna kunyit, bukan merah. Di 375x667, isian dengan dua galat tidak menggulir.
 
 ### Sesi yang terputus
 

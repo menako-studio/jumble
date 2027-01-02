@@ -824,6 +824,34 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Kalimat yang berubah:** m2, p3, p5, q1, q4, dan q6. Alasannya di bagian 12 spec.
 
+### Tugas 19: Layar pertama, pertanyaan awal, akun (PR 19)
+
+**Hasil:** tamu melihat "Coba dulu tanpa akun" lebih dulu (K7), tidak mengulang pertanyaan awal, dan ada langkah untuk orang tua sebelum email diminta (K16). Ketiga layar memakai gaya kertas potong.
+
+**Berkas:** `src/pages/HomePage.tsx`, `src/pages/AccountPage.tsx`, `src/components/learn/{Onboarding,WelcomeHero,ChoiceCard}.tsx`, `src/components/profile/ProfileModal.tsx`, baru `src/components/session/{PaperPage.tsx,usePlay.ts}`, `src/learn/progress.ts`, `src/locales/{id,en}/translation.json`.
+
+**Antarmuka:** `answeredIntro(state: LearnState): boolean` di `progress.ts`, benar kalau `goalUnits` sudah ada atau `hasStarted`. Bentuk data tersimpan tidak berubah.
+
+**Langkah:**
+
+- [x] **1. Tes gagal** untuk `answeredIntro` di `tests/progress.test.ts`, di-commit lebih dulu.
+- [x] **2. Bangun** layar dan teksnya.
+- [x] **3. Periksa** di 375x667, 390 dan 1280 px, kedua bahasa.
+- [x] **4. Tinjau** alur, aksesibilitas, dan teks, lalu bantah temuannya.
+- [x] **5. PR** dengan base `feat/anak-unit-6`.
+
+**Hasil (2 Januari 2027):** 293 tes lolos, `tsc` dan build lolos, lint tetap 9 error lama. Di 375x667 tidak ada luapan ke samping atau ke bawah, dan semua tombol serta isian paling kecil 56 px.
+
+**Diperbaiki sesudah tinjauan:**
+
+- Satu ketukan pada "Saya orang tua atau wali" ikut mengirim formulir, karena React memakai ulang tombolnya. Dibuktikan dengan klik sungguhan di peramban (klik dari skrip tidak memunculkannya), diperbaiki dengan `key` yang berbeda. Tidak ada tes otomatisnya: proyek ini belum punya alat uji komponen.
+- Dari Profil ke akun lalu kembali menggandakan peta di riwayat. Sekarang mundur satu langkah.
+
+**Teks yang berubah** (tidak ada kalimat atau aturan grammar yang berubah):
+
+- Baru: "Minta bantuan orang tua", "Akun memakai email. Minta orang tua atau wali yang mengisinya.", "Saya orang tua atau wali", "Belajar dulu tanpa akun", dan padanan Inggrisnya.
+- Profil: "Masuk dengan Google" menjadi "Buat akun atau masuk".
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |
