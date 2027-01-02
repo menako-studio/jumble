@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ActionBar, PrimaryButton } from '../components/learn/PrimaryButton';
+import { BackButton, PaperPage, column } from '../components/session/PaperPage.tsx';
+import { primary, quiet } from '../components/session/paperStyles.ts';
 import { useAuth } from '../context/AuthContext';
 import { authFailure, validateCredentials } from '../lib/authForm';
 import type { AuthFailure, FieldError } from '../lib/authForm';
@@ -11,12 +12,11 @@ import { ACCOUNTS_ON } from '../lib/accounts.ts';
 
 type Mode = 'signup' | 'signin' | 'check';
 
-const roundButton =
-  'flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-surface-border bg-white text-ink-500 hover:bg-slate-100';
-const input =
-  'min-h-14 w-full rounded-2xl border-2 bg-white px-4 text-lg font-bold text-ink-900 outline-none focus:border-duo-blue-light aria-[invalid=true]:border-red-600';
-const link =
-  'min-h-11 self-center rounded-xl px-3 text-base font-extrabold text-sky-800 underline decoration-2 underline-offset-4 hover:bg-sky-50';
+const input = 'min-h-14 w-full border-2 border-nila bg-kapur px-4 text-lg font-bold text-nila aria-[invalid=true]:bg-kunyit/30';
+const link = `self-center justify-center text-center underline decoration-2 underline-offset-4 ${quiet}`;
+const heading = 'text-[1.625rem] font-extrabold leading-tight outline-none';
+/** "Belum pas" berwarna kunyit, bukan merah. */
+const warning = 'guntingan-2 bg-kunyit px-4 py-2 text-lg font-bold leading-snug';
 
 function GoogleIcon() {
   return (
@@ -29,7 +29,10 @@ function GoogleIcon() {
   );
 }
 
-/** Buat akun, masuk, dan layar "cek email". Tamu tetap bisa belajar tanpa halaman ini. */
+/**
+ * Buat akun, masuk, dan layar "cek email". Tamu tetap bisa belajar tanpa halaman ini.
+ * Sebelum email diminta ada satu layar untuk orang tua. Itu ajakan, bukan pemeriksaan umur atau izin hukum.
+ */
 export function AccountPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -46,6 +49,18 @@ export function AccountPage() {
   const [resent, setResent] = useState(false);
   // Setelah daftar atau masuk, tujuan ditentukan di sini, bukan oleh pengalihan pengguna yang sudah masuk.
   const [leaving, setLeaving] = useState(false);
+  const [adult, setAdult] = useState(false);
+  const gate = mode !== 'check' && !adult;
+
+  // Pindahkan fokus ke judul layar baru supaya pembaca layar membacanya dari atas.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const shown = useRef(gate ? 'gate' : mode);
+  useEffect(() => {
+    const now = gate ? 'gate' : mode;
+    if (shown.current === now) return;
+    shown.current = now;
+    titleRef.current?.focus();
+  }, [gate, mode]);
 
   if (!ACCOUNTS_ON) return <Navigate to="/" replace />;
   if (!user.isGuest && !leaving) return <Navigate to="/lessons" replace />;
@@ -119,153 +134,158 @@ export function AccountPage() {
 
   const fieldError = (name: 'email' | 'password') =>
     fieldErrors[name] && (
-      <p id={`${name}-error`} className="text-base font-bold text-red-700">
+      <p id={`${name}-error`} className={warning}>
         {t(`learn.account.err.${fieldErrors[name]}`)}
       </p>
     );
 
   const alert = failure && (
-    <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-base font-bold text-red-800">
+    <p role="alert" className={warning}>
       {t(`learn.account.fail.${failure}`)}
     </p>
   );
 
   return (
-    <form
-      noValidate
-      onSubmit={submit}
-      className="flex h-dvh flex-col bg-surface-canvas font-nunito text-ink-900"
-    >
-      <header className="mx-auto flex w-full max-w-[560px] items-center px-4 py-3.5">
-        <button
-          type="button"
-          onClick={() => navigate('/', { replace: true })}
-          aria-label={t('learn.account.back')}
-          className={roundButton}
-        >
-          <ArrowLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2.6} />
-        </button>
-      </header>
+    <PaperPage tone="bg-kapur">
+      <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
+        <header className="mx-auto flex w-full max-w-[560px] shrink-0 items-center">
+          <BackButton label={t('learn.account.back')} onClick={() => navigate('/', { replace: true })} />
+        </header>
 
-      <main className="mx-auto flex min-h-0 w-full max-w-[560px] flex-1 flex-col gap-5 overflow-y-auto px-6 py-3">
-        {mode === 'check' ? (
-          <>
-            <h1 className="text-[28px] font-black leading-tight">{t('learn.account.check.title')}</h1>
-            <p className="text-xl font-bold leading-snug text-ink-700">
-              {t('learn.account.check.body', { email: email.trim() })}
-            </p>
-            <p className="text-base font-bold text-ink-500">{t('learn.account.check.note')}</p>
-            {alert}
-            <p aria-live="polite" className="min-h-6 text-base font-bold text-duo-green-ink">
-              {resent && t('learn.account.check.resent')}
-            </p>
-            <button type="button" onClick={resend} disabled={busy} className={link}>
-              {t('learn.account.check.resend')}
-            </button>
-          </>
-        ) : (
-          <>
-            <div className="flex flex-col gap-1.5">
-              <h1 className="text-[28px] font-black leading-tight">{t(`learn.account.${mode}.title`)}</h1>
-              <p className="text-xl font-bold text-ink-700">{t(`learn.account.${mode}.sub`)}</p>
+        <div className={`flex flex-1 flex-col gap-4 pb-3 ${column}`}>
+          {gate ? (
+            <div className="flex flex-1 flex-col justify-center gap-3 text-center">
+              <h1 ref={titleRef} tabIndex={-1} className={heading}>
+                {t('learn.account.parent.title')}
+              </h1>
+              <p className="text-xl leading-snug [text-wrap:balance]">{t('learn.account.parent.body')}</p>
             </div>
-
-            {alert}
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="account-email" className="text-base font-black">
-                {t('learn.account.email')}
-              </label>
-              <input
-                id="account-email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                autoCapitalize="none"
-                spellCheck={false}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={!!fieldErrors.email}
-                aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-                className={`${input} border-surface-border`}
-              />
-              {fieldError('email')}
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="account-password" className="text-base font-black">
-                {t('learn.account.password')}
-              </label>
-              <div className="relative">
-                <input
-                  id="account-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  aria-invalid={!!fieldErrors.password}
-                  aria-describedby={fieldErrors.password ? 'password-error' : 'password-help'}
-                  className={`${input} border-surface-border pr-14`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-pressed={showPassword}
-                  aria-label={t(showPassword ? 'learn.account.hide' : 'learn.account.show')}
-                  className="absolute right-1 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl text-ink-500 hover:bg-slate-100"
-                >
-                  {showPassword ? (
-                    <EyeOff aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
-                  ) : (
-                    <Eye aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
-                  )}
-                </button>
+          ) : mode === 'check' ? (
+            <>
+              <h1 ref={titleRef} tabIndex={-1} className={heading}>
+                {t('learn.account.check.title')}
+              </h1>
+              <p className="text-xl leading-snug [overflow-wrap:anywhere]">{t('learn.account.check.body', { email: email.trim() })}</p>
+              <p className="text-lg">{t('learn.account.check.note')}</p>
+              {alert}
+              <p aria-live="polite" className="min-h-7 text-lg font-bold text-daun">
+                {resent && t('learn.account.check.resent')}
+              </p>
+              <button type="button" onClick={resend} disabled={busy} className={link}>
+                {t('learn.account.check.resend')}
+              </button>
+            </>
+          ) : (
+            <>
+              <div>
+                <h1 ref={titleRef} tabIndex={-1} className={heading}>
+                  {t(`learn.account.${mode}.title`)}
+                </h1>
+                <p className="text-xl">{t(`learn.account.${mode}.sub`)}</p>
               </div>
-              {fieldError('password')}
-              {mode === 'signup' && !fieldErrors.password && (
-                <p id="password-help" className="text-base font-bold text-ink-500">
-                  {t('learn.account.passwordHelp')}
-                </p>
-              )}
-            </div>
 
-            <div className="flex items-center gap-3 text-base font-bold text-ink-500" aria-hidden="true">
-              <span className="h-0.5 flex-1 bg-surface-border" />
-              {t('learn.account.or')}
-              <span className="h-0.5 flex-1 bg-surface-border" />
-            </div>
+              {alert}
 
-            <button
-              type="button"
-              onClick={google}
-              disabled={busy}
-              className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-surface-border bg-white px-4 text-lg font-black text-ink-900 hover:bg-slate-100"
-            >
-              <GoogleIcon />
-              <span>{t('learn.account.google')}</span>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="account-email" className="text-lg font-extrabold">
+                  {t('learn.account.email')}
+                </label>
+                <input
+                  id="account-email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={!!fieldErrors.email}
+                  aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+                  className={input}
+                />
+                {fieldError('email')}
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label htmlFor="account-password" className="text-lg font-extrabold">
+                  {t('learn.account.password')}
+                </label>
+                <div className="relative">
+                  <input
+                    id="account-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    aria-invalid={!!fieldErrors.password}
+                    aria-describedby={fieldErrors.password ? 'password-error' : mode === 'signup' ? 'password-help' : undefined}
+                    className={`${input} pr-16`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-pressed={showPassword}
+                    aria-label={t(showPassword ? 'learn.account.hide' : 'learn.account.show')}
+                    className="absolute right-0 top-0 grid h-14 w-14 place-items-center [outline-offset:-3px]"
+                  >
+                    {showPassword ? (
+                      <EyeOff aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
+                    ) : (
+                      <Eye aria-hidden="true" className="h-6 w-6" strokeWidth={2.4} />
+                    )}
+                  </button>
+                </div>
+                {fieldError('password')}
+                {mode === 'signup' && !fieldErrors.password && (
+                  <p id="password-help" className="text-lg">
+                    {t('learn.account.passwordHelp')}
+                  </p>
+                )}
+              </div>
+
+              <p className="text-center text-lg" aria-hidden="true">
+                {t('learn.account.or')}
+              </p>
+
+              <button
+                type="button"
+                onClick={google}
+                disabled={busy}
+                className="flex min-h-14 w-full shrink-0 items-center justify-center gap-3 border-2 border-nila bg-kapur px-4 text-xl font-bold"
+              >
+                <GoogleIcon />
+                <span>{t('learn.account.google')}</span>
+              </button>
+            </>
+          )}
+        </div>
+
+        <div className={`flex shrink-0 flex-col gap-1 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 ${column}`}>
+          {gate ? (
+            <>
+              <button type="button" onClick={() => setAdult(true)} className={`w-full ${primary}`}>
+                {t('learn.account.parent.cta')}
+              </button>
+              <button type="button" onClick={goOrientation} className={link}>
+                {t('learn.account.parent.later')}
+              </button>
+            </>
+          ) : mode === 'check' ? (
+            <button type="button" onClick={goOrientation} className={`w-full ${primary}`}>
+              {t('learn.account.check.later')}
             </button>
-          </>
-        )}
-      </main>
-
-      <ActionBar>
-        {/* Tombol kirim tak terlihat supaya Enter di kolom ikut mengirim formulir. */}
-        <button type="submit" tabIndex={-1} aria-hidden="true" className="sr-only" />
-        {mode === 'check' ? (
-          <PrimaryButton onClick={goOrientation} tone="read">
-            {t('learn.account.check.later')}
-          </PrimaryButton>
-        ) : (
-          <>
-            <PrimaryButton onClick={submit} disabled={busy}>
-              {t(`learn.account.${mode}.cta`)}
-            </PrimaryButton>
-            <button type="button" onClick={switchMode} className={link}>
-              {t(`learn.account.${mode}.switch`)}
-            </button>
-          </>
-        )}
-      </ActionBar>
-    </form>
+          ) : (
+            <>
+              <button type="submit" disabled={busy} className={`w-full disabled:cursor-default disabled:text-nila disabled:[--kertas:theme(colors.siang/45%)] ${primary}`}>
+                {t(`learn.account.${mode}.cta`)}
+              </button>
+              <button type="button" onClick={switchMode} className={link}>
+                {t(`learn.account.${mode}.switch`)}
+              </button>
+            </>
+          )}
+        </div>
+      </form>
+    </PaperPage>
   );
 }

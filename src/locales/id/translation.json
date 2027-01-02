@@ -310,6 +310,12 @@
       "show": "Tampilkan password",
       "hide": "Sembunyikan password",
       "or": "atau",
+      "parent": {
+        "title": "Minta bantuan orang tua",
+        "body": "Akun memakai email. Minta orang tua atau wali yang mengisinya.",
+        "cta": "Saya orang tua atau wali",
+        "later": "Belajar dulu tanpa akun"
+      },
       "google": "Lanjut dengan Google",
       "check": {
         "title": "Cek emailmu",
@@ -349,7 +355,7 @@
       "best": "Rekor streak",
       "language": "Bahasa",
       "sound": "Suara",
-      "google": "Masuk dengan Google"
+      "account": "Buat akun atau masuk"
     },
     "toast": {
       "day": "Kerja bagus hari ini!"

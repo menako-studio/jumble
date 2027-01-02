@@ -1,46 +1,40 @@
-import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import type { LearnScreenData } from '../../content/schema.ts';
+import { Scene } from '../scene/Scene.tsx';
 
-const SENTENCE = ['I', 'am', 'happy'];
-const JUMBLED = ['happy', 'I', 'am'];
-const HOLD_SENTENCE_MS = 3200;
-const HOLD_JUMBLED_MS = 1100;
+/** Kata yang belum tersusun: "happy I am". */
+const JUMBLED = [2, 0, 1];
 
 /**
- * Gambar sambutan: tiga kata acak menyusun diri menjadi satu kalimat, lalu mengulang pelan.
- * Kata digambar sebagai teks datar, bukan ubin, supaya tidak terbaca sebagai tombol.
+ * Gambar sambutan: kalimat pertama Unit 1 tersusun sekali, dan pemainnya melakukan kalimat itu.
+ * Katanya teks di atas papan, bukan keping, supaya tidak terbaca sebagai tombol.
  */
-export function WelcomeHero() {
-  const reduceMotion = useReducedMotion();
-  const [built, setBuilt] = useState(false);
-  const inOrder = reduceMotion || built;
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timer = setTimeout(() => setBuilt((b) => !b), built ? HOLD_SENTENCE_MS : HOLD_JUMBLED_MS);
-    return () => clearTimeout(timer);
-  }, [built, reduceMotion]);
-
+export function WelcomeScene({ screen, built }: { screen: LearnScreenData; built: boolean }) {
   return (
-    <div aria-hidden="true" lang="en" className="flex flex-col items-center gap-3">
-      <p className="flex gap-4 text-[46px] font-black leading-none">
-        {(inOrder ? SENTENCE : JUMBLED).map((word) => (
+    <div aria-hidden="true" className="h-full">
+      <Scene scene={screen.scene!} moment={built ? 'benar' : 'tunggu'} label="" />
+    </div>
+  );
+}
+
+export function WelcomeSentence({ screen, built }: { screen: LearnScreenData; built: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const { words, highlight } = screen.example;
+  const order = built ? words.map((_, i) => i) : JUMBLED;
+  return (
+    <div aria-hidden="true" className="kertas guntingan-2 px-4 py-3 [--kertas:theme(colors.kapur)]">
+      <p lang="en" className="flex flex-wrap justify-center gap-x-2.5 text-[1.75rem] font-extrabold leading-[1.35]">
+        {order.map((i) => (
           <motion.span
-            key={word}
+            key={i}
             layout={!reduceMotion}
-            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-            className={word === 'am' ? 'text-sky-700' : 'text-ink-900'}
+            transition={{ duration: 0.5 }}
+            className={highlight.includes(i) ? 'border-b-4 border-current' : 'border-b-4 border-transparent'}
           >
-            {word}
+            {built && i === words.length - 1 ? `${words[i]}.` : words[i]}
           </motion.span>
         ))}
       </p>
-      <motion.div
-        className="h-1.5 w-full origin-left rounded-full bg-duo-green"
-        initial={false}
-        animate={{ scaleX: inOrder ? 1 : 0.12, opacity: inOrder ? 1 : 0.35 }}
-        transition={reduceMotion ? { duration: 0 } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-      />
     </div>
   );
 }

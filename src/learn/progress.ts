@@ -272,6 +272,11 @@ export function unitPercent(s: LearnState, unitId: string, playable: readonly st
   return playable.includes(unitId) ? Math.round((stagesDone(s, unitId) / STAGES.length) * 100) : 0;
 }
 
+/** Pertanyaan awal tidak ditanyakan lagi sesudah target dipilih, atau sesudah ada yang dipelajari. */
+export function answeredIntro(s: LearnState): boolean {
+  return s.goalUnits !== undefined || hasStarted(s);
+}
+
 export function hasStarted(s: LearnState): boolean {
   return Object.values(s.stages).some((n) => n > 0);
 }
