@@ -784,7 +784,7 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 **Antarmuka**
 - Pose baru: `lihat` (menunjuk ke kanan atas), `sapu`, `makan-apel`. Hiasan baru: `burung`, `kamar`, `pagi`, dan tujuan di ujung jalan: `ke-taman`, `ke-rumah`. Tanpa hiasan tujuan, `jalan` tetap menuju sekolah.
 - Benda pilihan baru: `burung`, `sapu`, `apel`.
-- `isCorrect`: *this morning* boleh di depan atau di belakang, sama seperti *yesterday*.
+- `isCorrect`: *this morning* boleh di depan atau di belakang, sama seperti *yesterday*. Keduanya satu keping, karena enam keping tidak muat di 375x667.
 
 **Langkah**
 - [ ] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: foto hanya di Unit 4 dan 5, gambar sesuai kegiatan di kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa kata kerjanya, kata Inggris bertanda, petunjuk dua bahasa. `tests/session.test.ts`: *this morning* di depan. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.

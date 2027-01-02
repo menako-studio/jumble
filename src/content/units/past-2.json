@@ -724,16 +724,14 @@
         "I",
         "ate",
         "rice",
-        "this",
-        "morning"
+        "this morning"
       ],
       "jumbledOptions": [
         "rice",
         "eat",
-        "this",
+        "this morning",
         "ate",
-        "I",
-        "morning"
+        "I"
       ],
       "explanation": {
         "rule": "eat → ate",

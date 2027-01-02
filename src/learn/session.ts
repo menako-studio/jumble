@@ -257,10 +257,9 @@ export function isCorrect(q: UnitQuestion, answer: string | string[]): boolean {
   if (Array.isArray(q.correctAnswer)) {
     if (!Array.isArray(answer)) return false;
     // "Yesterday he was tired" sama benarnya dengan "He was tired yesterday".
-    const right = q.correctAnswer.join(' ');
-    const time = ['yesterday', 'this morning'].find((words) => right.endsWith(` ${words}`));
-    const given = answer.join(' ');
-    return checkAnswer(time && given.startsWith(`${time} `) ? `${given.slice(time.length + 1)} ${time}`.split(' ') : answer, q.correctAnswer);
+    const last = q.correctAnswer.at(-1)!;
+    const front = ['yesterday', 'this morning'].includes(last) && answer[0] === last;
+    return checkAnswer(front ? [...answer.slice(1), last] : answer, q.correctAnswer);
   }
   return typeof answer === 'string' && answer === q.correctAnswer;
 }
