@@ -786,11 +786,17 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 - Benda pilihan baru: `burung`, `sapu`, `apel`.
 
 **Langkah**
-- [ ] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: foto hanya di Unit 4 dan 5, gambar sesuai kegiatan di kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa kata kerjanya, kata Inggris bertanda, petunjuk dua bahasa. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.
-- [ ] **2. Data dan gambar** sampai semua tes lolos.
-- [ ] **3. Periksa di `/adegan?unit=past-2`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
-- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2, 3, dan 5, lalu memilih waktunya dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
-- [ ] **5. Buka PR, berhenti.**
+- [x] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: foto hanya di Unit 4 dan 5, gambar sesuai kegiatan di kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa kata kerjanya, kata Inggris bertanda, petunjuk dua bahasa. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.
+- [x] **2. Data dan gambar** sampai semua tes lolos.
+- [x] **3. Periksa di `/adegan?unit=past-2`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [x] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2, 3, dan 5, lalu memilih waktunya dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
+- [x] **5. Buka PR, berhenti.**
+
+**Hasil (2 Januari 2027):** tiga penebak AI membedakan "setiap hari", "sedang terjadi", dan "sudah lewat" di semua 27 gambar, dan menyebut kegiatan yang benar di semua 19 gambar Unit 5. Yang masih ragu: isi mangkuk (nasi atau mi) dan arah jalan di q2 (pulang atau berangkat). Dihitung bersama tombol Mulai, Unit 5 selesai dalam 37 ketukan bila semua benar dan 39 dengan dua jawaban salah. Tidak ada layar yang menggulir di 375x667. Gambar Unit 1 sampai 4 dibandingkan sebelum dan sesudahnya: tidak ada yang berubah. Belum diuji ke orang dewasa sungguhan atau anak, dan belum ditinjau guru.
+
+**Diperbaiki sesudah main dan tinjauan:** keping *this morning* diganti *yesterday* karena papannya menggulir; kata kerja di jawaban benar selalu disebut dan digarisbawahi; aturan m2 menyebut "kata kerjanya"; petunjuk c1 dan p5 kembali memakai pola *play → played*, tidak menyebut jawabannya; letak burung, kucing, kasur, dan dua orang yang berjalan kini dijaga tes.
+
+**Kalimat yang berubah:** c3, q4, dan q6. Alasannya di bagian 12 spec.
 
 ## Cakupan brief
 
