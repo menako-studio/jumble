@@ -89,7 +89,7 @@ Arah ini kuat untuk kegiatan dan lemah untuk sifat, hubungan, waktu lampau, dan 
 | Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga lembar kalender berjajar** (Senin, Selasa, Rabu), diam. Sedang = satu panggung besar, bergerak |
 | Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
 
-Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Bingkai foto dibuktikan di Unit 4: dari 27 gambar Unit 2, 3, dan 4 yang dicampur, ketiganya selalu benar memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Orang dewasa sungguhan belum mengujinya.
+Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Bingkai foto dibuktikan di Unit 4: dari 27 gambar Unit 2, 3, dan 4 yang dicampur, ketiganya selalu benar memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Hasil yang sama didapat untuk 27 gambar Unit 2, 3, dan 5. Orang dewasa sungguhan belum mengujinya.
 
 **Aturan kalau gambar tidak bisa jujur.** Tiap adegan dinilai jelas, lemah, atau gagal. Lemah tetap tampil bersama arti bahasa Indonesia. Gagal berarti adegannya diubah, atau kalimatnya masuk daftar guru (bagian 12). Gambar yang mendukung jawaban salah tidak pernah ditampilkan.
 
@@ -136,7 +136,7 @@ Acuan gambar: `docs/design/2027-01-arah/tokoh.html` (lokal, tidak ikut repo).
 - Satu kata yang dipasang, satu perubahan, 500 ms. Tirai kuis 700 ms.
 - Tidak ada yang bergerak sebelum anak mengetuk, kecuali adegan Materi yang dimainkan sekali saat layar dibuka.
 - Tidak ada gerak berulang, dengan satu pengecualian: **yang sedang terjadi** (Unit 3). Di sana geraknya adalah artinya. Sesudah kalimatnya benar, kegiatannya berulang 4 detik lalu berhenti di pose yang sama. Seluruhnya di bawah 5 detik, jadi tidak perlu tombol jeda (WCAG 2.2.2). Lanjut otomatis tidak menunggu kegiatannya selesai. Gambar kecil di dinding warung selalu diam.
-- **Yang sudah lewat** (Unit 4) ada di dalam foto cetak yang dijepit di tali, dan fotonya tidak bergerak. Saat kalimatnya benar, orangnya langsung berpose lalu warnanya muncul, seperti foto yang baru dicuci.
+- **Yang sudah lewat** (Unit 4 dan 5) ada di dalam foto cetak yang dijepit di tali, dan fotonya tidak bergerak. Saat kalimatnya benar, orangnya langsung berpose lalu warnanya muncul, seperti foto yang baru dicuci.
 - Sifat tidak digambar sebagai perubahan. *The cat is small* berarti kucingnya memang kecil, bukan mengecil.
 - Perayaan hanya di Selesai. Tidak ada konfeti di tengah unit.
 - `prefers-reduced-motion`: adegan langsung ke keadaan akhir, dan lanjut otomatis mati.
@@ -267,6 +267,30 @@ Benda yang dipegang (bola, gelas, buku, gim) baru muncul bersama posenya, jadi g
 | q5 | He was tired yesterday | halaman | Bayu terduduk, berkeringat | jelas |
 | q6 | We were happy | halaman | Sifa dan Rani melompat | jelas |
 
+**Sembilan belas adegan Unit 5 (PR 17).** Semuanya `past: true`. Nilainya dari tiga penebak AI yang melihat gambarnya tanpa kalimat, dicampur dengan empat gambar Unit 2 dan empat gambar Unit 3.
+
+| Id | Kalimat | Tempat | Isi foto | Nilai |
+|---|---|---|---|---|
+| m1 | I played football yesterday | halaman | Rani menendang bola | jelas |
+| c1 | She watched TV last night | rumah | Jendela malam, Sifa duduk di depan TV | jelas |
+| m2 | She played football yesterday | halaman | Sifa menendang bola | jelas |
+| c2 | He played football yesterday | halaman | Bayu menendang bola | jelas |
+| m3 | I went to school | jalan | Rani bertas berjalan ke arah sekolah | jelas |
+| c3 | He went to the park yesterday | jalan | Bayu berjalan ke arah ayunan dan perosotan | jelas |
+| m4 | She ate rice | rumah | Sifa memegang mangkuk dan sendok | jelas; isi mangkuknya kadang dikira nasi goreng atau mi |
+| c4 | I saw a bird yesterday | halaman | Rani menunjuk burung di atas tiang | jelas; kadang dikira hendak menyentuh burungnya |
+| p1 | We played games yesterday | rumah | Sifa dan Rani memegang stik game | jelas |
+| p2 | She went to school yesterday | jalan | Sifa bertas berjalan ke arah sekolah | jelas |
+| p3 | I ate an apple | halaman | Rani menggigit apel | jelas |
+| p4 | They watched TV last night | rumah | Jendela malam, Sifa dan Bayu di depan TV | jelas |
+| p5 | He walked to school | jalan | Bayu bertas berjalan ke arah sekolah | jelas |
+| q1 | I cleaned my room yesterday | rumah | Rani menyapu di samping kasur yang rapi | jelas |
+| q2 | They went home yesterday | jalan | Sifa dan Bayu bertas berjalan ke arah rumah | jelas; kadang dikira berangkat, bukan pulang |
+| q3 | He saw a big cat yesterday | halaman | Bayu menunjuk kucing besar | jelas; kadang dikira hendak mengelus kucingnya |
+| q4 | She played games yesterday | rumah | Sifa memegang stik game | jelas |
+| q5 | We went to the park | jalan | Sifa dan Rani berjalan ke arah ayunan dan perosotan | jelas |
+| q6 | I ate rice yesterday | rumah | Rani memegang mangkuk dan sendok | jelas; isi mangkuknya kadang dikira nasi goreng atau mi |
+
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
 Arti bahasa Indonesia tampil di bawah kalimat. Soal pilih kalimat (p3, q4) belum punya arti di data, jadi ditambah bidang `meaning`. Di antarmuka Inggris arti tidak ditampilkan, seperti sekarang.
@@ -308,7 +332,7 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Terkunci | Lahan siluet, nama topik terbaca, "Selesaikan Unit 1 dulu." Tidak ada 0% |
 | Selesai | 100%, benda pilihan anak berdiri di lahan. Mengetuknya menampilkan dan membacakan kalimatnya. Tiga langkah bisa diulang |
 | Selesai, benda belum dipilih | Tempat kosong dan tombol "Pilih satu untuk kampungmu" |
-| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 5 dan 6) |
+| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 6) |
 | Semua selesai | Tidak ada langkah aktif. "Kalimat hari ini" jadi ajakan utama |
 | Semua selesai, kalimat hari ini sudah jadi | "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?" |
 | Future | Lahan `subuh`, "Segera hadir" |
@@ -564,6 +588,54 @@ interface Unit {
 | hadiah `mangkuk` |  | The cat was hungry. |
 | hadiah `selimut` |  | It was cold last night. |
 
+**Teks mengajar baru di Unit 5** (perlu ditinjau guru)
+
+| Bidang | Indonesia | Inggris |
+|---|---|---|
+| `intro` | Hari ini kamu belajar kata kerja untuk yang sudah lewat. | Today you will learn verbs for the past. |
+| m1 `rule` | Kalau sudah lewat, kata kerjanya ditambah ed. | In the past, the verb takes ed. |
+| m1 `meet` | \*Played\* artinya bermain, untuk yang sudah lewat. | This photo is from yesterday. Use \*played\* for the past. |
+| m2 `rule` | Kata kerjanya sama untuk semua orang, tanpa s. | Everyone uses the same form, without s. |
+| m3 `rule` | Ada yang tidak ditambah ed: go jadi went. | Some verbs change: go becomes went. |
+| m3 `meet` | \*Went\* artinya pergi, untuk yang sudah lewat. | \*Went\* is \*go\* for the past. |
+| m4 `rule` | Eat jadi ate, dan see jadi saw. | Eat becomes ate, and see becomes saw. |
+| m4 `meet` | \*Ate\* artinya makan, dan \*saw\* artinya melihat, untuk yang sudah lewat. | \*Ate\* is \*eat\* for the past. \*Saw\* is \*see\* for the past. |
+| `wordNotes.play` | Kata \*play\* untuk kebiasaan. Yang sudah lewat memakai \*played\*. | Use \*play\* for habits. For the past, use \*played\*. |
+| `wordNotes.plays` | Kata \*plays\* untuk kebiasaan. Yang sudah lewat memakai \*played\*. | Use \*plays\* for habits. For the past, use \*played\*. |
+| `wordNotes.watches` | Kata \*watches\* untuk kebiasaan. Yang sudah lewat memakai \*watched\*. | Use \*watches\* for habits. For the past, use \*watched\*. |
+| `wordNotes.walks` | Kata \*walks\* untuk kebiasaan. Yang sudah lewat memakai \*walked\*. | Use \*walks\* for habits. For the past, use \*walked\*. |
+| `wordNotes.clean` | Kata \*clean\* untuk kebiasaan. Yang sudah lewat memakai \*cleaned\*. | Use \*clean\* for habits. For the past, use \*cleaned\*. |
+| `wordNotes.go` | Kata \*go\* untuk kebiasaan. Yang sudah lewat memakai \*went\*. | Use \*go\* for habits. For the past, use \*went\*. |
+| `wordNotes.goes` | Kata \*goes\* untuk kebiasaan. Yang sudah lewat memakai \*went\*. | Use \*goes\* for habits. For the past, use \*went\*. |
+| `wordNotes.eat` | Kata \*eat\* untuk kebiasaan. Yang sudah lewat memakai \*ate\*. | Use \*eat\* for habits. For the past, use \*ate\*. |
+| `wordNotes.see` | Kata \*see\* untuk kebiasaan. Yang sudah lewat memakai \*saw\*. | Use \*see\* for habits. For the past, use \*saw\*. |
+| `wordNotes.sees` | Kata \*sees\* untuk kebiasaan. Yang sudah lewat memakai \*saw\*. | Use \*sees\* for habits. For the past, use \*saw\*. |
+| `wordNotes.eated` | Kata \*eat\* tidak ditambah \*ed\*. Yang sudah lewat memakai \*ate\*. | Do not add \*ed\* to \*eat\*. For the past, use \*ate\*. |
+| `wordNotes.played` | Kata \*played\* untuk yang sudah lewat. Untuk kebiasaan, kita pakai \*play\*. | Use \*played\* for the past. For habits, use \*play\*. |
+| `wordNotes.walked` | Kata \*walked\* untuk yang sudah lewat. Untuk kebiasaan, kita pakai \*walk\*. | Use \*walked\* for the past. For habits, use \*walk\*. |
+| `wordNotes.went` | Kata \*went\* untuk yang sudah lewat. Untuk kebiasaan, kita pakai \*go\*. | Use \*went\* for the past. For habits, use \*go\*. |
+| `wordNotes.ate` | Kata \*ate\* untuk yang sudah lewat. Untuk kebiasaan, kita pakai \*eat\*. | Use \*ate\* for the past. For habits, use \*eat\*. |
+| `canDo` | Sekarang kamu bisa bercerita tentang yang kamu lakukan kemarin. | Now you can say what you did yesterday. |
+| p3 `meaning` | Tadi aku makan apel. |  |
+| q4 `meaning` | Kemarin dia bermain game. |  |
+| c3 `prompt_id` | Kemarin dia pergi ke taman. |  |
+| p5 `prompt` | Tadi dia berjalan ke sekolah. | Talk about Bayu earlier today. To school, on foot. |
+| q5 `prompt` | Tadi kami pergi ke taman. | Talk about you and Sifa earlier today. Where to? The park. |
+| q6 `prompt` | Kemarin aku makan nasi. | Talk about yourself yesterday. In your bowl: rice. |
+| c1, p1, p5, q1 alasan | Untuk yang sudah lewat, kata kerjanya ditambah \*ed\*. | For the past, we add \*ed\* to the verb. |
+| c2, p4, q4 alasan | Untuk yang sudah lewat, kata kerjanya sama untuk semua orang. Kita tidak menambah \*s\*. | In the past, the verb is the same for everyone. We do not add \*s\*. |
+| c3, p2, q2, q5 alasan | \*Go\* tidak ditambah \*ed\*. Untuk yang sudah lewat, kita pakai \*went\*. | \*Go\* does not take \*ed\*. For the past, we use \*went\*. |
+| c4, q3 alasan | \*See\* tidak ditambah \*ed\*. Untuk yang sudah lewat, kita pakai \*saw\*. | \*See\* does not take \*ed\*. For the past, we use \*saw\*. |
+| p3, q6 alasan | \*Eat\* tidak ditambah \*ed\*. Untuk yang sudah lewat, kita pakai \*ate\*. | \*Eat\* does not take \*ed\*. For the past, we use \*ate\*. |
+| c1, p1, p5 `hint` | play → played | play → played |
+| c2, p4 `hint` | I played, she played | I played, she played |
+| c3, p2 `hint` | go → went | go → went |
+| c4 `hint` | see → saw | see → saw |
+| p3 `hint` | eat → ate | eat → ate |
+| hadiah `burung` |  | I saw a bird yesterday. |
+| hadiah `sapu` |  | I cleaned my room yesterday. |
+| hadiah `apel` |  | I ate an apple. |
+
 **Progress** (`jumble_learn_v1`, tetap `v: 1`)
 
 ```ts
@@ -627,12 +699,14 @@ Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini ti
 
 **Diputuskan di Unit 4:** *Yesterday he was tired* (past-1-q5) juga diterima, karena sama benarnya. Di Kalimat hari ini kata *yesterday* di ujung contoh tidak ikut disusun, supaya papannya muat di ponsel.
 
-**Kalimat yang gambarnya gagal dan perlu keputusan sebelum unitnya dikerjakan** (Unit 4 sudah selesai)
+**Unit 5 (PR 17).** Tiga kalimat berubah: c3 dari *We went to the park yesterday.* menjadi *He went to the park yesterday.* (Kemarin dia pergi ke taman.), karena hampir sama dengan q5; q4 dari *She played football yesterday.* menjadi *She played games yesterday.* (Kemarin dia bermain game.), karena kalimat yang sama sudah menjadi contoh Materi; q6 dari *I ate rice this morning.* menjadi *I ate rice yesterday.* (Kemarin aku makan nasi.), karena enam keping tidak muat di ponsel kecil. Pilihan di c3 kini *goes* dan *went*, mengikuti *he*. Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
+
+**Diputuskan di Unit 5:** keping susun kata paling panjang sembilan huruf, sepanjang *yesterday*. Semua tempat di papan selebar keping terpanjang, jadi keping yang lebih panjang membuat papannya empat baris di ponsel selebar 360 px.
+
+**Kalimat yang gambarnya gagal dan perlu keputusan sebelum unitnya dikerjakan** (Unit 4 dan 5 sudah selesai)
 
 | Id | Kalimat | Masalah | Usul |
 |---|---|---|---|
-| past-2-m3, p2, p5 | went to school, walked to school | Terbaca sudah sampai atau pulang | Gambar perjalanan: rumah di belakang, sekolah di depan |
-| past-2-c1, p4, q6 | last night, this morning | Jam | Malam dan pagi di dalam bingkai foto |
 | past-3-m2, p5 | He / She did not go. | Tanpa tujuan tidak bisa digambar | Tambah tujuan, misalnya *to school* |
 | past-3-p3 | Did you see it? | *it* tidak menunjuk apa pun | Ganti dengan benda |
 | past-3-c2, c3 | We did not go to school. / Did she go to school? | Terbaca pulang; siluet terbaca "ya" | Tas tergantung di rumah; balon bertanda tanya |

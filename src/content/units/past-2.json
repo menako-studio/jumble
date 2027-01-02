@@ -2,15 +2,16 @@
   "id": "past-2",
   "tense": "past",
   "intro": {
-    "id": "Hari ini kamu belajar kata kerja untuk hal yang sudah terjadi.",
-    "en": "Today you learn verbs for things that already happened."
+    "id": "Hari ini kamu belajar kata kerja untuk yang sudah lewat.",
+    "en": "Today you will learn verbs for the past."
   },
+  "look": "kampung",
   "learn": [
     {
       "concept": "past-ed",
       "rule": {
-        "id": "Sudah terjadi: tambah ed.",
-        "en": "Already happened: add ed."
+        "id": "Kalau sudah lewat, kata kerjanya ditambah ed.",
+        "en": "In the past, the verb takes ed."
       },
       "example": {
         "words": [
@@ -26,6 +27,22 @@
       "meaning": {
         "id": "Kemarin aku bermain bola."
       },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "meet": {
+          "id": "*Played* artinya bermain, untuk yang sudah lewat.",
+          "en": "This photo is from yesterday. Use *played* for the past."
+        }
+      },
       "check": {
         "id": "past-2-c1",
         "type": "fill_in_blank",
@@ -40,20 +57,38 @@
         ],
         "correctAnswer": "watched",
         "hint": {
-          "id": "play → played"
+          "id": "play → played",
+          "en": "play → played"
         },
         "explanation": {
           "rule": "play → played",
-          "detailedReason": "For something that already happened, we add ed to the verb.",
-          "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
+          "detailedReason": "For the past, we add *ed* to the verb.",
+          "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah *ed*."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "sifa",
+              "pose": "tonton",
+              "mood": "senang",
+              "face": "kanan"
+            }
+          ],
+          "subject": 1,
+          "past": true,
+          "decor": [
+            "tv",
+            "malam"
+          ]
         }
       }
     },
     {
       "concept": "past-same",
       "rule": {
-        "id": "Semua orang pakai bentuk yang sama.",
-        "en": "Everyone uses the same form."
+        "id": "Kata kerjanya sama untuk semua orang, tanpa s.",
+        "en": "Everyone uses the same form, without s."
       },
       "example": {
         "words": [
@@ -70,6 +105,18 @@
       "meaning": {
         "id": "Kemarin dia bermain bola."
       },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true
+      },
       "check": {
         "id": "past-2-c2",
         "type": "fill_in_blank",
@@ -84,19 +131,32 @@
         ],
         "correctAnswer": "played",
         "hint": {
-          "id": "I played, she played"
+          "id": "I played, she played",
+          "en": "I played, she played"
         },
         "explanation": {
           "rule": "I played, she played",
-          "detailedReason": "In the past, the verb is the same for everyone. No s.",
-          "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
+          "detailedReason": "In the past, the verb is the same for everyone. We do not add *s*.",
+          "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya sama untuk semua orang. Kita tidak menambah *s*."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "bayu",
+              "pose": "tendang",
+              "mood": "senang"
+            }
+          ],
+          "subject": 1,
+          "past": true
         }
       }
     },
     {
       "concept": "past-went",
       "rule": {
-        "id": "Ada yang berubah: go jadi went.",
+        "id": "Ada yang tidak ditambah ed: go jadi went.",
         "en": "Some verbs change: go becomes went."
       },
       "example": {
@@ -113,34 +173,68 @@
       "meaning": {
         "id": "Tadi aku pergi ke sekolah."
       },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "meet": {
+          "id": "*Went* artinya pergi, untuk yang sudah lewat.",
+          "en": "*Went* is *go* for the past."
+        }
+      },
       "check": {
         "id": "past-2-c3",
         "type": "fill_in_blank",
         "concepts": [
           "past-went"
         ],
-        "prompt": "We _____ to the park yesterday.",
-        "prompt_id": "Kemarin kami pergi ke taman.",
+        "prompt": "He _____ to the park yesterday.",
+        "prompt_id": "Kemarin dia pergi ke taman.",
         "options": [
-          "go",
+          "goes",
           "went"
         ],
         "correctAnswer": "went",
         "hint": {
-          "id": "go → went"
+          "id": "go → went",
+          "en": "go → went"
         },
         "explanation": {
           "rule": "go → went",
-          "detailedReason": "Go does not take ed. It becomes went.",
-          "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
+          "detailedReason": "*Go* does not take *ed*. For the past, we use *went*.",
+          "detailedReason_id": "*Go* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *went*."
+        },
+        "scene": {
+          "place": "jalan",
+          "cast": [
+            {
+              "who": "bayu",
+              "pose": "jalan",
+              "mood": "senang",
+              "face": "kanan"
+            }
+          ],
+          "subject": 1,
+          "past": true,
+          "decor": [
+            "ke-taman"
+          ]
         }
       }
     },
     {
       "concept": "past-ate",
       "rule": {
-        "id": "Eat jadi ate, see jadi saw.",
-        "en": "Eat becomes ate, see becomes saw."
+        "id": "Eat jadi ate, dan see jadi saw.",
+        "en": "Eat becomes ate, and see becomes saw."
       },
       "example": {
         "words": [
@@ -154,6 +248,22 @@
       },
       "meaning": {
         "id": "Tadi dia makan nasi."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "makan",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "meet": {
+          "id": "*Ate* artinya makan, dan *saw* artinya melihat, untuk yang sudah lewat.",
+          "en": "*Ate* is *eat* for the past. *Saw* is *see* for the past."
+        }
       },
       "check": {
         "id": "past-2-c4",
@@ -169,12 +279,28 @@
         ],
         "correctAnswer": "saw",
         "hint": {
-          "id": "eat → ate, see → saw"
+          "id": "see → saw",
+          "en": "see → saw"
         },
         "explanation": {
-          "rule": "eat → ate, see → saw",
-          "detailedReason": "Eat and see do not take ed. They become ate and saw.",
-          "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
+          "rule": "see → saw",
+          "detailedReason": "*See* does not take *ed*. For the past, we use *saw*.",
+          "detailedReason_id": "*See* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *saw*."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "rani",
+              "pose": "lihat",
+              "mood": "senang"
+            }
+          ],
+          "subject": 1,
+          "past": true,
+          "decor": [
+            "burung"
+          ]
         }
       }
     }
@@ -194,12 +320,30 @@
       ],
       "correctAnswer": "played",
       "hint": {
-        "id": "play → played"
+        "id": "play → played",
+        "en": "play → played"
       },
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For something that already happened, we add ed to the verb.",
-        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
+        "detailedReason": "For the past, we add *ed* to the verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah *ed*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "main-game",
+            "mood": "senang"
+          },
+          {
+            "who": "rani",
+            "pose": "main-game",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "past": true
       }
     },
     {
@@ -217,12 +361,26 @@
       ],
       "correctAnswer": "went",
       "hint": {
-        "id": "go → went"
+        "id": "go → went",
+        "en": "go → went"
       },
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go does not take ed. It becomes went.",
-        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
+        "detailedReason": "*Go* does not take *ed*. For the past, we use *went*.",
+        "detailedReason_id": "*Go* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *went*."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
     },
     {
@@ -239,12 +397,28 @@
       ],
       "correctAnswer": "I ate an apple.",
       "hint": {
-        "id": "eat → ate, see → saw"
+        "id": "eat → ate",
+        "en": "eat → ate"
       },
       "explanation": {
-        "rule": "eat → ate, see → saw",
-        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
-        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
+        "rule": "eat → ate",
+        "detailedReason": "*Eat* does not take *ed*. For the past, we use *ate*.",
+        "detailedReason_id": "*Eat* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *ate*."
+      },
+      "meaning": {
+        "id": "Tadi aku makan apel."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "makan-apel",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
     },
     {
@@ -261,12 +435,39 @@
       ],
       "correctAnswer": "watched",
       "hint": {
-        "id": "I played, she played"
+        "id": "I played, she played",
+        "en": "I played, she played"
       },
       "explanation": {
         "rule": "I played, she played",
-        "detailedReason": "In the past, the verb is the same for everyone. No s.",
-        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
+        "detailedReason": "In the past, the verb is the same for everyone. We do not add *s*.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya sama untuk semua orang. Kita tidak menambah *s*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tonton",
+            "mood": "senang",
+            "face": "kanan"
+          },
+          {
+            "who": "bayu",
+            "pose": "tonton",
+            "mood": "senang",
+            "face": "kanan"
+          }
+        ],
+        "subject": 2,
+        "past": true,
+        "decor": [
+          "tv",
+          "malam"
+        ],
+        "misses": {
+          "watches": "satu"
+        }
       }
     },
     {
@@ -275,7 +476,7 @@
       "concepts": [
         "past-ed"
       ],
-      "prompt": "Say that he walked to school.",
+      "prompt": "Talk about Bayu earlier today. To school, on foot.",
       "prompt_id": "Tadi dia berjalan ke sekolah.",
       "correctAnswer": [
         "He",
@@ -291,12 +492,26 @@
         "walked"
       ],
       "hint": {
-        "id": "play → played"
+        "id": "play → played",
+        "en": "play → played"
       },
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For something that already happened, we add ed to the verb.",
-        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
+        "detailedReason": "For the past, we add *ed* to the verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah *ed*."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
     }
   ],
@@ -316,8 +531,23 @@
       "correctAnswer": "cleaned",
       "explanation": {
         "rule": "play → played",
-        "detailedReason": "For something that already happened, we add ed to the verb.",
-        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya ditambah ed."
+        "detailedReason": "For the past, we add *ed* to the verb.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya ditambah *ed*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "sapu",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "decor": [
+          "kamar"
+        ]
       }
     },
     {
@@ -335,8 +565,30 @@
       "correctAnswer": "went",
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go does not take ed. It becomes went.",
-        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
+        "detailedReason": "*Go* does not take *ed*. For the past, we use *went*.",
+        "detailedReason_id": "*Go* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *went*."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          },
+          {
+            "who": "bayu",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 2,
+        "past": true,
+        "decor": [
+          "ke-rumah"
+        ]
       }
     },
     {
@@ -354,9 +606,25 @@
       ],
       "correctAnswer": "saw",
       "explanation": {
-        "rule": "eat → ate, see → saw",
-        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
-        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
+        "rule": "see → saw",
+        "detailedReason": "*See* does not take *ed*. For the past, we use *saw*.",
+        "detailedReason_id": "*See* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *saw*."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "lihat",
+            "mood": "senang"
+          },
+          {
+            "who": "kucing",
+            "size": "besar"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
     },
     {
@@ -368,14 +636,29 @@
       "prompt": "Which sentence is right?",
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "She plays football yesterday.",
-        "She played football yesterday."
+        "She plays games yesterday.",
+        "She played games yesterday."
       ],
-      "correctAnswer": "She played football yesterday.",
+      "correctAnswer": "She played games yesterday.",
       "explanation": {
         "rule": "I played, she played",
-        "detailedReason": "In the past, the verb is the same for everyone. No s.",
-        "detailedReason_id": "Untuk yang sudah terjadi, kata kerjanya sama untuk semua orang. Tanpa s."
+        "detailedReason": "In the past, the verb is the same for everyone. We do not add *s*.",
+        "detailedReason_id": "Untuk yang sudah lewat, kata kerjanya sama untuk semua orang. Kita tidak menambah *s*."
+      },
+      "meaning": {
+        "id": "Kemarin dia bermain game."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "main-game",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
     },
     {
@@ -384,8 +667,8 @@
       "concepts": [
         "past-went"
       ],
-      "prompt": "Say that you and your friends went to the park.",
-      "prompt_id": "Kemarin kami pergi ke taman.",
+      "prompt": "Talk about you and Sifa earlier today. Where to? The park.",
+      "prompt_id": "Tadi kami pergi ke taman.",
       "correctAnswer": [
         "We",
         "went",
@@ -403,8 +686,30 @@
       ],
       "explanation": {
         "rule": "go → went",
-        "detailedReason": "Go does not take ed. It becomes went.",
-        "detailedReason_id": "Go tidak ditambah ed. Bentuknya jadi went."
+        "detailedReason": "*Go* does not take *ed*. For the past, we use *went*.",
+        "detailedReason_id": "*Go* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *went*."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "jalan",
+            "mood": "senang",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "pose": "jalan",
+            "mood": "senang",
+            "face": "kanan"
+          }
+        ],
+        "subject": 2,
+        "past": true,
+        "decor": [
+          "ke-taman"
+        ]
       }
     },
     {
@@ -413,28 +718,118 @@
       "concepts": [
         "past-ate"
       ],
-      "prompt": "Say that you ate rice this morning.",
-      "prompt_id": "Tadi pagi aku makan nasi.",
+      "prompt": "Talk about yourself yesterday. In your bowl: rice.",
+      "prompt_id": "Kemarin aku makan nasi.",
       "correctAnswer": [
         "I",
         "ate",
         "rice",
-        "this",
-        "morning"
+        "yesterday"
       ],
       "jumbledOptions": [
         "rice",
         "eat",
-        "this",
+        "yesterday",
         "ate",
-        "I",
-        "morning"
+        "I"
       ],
       "explanation": {
-        "rule": "eat → ate, see → saw",
-        "detailedReason": "Eat and see do not take ed. They become ate and saw.",
-        "detailedReason_id": "Eat dan see tidak ditambah ed. Bentuknya jadi ate dan saw."
+        "rule": "eat → ate",
+        "detailedReason": "*Eat* does not take *ed*. For the past, we use *ate*.",
+        "detailedReason_id": "*Eat* tidak ditambah *ed*. Untuk yang sudah lewat, kita pakai *ate*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "makan",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "past": true
       }
+    }
+  ],
+  "wordNotes": {
+    "play": {
+      "id": "Kata *play* untuk kebiasaan. Yang sudah lewat memakai *played*.",
+      "en": "Use *play* for habits. For the past, use *played*."
+    },
+    "plays": {
+      "id": "Kata *plays* untuk kebiasaan. Yang sudah lewat memakai *played*.",
+      "en": "Use *plays* for habits. For the past, use *played*."
+    },
+    "watches": {
+      "id": "Kata *watches* untuk kebiasaan. Yang sudah lewat memakai *watched*.",
+      "en": "Use *watches* for habits. For the past, use *watched*."
+    },
+    "walks": {
+      "id": "Kata *walks* untuk kebiasaan. Yang sudah lewat memakai *walked*.",
+      "en": "Use *walks* for habits. For the past, use *walked*."
+    },
+    "clean": {
+      "id": "Kata *clean* untuk kebiasaan. Yang sudah lewat memakai *cleaned*.",
+      "en": "Use *clean* for habits. For the past, use *cleaned*."
+    },
+    "go": {
+      "id": "Kata *go* untuk kebiasaan. Yang sudah lewat memakai *went*.",
+      "en": "Use *go* for habits. For the past, use *went*."
+    },
+    "goes": {
+      "id": "Kata *goes* untuk kebiasaan. Yang sudah lewat memakai *went*.",
+      "en": "Use *goes* for habits. For the past, use *went*."
+    },
+    "eat": {
+      "id": "Kata *eat* untuk kebiasaan. Yang sudah lewat memakai *ate*.",
+      "en": "Use *eat* for habits. For the past, use *ate*."
+    },
+    "see": {
+      "id": "Kata *see* untuk kebiasaan. Yang sudah lewat memakai *saw*.",
+      "en": "Use *see* for habits. For the past, use *saw*."
+    },
+    "sees": {
+      "id": "Kata *sees* untuk kebiasaan. Yang sudah lewat memakai *saw*.",
+      "en": "Use *sees* for habits. For the past, use *saw*."
+    },
+    "eated": {
+      "id": "Kata *eat* tidak ditambah *ed*. Yang sudah lewat memakai *ate*.",
+      "en": "Do not add *ed* to *eat*. For the past, use *ate*."
+    },
+    "played": {
+      "id": "Kata *played* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *play*.",
+      "en": "Use *played* for the past. For habits, use *play*."
+    },
+    "walked": {
+      "id": "Kata *walked* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *walk*.",
+      "en": "Use *walked* for the past. For habits, use *walk*."
+    },
+    "went": {
+      "id": "Kata *went* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *go*.",
+      "en": "Use *went* for the past. For habits, use *go*."
+    },
+    "ate": {
+      "id": "Kata *ate* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *eat*.",
+      "en": "Use *ate* for the past. For habits, use *eat*."
+    }
+  },
+  "canDo": {
+    "id": "Sekarang kamu bisa bercerita tentang yang kamu lakukan kemarin.",
+    "en": "Now you can say what you did yesterday."
+  },
+  "rewards": [
+    {
+      "item": "burung",
+      "sentence": "I saw a bird yesterday."
+    },
+    {
+      "item": "sapu",
+      "sentence": "I cleaned my room yesterday."
+    },
+    {
+      "item": "apel",
+      "sentence": "I ate an apple."
     }
   ]
 }

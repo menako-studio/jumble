@@ -13,7 +13,7 @@ import { Beat } from './beat.ts';
 import { CLOTH, FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Cut, Rod } from './Cut.tsx';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Bed, Bowl, Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, ShutGate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
+import { Bed, Bowl, Cake, Chair, Kennel, MadeBed, Measure, OldBook, Photo, Plate, ShutGate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = MOVE_MS / 1000;
 
@@ -126,6 +126,16 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
   ),
   kasur: <Bed />,
   'mangkuk-kosong': at(62, 4, <Bowl ink={(color) => color} />),
+  burung: (
+    <g transform="translate(94 -6) scale(0.94)">
+      <Thing who="burung" ink={(color) => color} />
+    </g>
+  ),
+  kamar: (
+    <g transform="translate(78 -12) scale(0.84)">
+      <MadeBed />
+    </g>
+  ),
   'pagar-tutup': at(0, -4, <ShutGate />),
   'buku-kusam': (
     <>

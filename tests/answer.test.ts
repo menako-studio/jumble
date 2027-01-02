@@ -21,10 +21,11 @@ test('pasangan kata untuk ketiga jenis soal', () => {
   assert.deepEqual(pairs, ['I am', 'The dog is', 'The book is', 'She is', 'They are']);
 });
 
-test('soal isian: pasangannya berakhir di kata yang diisi, juga di Unit 3 yang punya dua kata berpenjelasan', () => {
-  for (const id of ['present-1', 'present-2', 'present-3']) {
+test('tiap soal punya pasangan kata, dan di soal isian berakhir di kata yang diisi, juga di Unit 3 yang punya dua kata berpenjelasan', () => {
+  for (const id of ['present-1', 'present-2', 'present-3', 'past-1', 'past-2']) {
     const unit: Unit = JSON.parse(readFileSync(`src/content/units/${id}.json`, 'utf8'));
     for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+      assert.notEqual(pairText(unit, item), '', item.id);
       if (item.type === 'fill_in_blank') assert.ok(pairText(unit, item).endsWith(` ${item.correctAnswer}`), item.id);
     }
   }

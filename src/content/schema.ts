@@ -27,16 +27,17 @@ export interface Course {
 }
 
 // Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
-export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut'] as const;
+export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut', 'burung', 'sapu', 'apel'] as const;
 export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung', 'jalan', 'taman'] as const;
 export const POSES = [
   'berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis',
   'tendang', 'minum', 'angkat-gelas', 'baca', 'main-game', 'tonton', 'jalan',
   'pantul', 'tidur', 'makan', 'masak', 'minum-air', 'lelah', 'selimut',
+  'lihat', 'sapu', 'makan-apel',
 ] as const;
 export const MOODS = ['biasa', 'senang', 'lapar', 'tidur', 'sedih', 'lelah', 'sakit', 'dingin', 'cemas'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
-export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup', 'burung', 'kamar', 'ke-taman', 'ke-rumah'] as const;
 /** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
 export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
 const SIZES = ['kecil', 'besar'] as const;

@@ -7,7 +7,7 @@ import { Beat } from './beat.ts';
 import { Cut, Fold } from './Cut.tsx';
 import { BUN, BUN_BACK, BUN_FRINGE, FRINGE, LEFT_TAIL, RIGHT_TAIL, SCARF, SHORT_HAIR, SHORT_SCARF } from './heads.ts';
 import { Football } from './Football.tsx';
-import { Rubber, Snore } from './Things.tsx';
+import { Apple, Broom, Rubber, Snore } from './Things.tsx';
 import { CLOTH, HAIR, INK, MOUTH, SKIN, bend, hull, lerp, segment } from './paper.ts';
 import type { Limb, Point, Tones } from './paper.ts';
 
@@ -375,6 +375,21 @@ function HeldThing({ holds, stance: { left, right, turn, thing }, day, ballX, in
           {[-28, 28].map((x) => (
             <Cut key={x} at={[[x - 3, -28], [x + 3, -28], [x * 1.25 + 3, 62], [x * 1.25 - 3, 62]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
           ))}
+        </At>
+      );
+    case 'sapu': {
+      // Gagangnya lewat kedua tangan, dan ujungnya di lantai.
+      const [x, y] = [right.at[0] - left.at[0], right.at[1] - left.at[1]];
+      return (
+        <At x={left.at[0]} y={left.at[1]} turn={(-Math.atan2(x, y) * 180) / Math.PI}>
+          <Broom from={-20} to={(Math.hypot(x, y) * -left.at[1]) / y} ink={ink} />
+        </At>
+      );
+    }
+    case 'apel':
+      return (
+        <At x={right.at[0] - 3} y={right.at[1] - 15}>
+          <Apple bitten ink={ink} />
         </At>
       );
     case 'air':
