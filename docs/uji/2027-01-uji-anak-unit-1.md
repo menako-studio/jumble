@@ -2,6 +2,8 @@
 
 15 menit per anak, 3 sampai 5 anak SD, satu per satu. Tujuannya mencari bagian yang tidak dipahami anak. Yang diuji aplikasinya, bukan anaknya.
 
+**Status: dilewati atas keputusan Adib, 2 Januari 2027.** Skrip ini tetap bisa dipakai sesudah desainnya tayang.
+
 ## Jangan mulai sebelum
 
 - [ ] Tiap anak punya izin orang tua atau wali (bagian "Izin").

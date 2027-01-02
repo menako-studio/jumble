@@ -57,7 +57,7 @@
 
 K3, K6, K8, dan K13 tidak menahan pengerjaan: sampai dijawab, yang dipakai adalah pilihan bawaan di spec. K3 dan K13 tidak lagi menahan `main`: Adib menunjukkannya ke Allan lewat demo sesudah desain ini tayang (2 Januari 2027). K7, K10, dan K15 menahan PR di Tahap 5.
 
-PR 1 sampai 3 memperbaiki aplikasi yang sekarang dan tidak bergantung pada desain baru. PR 4 dimulai dengan `git merge origin/main` ke `feat/redesign-anak`, karena PR 4 dan 8 memakai kode dari PR 2 dan 3. Kalau Adib belum menggabungkan PR 1 sampai 3, gabungkan branch-nya ke `feat/redesign-anak`. PR 4 sampai 12b ditumpuk dan **tidak masuk `main` sebelum uji anak**.
+PR 1 sampai 3 memperbaiki aplikasi yang sekarang dan tidak bergantung pada desain baru. PR 4 dimulai dengan `git merge origin/main` ke `feat/redesign-anak`, karena PR 4 dan 8 memakai kode dari PR 2 dan 3. Kalau Adib belum menggabungkan PR 1 sampai 3, gabungkan branch-nya ke `feat/redesign-anak`. PR 4 sampai 12b ditumpuk dan masuk `main` lewat satu PR dari branch terakhir. Syarat uji anak dicabut Adib pada 2 Januari 2027.
 
 Spec dan rencana ini ikut PR pertama yang dibuka sesudah PR 1 terpasang, paling cepat PR 4.
 
@@ -667,7 +667,7 @@ test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', ()
 - [ ] **Langkah 3:** Kecilkan foto Materi, Latihan, Kuis, dan Selesai ke lebar 49 px, lalu hitung selisih piksel antarbagian. Paling sedikit 50% untuk tiap pasangan (aplikasi sekarang: Latihan dan Kuis hanya 9,8%).
 - [x] **Langkah 4:** Keputusan isi Unit 1 dicatat di spec bagian 12 (PR 12b). Adib menyerahkannya pada 2 Januari 2027. Belum ditinjau guru.
 - [ ] **Langkah 5:** Tulis skrip uji 15 menit untuk 3 sampai 5 anak: izin orang tua; tugas bebas di Unit 1; yang diamati (tebakan acak, waktu membaca, apakah "Jangan lanjut dulu" dipakai, apakah 1,8 detik cukup, apakah anak bisa menjelaskan kenapa adegan berubah, apakah "Rani = *I*" dipahami); pertanyaan penutup; dan tanda gagal dari spec bagian 13. Nama, sekolah, usia persis, rekaman, dan lembar izin disimpan di luar repo; yang boleh di-commit hanya skrip dan ringkasan tanpa data anak.
-- [ ] **Langkah 6:** Isi kolom Bukti. **Berhenti sampai Adib membawa hasil uji.**
+- [ ] **Langkah 6:** Isi kolom Bukti. ~~Berhenti sampai Adib membawa hasil uji.~~ Uji anak dilewati atas keputusan Adib, 2 Januari 2027.
 
 | # | Syarat Tahap 4 | Cara mengukur | Dibuktikan di | Bukti |
 |---|---|---|---|---|
@@ -684,11 +684,11 @@ test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', ()
 
 ## Tahap 5: satu PR per baris
 
-Rencana rinci ditulis sesudah uji anak, karena hasilnya bisa mengubah adegan, hadiah, dan lanjut otomatis. "Syarat Tahap 4" berarti tabel di Tugas 12.
+Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya dikerjakan. "Syarat Tahap 4" berarti tabel di Tugas 12.
 
 | PR | Isi | Selesai kalau | Menunggu |
 |---|---|---|---|
-| 13 | Perbaikan dari uji anak | Tiap tanda gagal dijawab | Hasil uji |
+| 13 | Dilewati: perbaikan dari uji anak | Dibuka lagi kalau ada temuan dari anak sesudah tayang | |
 | 14 | Unit 2, format tiga guntingan | Syarat Tahap 4 berlaku di Unit 2 | |
 | 15 | Unit 3, panggung bergerak, pembeda dengan Unit 2 | Sama, dan 2 dari 3 orang dewasa bisa membedakan kebiasaan dari yang sedang terjadi | |
 | 16 | Unit 4, bingkai foto | Sama dengan PR 14 | K10, Guru |

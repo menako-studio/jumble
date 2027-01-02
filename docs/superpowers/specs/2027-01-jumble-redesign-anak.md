@@ -22,7 +22,7 @@ Anak SD belajar bahwa kata bahasa Inggris berbuat sesuatu. Ketika kalimatnya ben
 
 **Anti-tujuan**: gambar yang cantik tetapi artinya salah; anak menang dengan menebak; anak merasa dihukum karena salah atau absen.
 
-Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah **dugaan** sampai uji anak di akhir Tahap 4.
+Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah **dugaan**. Uji anak di akhir Tahap 4 dilewati atas keputusan Adib (2 Januari 2027), jadi belum ada bukti dari anak.
 
 **Istilah**
 
@@ -170,7 +170,7 @@ Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang me
 
 **Yang dijaga tes:** *I* selalu Rani sendirian; *you* adalah lawan bicara Rani, keduanya berhadapan, dengan balon ucapan yang ekornya ke Rani; tangan di dada berarti *my* dan hanya dipakai di kalimat yang memuatnya; *we* memuat Rani tetapi tidak di urutan pertama; *they* tanpa Rani; *he* Bayu; *she* Sifa, Bu guru, atau dokter.
 
-**Dua puluh satu adegan Unit 1.** Nilai diambil dari gambar jadi (PR 7; m2, m4, c4, q1, dan q6 ditebak ulang di PR 12b dengan pilihan kalimat): tebakan pertama tiga penebak AI yang hanya melihat gambarnya. "Jelas" berarti tiga dari tiga benar. Ini bukan bukti untuk anak; itu menunggu uji anak.
+**Dua puluh satu adegan Unit 1.** Nilai diambil dari gambar jadi (PR 7; m2, m4, c4, q1, dan q6 ditebak ulang di PR 12b dengan pilihan kalimat): tebakan pertama tiga penebak AI yang hanya melihat gambarnya. "Jelas" berarti tiga dari tiga benar. Ini bukan bukti untuk anak; uji anak dilewati.
 
 | Id | Kalimat | Tempat | Yang terlihat saat benar | Nilai |
 |---|---|---|---|---|
@@ -221,7 +221,7 @@ Kerangka sesi tetap: bar atas, isi, tombol bawah. Empat jenis layar:
 | Tombol itu diketuk, atau aplikasi sempat ditinggal | "Lanjut", layar diam sampai ditekan |
 | Lanjut otomatis dimatikan | "Lanjut" langsung tampil |
 
-Tidak ada angka atau bar yang menghitung mundur. Bisa dimatikan di Profil, dan mati sendiri bila perangkat meminta gerak dikurangi. Karena waktunya pendek, teks di layar yang lanjut otomatis paling banyak empat kata. Angka 1,8 detik adalah dugaan dan diukur di uji anak.
+Tidak ada angka atau bar yang menghitung mundur. Bisa dimatikan di Profil, dan mati sendiri bila perangkat meminta gerak dikurangi. Karena waktunya pendek, teks di layar yang lanjut otomatis paling banyak empat kata. Angka 1,8 detik adalah dugaan dan belum diukur pada anak.
 
 **Anggaran tinggi di 375x667.** Materi pertama adalah layar terpadat: bar 56, perkenalan dan aturan 104, adegan 215, papan dan arti 112, "Dengar" dan "Lanjut" sebaris 56, sisanya jarak. Kalau tidak muat, adegan yang mengecil, sampai paling kecil 160.
 
@@ -439,7 +439,7 @@ Nomor versi tidak dinaikkan karena kode sekarang mengosongkan seluruh progress b
 
 **Kalimat Inggris baru di Unit 1 (PR 12b):** *You are happy.* (Kamu senang.) di Materi dan *You are a student.* (Kamu seorang murid.) di Coba. Kalimat lain tidak berubah. Yang juga baru adalah teks mengajar di bagian 9, dan tiga perintah susun kata dalam bahasa Inggris (p5, q5, q6) yang tadinya memuat jawabannya.
 
-Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi tinjauan guru tidak lagi menahan uji anak. **Belum ada guru yang meninjau kalimat dan teks ini.** Yang memeriksanya dua peninjau AI.
+Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini tidak menunggu tinjauan guru. **Belum ada guru yang meninjau kalimat dan teks ini.** Yang memeriksanya dua peninjau AI.
 
 **Yang diputuskan untuk Unit 1**
 
@@ -489,13 +489,14 @@ Kalau lanjut otomatis dimatikan, tiap jawaban benar menambah satu ketukan: 52 da
 
 **Arah ini dihentikan dan dibicarakan lagi kalau:**
 - Kurang dari 3 dari 4 gambar contoh Materi Unit 1 lolos. Satu gambar lolos kalau paling sedikit 2 dari 3 orang dewasa yang belum melihat spec menyebut artinya dengan benar, tanpa teks. Ini diperiksa sebelum 15 adegan lain digambar.
-- Di uji anak, lebih dari separuh anak tidak bisa menjelaskan kenapa adegan berubah, atau mengetuk acak untuk melihat reaksi salah.
+- Saat dipakai anak (uji anak dilewati, jadi dilihat sesudah tayang), lebih dari separuh anak tidak bisa menjelaskan kenapa adegan berubah, atau mengetuk acak untuk melihat reaksi salah.
 
 ## 14. Risiko yang diterima
 
 - Gambar dan aturan adegan adalah pekerjaan terbesar. Kalimat baru di masa depan butuh adegan.
 - Siluet di Latihan membocorkan jumlah orang. Dibiarkan, karena Latihan memang dibantu; Kuis tidak menampilkan adegan sebelum dijawab.
 - Tempat kosong di papan susun kata membocorkan jumlah kata, juga di Kuis. Dibiarkan, karena tanpa itu anak tidak bisa menukar kata di tempatnya.
-- Sebagian besar kata salah di Unit 1 tidak mengubah adegan (bagian 6). Kalau di uji anak ini terasa datar, pertanyaan guru nomor 3 didahulukan.
+- Sebagian besar kata salah di Unit 1 tidak mengubah adegan (bagian 6). Kalau bagi anak ini terasa datar, pertanyaan guru nomor 3 didahulukan.
 - Reaksi salah bisa lebih lucu daripada jawaban benar. Karena itu reaksinya dibuat tenang.
-- Selama Tahap 4, Unit 2 sampai 6 masih bergaya lama dan masih menampilkan XP. Karena itu hasil Tahap 4 tidak digabung ke `main` sebelum uji anak.
+- Uji anak dilewati atas keputusan Adib pada 2 Januari 2027. Kalau ada bagian yang membingungkan anak, kita baru tahu sesudah tayang. Skripnya tetap ada di `docs/uji/` dan bisa dipakai kapan saja.
+- Sampai PR tiap unit selesai di Tahap 5, unit yang belum dikerjakan masih bergaya lama dan masih menampilkan XP. Kalau hasil Tahap 4 tayang lebih dulu, anak akan melihat dua gaya.
