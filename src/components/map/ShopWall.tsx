@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DailyItem } from '../../learn/rewards.ts';
+import { ended } from '../../learn/scene.ts';
 import { correctText } from '../../learn/session.ts';
 import { speak, stopSpeech } from '../../lib/speech';
 import { Scene } from '../scene/Scene.tsx';
@@ -26,7 +27,7 @@ export function ShopWall({ items, fresh }: ShopWallProps) {
       stopSpeech();
     };
   }, []);
-  const sentenceOf = ({ question }: DailyItem) => `${correctText(question)}.`;
+  const sentenceOf = ({ question }: DailyItem) => ended(correctText(question));
   const open = items.find(({ id }) => id === picked);
 
   return (

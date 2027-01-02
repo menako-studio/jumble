@@ -87,9 +87,9 @@ Arah ini kuat untuk kegiatan dan lemah untuk sifat, hubungan, waktu lampau, dan 
 | Siluet punya dua arti: belum dipanggil kata, dan jawaban belum diketahui | Di dalam sesi, siluet hanya berarti "belum dipanggil kata". Di peta, siluet berarti terkunci |
 | Langit sore dipakai untuk "sudah lewat", tetapi terbaca sebagai jam pulang sekolah. *Last night* dan *this morning* bertentangan dengan gambar | Langit kembali berarti jam. Waktu lampau tampil di dalam **bingkai foto** (Unit 4 sampai 6) |
 | Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga lembar kalender berjajar** (Senin, Selasa, Rabu), diam. Sedang = satu panggung besar, bergerak |
-| Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
+| Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam: "tidak" berupa kartu bersilang, tanya berupa balon bertanda tanya. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
 
-Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Bingkai foto dibuktikan di Unit 4: dari 27 gambar Unit 2, 3, dan 4 yang dicampur, ketiganya selalu benar memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Hasil yang sama didapat untuk 27 gambar Unit 2, 3, dan 5. Orang dewasa sungguhan belum mengujinya.
+Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Bingkai foto dibuktikan di Unit 4: dari 27 gambar Unit 2, 3, dan 4 yang dicampur, ketiganya selalu benar memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Hasil yang sama didapat untuk 27 gambar Unit 2, 3, dan 5. Tanda silang dan balon tanda tanya dibuktikan di Unit 6: dari 22 gambar Unit 5 dan 6 yang dicampur, ketiganya selalu benar memilih "terjadi", "tidak terjadi", atau "ditanyakan". Untuk *Did he/she/they*, Rani bertanya kepada teman lain dan wajah orang yang ditanyakan ada di balon: kalau ditanya langsung, pembaca mengira itu *Did you*. Orang dewasa sungguhan belum mengujinya.
 
 **Aturan kalau gambar tidak bisa jujur.** Tiap adegan dinilai jelas, lemah, atau gagal. Lemah tetap tampil bersama arti bahasa Indonesia. Gagal berarti adegannya diubah, atau kalimatnya masuk daftar guru (bagian 12). Gambar yang mendukung jawaban salah tidak pernah ditampilkan.
 
@@ -136,7 +136,7 @@ Acuan gambar: `docs/design/2027-01-arah/tokoh.html` (lokal, tidak ikut repo).
 - Satu kata yang dipasang, satu perubahan, 500 ms. Tirai kuis 700 ms.
 - Tidak ada yang bergerak sebelum anak mengetuk, kecuali adegan Materi yang dimainkan sekali saat layar dibuka.
 - Tidak ada gerak berulang, dengan satu pengecualian: **yang sedang terjadi** (Unit 3). Di sana geraknya adalah artinya. Sesudah kalimatnya benar, kegiatannya berulang 4 detik lalu berhenti di pose yang sama. Seluruhnya di bawah 5 detik, jadi tidak perlu tombol jeda (WCAG 2.2.2). Lanjut otomatis tidak menunggu kegiatannya selesai. Gambar kecil di dinding warung selalu diam.
-- **Yang sudah lewat** (Unit 4 dan 5) ada di dalam foto cetak yang dijepit di tali, dan fotonya tidak bergerak. Saat kalimatnya benar, orangnya langsung berpose lalu warnanya muncul, seperti foto yang baru dicuci.
+- **Yang sudah lewat** (Unit 4 sampai 6) ada di dalam foto cetak yang dijepit di tali, dan fotonya tidak bergerak. Saat kalimatnya benar, orangnya langsung berpose lalu warnanya muncul, seperti foto yang baru dicuci.
 - Sifat tidak digambar sebagai perubahan. *The cat is small* berarti kucingnya memang kecil, bukan mengecil.
 - Perayaan hanya di Selesai. Tidak ada konfeti di tengah unit.
 - `prefers-reduced-motion`: adegan langsung ke keadaan akhir, dan lanjut otomatis mati.
@@ -291,6 +291,28 @@ Benda yang dipegang (bola, gelas, buku, gim) baru muncul bersama posenya, jadi g
 | q5 | We went to the park | jalan | Sifa dan Rani berjalan ke arah ayunan dan perosotan | jelas |
 | q6 | I ate rice yesterday | rumah | Rani memegang mangkuk dan sendok | jelas; isi mangkuknya kadang dikira nasi goreng atau mi |
 
+**Tujuh belas adegan Unit 6 (PR 18).** Semuanya `past: true` dan `hold: true`: tokohnya tetap siluet sampai kalimatnya benar. Nilainya dari tiga penebak AI yang melihat gambarnya tanpa kalimat, dicampur dengan lima gambar Unit 5.
+
+| Id | Kalimat | Tempat | Isi foto | Nilai |
+|---|---|---|---|---|
+| m1 | I did not play. | halaman | Rani berdiri, kartu bola bersilang | jelas; ikon bola diganti sesudah tebak buta |
+| c1 | She did not watch TV. | rumah | Sifa berdiri, kartu TV bersilang | jelas |
+| m2 | He did not go to school. | rumah | Bayu berdiri, kartu sekolah bersilang, tas tergantung | jelas |
+| c2 | We did not go to school. | rumah | Sifa dan Rani, kartu sekolah bersilang, tas tergantung | jelas |
+| m3 | Did you play? | halaman | Rani bertanya kepada Bayu, balon bola | jelas |
+| c3 | Did she go to school? | taman | Rani bertanya kepada Bayu; balon wajah Sifa dan sekolah | jelas |
+| p1 | I did not eat. | rumah | Rani berdiri, kartu nasi bersilang | jelas; nasi sempat terbaca roti, sudah diberi butir, belum ditebak ulang |
+| p2 | He did not play football. | halaman | Bayu berdiri, kartu bola bersilang | jelas; ikon bola diganti sesudah tebak buta |
+| p3 | Did you see the bird? | halaman | Rani bertanya kepada Sifa, balon burung | jelas; kata kerjanya bisa dibaca lain (beri makan) |
+| p4 | Did they play yesterday? | halaman | Rani bertanya kepada Bu Guru; balon wajah Bayu dan Sifa serta bola | jelas |
+| p5 | She did not go home. | sekolah | Sifa bertas di gerbang sekolah, kartu rumah bersilang | jelas; *home* bisa dibaca "di rumah" |
+| q1 | They did not see a bird. | halaman | Bayu dan Sifa, kartu burung bersilang | diganti sesudah tebak buta, belum ditebak |
+| q2 | Did you watch TV? | rumah | Rani bertanya kepada Bayu, balon TV | jelas |
+| q3 | We did not play. | halaman | Bayu dan Rani, kartu bola bersilang | jelas; ikon bola diganti sesudah tebak buta |
+| q4 | She did not go to school. | rumah | Sifa berdiri, kartu sekolah bersilang, tas tergantung | jelas |
+| q5 | Did he go home? | taman | Rani bertanya kepada Sifa; balon wajah Bayu dan rumah | jelas; *home* bisa dibaca "di rumah" |
+| q6 | I did not eat rice. | rumah | Rani berdiri, kartu nasi bersilang | jelas; sama seperti p1 |
+
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
 Arti bahasa Indonesia tampil di bawah kalimat. Soal pilih kalimat (p3, q4) belum punya arti di data, jadi ditambah bidang `meaning`. Di antarmuka Inggris arti tidak ditampilkan, seperti sekarang.
@@ -332,7 +354,7 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Terkunci | Lahan siluet, nama topik terbaca, "Selesaikan Unit 1 dulu." Tidak ada 0% |
 | Selesai | 100%, benda pilihan anak berdiri di lahan. Mengetuknya menampilkan dan membacakan kalimatnya. Tiga langkah bisa diulang |
 | Selesai, benda belum dipilih | Tempat kosong dan tombol "Pilih satu untuk kampungmu" |
-| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 6) |
+| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit tanpa benda (sekarang tidak ada) |
 | Semua selesai | Tidak ada langkah aktif. "Kalimat hari ini" jadi ajakan utama |
 | Semua selesai, kalimat hari ini sudah jadi | "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?" |
 | Future | Lahan `subuh`, "Segera hadir" |
@@ -636,6 +658,65 @@ interface Unit {
 | hadiah `sapu` |  | I cleaned my room yesterday. |
 | hadiah `apel` |  | I ate an apple. |
 
+**Teks mengajar baru di Unit 6** (perlu ditinjau guru)
+
+| Bidang | Indonesia | Inggris |
+|---|---|---|
+| `intro` | Hari ini kamu belajar bilang tidak dan bertanya tentang kemarin. | Today you will learn to say no and ask about yesterday. |
+| m1 `rule` | Bilang tidak: did not. | To say no: did not. |
+| m1 `meet` | Tanda silang artinya tidak. \*Did not\* untuk yang sudah lewat. | The cross means it did not happen. |
+| m2 `rule` | Setelah did, kata kerja tidak berubah. | After did, the verb does not change. |
+| m2 `meet` | \*Went\* jadi \*go\* lagi sesudah \*did\*. | \*Went\* goes back to \*go\* after \*did\*. |
+| m3 `rule` | Bertanya: Did di depan. | To ask, put Did first. |
+| m3 `meet` | Tanda tanya artinya Rani bertanya. \*Did\* di depan. | The question mark means Rani is asking. |
+| `wordNotes.was` | Kata \*was\* untuk bercerita tentang keadaan. Untuk kegiatan yang tidak terjadi, pakai \*did not\*. | \*Was\* tells how something was. For an action that did not happen, use \*did not\*. |
+| `wordNotes.Was` | \*Was\* untuk bertanya tentang keadaan. Untuk kegiatan, mulai dengan \*Did\*. | \*Was\* asks how something was. For an action, start with \*Did\*. |
+| `wordNotes.Were` | \*Were\* untuk bertanya tentang keadaan. Untuk kegiatan, mulai dengan \*Did\*. | \*Were\* asks how something was. For an action, start with \*Did\*. |
+| `wordNotes.no` | Kata \*no\* untuk menjawab. Di dalam kalimat, pakai \*did not\*. | \*No\* is an answer. Inside a sentence, use \*did not\*. |
+| `wordNotes.went` | Sesudah \*did\*, pakai \*go\*, bukan \*went\*. | After \*did\*, use \*go\*, not \*went\*. |
+| `wordNotes.ate` | Sesudah \*did\*, pakai \*eat\*, bukan \*ate\*. | After \*did\*, use \*eat\*, not \*ate\*. |
+| `wordNotes.saw` | Sesudah \*did\*, pakai \*see\*, bukan \*saw\*. | After \*did\*, use \*see\*, not \*saw\*. |
+| `wordNotes.played` | Sesudah \*did\*, pakai \*play\*, bukan \*played\*. | After \*did\*, use \*play\*, not \*played\*. |
+| `wordNotes.plays` | Sesudah \*did\*, pakai \*play\*, tanpa s. | After \*did\*, use \*play\*, without s. |
+| `wordNotes.go` | Sesudah \*did\*, kata \*go\* tetap \*go\*. | After \*did\*, \*go\* stays \*go\*. |
+| `wordNotes.eat` | Sesudah \*did\*, kata \*eat\* tetap \*eat\*. | After \*did\*, \*eat\* stays \*eat\*. |
+| `wordNotes.see` | Sesudah \*did\*, kata \*see\* tetap \*see\*. | After \*did\*, \*see\* stays \*see\*. |
+| `wordNotes.play` | Sesudah \*did\*, kata \*play\* tetap \*play\*. | After \*did\*, \*play\* stays \*play\*. |
+| `canDo` | Sekarang kamu bisa bilang tidak dan bertanya tentang kemarin. | Now you can say no and ask about yesterday. |
+| p3 `meaning` | Apakah tadi kamu melihat burungnya? |  |
+| q4 `meaning` | Kemarin dia tidak pergi ke sekolah. |  |
+| c1 `prompt` | Kemarin dia tidak menonton TV. | She _____ not watch TV. |
+| c2 `prompt` | Kemarin kami tidak pergi ke sekolah. | We did not _____ to school. |
+| c3 `prompt` | Apakah kemarin dia pergi ke sekolah? | _____ she go to school? |
+| p1 `prompt` | Tadi aku tidak makan. | I did _____ eat. |
+| p2 `prompt` | Kemarin dia tidak bermain bola. | He did not _____ football. |
+| p5 `prompt` | Kemarin dia tidak pulang. | Look at the photo of Sifa. The cross means no. |
+| q1 `prompt` | Kemarin mereka tidak melihat burung. | They did not _____ a bird. |
+| q2 `prompt` | Apakah tadi kamu menonton TV? | _____ you watch TV? |
+| q3 `prompt` | Kemarin kami tidak bermain. | We _____ not play. |
+| q5 `prompt` | Apakah kemarin dia pulang? | Ask about Bayu in the photo. |
+| q6 `prompt` | Kemarin aku tidak makan nasi. | Talk about yourself in the photo. The cross means no. |
+| c2 `rule` |  | did not play, not did not played |
+| p2 `rule` |  | did not go, not did not went |
+| p3 `rule` |  | Did you go, not Did you went |
+| p5 `rule` |  | did not play, not did not played |
+| q5 `rule` |  | Did he go, not Did he went |
+| c1 alasan | \*Watch\* itu kegiatan, jadi untuk yang sudah lewat pakai \*did not\*. \*Was\* untuk keadaan. | \*Watch\* is something you do, so in the past use \*did not\*. \*Was\* is for how something was. |
+| c2, p2, p3, p5, q1, q4, q5, q6 alasan | Setelah \*did\*, kata kerjanya kembali ke bentuk dasar. | After \*did\*, the verb goes back to its plain form. |
+| c3 alasan | \*Go\* itu kegiatan, jadi bertanya yang sudah lewat pakai \*Did\*. \*Was\* untuk keadaan. | \*Go\* is something you do, so ask about the past with \*Did\*. \*Was\* is for how something was. |
+| p1 alasan | Untuk yang sudah lewat, pasang \*did not\* sebelum kata kerja. \*No\* tidak dipasang di situ. | For the past, put \*did not\* before a verb. \*No\* does not go there. |
+| p4 alasan | \*Play\* itu kegiatan, jadi bertanya yang sudah lewat pakai \*Did\*. \*Were\* untuk keadaan. | \*Play\* is something you do, so ask about the past with \*Did\*. \*Were\* is for how things were. |
+| q2 alasan | \*Watch\* itu kegiatan, jadi bertanya yang sudah lewat pakai \*Did\*. \*Was\* untuk keadaan. | \*Watch\* is something you do, so ask about the past with \*Did\*. \*Was\* is for how something was. |
+| q3 alasan | \*Play\* itu kegiatan, jadi untuk yang sudah lewat pakai \*did not\*. \*Was\* untuk keadaan. | \*Play\* is something you do, so in the past use \*did not\*. \*Was\* is for how something was. |
+| c1, p1 `hint` | did not + verb | did not + verb |
+| c2, p5 `hint` | \*did not play\*, bukan \*did not played\* | Say \*did not play\*, never \*did not played\* |
+| c3, p4 `hint` | Did + siapa + kata kerja? | Did + who + verb? |
+| p2 `hint` | \*did not go\*, bukan \*did not went\* | Say \*did not go\*, never \*did not went\* |
+| p3 `hint` | \*Did you go\*, bukan \*Did you went\* | Say \*Did you go\*, never \*Did you went\* |
+| hadiah `tas` |  | He did not go to school. |
+| hadiah `bakul` |  | I did not eat rice. |
+| hadiah `sandal` |  | Did he go home? |
+
 **Progress** (`jumble_learn_v1`, tetap `v: 1`)
 
 ```ts
@@ -703,7 +784,11 @@ Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini ti
 
 **Diputuskan di Unit 5:** keping susun kata paling panjang sembilan huruf, sepanjang *yesterday*. Semua tempat di papan selebar keping terpanjang, jadi keping yang lebih panjang membuat papannya empat baris di ponsel selebar 360 px.
 
-**Kalimat yang gambarnya gagal dan perlu keputusan sebelum unitnya dikerjakan** (Unit 4 dan 5 sudah selesai)
+**Unit 6 (PR 18).** Enam kalimat berubah: m2 dari *He did not go.* menjadi *He did not go to school.* dan p5 dari *She did not go.* menjadi *She did not go home.*, karena tanpa tujuan tidak bisa digambar; p3 dari *Did you see it?* menjadi *Did you see the bird?*; q4 dari *She did not go home.* menjadi *She did not go to school.*; q1 dari *They did not eat rice.* menjadi *They did not see a bird.*, supaya tidak memberi tahu jawaban q6; q6 dari *I did not watch TV.* menjadi *I did not eat rice.*, karena kalimat susun kata dengan lima tempat hanya muat di ponsel kecil kalau kepingnya paling panjang enam huruf. Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
+
+**Diputuskan di Unit 6:** kalimat susun kata dengan lima tempat atau lebih memakai keping paling panjang enam huruf. Dijaga tes.
+
+**Gambar yang dulu gagal** (semua sudah diselesaikan; kolom Usul adalah jalan yang dipakai)
 
 | Id | Kalimat | Masalah | Usul |
 |---|---|---|---|

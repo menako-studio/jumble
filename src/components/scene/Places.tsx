@@ -37,6 +37,8 @@ export function House() {
 
 interface PlaceProps {
   decor: readonly Decor[];
+  /** Ada balon di depannya: jendela dilepas supaya balonnya terbaca. */
+  bare?: boolean;
 }
 
 /** Halaman rumah: pagar bambu, rumput, lalu tanah tempat pemain berdiri. */
@@ -63,10 +65,10 @@ function Yard({ decor }: PlaceProps) {
 }
 
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
-function Home({ decor }: PlaceProps) {
+function Home({ decor, bare }: PlaceProps) {
   const night = decor.includes('malam');
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') || decor.includes('kamar') ? null : decor.includes('kursi') ? -66 : night ? 84 : 0;
+  const window = bare || decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') || decor.includes('kamar') ? null : decor.includes('kursi') ? -66 : night ? 84 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill={night ? '#8DBE9B' : '#CDE6CF'} />
@@ -277,7 +279,7 @@ const PLACE: Record<Place, (props: PlaceProps) => ReactNode> = {
   taman: Park,
 };
 
-export const PlaceArt = memo(function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {
+export const PlaceArt = memo(function PlaceArt({ place, ...props }: PlaceProps & { place: Place }) {
   const Art = PLACE[place];
-  return <Art decor={decor} />;
+  return <Art {...props} />;
 });

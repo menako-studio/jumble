@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { Unit, UnitQuestion } from '../../content/schema.ts';
 import { boardParts } from '../../learn/answer.ts';
+import { ended } from '../../learn/scene.ts';
 import { correctText } from '../../learn/session.ts';
 import { useLang } from '../learn/useLang.ts';
 import type { BoardPart } from './SentenceBoard.tsx';
@@ -23,6 +24,6 @@ export function useQuestionText(unit: Unit, q: UnitQuestion) {
     /** Kalimat benar di papan. */
     solved,
     /** Keterangan adegan sesudah kalimatnya benar. */
-    sceneLabel: meaning || `${correctText(q).replace(/[.]$/, '')}.`,
+    sceneLabel: meaning || ended(correctText(q)),
   };
 }

@@ -18,15 +18,20 @@ export const ACT_BEATS = 8;
 /** Lamanya adegan sampai ke keadaan barunya. Kegiatan yang sedang terjadi tidak ditunggu selesai. */
 export const moveMsOf = (scene: Scene) => MOVE_MS + (scene.habit ? 2 * DAY_MS : 0);
 
-/** Kata-kata sebuah kalimat, tanpa tanda baca di akhirnya. */
+/** Kata-kata sebuah kalimat, tanpa tanda baca penutup: keping "home?" tetap kata "home" di mana pun diletakkan. */
 export function wordsOf(sentence: string): string[] {
-  return sentence.trim().replace(/[.?!]$/, '').split(/\s+/);
+  return sentence.trim().split(/\s+/).map((word) => word.replace(/[.?!]$/, ''));
 }
 
 export function subjectOf(sentence: string): Subject {
-  const first = wordsOf(sentence)[0].toLowerCase();
+  const [a, b = ''] = wordsOf(sentence).map((word) => word.toLowerCase());
+  // "Did you play?": subjeknya kata sesudah Did.
+  const first = a === 'did' ? b : a;
   return first === 'i' || first === 'you' || first === 'we' || first === 'they' ? first : 'one';
 }
+
+/** Titik hanya ditambahkan kalau kalimatnya belum ditutup tanda apa pun. */
+export const ended = (sentence: string) => (/[.?!]$/.test(sentence) ? sentence : `${sentence}.`);
 
 /** Kata pertama di `words` yang tidak ada di `right`, dengan menghitung kata ganda. */
 function firstExtra(words: string[], right: string[]): string | null {

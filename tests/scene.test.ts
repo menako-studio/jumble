@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ACT_MS, MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, wrongWord } from '../src/learn/scene.ts';
+import { ACT_MS, MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, ended, wrongWord } from '../src/learn/scene.ts';
 import type { Scene, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
@@ -149,4 +149,15 @@ test('"was" dengan we atau they menyisakan satu orang; kata salah lain di kalima
   assert.equal(missFor(ask('You _____ sad.', ['was', 'were'], 'were', two, 1), 'was'), 'tetap');
   assert.equal(missFor(ask('He _____ tired.', ['was', 'were'], 'was', [{ who: 'bayu' }], 1), 'were'), 'tetap');
   assert.equal(missFor(ask('I _____ tired yesterday.', ['am', 'was'], 'was', [{ who: 'rani' }], 1), 'am'), 'tetap');
+});
+
+test('subjek kalimat tanya adalah kata sesudah Did', () => {
+  assert.equal(subjectOf('Did you play?'), 'you');
+  assert.equal(subjectOf('Did they play yesterday?'), 'they');
+  assert.equal(subjectOf('Did she go to school?'), 'one');
+});
+
+test('titik hanya ditambahkan kalau kalimatnya belum ditutup', () => {
+  assert.equal(ended('I did not play'), 'I did not play.');
+  assert.equal(ended('Did you play?'), 'Did you play?');
 });

@@ -359,9 +359,11 @@ export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side, beat = 0
 const MEASURE_TOP = -284;
 
 /** Batas atas bidang gambar: sama di semua keadaan satu adegan, dan meninggi kalau isinya lebih tinggi. */
-export function frameTop({ cast, decor }: Scene): number {
+export function frameTop(scene: Scene): number {
+  const { cast, decor, bubble } = scene;
   const tops = cast.map(({ who, pose = 'berdiri' }) => height(who) + stanceOf(who, pose, 'kiri').lift + 7);
-  return Math.min(decor?.includes('pengukur') ? MEASURE_TOP : FRAME.top, ...tops.map((top) => -top));
+  const box = bubble && bubbleBox(scene);
+  return Math.min(decor?.includes('pengukur') ? MEASURE_TOP : FRAME.top, box ? box.y - box.h / 2 - 10 : 0, ...tops.map((top) => -top));
 }
 
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
@@ -382,7 +384,11 @@ const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kus
 /** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
 const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air', 'mangkuk-kosong'];
 /** Di panggung besar, dan di foto berdua, benda itu bergeser sejauh ini ke kanan, karena tempatnya lebih lebar. */
-export const nearShift = ({ now, past, cast }: Scene, decor: Decor) => ((now || (past && cast.length > 1)) && NEAR.includes(decor) ? 46 : 0);
+export function nearShift({ now, past, cast }: Scene, decor: Decor): number {
+  // Tasnya di kanan orang yang sendirian, dan di tengah kalau mereka berdua.
+  if (decor === 'tas-gantung') return cast.length > 1 ? -84 : 0;
+  return (now || (past && cast.length > 1)) && NEAR.includes(decor) ? 46 : 0;
+}
 const hasNear = (decor: readonly Decor[]) => decor.some((d) => NEAR.includes(d));
 
 /** Gambar di satu lembar kalender, dalam satuan tiga lembar berjajar. */
@@ -390,13 +396,29 @@ export const PANEL = { width: 154, height: 245 } as const;
 /** Lebar panggung yang terlihat di satu lembar. */
 export const panelWidth = ({ cast, decor = [] }: Scene) => (cast.length > 1 || hasNear(decor) || cast[0].pose === 'jalan' ? 242 : 188);
 
+/** Dua orang dengan balon di antara kepala mereka. */
+const BUBBLE_GAP = 176;
+
+/** Kotak balon di koordinat adegan: (x, y) = tengahnya. */
+export function bubbleBox({ cast, bubble }: Scene): { x: number; y: number; w: number; h: number } {
+  const above = (h: number) => -Math.max(...cast.map(({ who }) => height(who))) - h / 2 - 8;
+  // Wajah, benda, dan tanda tanya berjajar di atas kepala keduanya.
+  if (bubble?.who) return { x: 0, y: above(88), w: 112 + 76 * bubble.who.length, h: 88 };
+  // Sendirian: besar, di samping orangnya. Berdua: di antara dua kepala. Bertiga: tidak ada celah, jadi di atas mereka.
+  if (cast.length === 1) return { x: 70, y: -148, w: 112, h: 108 };
+  if (cast.length === 2) return bubble?.kind === 'tanya' ? { x: 0, y: -170, w: 72, h: 108 } : { x: 0, y: -180, w: 88, h: 92 };
+  return { x: 40, y: -Math.max(...cast.map(({ who }) => height(who))) - 54, w: 124, h: 84 };
+}
+
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
-export function placeCast({ cast, decor = [], now, past }: Scene): number[] {
+export function placeCast({ cast, decor = [], now, past, bubble }: Scene): number[] {
+  const spread = (gap: number, middle: number) => cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
+  if (bubble) return cast.length === 1 ? spread(0, -66) : spread(cast.length === 2 ? BUBBLE_GAP : CLOSE_GAP, 0);
   const together = (pose: Pose) => cast.length === 2 && cast.every((item) => item.pose === pose);
   const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
   const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : together('jalan') ? WALK_GAP : cast[0].pose === 'lihat' ? LOOK_GAP : (now || past) && hasNear(decor) ? 96 : !now && CLOSE.some(together) ? CLOSE_GAP : GAP;
   const middle = cast.length === 1 && decor.some((d) => BESIDE.includes(d)) ? -66 : decor.includes('panci') ? -50 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
-  return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
+  return spread(gap, middle);
 }
 
 /** Letak semua yang tampil. Yang datang di luar daftar pemain (`orang-lain`) berdiri di kanan. */

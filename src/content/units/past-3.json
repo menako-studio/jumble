@@ -3,7 +3,7 @@
   "tense": "past",
   "intro": {
     "id": "Hari ini kamu belajar bilang tidak dan bertanya tentang kemarin.",
-    "en": "Today you learn to say no and ask about yesterday."
+    "en": "Today you will learn to say no and ask about yesterday."
   },
   "learn": [
     {
@@ -25,7 +25,7 @@
         ]
       },
       "meaning": {
-        "id": "Aku tidak bermain."
+        "id": "Kemarin aku tidak bermain."
       },
       "check": {
         "id": "past-3-c1",
@@ -34,20 +34,55 @@
           "did-not"
         ],
         "prompt": "She _____ not watch TV.",
-        "prompt_id": "Dia tidak menonton TV.",
+        "prompt_id": "Kemarin dia tidak menonton TV.",
         "options": [
           "did",
           "was"
         ],
         "correctAnswer": "did",
         "hint": {
-          "id": "did not + verb"
+          "id": "did not + verb",
+          "en": "did not + verb"
         },
         "explanation": {
           "rule": "did not + verb",
-          "detailedReason": "To say something did not happen, we use did not.",
-          "detailedReason_id": "Untuk bilang sesuatu tidak terjadi, kita pakai did not."
+          "detailedReason": "*Watch* is something you do, so in the past use *did not*. *Was* is for how something was.",
+          "detailedReason_id": "*Watch* itu kegiatan, jadi untuk yang sudah lewat pakai *did not*. *Was* untuk keadaan."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "sifa"
+            }
+          ],
+          "subject": 1,
+          "past": true,
+          "bubble": {
+            "about": "tv",
+            "kind": "tidak"
+          },
+          "hold": true
         }
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "bola",
+          "kind": "tidak"
+        },
+        "meet": {
+          "id": "Tanda silang artinya tidak. *Did not* untuk yang sudah lewat.",
+          "en": "The cross means it did not happen."
+        },
+        "hold": true
       }
     },
     {
@@ -61,14 +96,16 @@
           "He",
           "did",
           "not",
-          "go"
+          "go",
+          "to",
+          "school"
         ],
         "highlight": [
           3
         ]
       },
       "meaning": {
-        "id": "Dia tidak pergi."
+        "id": "Kemarin dia tidak pergi ke sekolah."
       },
       "check": {
         "id": "past-3-c2",
@@ -77,20 +114,64 @@
           "did-base"
         ],
         "prompt": "We did not _____ to school.",
-        "prompt_id": "Kami tidak pergi ke sekolah.",
+        "prompt_id": "Kemarin kami tidak pergi ke sekolah.",
         "options": [
           "went",
           "go"
         ],
         "correctAnswer": "go",
         "hint": {
-          "id": "did not go, did not play"
+          "id": "*did not play*, bukan *did not played*",
+          "en": "Say *did not play*, never *did not played*"
         },
         "explanation": {
-          "rule": "did not go, did not play",
-          "detailedReason": "After did, the verb goes back to its plain form.",
-          "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+          "rule": "did not play, not did not played",
+          "detailedReason": "After *did*, the verb goes back to its plain form.",
+          "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "sifa"
+            },
+            {
+              "who": "rani"
+            }
+          ],
+          "subject": 2,
+          "past": true,
+          "bubble": {
+            "about": "sekolah",
+            "kind": "tidak"
+          },
+          "decor": [
+            "tas-gantung"
+          ],
+          "hold": true
         }
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "sekolah",
+          "kind": "tidak"
+        },
+        "decor": [
+          "tas-gantung"
+        ],
+        "meet": {
+          "id": "*Went* jadi *go* lagi sesudah *did*.",
+          "en": "*Went* goes back to *go* after *did*."
+        },
+        "hold": true
       }
     },
     {
@@ -110,7 +191,7 @@
         ]
       },
       "meaning": {
-        "id": "Apakah kamu bermain?"
+        "id": "Apakah tadi kamu bermain?"
       },
       "check": {
         "id": "past-3-c3",
@@ -119,20 +200,70 @@
           "did-ask"
         ],
         "prompt": "_____ she go to school?",
-        "prompt_id": "Apakah dia pergi ke sekolah?",
+        "prompt_id": "Apakah kemarin dia pergi ke sekolah?",
         "options": [
           "Did",
           "Was"
         ],
         "correctAnswer": "Did",
         "hint": {
-          "id": "Did + who + verb?"
+          "id": "Did + siapa + kata kerja?",
+          "en": "Did + who + verb?"
         },
         "explanation": {
           "rule": "Did + who + verb?",
-          "detailedReason": "To ask about the past, we start with Did.",
-          "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, kita mulai dengan Did."
+          "detailedReason": "*Go* is something you do, so ask about the past with *Did*. *Was* is for how something was.",
+          "detailedReason_id": "*Go* itu kegiatan, jadi bertanya yang sudah lewat pakai *Did*. *Was* untuk keadaan."
+        },
+        "scene": {
+          "place": "taman",
+          "cast": [
+            {
+              "who": "bayu",
+              "face": "kanan"
+            },
+            {
+              "who": "rani",
+              "face": "kiri",
+              "pose": "ajak"
+            }
+          ],
+          "subject": 1,
+          "past": true,
+          "bubble": {
+            "about": "sekolah",
+            "kind": "tanya",
+            "who": [
+              "sifa"
+            ]
+          },
+          "hold": true
         }
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri",
+            "pose": "ajak"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "bola",
+          "kind": "tanya"
+        },
+        "meet": {
+          "id": "Tanda tanya artinya Rani bertanya. *Did* di depan.",
+          "en": "The question mark means Rani is asking."
+        },
+        "hold": true
       }
     }
   ],
@@ -144,19 +275,35 @@
         "did-not"
       ],
       "prompt": "I did _____ eat.",
-      "prompt_id": "Aku tidak makan.",
+      "prompt_id": "Tadi aku tidak makan.",
       "options": [
         "no",
         "not"
       ],
       "correctAnswer": "not",
       "hint": {
-        "id": "did not + verb"
+        "id": "did not + verb",
+        "en": "did not + verb"
       },
       "explanation": {
         "rule": "did not + verb",
-        "detailedReason": "To say something did not happen, we use did not.",
-        "detailedReason_id": "Untuk bilang sesuatu tidak terjadi, kita pakai did not."
+        "detailedReason": "For the past, put *did not* before a verb. *No* does not go there.",
+        "detailedReason_id": "Untuk yang sudah lewat, pasang *did not* sebelum kata kerja. *No* tidak dipasang di situ."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "mangkuk",
+          "kind": "tidak"
+        },
+        "hold": true
       }
     },
     {
@@ -166,7 +313,7 @@
         "did-base"
       ],
       "prompt": "He did not _____ football.",
-      "prompt_id": "Dia tidak bermain bola.",
+      "prompt_id": "Kemarin dia tidak bermain bola.",
       "options": [
         "played",
         "play",
@@ -174,12 +321,28 @@
       ],
       "correctAnswer": "play",
       "hint": {
-        "id": "did not go, did not play"
+        "id": "*did not go*, bukan *did not went*",
+        "en": "Say *did not go*, never *did not went*"
       },
       "explanation": {
-        "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "rule": "did not go, not did not went",
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "bola",
+          "kind": "tidak"
+        },
+        "hold": true
       }
     },
     {
@@ -191,17 +354,42 @@
       "prompt": "Which sentence is right?",
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "Did you saw it?",
-        "Did you see it?"
+        "Did you saw the bird?",
+        "Did you see the bird?"
       ],
-      "correctAnswer": "Did you see it?",
+      "correctAnswer": "Did you see the bird?",
       "hint": {
-        "id": "did not go, did not play"
+        "id": "*Did you go*, bukan *Did you went*",
+        "en": "Say *Did you go*, never *Did you went*"
       },
       "explanation": {
-        "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "rule": "Did you go, not Did you went",
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "meaning": {
+        "id": "Apakah tadi kamu melihat burungnya?"
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri",
+            "pose": "ajak"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "burung",
+          "kind": "tanya"
+        },
+        "hold": true
       }
     },
     {
@@ -218,12 +406,38 @@
       ],
       "correctAnswer": "Did",
       "hint": {
-        "id": "Did + who + verb?"
+        "id": "Did + siapa + kata kerja?",
+        "en": "Did + who + verb?"
       },
       "explanation": {
         "rule": "Did + who + verb?",
-        "detailedReason": "To ask about the past, we start with Did.",
-        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, kita mulai dengan Did."
+        "detailedReason": "*Play* is something you do, so ask about the past with *Did*. *Were* is for how things were.",
+        "detailedReason_id": "*Play* itu kegiatan, jadi bertanya yang sudah lewat pakai *Did*. *Were* untuk keadaan."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "guru",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri",
+            "pose": "ajak"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "bola",
+          "kind": "tanya",
+          "who": [
+            "bayu",
+            "sifa"
+          ]
+        },
+        "hold": true
       }
     },
     {
@@ -232,28 +446,50 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "Say that she did not go.",
-      "prompt_id": "Dia tidak pergi.",
+      "prompt": "Look at the photo of Sifa. The cross means no.",
+      "prompt_id": "Kemarin dia tidak pulang.",
       "correctAnswer": [
         "She",
         "did",
         "not",
-        "go"
+        "go",
+        "home"
       ],
       "jumbledOptions": [
         "did",
         "not",
         "went",
         "go",
+        "home",
         "She"
       ],
       "hint": {
-        "id": "did not go, did not play"
+        "id": "*did not play*, bukan *did not played*",
+        "en": "Say *did not play*, never *did not played*"
       },
       "explanation": {
-        "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "rule": "did not play, not did not played",
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "scene": {
+        "place": "sekolah",
+        "cast": [
+          {
+            "who": "sifa",
+            "prop": "tas"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "rumah",
+          "kind": "tidak"
+        },
+        "hold": true,
+        "decor": [
+          "papan-sekolah"
+        ]
       }
     }
   ],
@@ -264,17 +500,35 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "They did not _____ rice.",
-      "prompt_id": "Mereka tidak makan nasi.",
+      "prompt": "They did not _____ a bird.",
+      "prompt_id": "Kemarin mereka tidak melihat burung.",
       "options": [
-        "ate",
-        "eat"
+        "saw",
+        "see"
       ],
-      "correctAnswer": "eat",
+      "correctAnswer": "see",
       "explanation": {
         "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu"
+          },
+          {
+            "who": "sifa"
+          }
+        ],
+        "subject": 2,
+        "past": true,
+        "bubble": {
+          "about": "burung",
+          "kind": "tidak"
+        },
+        "hold": true
       }
     },
     {
@@ -284,7 +538,7 @@
         "did-ask"
       ],
       "prompt": "_____ you watch TV?",
-      "prompt_id": "Apakah kamu menonton TV?",
+      "prompt_id": "Apakah tadi kamu menonton TV?",
       "options": [
         "Was",
         "Did"
@@ -292,8 +546,29 @@
       "correctAnswer": "Did",
       "explanation": {
         "rule": "Did + who + verb?",
-        "detailedReason": "To ask about the past, we start with Did.",
-        "detailedReason_id": "Untuk bertanya tentang yang sudah lewat, kita mulai dengan Did."
+        "detailedReason": "*Watch* is something you do, so ask about the past with *Did*. *Was* is for how something was.",
+        "detailedReason_id": "*Watch* itu kegiatan, jadi bertanya yang sudah lewat pakai *Did*. *Was* untuk keadaan."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri",
+            "pose": "ajak"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "tv",
+          "kind": "tanya"
+        },
+        "hold": true
       }
     },
     {
@@ -303,7 +578,7 @@
         "did-not"
       ],
       "prompt": "We _____ not play.",
-      "prompt_id": "Kami tidak bermain.",
+      "prompt_id": "Kemarin kami tidak bermain.",
       "options": [
         "did",
         "was"
@@ -311,8 +586,29 @@
       "correctAnswer": "did",
       "explanation": {
         "rule": "did not + verb",
-        "detailedReason": "To say something did not happen, we use did not.",
-        "detailedReason_id": "Untuk bilang sesuatu tidak terjadi, kita pakai did not."
+        "detailedReason": "*Play* is something you do, so in the past use *did not*. *Was* is for how something was.",
+        "detailedReason_id": "*Play* itu kegiatan, jadi untuk yang sudah lewat pakai *did not*. *Was* untuk keadaan."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu"
+          },
+          {
+            "who": "rani"
+          }
+        ],
+        "subject": 2,
+        "past": true,
+        "bubble": {
+          "about": "bola",
+          "kind": "tidak"
+        },
+        "misses": {
+          "was": "tetap"
+        },
+        "hold": true
       }
     },
     {
@@ -324,14 +620,35 @@
       "prompt": "Which sentence is right?",
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "She did not went home.",
-        "She did not go home."
+        "She did not went to school.",
+        "She did not go to school."
       ],
-      "correctAnswer": "She did not go home.",
+      "correctAnswer": "She did not go to school.",
       "explanation": {
         "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "meaning": {
+        "id": "Kemarin dia tidak pergi ke sekolah."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "sekolah",
+          "kind": "tidak"
+        },
+        "decor": [
+          "tas-gantung"
+        ],
+        "hold": true
       }
     },
     {
@@ -340,8 +657,8 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "Ask if he went home.",
-      "prompt_id": "Apakah dia pulang?",
+      "prompt": "Ask about Bayu in the photo.",
+      "prompt_id": "Apakah kemarin dia pulang?",
       "correctAnswer": [
         "Did",
         "he",
@@ -356,9 +673,33 @@
         "home?"
       ],
       "explanation": {
-        "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "rule": "Did he go, not Did he went",
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "scene": {
+        "place": "taman",
+        "cast": [
+          {
+            "who": "sifa",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri",
+            "pose": "ajak"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "rumah",
+          "kind": "tanya",
+          "who": [
+            "bayu"
+          ]
+        },
+        "hold": true
       }
     },
     {
@@ -367,28 +708,116 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "Say that you did not watch TV.",
-      "prompt_id": "Aku tidak menonton TV.",
+      "prompt": "Talk about yourself in the photo. The cross means no.",
+      "prompt_id": "Kemarin aku tidak makan nasi.",
       "correctAnswer": [
         "I",
         "did",
         "not",
-        "watch",
-        "TV"
+        "eat",
+        "rice"
       ],
       "jumbledOptions": [
         "I",
         "not",
-        "TV",
-        "watch",
+        "rice",
+        "eat",
         "did",
-        "watched"
+        "ate"
       ],
       "explanation": {
         "rule": "did not go, did not play",
-        "detailedReason": "After did, the verb goes back to its plain form.",
-        "detailedReason_id": "Setelah did, kata kerjanya kembali ke bentuk dasar."
+        "detailedReason": "After *did*, the verb goes back to its plain form.",
+        "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani"
+          }
+        ],
+        "subject": 1,
+        "past": true,
+        "bubble": {
+          "about": "mangkuk",
+          "kind": "tidak"
+        },
+        "hold": true
       }
+    }
+  ],
+  "look": "kampung",
+  "wordNotes": {
+    "was": {
+      "id": "Kata *was* untuk bercerita tentang keadaan. Untuk kegiatan yang tidak terjadi, pakai *did not*.",
+      "en": "*Was* tells how something was. For an action that did not happen, use *did not*."
+    },
+    "Was": {
+      "id": "*Was* untuk bertanya tentang keadaan. Untuk kegiatan, mulai dengan *Did*.",
+      "en": "*Was* asks how something was. For an action, start with *Did*."
+    },
+    "Were": {
+      "id": "*Were* untuk bertanya tentang keadaan. Untuk kegiatan, mulai dengan *Did*.",
+      "en": "*Were* asks how something was. For an action, start with *Did*."
+    },
+    "no": {
+      "id": "Kata *no* untuk menjawab. Di dalam kalimat, pakai *did not*.",
+      "en": "*No* is an answer. Inside a sentence, use *did not*."
+    },
+    "went": {
+      "id": "Sesudah *did*, pakai *go*, bukan *went*.",
+      "en": "After *did*, use *go*, not *went*."
+    },
+    "ate": {
+      "id": "Sesudah *did*, pakai *eat*, bukan *ate*.",
+      "en": "After *did*, use *eat*, not *ate*."
+    },
+    "saw": {
+      "id": "Sesudah *did*, pakai *see*, bukan *saw*.",
+      "en": "After *did*, use *see*, not *saw*."
+    },
+    "played": {
+      "id": "Sesudah *did*, pakai *play*, bukan *played*.",
+      "en": "After *did*, use *play*, not *played*."
+    },
+    "plays": {
+      "id": "Sesudah *did*, pakai *play*, tanpa s.",
+      "en": "After *did*, use *play*, without s."
+    },
+    "go": {
+      "id": "Sesudah *did*, kata *go* tetap *go*.",
+      "en": "After *did*, *go* stays *go*."
+    },
+    "eat": {
+      "id": "Sesudah *did*, kata *eat* tetap *eat*.",
+      "en": "After *did*, *eat* stays *eat*."
+    },
+    "see": {
+      "id": "Sesudah *did*, kata *see* tetap *see*.",
+      "en": "After *did*, *see* stays *see*."
+    },
+    "play": {
+      "id": "Sesudah *did*, kata *play* tetap *play*.",
+      "en": "After *did*, *play* stays *play*."
+    }
+  },
+  "canDo": {
+    "id": "Sekarang kamu bisa bilang tidak dan bertanya tentang kemarin.",
+    "en": "Now you can say no and ask about yesterday."
+  },
+  "rewards": [
+    {
+      "item": "tas",
+      "sentence": "He did not go to school."
+    },
+    {
+      "item": "bakul",
+      "sentence": "I did not eat rice."
+    },
+    {
+      "item": "sandal",
+      "sentence": "Did he go home?"
     }
   ]
 }

@@ -4,6 +4,7 @@ import { Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { pick } from '../../content/schema.ts';
 import type { LearnScreenData } from '../../content/schema.ts';
+import { ended } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { isSpeechSupported, speak, stopSpeech } from '../../lib/speech';
 import { useLang } from '../learn/useLang.ts';
@@ -70,7 +71,7 @@ export function LessonStage({ screen, onNext, ready }: LessonStageProps) {
   const lang = useLang();
   const scene = screen.scene!;
   const { words, highlight } = screen.example;
-  const sentence = `${words.join(' ')}.`;
+  const sentence = ended(words.join(' '));
   // Arti hanya membantu pembaca berbahasa Indonesia.
   const meaning = lang === 'id' ? pick(screen.meaning, lang) : '';
   const moment = usePlay(scene.hold ?? false, scene.meet !== undefined);
@@ -108,7 +109,7 @@ export function LessonStage({ screen, onNext, ready }: LessonStageProps) {
         <SentenceBoard
           parts={words.flatMap((word, i) => [
             ...(i > 0 ? [{ text: ' ' }] : []),
-            { text: i === words.length - 1 ? `${word}.` : word, mark: highlight.includes(i) },
+            { text: i === words.length - 1 ? ended(word) : word, mark: highlight.includes(i) },
           ])}
         />
         {meaning && <p className="mt-2 text-xl">{meaning}</p>}

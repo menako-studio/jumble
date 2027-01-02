@@ -161,6 +161,11 @@ function Head({ body, mood, turn, ink }: { body: Body; mood: Mood; turn: number;
   );
 }
 
+/** Kepala saja, untuk wajah di dalam balon. (0, 0) = leher. */
+export function Portrait({ body, ink }: { body: Body; ink: Ink }) {
+  return <Head body={body} mood="biasa" turn={0} ink={ink} />;
+}
+
 /* ---- Lengan dan kaki ---- */
 
 /** (0, 0) = pergelangan, jari ke bawah, jempol di x positif. */
