@@ -548,11 +548,3 @@ test('isCorrect: "yesterday" boleh di depan atau di belakang, karena keduanya be
   assert.equal(isCorrect(q, ['yesterday', 'He', 'were', 'tired']), false);
   assert.equal(isCorrect(jumble, ['football', 'She', 'plays']), false);
 });
-
-test('isCorrect: keping "this morning" boleh di depan atau di belakang, sama seperti "yesterday"', () => {
-  const q: UnitQuestion = { ...jumble, correctAnswer: ['I', 'ate', 'rice', 'this morning'], jumbledOptions: ['I', 'ate', 'rice', 'this morning', 'eat'] };
-  assert.equal(isCorrect(q, ['I', 'ate', 'rice', 'this morning']), true);
-  assert.equal(isCorrect(q, ['this morning', 'I', 'ate', 'rice']), true);
-  assert.equal(isCorrect(q, ['this morning', 'ate', 'I', 'rice']), false);
-  assert.equal(isCorrect(q, ['this morning', 'I', 'eat', 'rice']), false);
-});

@@ -476,7 +476,7 @@
       "concepts": [
         "past-ed"
       ],
-      "prompt": "Talk about Bayu earlier today. Where to? School. How? On foot.",
+      "prompt": "Talk about Bayu earlier today. To school, on foot.",
       "prompt_id": "Tadi dia berjalan ke sekolah.",
       "correctAnswer": [
         "He",
@@ -718,18 +718,18 @@
       "concepts": [
         "past-ate"
       ],
-      "prompt": "Talk about yourself this morning. In your bowl: rice.",
-      "prompt_id": "Tadi pagi aku makan nasi.",
+      "prompt": "Talk about yourself yesterday. In your bowl: rice.",
+      "prompt_id": "Kemarin aku makan nasi.",
       "correctAnswer": [
         "I",
         "ate",
         "rice",
-        "this morning"
+        "yesterday"
       ],
       "jumbledOptions": [
         "rice",
         "eat",
-        "this morning",
+        "yesterday",
         "ate",
         "I"
       ],
@@ -748,10 +748,7 @@
           }
         ],
         "subject": 1,
-        "past": true,
-        "decor": [
-          "pagi"
-        ]
+        "past": true
       }
     }
   ],

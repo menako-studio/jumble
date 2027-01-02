@@ -37,7 +37,7 @@ export const POSES = [
 ] as const;
 export const MOODS = ['biasa', 'senang', 'lapar', 'tidur', 'sedih', 'lelah', 'sakit', 'dingin', 'cemas'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
-export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup', 'burung', 'kamar', 'pagi', 'ke-taman', 'ke-rumah'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup', 'burung', 'kamar', 'ke-taman', 'ke-rumah'] as const;
 /** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
 export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
 const SIZES = ['kecil', 'besar'] as const;

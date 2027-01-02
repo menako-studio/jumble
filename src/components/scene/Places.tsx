@@ -65,18 +65,15 @@ function Yard({ decor }: PlaceProps) {
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
 function Home({ decor }: PlaceProps) {
   const night = decor.includes('malam');
-  const morning = decor.includes('pagi');
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') || decor.includes('kamar') ? null : decor.includes('kursi') ? -66 : night || morning ? 84 : 0;
+  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') || decor.includes('kamar') ? null : decor.includes('kursi') ? -66 : night ? 84 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill={night ? '#8DBE9B' : '#CDE6CF'} />
       {window !== null && (
         <g transform={`translate(${window} -24)`}>
           <Cut at={[[-46, -226], [41, -226], [41, -126], [-46, -126]]} fill="#F7FBF4" bulge={0} />
-          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill={night ? CLOTH.nila[0] : morning ? '#F8CB9B' : '#A8DCEB'} bulge={0} />
-          {/* Matahari terbit. */}
-          {morning && <Cut at={[[-30, -134], [-27, -153], [-14, -166], [6, -166], [20, -153], [24, -134]]} fill={CLOTH.kunyit[0]} />}
+          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill={night ? CLOTH.nila[0] : '#A8DCEB'} bulge={0} />
           {/* Bulan sabit. */}
           {night && <Cut at={[[16, -208], [25, -198], [26, -184], [17, -174], [6, -176], [14, -182], [17, -191], [15, -200]]} fill={CLOTH.kunyit[0]} />}
           <Cut at={[[-6, -218], [1, -218], [1, -134], [-6, -134]]} fill="#F7FBF4" bulge={0} />

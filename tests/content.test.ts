@@ -908,7 +908,6 @@ test('Unit 5: gambarnya memperlihatkan kegiatan di kalimatnya', () => {
     [/(went|walked) to school/, (s) => doing(s, 'jalan') && s.place === 'jalan' && !has(s, 'ke-taman') && !has(s, 'ke-rumah')],
     [/went to the park/, (s) => doing(s, 'jalan') && has(s, 'ke-taman')],
     [/went home/, (s) => doing(s, 'jalan') && has(s, 'ke-rumah')],
-    [/ate rice this morning/, (s) => doing(s, 'makan') && has(s, 'pagi')],
     [/ate rice/, (s) => doing(s, 'makan')],
     [/ate an apple/, (s) => doing(s, 'makan-apel')],
     [/saw a bird/, (s) => doing(s, 'lihat') && has(s, 'burung')],
@@ -931,7 +930,7 @@ test('Unit 5: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjany
   assert.equal(jumbles.length, 3);
   for (const q of jumbles) {
     assert.doesNotMatch(q.prompt, VERB, q.id);
-    assert.match(q.prompt, /yesterday|earlier today|this morning/, `${q.id}: waktunya disebut`);
+    assert.match(q.prompt, /yesterday|earlier today/, `${q.id}: waktunya disebut`);
     assert.equal(/yesterday/i.test(q.prompt), q.jumbledOptions!.includes('yesterday'), q.id);
   }
 });
@@ -956,4 +955,12 @@ test('Unit 5: went, ate, dan saw diberi arti, dan bentuk s disebut untuk kebiasa
 test('Unit 5: kata kerja dengan s untuk dua orang menyisakan satu orang di gambar', () => {
   const q = unit5Questions().find(({ id }) => id === 'past-2-p4')!;
   assert.equal(q.scene?.misses?.watches, 'satu');
+});
+
+test('keping susun kata tidak lebih panjang dari "yesterday", supaya papannya dua baris di ponsel 360 px', () => {
+  for (const unit of Object.values(realUnits)) {
+    for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+      for (const tile of q.jumbledOptions ?? []) assert.ok(tile.length <= 'yesterday'.length, `${q.id}: ${tile}`);
+    }
+  }
 });

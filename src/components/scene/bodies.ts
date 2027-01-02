@@ -377,7 +377,7 @@ const CLOSE_GAP = 100;
 export const BALL_X = CLOSE_GAP / 2;
 const CLOSE: readonly Pose[] = ['tendang', 'baca', 'main-game'];
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
-const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam', 'malam', 'pagi', 'kamar', 'burung'];
+const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam', 'malam', 'kamar', 'burung'];
 
 /** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
 const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air', 'mangkuk-kosong'];
