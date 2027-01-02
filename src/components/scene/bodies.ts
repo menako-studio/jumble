@@ -228,9 +228,12 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
     feet: [{ x: -0.44, y: 0.08, toe: 28 }, { x: 0.44, y: 0, toe: -12 }],
     left: { out: [0.3, 0.84] },
     right: { out: [0.5, 0.6], palm: -15 },
+    // Kaki kiri lewat, kaki kiri di depan, kaki kanan lewat, lalu kembali ke pose diamnya.
     moves: [
-      { lift: 3, feet: [{ x: 0.05, y: 0, toe: 0 }, { x: -0.05, y: 0.16, toe: 20 }], left: { out: [0.34, 0.8] }, right: { out: [0.34, 0.8] } },
+      { lift: 3, feet: [{ x: -0.05, y: 0.16, toe: 20 }, { x: 0.05, y: 0, toe: 0 }], left: { out: [0.34, 0.8] }, right: { out: [0.34, 0.8] } },
       { feet: [{ x: 0.44, y: 0, toe: -12 }, { x: -0.44, y: 0.08, toe: 28 }], left: { out: [0.5, 0.6], palm: 15 }, right: { out: [0.3, 0.84] } },
+      { lift: 3, feet: [{ x: 0.05, y: 0, toe: 0 }, { x: -0.05, y: 0.16, toe: 20 }], left: { out: [0.34, 0.8] }, right: { out: [0.34, 0.8] } },
+      {},
     ],
   }),
   // Bola karet di bawah telapak tangan, lalu di tanah.

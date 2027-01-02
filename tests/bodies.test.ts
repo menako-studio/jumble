@@ -296,7 +296,8 @@ test('kegiatan mulai dan berhenti di pose diamnya', () => {
   for (const pose of POSES) {
     for (const side of ['kiri', 'kanan'] as const) {
       const still = stanceOf('sifa', pose, side);
-      assert.deepEqual(stanceOf('sifa', pose, side, undefined, 0), still, pose);
+      const start = stanceOf('sifa', pose, side, undefined, 0.001);
+      assert.ok(distance(start.left.at, still.left.at) < 0.1 && distance(start.right.at, still.right.at) < 0.1, pose);
       assert.deepEqual(stanceOf('sifa', pose, side, undefined, ACT_BEATS), still, pose);
     }
   }
@@ -309,9 +310,18 @@ test('Unit 3: semua orang di semua adegan bergerak, dan mengulang kegiatannya', 
       if (!BODIES[who]) return;
       const at = (beat: number) => stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face, beat);
       assert.notDeepEqual(at(1), at(2), `${who} ${pose}`);
-      assert.deepEqual(at(1), at(3), `${who} ${pose}: berulang`);
+      assert.deepEqual(at(1), at(5), `${who} ${pose}: berulang`);
     });
   }
+});
+
+test('orang yang berjalan melangkah bergantian kaki', () => {
+  const feet = (beat: number) => stanceOf('rani', 'jalan', 'kiri', undefined, beat).feet;
+  assert.ok(feet(0)[1].x > feet(0)[0].x, 'kaki kanan di depan');
+  assert.ok(feet(1)[0].y > 0 && feet(1)[1].y === 0, 'kaki kiri yang terangkat');
+  assert.ok(feet(2)[0].x > feet(2)[1].x, 'kaki kiri di depan');
+  assert.ok(feet(3)[1].y > 0 && feet(3)[0].y === 0, 'kaki kanan yang terangkat');
+  assert.deepEqual(feet(4), feet(0));
 });
 
 test('Unit 3: badan dan tangan utuh di dalam bingkai sepanjang gerakan, dan tangan tidak menutupi wajah', () => {

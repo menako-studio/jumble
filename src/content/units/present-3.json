@@ -80,8 +80,8 @@
     {
       "concept": "ing-am",
       "rule": {
-        "id": "Kalau I, pakai am sebelum kata kerjanya.",
-        "en": "With I, use am before the verb."
+        "id": "Kalau I, pakai am sebelum kata kerja ing.",
+        "en": "With I, use am before an ing verb."
       },
       "example": {
         "words": [
@@ -116,8 +116,8 @@
         },
         "explanation": {
           "rule": "I → am",
-          "detailedReason": "With *I*, we use *am* before the verb.",
-          "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+          "detailedReason": "With *I*, we use *am* before an *ing* verb.",
+          "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerja *ing*."
         },
         "scene": {
           "place": "rumah",
@@ -427,8 +427,8 @@
       },
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With *I*, we use *am* before the verb.",
-        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+        "detailedReason": "With *I*, we use *am* before an *ing* verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerja *ing*."
       },
       "scene": {
         "place": "rumah",
@@ -619,8 +619,8 @@
       "correctAnswer": "I am going to school.",
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With *I*, we use *am* before the verb.",
-        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+        "detailedReason": "With *I*, we use *am* before an *ing* verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerja *ing*."
       },
       "meaning": {
         "id": "Aku sedang pergi ke sekolah."
@@ -706,8 +706,8 @@
       ],
       "explanation": {
         "rule": "I → am",
-        "detailedReason": "With *I*, we use *am* before the verb.",
-        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+        "detailedReason": "With *I*, we use *am* before an *ing* verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerja *ing*."
       },
       "scene": {
         "place": "rumah",

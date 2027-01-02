@@ -32,6 +32,8 @@ export function feedbackKind(q: UnitQuestion, verdict: Verdict, final: boolean) 
 
 /** Kalimat benar sampai kata yang sedang dipelajari: "I am", "The dog is". */
 export function pairText(unit: Unit, q: UnitQuestion): string {
+  // Di soal isian, yang dipelajari adalah kata yang diisi.
+  if (q.type === 'fill_in_blank') return q.prompt.slice(0, q.prompt.indexOf('_____')) + q.correctAnswer;
   const words = correctText(q).split(' ');
   return words.slice(0, words.findIndex((word) => unit.wordNotes && word in unit.wordNotes) + 1).join(' ');
 }

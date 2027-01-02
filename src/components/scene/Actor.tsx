@@ -309,15 +309,15 @@ function HeldThing({ holds, stance: { left, right, turn, thing }, day, ballX, in
             <Cut at={[[8, -13], [28, -13], [18, 9], [8, 14], [2, 14]]} fill={ink(CLOTH.biru[1])} bulge={0} />
           </At>
           <At x={right.at[0]} y={right.at[1]} turn={-38}>
-            <Cut at={[[-2, -18], [3, -18], [4, 12], [-3, 12]]} fill={ink('#8A5230')} bulge={0} />
-            <Cut at={[[-7, -28], [0, -33], [7, -28], [5, -18], [-5, -18]]} fill={ink('#8A5230')} />
+            <Cut at={[[-2, -18], [3, -18], [4, 12], [-3, 12]]} fill={ink(CLOTH.nila[0])} bulge={0} />
+            <Cut at={[[-7, -28], [0, -33], [7, -28], [5, -18], [-5, -18]]} fill={ink(CLOTH.nila[0])} />
           </At>
         </>
       );
     case 'sendok':
       return (
         <At x={right.at[0]} y={right.at[1]} turn={-38}>
-          <Cut at={[[-4, -14], [4, -14], [4, 44], [-4, 44]]} fill={ink('#C98A4B')} bulge={0} />
+          <Cut at={[[-4, -14], [4, -14], [4, 44], [-4, 44]]} fill={ink(CLOTH.nila[0])} bulge={0} />
         </At>
       );
     case 'air':
@@ -332,7 +332,7 @@ function HeldThing({ holds, stance: { left, right, turn, thing }, day, ballX, in
       return (
         <At x={middle[0]} y={middle[1] - 6}>
           <Cut at={[[-33, -25], [-2, -20], [2, -20], [33, -25], [33, 14], [0, 19], [-33, 14]]} fill={ink('#FFFFFF')} bulge={0} />
-          {beat > 0 && <Leaf beat={beat} ink={ink} />}
+          {beat % 2 > 0 && <Leaf beat={beat} ink={ink} />}
           <Cut at={[[-35, -20], [-1, -15], [-1, 23], [-35, 18]]} fill={cover[0]} bulge={0} />
           <Cut at={[[1, -15], [35, -20], [35, 18], [1, 23]]} fill={cover[1]} bulge={0} />
           <Cut at={[[9, -6], [26, -8.5], [26, 2], [9, 4.5]]} fill={ink('#FFFFFF')} bulge={0} />
