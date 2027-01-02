@@ -63,7 +63,7 @@ function Yard({ decor }: PlaceProps) {
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
 function Home({ decor }: PlaceProps) {
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') ? null : decor.includes('kursi') ? -66 : 0;
+  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') ? null : decor.includes('kursi') ? -66 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#CDE6CF" />
@@ -148,6 +148,24 @@ function Classroom() {
   );
 }
 
+/** Jalan ke sekolah: sekolahnya di kanan, di ujung jalan, dengan tiang bendera. */
+function Road() {
+  return (
+    <>
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
+      <g transform="translate(58 -60) scale(0.3)">
+        <Cut at={[[-12, -300], [-4, -300], [-4, -110], [-12, -110]]} fill={CLOTH.nila[0]} bulge={0} />
+        <Cut at={[[-4, -298], [76, -300], [76, -272], [-4, -270]]} fill={CLOTH.merah[0]} bulge={0} />
+        <Cut at={[[-4, -270], [76, -272], [76, -244], [-4, -242]]} fill="#FFFFFF" bulge={0} />
+        <SchoolHouse />
+      </g>
+      <Cut at={band(-62, -60)} fill="#9CCB8A" bulge={0} />
+      <Cut at={band(-26, -24)} fill="#EBC48E" bulge={0} />
+      <Cut at={[[52, -61], [64, -61], [58, -22], [-2, -22]]} fill="#EBC48E" bulge={0} />
+    </>
+  );
+}
+
 const JAR = ['#F2B233', '#C9303E', '#8FD3A6'];
 
 /** Di dalam warung: rak toples. Mejanya digambar bersama bendanya. */
@@ -183,6 +201,7 @@ const PLACE: Record<Place, (props: PlaceProps) => ReactNode> = {
   kelas: Classroom,
   rumah: Home,
   warung: Stall,
+  jalan: Road,
 };
 
 export function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {

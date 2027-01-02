@@ -6,6 +6,14 @@ import { correctText, isCorrect } from './session.ts';
 export type Subject = 'i' | 'you' | 'we' | 'they' | 'one';
 export type SceneMoment = 'tunggu' | 'terpanggil' | 'benar' | Miss;
 
+/** Lamanya satu panggung bergerak. */
+export const MOVE_MS = 500;
+/** Kebiasaan: Senin, Selasa, lalu Rabu, supaya kegiatannya terlihat berulang. */
+export const DAY_MS = 200;
+
+/** Lamanya seluruh adegan bergerak. */
+export const moveMsOf = (scene: Scene) => MOVE_MS + (scene.habit ? 2 * DAY_MS : 0);
+
 /** Kata-kata sebuah kalimat, tanpa tanda baca di akhirnya. */
 export function wordsOf(sentence: string): string[] {
   return sentence.trim().replace(/[.?!]$/, '').split(/\s+/);
@@ -45,7 +53,8 @@ export function missFor(q: UnitQuestion, answer: string | string[]): Miss {
   if (chosen) return chosen;
   const subject = subjectOf(correctText(q));
   if (word === 'is' && subject === 'i') return 'orang-lain';
-  if (word === 'is' && (subject === 'we' || subject === 'they')) return 'satu';
+  const forOne = word === 'is' || wordsOf(correctText(q)).some((right) => word === `${right}s` || word === `${right}es`);
+  if (forOne && (subject === 'we' || subject === 'they')) return 'satu';
   return 'tetap';
 }
 

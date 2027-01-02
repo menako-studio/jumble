@@ -1,5 +1,6 @@
 // Halaman pemeriksaan gambar (/adegan), hanya ada saat pengembangan. Karena itu teksnya tidak diterjemahkan.
-// ?tebak menampilkan contoh Materi tanpa teks, untuk ditebak orang yang belum melihat spec.
+// ?unit=present-2 memilih unitnya. ?tebak menampilkan contoh Materi tanpa teks, ?tebak=semua juga soalnya,
+// untuk ditebak orang yang belum melihat spec.
 import { useEffect, useState } from 'react';
 import { Scene } from '../components/scene/Scene';
 import { getUnit } from '../content/index.ts';
@@ -17,7 +18,7 @@ interface Entry {
 }
 
 function entries(): Entry[] {
-  const unit = getUnit('present-1')!;
+  const unit = getUnit(new URLSearchParams(location.search).get('unit') ?? 'present-1')!;
   const examples = unit.learn.map(({ example, meaning, scene }, i): Entry => ({
     id: `m${i + 1}`,
     sentence: `${example.words.join(' ')}.`,
@@ -35,7 +36,7 @@ function entries(): Entry[] {
           : q.options!.filter((option) => option !== q.correctAnswer).map((option) => missFor(q, option));
       const called: SceneMoment[] = q.scene!.hold ? [] : ['terpanggil'];
       return {
-        id: q.id.replace('present-1-', ''),
+        id: q.id.slice(unit.id.length + 1),
         sentence: correctText(q),
         meaning: q.meaning?.id ?? q.prompt_id ?? '',
         scene: q.scene!,
@@ -93,10 +94,11 @@ export default function ScenesPage() {
   const [text, setText] = useState(true);
   const [small, setSmall] = useState(false);
 
-  if (new URLSearchParams(location.search).has('tebak')) {
+  const guess = new URLSearchParams(location.search).get('tebak');
+  if (guess !== null) {
     return (
       <main className="mx-auto flex max-w-[640px] flex-col gap-6 bg-kapur p-4 font-atkinson text-nila">
-        {all.filter(({ id }) => id.startsWith('m')).map((entry, i) => (
+        {all.filter(({ id }) => guess === 'semua' || id.startsWith('m')).map((entry, i) => (
           <section key={entry.id}>
             <h2 className="mb-2 text-xl font-extrabold">Gambar {i + 1}</h2>
             <Stage entry={entry} moment="benar" height={340} />

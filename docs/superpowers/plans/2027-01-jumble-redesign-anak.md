@@ -700,6 +700,29 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 | 22 | Hapus `duo-*`, gaya lama, `LearnSession` lama, `look`; 9 error lint; periksa HP mendatar dan zoom 400%; `PROJECT_STATE.md` dan README | `npx eslint .` nol error, tidak ada `duo-` di `src`, Syarat Tahap 4 berlaku di enam unit | |
 | 23 | Hapus pemain lama dan 184 pelajaran lama | | **Izin Adib** |
 
+### Tugas 14: Unit 2, tiga lembar kalender (PR 14)
+
+**Hasil:** Unit 2 memakai tampilan kampung. Kebiasaan digambar sebagai tiga lembar kalender berjajar (Senin, Selasa, Rabu) dengan kegiatan yang sama, diam. Panggung besar yang bergerak disimpan untuk Unit 3, bingkai foto untuk Unit 4 sampai 6.
+
+**Berkas:** `src/content/schema.ts`, `src/content/units/present-2.json`, `src/learn/scene.ts`, `src/components/scene/{Scene,Actor,Things,Places}.tsx`, `src/components/scene/bodies.ts`, `src/components/map/ShopWall.tsx`, `src/pages/ScenesPage.tsx`, tes yang sejalan.
+
+**Antarmuka**
+- `Scene.habit?: true`: adegan digambar tiga kali di lembar kalender. Isi tiap lembar sama dengan panggung biasa, hanya bingkainya lebih sempit (`panelWidth(scene)` di `bodies.ts`).
+- Pose baru: `tendang`, `minum`, `angkat-gelas`, `baca`, `main-game`, `tonton`, `jalan`. Benda yang dipegang muncul bersama posenya (`Stance.holds`), jadi tidak tampil sebelum kalimatnya benar.
+- Tempat baru: `jalan`. Benda baru: `susu`, `tv`, `ikan`, yang juga menjadi tiga benda pilihan unit ini.
+- `missFor`: kata kerja berakhiran *s* atau *es* untuk subjek *we* dan *they* memberi reaksi `satu`, sama dengan *is*.
+
+**Langkah**
+- [x] **1. Tes yang gagal, di-commit dulu:** reaksi kata kerja di `tests/scene.test.ts`; semua pemain dan tangan di dalam lembarnya, duduk menempel tanah, benda hanya ada di posenya, di `tests/bodies.test.ts`; Unit 2 memakai `look: 'kampung'`, semua adegannya `habit`, kalimat kuis tidak bocor, perintah susun kata Inggris tanpa jawaban, istilah di petunjuk bertanda, di `tests/content.test.ts`.
+- [x] **2. Data dan gambar** sampai semua tes lolos.
+- [x] **3. Periksa di `/adegan?unit=present-2`**, lalu main penuh di 375x667 dua bahasa: semua benar, satu salah, keluar lalu lanjut, mengulang.
+- [x] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks. Gambar contoh Materi harus lolos 2 dari 3, dan "sering" harus terbaca dari formatnya.
+- [x] **5. Buka PR, berhenti.**
+
+**Hasil (2 Januari 2027):** 16 dari 17 gambar ditebak benar oleh tiga penebak AI, dan ketiganya membaca "setiap hari" dari lembar kalender. *My cat likes fish* ditebak *eats*. Unit 2 selesai dalam 35 ketukan bila semua benar dan paling banyak 43 dengan satu jawaban salah. Tidak ada layar yang menggulir di 375x667. Di layar 320 px nama hari mengecil sampai sekitar 11 px di soal kuis susun kata. Belum diuji ke anak dan belum ditinjau guru.
+
+**Kalimat yang berubah:** hanya p1, dari *She reads books* menjadi *He reads books*, karena kalimat yang sama muncul lagi di kuis (q5).
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |

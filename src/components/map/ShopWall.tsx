@@ -46,7 +46,8 @@ export function ShopWall({ items, fresh }: ShopWallProps) {
               className="block aspect-square w-full !scroll-mb-32"
             >
               <span aria-hidden="true" className={`block h-full overflow-hidden ${CUTS[i % CUTS.length]}`}>
-                <Scene scene={item.scene} moment="benar" label="" />
+                {/* Tiga lembar terlalu kecil di sini: satu panggung saja. */}
+                <Scene scene={{ ...item.scene, habit: undefined }} moment="benar" label="" />
               </span>
             </button>
           </li>

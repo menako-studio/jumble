@@ -88,6 +88,9 @@ export interface Foot {
   toe: number;
 }
 
+/** Benda yang baru ada bersama posenya. */
+export type Held = 'bola' | 'gelas' | 'buku' | 'game';
+
 export interface Stance {
   /** Seberapa tinggi seluruh badan terangkat dari tanah. */
   lift: number;
@@ -98,6 +101,11 @@ export interface Stance {
   turn: number;
   left: Arm;
   right: Arm;
+  /** Duduk bersila. */
+  sit: boolean;
+  /** Kedua kaki menghadap ke kanan. */
+  walk: boolean;
+  holds: Held | undefined;
 }
 
 export type Side = 'kiri' | 'kanan';
@@ -117,6 +125,9 @@ interface PoseGoal {
   turn?: number;
   left: ArmGoal;
   right: ArmGoal;
+  sit?: true;
+  walk?: true;
+  holds?: Held;
 }
 
 const HOLD: Point = [0.64, 0.72];
@@ -165,7 +176,41 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
     right: { chest: [10, 18], palm: 10, front: true },
   }),
   tulis: () => ({ left: HANG, right: { out: [0.72, -0.6], hand: 'genggam', palm: -20, front: true } }),
+  // Dua pemain berhadapan dan menendang satu bola di tengah.
+  tendang: (side) => {
+    const wide: ArmGoal = { out: [0.34, 0.7], hand: 'buka' };
+    const kick: readonly [Foot, Foot] = [{ x: -0.1, y: 0, toe: 0 }, { x: 0.6, y: 0.24, toe: -25 }];
+    return side === 'kiri'
+      ? { lean: -5, turn: 12, feet: kick, left: wide, right: wide, holds: 'bola' }
+      : { lean: 5, turn: -12, feet: [{ x: -0.6, y: 0.24, toe: 25 }, { x: 0.1, y: 0, toe: 0 }], left: wide, right: wide, holds: 'bola' };
+  },
+  minum: () => ({ left: HANG, right: { chest: [14, -11], hand: 'genggam', palm: 20, front: true }, holds: 'gelas' }),
+  'angkat-gelas': () => ({ left: HANG, right: { out: [0.5, 0.1], hand: 'genggam', palm: -20, front: true }, holds: 'gelas' }),
+  baca: () => ({
+    left: { chest: [-22, 8], palm: -20, front: true },
+    right: { chest: [22, 8], palm: 20, front: true },
+    holds: 'buku',
+  }),
+  'main-game': () => ({
+    sit: true,
+    left: { chest: [-27, 3], palm: -20, front: true },
+    right: { chest: [27, 3], palm: 20, front: true },
+    holds: 'game',
+  }),
+  tonton: () => ({ sit: true, left: { out: [0.28, 0.7] }, right: { out: [0.28, 0.7] } }),
+  jalan: () => ({
+    walk: true,
+    lean: 4,
+    feet: [{ x: -0.44, y: 0.08, toe: 28 }, { x: 0.44, y: 0, toe: -12 }],
+    left: { out: [0.3, 0.84] },
+    right: { out: [0.5, 0.6], palm: -15 },
+  }),
 };
+
+/** Kaki terangkat selama badan turun, jadi tidak menembus lantai di tengah gerakan. */
+const SIT_FEET: readonly [Foot, Foot] = [{ x: -0.3, y: 0.84, toe: 0 }, { x: 0.3, y: 0.84, toe: 0 }];
+/** Tinggi pinggul anak yang bersila. */
+const SIT_HIP = 15;
 
 const TURN = { kiri: -16, kanan: 16 } as const;
 
@@ -181,18 +226,22 @@ export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance 
     return { at, palm: a.palm ?? 0, hand: a.hand ?? 'santai', thumb: a.thumb ?? 1, front: a.front ?? false };
   };
   return {
-    lift: goal.lift ?? 0,
-    feet: goal.feet ?? STAND,
+    lift: goal.sit ? SIT_HIP - hipHeight(size) : (goal.lift ?? 0),
+    feet: goal.feet ?? (goal.sit ? SIT_FEET : STAND),
     lean,
     head: goal.head ?? 0,
     turn: goal.turn ?? (face ? TURN[face] : 0),
     left: arm(goal.left, -1),
     right: arm(goal.right, 1),
+    sit: goal.sit ?? false,
+    walk: goal.walk ?? false,
+    holds: goal.holds,
   };
 }
 
-/** Sikap di antara dua pose. Bentuk tangan berganti di tengah jalan. */
+/** Sikap di antara dua pose. Bentuk tangan, cara duduk, dan benda yang dipegang berganti di tengah jalan. */
 export function blend(a: Stance, b: Stance, p: number): Stance {
+  const { sit, walk, holds } = p < 0.5 ? a : b;
   const arm = (x: Arm, y: Arm): Arm => ({
     ...(p < 0.5 ? x : y),
     at: [lerp(x.at[0], y.at[0], p), lerp(x.at[1], y.at[1], p)],
@@ -207,6 +256,9 @@ export function blend(a: Stance, b: Stance, p: number): Stance {
     turn: lerp(a.turn, b.turn, p),
     left: arm(a.left, b.left),
     right: arm(a.right, b.right),
+    sit,
+    walk,
+    holds,
   };
 }
 
@@ -222,15 +274,29 @@ export function frameTop({ cast, decor }: Scene): number {
 /** Jarak antara dua pemain yang berdiri bersebelahan. */
 const GAP = 144;
 const JUMP_GAP = 140;
+/** Berdua di lembar kalender yang sempit. Kuncir Sifa masih utuh. */
+const CLOSE_GAP = 100;
+/** Jarak bola dari penendangnya: bola dua pemain yang berhadapan jatuh di titik yang sama. */
+export const BALL_X = CLOSE_GAP / 2;
+const CLOSE: readonly Pose[] = ['tendang', 'baca', 'main-game'];
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
 const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
+
+/** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
+const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan'];
+const hasNear = (decor: readonly Decor[]) => decor.some((d) => NEAR.includes(d));
+
+/** Gambar di satu lembar kalender, dalam satuan tiga lembar berjajar. */
+export const PANEL = { width: 154, height: 245 } as const;
+/** Lebar panggung yang terlihat di satu lembar. */
+export const panelWidth = ({ cast, decor = [] }: Scene) => (cast.length > 1 || hasNear(decor) || cast[0].pose === 'jalan' ? 242 : 188);
 
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
 export function placeCast({ cast, decor = [] }: Scene): number[] {
   const together = (pose: Pose) => cast.length === 2 && cast.every((item) => item.pose === pose);
   const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
-  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : GAP;
-  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : 0;
+  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : CLOSE.some(together) ? CLOSE_GAP : GAP;
+  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
   return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
 }
 

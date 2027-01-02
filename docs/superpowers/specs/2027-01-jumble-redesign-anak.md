@@ -86,10 +86,10 @@ Arah ini kuat untuk kegiatan dan lemah untuk sifat, hubungan, waktu lampau, dan 
 | Hewan dan benda tidak bisa menjadi subjek | Kucing, anjing, bola, dan buku bisa menjadi pemain |
 | Siluet punya dua arti: belum dipanggil kata, dan jawaban belum diketahui | Di dalam sesi, siluet hanya berarti "belum dipanggil kata". Di peta, siluet berarti terkunci |
 | Langit sore dipakai untuk "sudah lewat", tetapi terbaca sebagai jam pulang sekolah. *Last night* dan *this morning* bertentangan dengan gambar | Langit kembali berarti jam. Waktu lampau tampil di dalam **bingkai foto** (Unit 4 sampai 6) |
-| Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga guntingan kecil berjajar**, diam. Sedang = satu panggung besar, bergerak |
+| Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga lembar kalender berjajar** (Senin, Selasa, Rabu), diam. Sedang = satu panggung besar, bergerak |
 | Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
 
-Tiga format (tiga guntingan, panggung, bingkai foto) baru dibuktikan di Tahap 5, mulai dari Unit 2 dan 4. Tahap 4 hanya memakai panggung.
+Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Bingkai foto baru dibuktikan di Unit 4.
 
 **Aturan kalau gambar tidak bisa jujur.** Tiap adegan dinilai jelas, lemah, atau gagal. Lemah tetap tampil bersama arti bahasa Indonesia. Gagal berarti adegannya diubah, atau kalimatnya masuk daftar guru (bagian 12). Gambar yang mendukung jawaban salah tidak pernah ditampilkan.
 
@@ -161,12 +161,12 @@ Adegan ditulis di JSON unit, terpisah dari komponen, supaya guru bisa meninjau d
 | Urutan | Syarat | Reaksi |
 |---|---|---|
 | 1 | Subjek *I*, kata *is* | `orang-lain`: Rani jadi siluet, Bayu muncul berwarna |
-| 2 | Subjek *we* atau *they*, kata *is* | `satu`: hanya pemain pertama yang berwarna |
+| 2 | Subjek *we* atau *they*, kata *is* atau kata kerja berakhiran *s* | `satu`: hanya pemain pertama yang berwarna |
 | 3 | Lainnya, termasuk urutan kata salah | `tetap`: tanpa reaksi. Adegan tampil seperti `terpanggil`; kalimat sifat tetap siluet |
 
 Pose dan raut dari JSON hanya dipakai di keadaan `benar`, jadi gambar tidak pernah merayakan kalimat yang salah.
 
-Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang mengubah adegan. Sisanya dijelaskan lewat teks, karena gambar yang jujur untuk *I are* atau *The ball am* tidak ada. Aturan untuk kata kerja, *-ing*, dan waktu lampau ditambah saat unitnya dikerjakan di Tahap 5.
+Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang mengubah adegan. Sisanya dijelaskan lewat teks, karena gambar yang jujur untuk *I are* atau *The ball am* tidak ada. Aturan untuk *-ing* dan waktu lampau ditambah saat unitnya dikerjakan di Tahap 5.
 
 **Yang dijaga tes:** *I* selalu Rani sendirian; *you* adalah lawan bicara Rani, keduanya berhadapan, dengan balon ucapan yang ekornya ke Rani; tangan di dada berarti *my* dan hanya dipakai di kalimat yang memuatnya; *we* memuat Rani tetapi tidak di urutan pertama; *they* tanpa Rani; *he* Bayu; *she* Sifa, Bu guru, atau dokter.
 
@@ -195,6 +195,29 @@ Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang me
 | q4 | The book is new | warung | Buku mulus di samping buku kusam yang berlipat | jelas |
 | q5 | She is a doctor | halaman | Dokter berjas dengan stetoskop, melambai | jelas |
 | q6 | They are at home | rumah | Bayu dan Sifa berdiri tenang di depan sofa | jelas di tebakan ulang, sebelumnya 2 dari 3 |
+
+**Tujuh belas adegan Unit 2 (PR 14).** Semuanya `habit: true`: adegan yang sama digambar di tiga lembar kalender, dan tiap lembar mulai bergerak 0,2 detik sesudah yang sebelumnya. Warna buku berganti tiap hari. Nilainya dari tiga penebak AI yang hanya melihat gambar tanpa kalimat. Mereka tidak diberi tahu bahwa Rani adalah *I*, jadi *I* yang ditebak *she* dan *we* yang ditebak *they* dihitung benar.
+
+| Id | Kalimat | Tempat | Yang terlihat saat benar | Nilai |
+|---|---|---|---|---|
+| m1 | I play football | halaman | Rani menendang bola, senang | jelas |
+| c1 | We play football | halaman | Sifa dan Rani menendang satu bola | jelas |
+| m2 | She plays football | halaman | Sifa menendang bola | jelas |
+| c2 | He drinks milk | rumah | Bayu minum dari gelas, kotak susu di meja | jelas |
+| m3, p3 | He watches TV | rumah | Bayu bersila di samping TV | jelas |
+| c3 | She goes to school | jalan | Sifa bertas berjalan, sekolah di kejauhan | jelas, *walks* sama seringnya dan arahnya bisa terbaca pulang |
+| p1 | He reads books | rumah | Bayu membaca, tiap hari buku lain | jelas |
+| p2 | They play games | rumah | Bayu dan Sifa bersila memegang gim | jelas |
+| p4 | My cat likes fish | rumah | Kucing di samping ikan di piring | **lemah**: ketiganya menebak *eats*. Arti bahasa Indonesia yang memastikannya |
+| p5 | He likes milk | rumah | Bayu tertawa sambil mengangkat gelas | jelas |
+| q1 | He plays football | halaman | Bayu menendang bola | jelas |
+| q2 | I drink milk | rumah | Rani minum dari gelas | jelas |
+| q3 | She watches TV | rumah | Sifa bersila di samping TV | jelas |
+| q4 | We read books | rumah | Sifa dan Rani membaca | jelas |
+| q5 | She reads books | rumah | Sifa membaca | jelas |
+| q6 | He goes to school | jalan | Bayu bertas berjalan, sekolah di kejauhan | jelas, catatan sama dengan c3 |
+
+Benda yang dipegang (bola, gelas, buku, gim) baru muncul bersama posenya, jadi gambar tidak membocorkan kata kerjanya sebelum kalimatnya benar. Di dinding warung hanya satu panggung yang tampil, karena tiga lembar tidak terbaca di 72 px.
 
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
@@ -237,7 +260,7 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Terkunci | Lahan siluet, nama topik terbaca, "Selesaikan Unit 1 dulu." Tidak ada 0% |
 | Selesai | 100%, benda pilihan anak berdiri di lahan. Mengetuknya menampilkan dan membacakan kalimatnya. Tiga langkah bisa diulang |
 | Selesai, benda belum dipilih | Tempat kosong dan tombol "Pilih satu untuk kampungmu" |
-| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk Unit 2 sampai 6 selama Tahap 4 |
+| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 3 sampai 6) |
 | Semua selesai | Tidak ada langkah aktif. "Kalimat hari ini" jadi ajakan utama |
 | Semua selesai, kalimat hari ini sudah jadi | "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?" |
 | Future | Lahan `subuh`, "Segera hadir" |
@@ -362,6 +385,8 @@ interface Scene {
   hold?: boolean;
   /** Perkenalan pemain yang baru pertama kali muncul. */
   meet?: Text;
+  /** Kebiasaan: digambar di tiga lembar kalender. */
+  habit?: true;
   misses?: Record<string, Miss>;   // 'satu' | 'orang-lain' | 'tetap'
 }
 interface Unit {
@@ -396,6 +421,36 @@ interface Unit {
 | `canDo` | Sekarang kamu bisa memakai \*am\*, \*is\*, dan \*are\*. | Now you can use \*am\*, \*is\* and \*are\*. |
 | p3 `meaning` | Kami di sekolah. | |
 | q4 `meaning` | Buku itu baru. | |
+
+**Teks mengajar baru di Unit 2** (perlu ditinjau guru)
+
+| Tempat | id | en |
+|---|---|---|
+| m1 `rule` | I, you, we, dan they: kata kerjanya tetap. | With I, you, we and they, add nothing. |
+| m2 `rule` | She, he, dan it: kata kerjanya ditambah s. | She, he and it: the verb takes s. |
+| m3 `rule` | Sesudah ch, sh, atau o, s menjadi es. | After ch, sh or o, s becomes es. |
+| m1 `meet` | Kalimat seperti ini untuk hal yang sering kamu lakukan. \*Play\* artinya bermain. | Use sentences like this for things you do often. |
+| m2 `meet` | \*It\* dipakai untuk satu benda atau satu hewan. | Use \*it\* for one thing or one animal. |
+| `wordNotes.play` | Kata \*play\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*play\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.plays` | Kata \*plays\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*plays\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.drink` | Kata \*drink\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*drink\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.drinks` | Kata \*drinks\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*drinks\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.read` | Kata \*read\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*read\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.reads` | Kata \*reads\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*reads\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.like` | Kata \*like\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*like\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.likes` | Kata \*likes\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*likes\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.watch` | Kata \*watch\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*watch\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.watches` | Kata \*watches\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*watches\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.go` | Kata \*go\* dipakai dengan \*I\*, \*you\*, \*we\*, dan \*they\*. | Use \*go\* with \*I\*, \*you\*, \*we\* and \*they\*. |
+| `wordNotes.goes` | Kata \*goes\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*goes\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.watchs` | \*Watch\* berakhiran \*ch\*, jadi tambahannya \*es\*, bukan \*s\*. | \*Watch\* ends in \*ch\*, so add \*es\*, not \*s\*. |
+| `canDo` | Sekarang kamu bisa bercerita tentang kebiasaan. | Now you can talk about habits. |
+| p4 alasan | \*My cat\* sama dengan \*it\*, jadi kata kerjanya ditambah \*s\*. | \*My cat\* is the same as \*it\*, so we add \*s\* to the verb. |
+| p3 `meaning` | Dia menonton TV. |  |
+| q4 `meaning` | Kami membaca buku. |  |
+| p5 `prompt` | (tetap) Dia suka susu. | Talk about Bayu. His favorite drink: milk. |
+| q5 `prompt` | (tetap) Dia membaca buku. | Talk about Sifa. Her hobby: books. |
+| q6 `prompt` | (tetap) Dia pergi ke sekolah. | Talk about Bayu. Every morning: to school. |
 
 **Progress** (`jumble_learn_v1`, tetap `v: 1`)
 
@@ -451,6 +506,8 @@ Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini ti
 | Aturan tanpa "dan" ("You, we, they pakai are.") | Hilang karena layarnya dipecah. Unit lain menunggu Tahap 5 |
 | "Katanya sudah benar" | "Kata-katanya sudah benar", karena "katanya" terbaca "kata orang" |
 | "Today you learn" dan "Satu benda atau hewan: pakai is." | Lihat `intro` dan m3 `rule` di bagian 9 |
+
+**Unit 2 (PR 14).** Satu kalimat berubah: p1 dari *She reads books* menjadi *He reads books*, karena kalimat yang sama muncul lagi di kuis (q5). Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
 
 **Pertanyaan yang tidak menahan Tahap 4**
 1. *Yesterday he was tired* (past-1-q5) juga benar, tetapi data hanya menerima satu urutan. Terima keduanya?

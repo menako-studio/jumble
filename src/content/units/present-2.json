@@ -1,16 +1,89 @@
 {
   "id": "present-2",
   "tense": "present",
+  "look": "kampung",
   "intro": {
     "id": "Hari ini kamu belajar kata kerja untuk hal yang sering kamu lakukan.",
-    "en": "Today you learn verbs for things you do often."
+    "en": "Today you will learn verbs for things you do often."
   },
+  "wordNotes": {
+    "play": {
+      "id": "Kata *play* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *play* with *I*, *you*, *we* and *they*."
+    },
+    "plays": {
+      "id": "Kata *plays* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *plays* with *she*, *he* and *it*."
+    },
+    "drink": {
+      "id": "Kata *drink* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *drink* with *I*, *you*, *we* and *they*."
+    },
+    "drinks": {
+      "id": "Kata *drinks* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *drinks* with *she*, *he* and *it*."
+    },
+    "read": {
+      "id": "Kata *read* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *read* with *I*, *you*, *we* and *they*."
+    },
+    "reads": {
+      "id": "Kata *reads* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *reads* with *she*, *he* and *it*."
+    },
+    "like": {
+      "id": "Kata *like* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *like* with *I*, *you*, *we* and *they*."
+    },
+    "likes": {
+      "id": "Kata *likes* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *likes* with *she*, *he* and *it*."
+    },
+    "watch": {
+      "id": "Kata *watch* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *watch* with *I*, *you*, *we* and *they*."
+    },
+    "watches": {
+      "id": "Kata *watches* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *watches* with *she*, *he* and *it*."
+    },
+    "go": {
+      "id": "Kata *go* dipakai dengan *I*, *you*, *we*, dan *they*.",
+      "en": "Use *go* with *I*, *you*, *we* and *they*."
+    },
+    "goes": {
+      "id": "Kata *goes* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *goes* with *she*, *he* and *it*."
+    },
+    "watchs": {
+      "id": "*Watch* berakhiran *ch*, jadi tambahannya *es*, bukan *s*.",
+      "en": "*Watch* ends in *ch*, so add *es*, not *s*."
+    }
+  },
+  "canDo": {
+    "id": "Sekarang kamu bisa bercerita tentang kebiasaan.",
+    "en": "Now you can talk about habits."
+  },
+  "rewards": [
+    {
+      "item": "susu",
+      "sentence": "He likes milk."
+    },
+    {
+      "item": "tv",
+      "sentence": "He watches TV."
+    },
+    {
+      "item": "ikan",
+      "sentence": "My cat likes fish."
+    }
+  ],
   "learn": [
     {
       "concept": "verb-base",
       "rule": {
-        "id": "I, you, we, they: kata kerja biasa.",
-        "en": "I, you, we, they: plain verb."
+        "id": "I, you, we, dan they: kata kerjanya tetap.",
+        "en": "With I, you, we and they, add nothing."
       },
       "example": {
         "words": [
@@ -40,20 +113,54 @@
         ],
         "correctAnswer": "play",
         "hint": {
-          "id": "I, you, we, they → play"
+          "id": "I, you, we, they → tetap",
+          "en": "I, you, we, they → add nothing"
         },
         "explanation": {
           "rule": "I, you, we, they → play",
-          "detailedReason": "With I, you, we or they, the verb stays plain.",
-          "detailedReason_id": "Kalau I, you, we, atau they, kata kerjanya tidak berubah."
+          "detailedReason": "With *I*, *you*, *we* or *they*, the verb stays the same.",
+          "detailedReason_id": "Kalau *I*, *you*, *we*, atau *they*, kata kerjanya tetap."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "sifa",
+              "pose": "tendang",
+              "mood": "senang"
+            },
+            {
+              "who": "rani",
+              "pose": "tendang",
+              "mood": "senang"
+            }
+          ],
+          "subject": 2,
+          "habit": true
+        }
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "meet": {
+          "id": "Kalimat seperti ini untuk hal yang sering kamu lakukan. *Play* artinya bermain.",
+          "en": "Use sentences like this for things you do often."
         }
       }
     },
     {
       "concept": "verb-s",
       "rule": {
-        "id": "She, he, it: tambah s.",
-        "en": "She, he, it: add s."
+        "id": "She, he, dan it: kata kerjanya ditambah s.",
+        "en": "She, he and it: the verb takes s."
       },
       "example": {
         "words": [
@@ -83,20 +190,51 @@
         ],
         "correctAnswer": "drinks",
         "hint": {
-          "id": "she, he, it → plays"
+          "id": "she, he, it → tambah s",
+          "en": "she, he, it → add s"
         },
         "explanation": {
           "rule": "she, he, it → plays",
-          "detailedReason": "With she, he or it, we add s to the verb.",
-          "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+          "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
+          "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "bayu",
+              "pose": "minum"
+            }
+          ],
+          "subject": 1,
+          "habit": true,
+          "decor": [
+            "susu"
+          ]
+        }
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "meet": {
+          "id": "*It* dipakai untuk satu benda atau satu hewan.",
+          "en": "Use *it* for one thing or one animal."
         }
       }
     },
     {
       "concept": "verb-es",
       "rule": {
-        "id": "Akhiran ch, sh, o: tambah es.",
-        "en": "After ch, sh or o, add es."
+        "id": "Sesudah ch, sh, atau o, s menjadi es.",
+        "en": "After ch, sh or o, s becomes es."
       },
       "example": {
         "words": [
@@ -105,6 +243,7 @@
           "TV"
         ],
         "highlight": [
+          0,
           1
         ]
       },
@@ -125,13 +264,42 @@
         ],
         "correctAnswer": "goes",
         "hint": {
-          "id": "watch → watches, go → goes"
+          "id": "she, he, it: ch, sh, o → tambah es",
+          "en": "she, he, it: ch, sh, o → add es"
         },
         "explanation": {
           "rule": "watch → watches, go → goes",
-          "detailedReason": "Verbs that end in ch, sh or o take es.",
-          "detailedReason_id": "Kata kerja berakhiran ch, sh, atau o ditambah es."
+          "detailedReason": "With *she*, *he* or *it*, verbs that end in *ch*, *sh* or *o* take *es*.",
+          "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerja berakhiran *ch*, *sh*, atau *o* ditambah *es*."
+        },
+        "scene": {
+          "place": "jalan",
+          "cast": [
+            {
+              "who": "sifa",
+              "pose": "jalan",
+              "prop": "tas",
+              "face": "kanan"
+            }
+          ],
+          "subject": 1,
+          "habit": true
         }
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "tonton",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "tv"
+        ]
       }
     }
   ],
@@ -142,7 +310,7 @@
       "concepts": [
         "verb-s"
       ],
-      "prompt": "She _____ books.",
+      "prompt": "He _____ books.",
       "prompt_id": "Dia membaca buku.",
       "options": [
         "read",
@@ -150,12 +318,24 @@
       ],
       "correctAnswer": "reads",
       "hint": {
-        "id": "she, he, it → plays"
+        "id": "she, he, it → tambah s",
+        "en": "she, he, it → add s"
       },
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With she, he or it, we add s to the verb.",
-        "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+        "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "baca"
+          }
+        ],
+        "subject": 1,
+        "habit": true
       }
     },
     {
@@ -172,12 +352,30 @@
       ],
       "correctAnswer": "play",
       "hint": {
-        "id": "I, you, we, they → play"
+        "id": "I, you, we, they → tetap",
+        "en": "I, you, we, they → add nothing"
       },
       "explanation": {
         "rule": "I, you, we, they → play",
-        "detailedReason": "With I, you, we or they, the verb stays plain.",
-        "detailedReason_id": "Kalau I, you, we, atau they, kata kerjanya tidak berubah."
+        "detailedReason": "With *I*, *you*, *we* or *they*, the verb stays the same.",
+        "detailedReason_id": "Kalau *I*, *you*, *we*, atau *they*, kata kerjanya tetap."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "main-game",
+            "mood": "senang"
+          },
+          {
+            "who": "sifa",
+            "pose": "main-game",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "habit": true
       }
     },
     {
@@ -195,12 +393,31 @@
       ],
       "correctAnswer": "He watches TV.",
       "hint": {
-        "id": "watch → watches, go → goes"
+        "id": "she, he, it: ch, sh, o → tambah es",
+        "en": "she, he, it: ch, sh, o → add es"
       },
       "explanation": {
         "rule": "watch → watches, go → goes",
-        "detailedReason": "Verbs that end in ch, sh or o take es.",
-        "detailedReason_id": "Kata kerja berakhiran ch, sh, atau o ditambah es."
+        "detailedReason": "With *she*, *he* or *it*, verbs that end in *ch*, *sh* or *o* take *es*.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerja berakhiran *ch*, *sh*, atau *o* ditambah *es*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "tonton",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "tv"
+        ]
+      },
+      "meaning": {
+        "id": "Dia menonton TV."
       }
     },
     {
@@ -217,12 +434,27 @@
       ],
       "correctAnswer": "likes",
       "hint": {
-        "id": "she, he, it → plays"
+        "id": "my cat = it → tambah s",
+        "en": "my cat = it → add s"
       },
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With she, he or it, we add s to the verb.",
-        "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+        "detailedReason": "*My cat* is the same as *it*, so we add *s* to the verb.",
+        "detailedReason_id": "*My cat* sama dengan *it*, jadi kata kerjanya ditambah *s*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "kucing"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "ikan"
+        ],
+        "hold": true
       }
     },
     {
@@ -231,7 +463,7 @@
       "concepts": [
         "verb-s"
       ],
-      "prompt": "Say that he likes milk.",
+      "prompt": "Talk about Bayu. His favorite drink: milk.",
       "prompt_id": "Dia suka susu.",
       "correctAnswer": [
         "He",
@@ -245,12 +477,28 @@
         "milk"
       ],
       "hint": {
-        "id": "she, he, it → plays"
+        "id": "she, he, it → tambah s",
+        "en": "she, he, it → add s"
       },
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With she, he or it, we add s to the verb.",
-        "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+        "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "angkat-gelas",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "susu"
+        ]
       }
     }
   ],
@@ -270,8 +518,20 @@
       "correctAnswer": "plays",
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With she, he or it, we add s to the verb.",
-        "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+        "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "habit": true
       }
     },
     {
@@ -289,8 +549,22 @@
       "correctAnswer": "drink",
       "explanation": {
         "rule": "I, you, we, they → play",
-        "detailedReason": "With I, you, we or they, the verb stays plain.",
-        "detailedReason_id": "Kalau I, you, we, atau they, kata kerjanya tidak berubah."
+        "detailedReason": "With *I*, *you*, *we* or *they*, the verb stays the same.",
+        "detailedReason_id": "Kalau *I*, *you*, *we*, atau *they*, kata kerjanya tetap."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "minum"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "susu"
+        ]
       }
     },
     {
@@ -308,8 +582,23 @@
       "correctAnswer": "watches",
       "explanation": {
         "rule": "watch → watches, go → goes",
-        "detailedReason": "Verbs that end in ch, sh or o take es.",
-        "detailedReason_id": "Kata kerja berakhiran ch, sh, atau o ditambah es."
+        "detailedReason": "With *she*, *he* or *it*, verbs that end in *ch*, *sh* or *o* take *es*.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerja berakhiran *ch*, *sh*, atau *o* ditambah *es*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tonton",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "habit": true,
+        "decor": [
+          "tv"
+        ]
       }
     },
     {
@@ -327,8 +616,26 @@
       "correctAnswer": "We read books.",
       "explanation": {
         "rule": "I, you, we, they → play",
-        "detailedReason": "With I, you, we or they, the verb stays plain.",
-        "detailedReason_id": "Kalau I, you, we, atau they, kata kerjanya tidak berubah."
+        "detailedReason": "With *I*, *you*, *we* or *they*, the verb stays the same.",
+        "detailedReason_id": "Kalau *I*, *you*, *we*, atau *they*, kata kerjanya tetap."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "baca"
+          },
+          {
+            "who": "rani",
+            "pose": "baca"
+          }
+        ],
+        "subject": 2,
+        "habit": true
+      },
+      "meaning": {
+        "id": "Kami membaca buku."
       }
     },
     {
@@ -337,7 +644,7 @@
       "concepts": [
         "verb-s"
       ],
-      "prompt": "Say that she reads books.",
+      "prompt": "Talk about Sifa. Her hobby: books.",
       "prompt_id": "Dia membaca buku.",
       "correctAnswer": [
         "She",
@@ -352,8 +659,19 @@
       ],
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With she, he or it, we add s to the verb.",
-        "detailedReason_id": "Kalau she, he, atau it, kata kerjanya ditambah s."
+        "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "baca"
+          }
+        ],
+        "subject": 1,
+        "habit": true
       }
     },
     {
@@ -362,7 +680,7 @@
       "concepts": [
         "verb-es"
       ],
-      "prompt": "Say that he goes to school.",
+      "prompt": "Talk about Bayu. Every morning: to school.",
       "prompt_id": "Dia pergi ke sekolah.",
       "correctAnswer": [
         "He",
@@ -379,8 +697,21 @@
       ],
       "explanation": {
         "rule": "watch → watches, go → goes",
-        "detailedReason": "Verbs that end in ch, sh or o take es.",
-        "detailedReason_id": "Kata kerja berakhiran ch, sh, atau o ditambah es."
+        "detailedReason": "With *she*, *he* or *it*, verbs that end in *ch*, *sh* or *o* take *es*.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerja berakhiran *ch*, *sh*, atau *o* ditambah *es*."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "habit": true
       }
     }
   ]

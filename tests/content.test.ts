@@ -559,10 +559,8 @@ test('kampung: tiga benda berbeda, masing-masing dari kalimat benar di unit itu'
 
 test('unit tanpa look tidak butuh bidang baru', () => {
   for (const u of Object.values(realUnits)) {
-    if (u.id === 'present-1') continue;
-    assert.equal(u.look, undefined, u.id);
+    assert.equal(u.look, ['present-1', 'present-2'].includes(u.id) ? 'kampung' : undefined, u.id);
   }
-  assert.equal(realUnits['present-1'].look, 'kampung');
 });
 
 test('konten nyata: benda dan hewan digambar sesuai kalimatnya', () => {
@@ -596,14 +594,16 @@ test('Unit 1: tiap kata ganti di Latihan dan Kuis sudah punya kalimat sendiri di
   for (const q of [...u.practice, ...u.quiz]) assert.ok(shown.includes(subject(correctText(q))), `${q.id}: ${correctText(q)}`);
 });
 
-test('Unit 1: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
-  const u = realUnits['present-1'];
-  const plain = (sentence: string) => wordsOf(sentence).join(' ');
-  const seen = [
-    ...u.learn.flatMap(({ example, check }) => [example.words.join(' '), plain(correctText(check))]),
-    ...u.practice.map((q) => plain(correctText(q))),
-  ];
-  for (const q of u.quiz) assert.ok(!seen.includes(plain(correctText(q))), q.id);
+test('Unit 1 dan 2: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
+  for (const id of ['present-1', 'present-2']) {
+    const u = realUnits[id];
+    const plain = (sentence: string) => wordsOf(sentence).join(' ');
+    const seen = [
+      ...u.learn.flatMap(({ example, check }) => [example.words.join(' '), plain(correctText(check))]),
+      ...u.practice.map((q) => plain(correctText(q))),
+    ];
+    for (const q of u.quiz) assert.ok(!seen.includes(plain(correctText(q))), q.id);
+  }
 });
 
 test('Unit 1: kata yang ditawarkan di Coba sudah diajarkan, kecuali di layar pertama', () => {
@@ -661,5 +661,75 @@ test('Unit 1: tangan Rani di dada berarti "my", jadi hanya dipakai di kalimat de
   for (const [sentence, scene] of drawn) {
     const onChest = scene.cast.some(({ pose }) => pose === 'tunjuk' || pose === 'ajak');
     assert.equal(onChest, /\bmy\b/.test(sentence), sentence);
+  }
+});
+
+const unit2Questions = () => {
+  const { learn, practice, quiz } = realUnits['present-2'];
+  return [...learn.map((screen) => screen.check), ...practice, ...quiz];
+};
+
+test('Unit 2: semua adegan berupa tiga lembar kalender, dan hanya di unit ini', () => {
+  const scenesOf = (u: Unit) => [...u.learn.map((s) => s.scene), ...[...u.learn.map((s) => s.check), ...u.practice, ...u.quiz].map((q) => q.scene)];
+  assert.ok(scenesOf(realUnits['present-2']).every((scene) => scene?.habit === true));
+  assert.ok(scenesOf(realUnits['present-1']).every((scene) => scene?.habit === undefined));
+});
+
+test('Unit 2: gambarnya sesuai kegiatan di kalimatnya', () => {
+  const pose: Record<string, string[]> = {
+    football: ['tendang'], milk: ['minum', 'angkat-gelas'], TV: ['tonton'], books: ['baca'], games: ['main-game'], school: ['jalan'],
+  };
+  const { learn } = realUnits['present-2'];
+  const all = [
+    ...learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...unit2Questions().map((q): [string, Scene] => [correctText(q), q.scene!]),
+  ];
+  for (const [sentence, scene] of all) {
+    const last = wordsOf(sentence).at(-1)!;
+    if (last === 'fish') {
+      assert.equal(scene.cast[0].who, 'kucing');
+      assert.ok(scene.decor?.includes('ikan'));
+      continue;
+    }
+    for (const { pose: drawn } of scene.cast) assert.ok(pose[last].includes(drawn!), sentence);
+  }
+});
+
+test('Unit 2: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjanya', () => {
+  for (const q of unit2Questions()) {
+    if (q.type !== 'jumble') continue;
+    const said = q.prompt.toLowerCase().match(/[a-z]+/g)!;
+    for (const word of [(q.correctAnswer as string[])[1], ...q.jumbledOptions!.filter((w) => !q.correctAnswer.includes(w))]) {
+      assert.ok(!said.includes(word.toLowerCase()), `${q.id}: ${word}`);
+    }
+  }
+});
+
+test('Unit 2: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', () => {
+  for (const q of unit2Questions()) {
+    const { detailedReason, detailedReason_id } = q.explanation;
+    assert.match(detailedReason, /\*[^*]+\*/, q.id);
+    assert.doesNotMatch(detailedReason_id!.replace(/\*[^*]+\*/g, ''), /\b(I|you|we|they|she|he|it|ch|sh|es)\b/, q.id);
+  }
+  for (const { check } of realUnits['present-2'].learn) assert.ok(check.hint?.en, check.id);
+  for (const q of realUnits['present-2'].practice) assert.ok(q.hint?.en, q.id);
+});
+
+test('Unit 2: it diberi arti sebelum dipakai, dan kucing disebut sama dengan it', () => {
+  const { learn, practice } = realUnits['present-2'];
+  const s = learn[1];
+  assert.match(s.scene?.meet?.id ?? '', /\*It\*/);
+  assert.match(s.scene?.meet?.en ?? '', /\*it\*/);
+  const cat = practice.find((q) => q.prompt.startsWith('My cat'))!;
+  for (const text of [cat.hint?.id, cat.hint?.en, cat.explanation.detailedReason, cat.explanation.detailedReason_id]) {
+    assert.match(text ?? '', /my cat.*\bit\b/i);
+  }
+});
+
+test('Unit 2: aturan es tidak berdiri sendiri: subjeknya ditandai dan petunjuknya menyebut she, he, it', () => {
+  const { learn, practice } = realUnits['present-2'];
+  assert.deepEqual(learn[2].example.highlight, [0, 1]);
+  for (const q of [learn[2].check, ...practice].filter((q) => q.concepts.includes('verb-es'))) {
+    assert.match(q.hint?.id ?? '', /she, he, it/, q.id);
   }
 });
