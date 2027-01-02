@@ -143,7 +143,7 @@ export type GrammarSubCategory =
   | 'toefl_structure'
   | 'toeic_business';
 
-export type QuestionType = 'jumble' | 'multiple_choice' | 'fill_in_blank' | 'spot_the_mistake';
+export type QuestionType = 'jumble' | 'multiple_choice' | 'fill_in_blank' | 'spot_the_mistake' | 'pick_scene';
 
 export interface User {
   id: string;

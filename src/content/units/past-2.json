@@ -316,7 +316,8 @@
       "prompt_id": "Kemarin kami bermain game.",
       "options": [
         "play",
-        "played"
+        "played",
+        "plays"
       ],
       "correctAnswer": "played",
       "hint": {
@@ -393,7 +394,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "I eated an apple.",
-        "I ate an apple."
+        "I ate an apple.",
+        "I eats an apple."
       ],
       "correctAnswer": "I ate an apple.",
       "hint": {
@@ -431,7 +433,8 @@
       "prompt_id": "Tadi malam mereka menonton TV.",
       "options": [
         "watched",
-        "watches"
+        "watches",
+        "watch"
       ],
       "correctAnswer": "watched",
       "hint": {
@@ -469,6 +472,21 @@
           "watches": "satu"
         }
       }
+    },
+    {
+      "review": "past-1-p2"
+    },
+    {
+      "id": "past-2-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "past-ed"
+      ],
+      "sentences": [
+        "She watched TV last night.",
+        "She watches TV.",
+        "They watched TV last night."
+      ]
     },
     {
       "id": "past-2-p5",
@@ -526,7 +544,8 @@
       "prompt_id": "Kemarin aku membersihkan kamarku.",
       "options": [
         "clean",
-        "cleaned"
+        "cleaned",
+        "cleans"
       ],
       "correctAnswer": "cleaned",
       "explanation": {
@@ -560,7 +579,8 @@
       "prompt_id": "Kemarin mereka pulang.",
       "options": [
         "went",
-        "go"
+        "go",
+        "goes"
       ],
       "correctAnswer": "went",
       "explanation": {
@@ -637,7 +657,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "She plays games yesterday.",
-        "She played games yesterday."
+        "She played games yesterday.",
+        "She play games yesterday."
       ],
       "correctAnswer": "She played games yesterday.",
       "explanation": {
@@ -758,12 +779,12 @@
       "en": "Use *play* for habits. For the past, use *played*."
     },
     "plays": {
-      "id": "Kata *plays* untuk kebiasaan. Yang sudah lewat memakai *played*.",
-      "en": "Use *plays* for habits. For the past, use *played*."
+      "id": "Akhiran *s* untuk kebiasaan *she*, *he*, dan *it*. Yang sudah lewat memakai *played*.",
+      "en": "The *s* ending is for habits of *she*, *he* and *it*. For the past, use *played*."
     },
     "watches": {
-      "id": "Kata *watches* untuk kebiasaan. Yang sudah lewat memakai *watched*.",
-      "en": "Use *watches* for habits. For the past, use *watched*."
+      "id": "Akhiran *es* untuk kebiasaan *she*, *he*, dan *it*. Yang sudah lewat memakai *watched*.",
+      "en": "The *es* ending is for habits of *she*, *he* and *it*. For the past, use *watched*."
     },
     "walks": {
       "id": "Kata *walks* untuk kebiasaan. Yang sudah lewat memakai *walked*.",
@@ -812,6 +833,18 @@
     "ate": {
       "id": "Kata *ate* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *eat*.",
       "en": "Use *ate* for the past. For habits, use *eat*."
+    },
+    "eats": {
+      "id": "Yang sudah lewat memakai *ate*, bukan *eats*.",
+      "en": "For the past, use *ate*, not *eats*."
+    },
+    "cleans": {
+      "id": "Yang sudah lewat memakai *cleaned*, bukan *cleans*.",
+      "en": "For the past, use *cleaned*, not *cleans*."
+    },
+    "watch": {
+      "id": "Kata *watch* untuk kebiasaan. Yang sudah lewat memakai *watched*.",
+      "en": "Use *watch* for habits. For the past, use *watched*."
     }
   },
   "canDo": {

@@ -2,7 +2,7 @@
 // Modul murni: tanpa React, tanpa import.meta, tanpa localStorage, supaya bisa diuji dengan `node --test`.
 import type { Question } from '../types/index.ts';
 import { correctText } from '../learn/session.ts';
-import { subjectOf, wordsOf, wrongWord } from '../learn/scene.ts';
+import { ended, subjectOf, wordsOf, wrongWord } from '../learn/scene.ts';
 
 export type Lang = 'id' | 'en';
 
@@ -117,7 +117,16 @@ export type UnitQuestion = Question & {
   scene?: Scene;
   /** Arti kalimat yang benar, untuk soal yang `prompt_id`-nya bukan arti kalimat. */
   meaning?: Text;
+  /** Soal ulangan membawa penjelasan kata dari unit asalnya. */
+  wordNotes?: Record<string, Text>;
+  /** Soal pilih gambar: gambar tiap kalimat di `options`. */
+  pictures?: Record<string, Picture>;
 };
+
+export interface Picture {
+  scene: Scene;
+  meaning?: Text;
+}
 
 export interface Unit {
   id: string;
@@ -136,6 +145,14 @@ export interface Unit {
   /** Benda yang bisa dipilih sesudah unit selesai, masing-masing dengan kalimat asalnya. */
   rewards?: { item: Who; sentence: string }[];
 }
+
+/** Isi `practice` di berkas JSON: soal biasa, ulangan dari unit sebelumnya, atau pilih gambar dari kalimat yang sudah ada. */
+export type RawEntry =
+  | UnitQuestion
+  | { review: string }
+  | { id: string; type: 'pick_scene'; concepts: string[]; sentences: string[] };
+
+export type RawUnit = Omit<Unit, 'practice'> & { practice: RawEntry[] };
 
 const RULE_MAX_WORDS = 8;
 const MEANING_MAX_WORDS = 12;
@@ -180,6 +197,14 @@ function containsAll(bank: string[], needed: string[]): boolean {
 
 function questionShapeErrors(q: UnitQuestion): string[] {
   const errs: string[] = [];
+  if (q.type === 'pick_scene') {
+    const options = q.options ?? [];
+    if (new Set(options).size !== 3 || options.some((option) => !q.pictures?.[option])) {
+      errs.push(`question "${q.id}": pick_scene needs 3 pictures`);
+    } else if (typeof q.correctAnswer !== 'string' || !options.includes(q.correctAnswer)) {
+      errs.push(`question "${q.id}": options do not contain correctAnswer`);
+    }
+  }
   if (q.type === 'fill_in_blank' && !q.prompt.includes(BLANK)) {
     errs.push(`question "${q.id}": fill_in_blank prompt needs a ${BLANK} blank`);
   }
@@ -322,7 +347,13 @@ function kampungErrors(unit: Unit): string[] {
     addSentence(sentence);
     for (const message of sceneErrors(q.scene, sentence)) errs.push(`question "${q.id}": ${message}`);
     if (q.type === 'multiple_choice' && isBlank(q.meaning)) errs.push(`question "${q.id}": needs a meaning`);
-    for (const word of wrongWords(q)) if (isBlank(unit.wordNotes?.[word])) missing.add(word);
+    if (q.type === 'pick_scene') {
+      for (const option of q.options!) {
+        for (const message of sceneErrors(q.pictures![option].scene, option)) errs.push(`question "${q.id}": ${message}`);
+      }
+      continue; // pilihannya kalimat utuh, jadi tidak ada kata salah yang perlu dijelaskan
+    }
+    for (const word of wrongWords(q)) if (isBlank((q.wordNotes ?? unit.wordNotes)?.[word])) missing.add(word);
   }
   for (const word of missing) errs.push(`wordNotes has no note for "${word}"`);
 
@@ -338,6 +369,70 @@ function kampungErrors(unit: Unit): string[] {
     }
   }
   return errs;
+}
+
+/**
+ * Merakit rujukan di `practice` menjadi soal utuh, menurut urutan kursus.
+ * Rujukan yang salah dilempar: isinya ada di repo, jadi tes yang menangkapnya.
+ */
+export function expandUnits(course: Course, raw: Record<string, RawUnit>): Record<string, Unit> {
+  const units: Record<string, Unit> = {};
+  /** Soal unit sebelumnya, untuk diulang. */
+  const earlier = new Map<string, { q: UnitQuestion; wordNotes: Unit['wordNotes'] }>();
+  /** Kalimat yang sudah ada gambarnya, untuk soal pilih gambar. */
+  const drawn = new Map<string, Picture>();
+  const key = (sentence: string) => wordsOf(sentence).join(' ');
+  const draw = (sentence: string, scene: Scene | undefined, meaning: Text | undefined) => {
+    if (scene && !drawn.has(key(sentence))) drawn.set(key(sentence), { scene, meaning });
+  };
+
+  const order = unitOrder(course).filter((id) => id in raw);
+  // Yang tidak terdaftar tetap dibawa, supaya `validateCourse` melaporkannya.
+  for (const id of [...order, ...Object.keys(raw).filter((id) => !order.includes(id))]) {
+    const unit = raw[id];
+    const plain = [...unit.learn.flatMap((screen) => screen.check ?? []), ...unit.practice, ...unit.quiz].filter(
+      (entry): entry is UnitQuestion => 'correctAnswer' in entry,
+    );
+    for (const { example, scene, meaning } of unit.learn) draw(example.words.join(' '), scene, meaning);
+    for (const q of plain) {
+      // Di soal pilih kalimat, `prompt_id` berisi pertanyaannya, bukan arti kalimat.
+      const meaning = q.meaning ?? (q.type !== 'multiple_choice' && q.prompt_id ? { id: q.prompt_id } : undefined);
+      if (q.scene) draw(correctText(q), q.scene, meaning);
+    }
+
+    const practice = unit.practice.map((entry): UnitQuestion => {
+      if ('review' in entry) {
+        const source = earlier.get(entry.review);
+        if (!source) throw new Error(`${id}: review "${entry.review}" is not a question of an earlier unit`);
+        return { ...source.q, id: `${id}-r1`, wordNotes: source.wordNotes };
+      }
+      if (!('sentences' in entry)) return entry;
+      const { sentences, ...rest } = entry;
+      const pictures: Record<string, Picture> = {};
+      const options = sentences.map((sentence) => {
+        const picture = drawn.get(key(sentence));
+        if (!picture) throw new Error(`${id}: "${sentence}" has no picture yet`);
+        pictures[ended(sentence)] = picture;
+        return ended(sentence);
+      });
+      const { scene, meaning } = pictures[options[0]];
+      return {
+        ...rest,
+        prompt: options[0],
+        options,
+        correctAnswer: options[0],
+        pictures,
+        scene,
+        meaning,
+        hint: meaning,
+        explanation: { rule: '', detailedReason: '', detailedReason_id: '' },
+      };
+    });
+
+    for (const q of plain) earlier.set(q.id, { q, wordNotes: unit.wordNotes });
+    units[id] = { ...unit, practice };
+  }
+  return units;
 }
 
 /**
@@ -421,6 +516,7 @@ export function validateCourse(course: Course, units: Record<string, Unit>): str
     }
 
     for (const q of unit.quiz) {
+      if (q.type === 'pick_scene') fail(`question "${q.id}": pick_scene belongs in practice only`);
       if (!practised.has(q.type)) {
         fail(`question "${q.id}": type ${q.type} never appears in practice before this quiz`);
       }

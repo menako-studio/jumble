@@ -229,6 +229,9 @@
       "remember": "Remember"
     },
     "q": {
+      "pick_scene": "Tap the picture that matches.",
+      "picture": "Picture {{n}}",
+      "rightPicture": "Picture {{n}}, the matching one",
       "fill_in_blank": "Pick the right word",
       "multiple_choice": "Pick the right answer",
       "jumble": "Put the words in order",
@@ -363,6 +366,8 @@
       "day": "Nice work today!"
     },
     "kampung": {
+      "pictureSays": "That picture says: *{{sentence}}*",
+      "pictureShown": "Not quite. This is the matching picture.",
       "right": "Yes.",
       "notYet": "Not quite. {{note}}",
       "swap": "Not quite. Tap the word you want to change.",

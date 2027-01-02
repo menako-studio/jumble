@@ -51,14 +51,16 @@ interface StageFrameProps {
   scene: ReactNode;
   children?: ReactNode;
   actions: ReactNode;
+  /** Tiga gambar pilihan tidak boleh mengecil seperti satu adegan: di layar pendek halamannya yang bergulir. */
+  tall?: boolean;
 }
 
 /** Kerangka isi sebuah langkah. Kalau layarnya pendek, adegannya yang mengecil. */
-export function StageFrame({ phase, intro, scene, children, actions }: StageFrameProps) {
+export function StageFrame({ phase, intro, scene, children, actions, tall }: StageFrameProps) {
   return (
     <>
       {intro && <div className={`relative z-10 flex shrink-0 flex-col gap-1 pb-2 ${column}`}>{intro}</div>}
-      <div className={`relative flex-1 ${phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
+      <div className={`relative flex-1 ${tall ? 'min-h-[280px]' : phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
         <div className="absolute inset-0">{scene}</div>
       </div>
       <div className={`relative z-10 shrink-0 ${TABLE[phase]}`}>

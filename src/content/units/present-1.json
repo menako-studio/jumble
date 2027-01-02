@@ -583,6 +583,18 @@
       }
     },
     {
+      "id": "present-1-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "be-they-are"
+      ],
+      "sentences": [
+        "They are happy.",
+        "I am happy.",
+        "You are happy."
+      ]
+    },
+    {
       "id": "present-1-p5",
       "type": "jumble",
       "concepts": [

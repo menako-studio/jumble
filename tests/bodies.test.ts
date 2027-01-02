@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { BALL_X, BODIES, PANEL, blend, bubbleBox, height, frameTop, hipHeight, nearShift, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
@@ -8,8 +7,9 @@ import { ACT_BEATS, sceneItems } from '../src/learn/scene.ts';
 import type { SceneMoment } from '../src/learn/scene.ts';
 import { PLACES, POSES } from '../src/content/schema.ts';
 import type { Pose, Scene, Unit } from '../src/content/schema.ts';
+import { ownUnits as realUnits } from './loadUnits.ts';
 
-const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
+const unit1: Unit = realUnits['present-1'];
 const examples = unit1.learn.map((screen) => screen.scene!);
 const questions = [...unit1.learn.map((screen) => screen.check), ...unit1.practice, ...unit1.quiz];
 const scenes = [...examples, ...questions.map((q) => q.scene!)];
@@ -222,7 +222,7 @@ test('peralihan pose: mulai dan berakhir tepat di kedua pose', () => {
 
 /* ---- Unit 2: tiga lembar kalender ---- */
 
-const unit2: Unit = JSON.parse(readFileSync('src/content/units/present-2.json', 'utf8'));
+const unit2: Unit = realUnits['present-2'];
 const habits = [
   ...unit2.learn.map((screen) => screen.scene!),
   ...[...unit2.learn.map((screen) => screen.check), ...unit2.practice, ...unit2.quiz].map((q) => q.scene!),
@@ -285,7 +285,7 @@ test('kalender: setiap adegan berubah saat kalimatnya benar', () => {
 
 /* ---- Unit 3: satu panggung yang bergerak ---- */
 
-const unit3: Unit = JSON.parse(readFileSync('src/content/units/present-3.json', 'utf8'));
+const unit3: Unit = realUnits['present-3'];
 const nowScenes = [
   ...unit3.learn.map((screen) => screen.scene!),
   ...[...unit3.learn.map((screen) => screen.check), ...unit3.practice, ...unit3.quiz].map((q) => q.scene!),
@@ -355,9 +355,9 @@ test('Unit 3: bola yang ditendang berdua tetap satu, dan berpindah dari kaki ke 
 
 /* ---- Unit 4 dan 5: di dalam foto ---- */
 
-const unit4: Unit = JSON.parse(readFileSync('src/content/units/past-1.json', 'utf8'));
-const unit5: Unit = JSON.parse(readFileSync('src/content/units/past-2.json', 'utf8'));
-const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+const unit4: Unit = realUnits['past-1'];
+const unit5: Unit = realUnits['past-2'];
+const unit6: Unit = realUnits['past-3'];
 const photos = [unit4, unit5, unit6].flatMap(({ learn, practice, quiz }) => [
   ...learn.map((screen) => screen.scene!),
   ...[...learn.map((screen) => screen.check), ...practice, ...quiz].map((q) => q.scene!),

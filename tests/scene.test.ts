@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { ACT_MS, MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, ended, wrongWord } from '../src/learn/scene.ts';
 import type { Scene, Unit, UnitQuestion } from '../src/content/schema.ts';
+import { ownUnits } from './loadUnits.ts';
 
-const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
+const unit1: Unit = ownUnits['present-1'];
 const questions = [...unit1.learn.map((l) => l.check), ...unit1.practice, ...unit1.quiz];
 const q = (id: string): UnitQuestion => questions.find((x) => x.id === id)!;
 

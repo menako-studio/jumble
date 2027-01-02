@@ -446,6 +446,21 @@
       }
     },
     {
+      "review": "present-2-p3"
+    },
+    {
+      "id": "present-3-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "ing-is"
+      ],
+      "sentences": [
+        "She is reading a book.",
+        "She reads books.",
+        "We are reading."
+      ]
+    },
+    {
       "id": "present-3-p5",
       "type": "jumble",
       "concepts": [

@@ -229,6 +229,9 @@
       "remember": "Ingat"
     },
     "q": {
+      "pick_scene": "Ketuk gambar yang cocok.",
+      "picture": "Gambar {{n}}",
+      "rightPicture": "Gambar {{n}}, yang cocok",
       "fill_in_blank": "Pilih kata yang tepat",
       "multiple_choice": "Pilih jawaban yang tepat",
       "jumble": "Susun kalimatnya",
@@ -362,6 +365,8 @@
       "day": "Kerja bagus hari ini!"
     },
     "kampung": {
+      "pictureSays": "Gambar itu: *{{sentence}}*",
+      "pictureShown": "Belum pas. Ini gambar yang cocok.",
       "right": "Pas.",
       "notYet": "Belum pas. {{note}}",
       "swap": "Belum pas. Ketuk kata yang mau kamu ganti.",

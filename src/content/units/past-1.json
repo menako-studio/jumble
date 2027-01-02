@@ -255,7 +255,8 @@
       "prompt_id": "Tadi kucing itu lapar.",
       "options": [
         "were",
-        "was"
+        "was",
+        "are"
       ],
       "correctAnswer": "was",
       "hint": {
@@ -293,7 +294,8 @@
       "prompt_id": "Kemarin kami terlambat.",
       "options": [
         "were",
-        "was"
+        "was",
+        "are"
       ],
       "correctAnswer": "were",
       "hint": {
@@ -337,7 +339,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "I am sad yesterday.",
-        "I was sad yesterday."
+        "I was sad yesterday.",
+        "I were sad yesterday."
       ],
       "correctAnswer": "I was sad yesterday.",
       "hint": {
@@ -374,7 +377,8 @@
       "prompt_id": "Tadi malam dingin.",
       "options": [
         "was",
-        "were"
+        "were",
+        "is"
       ],
       "correctAnswer": "was",
       "hint": {
@@ -402,6 +406,21 @@
         ],
         "hold": true
       }
+    },
+    {
+      "review": "present-3-p2"
+    },
+    {
+      "id": "past-1-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "were-who"
+      ],
+      "sentences": [
+        "We were at school.",
+        "We are at school.",
+        "I was at home yesterday."
+      ]
     },
     {
       "id": "past-1-p5",
@@ -464,7 +483,8 @@
       "prompt_id": "Tahun lalu dia guruku.",
       "options": [
         "were",
-        "was"
+        "was",
+        "is"
       ],
       "correctAnswer": "was",
       "explanation": {
@@ -499,7 +519,8 @@
       "prompt_id": "Kemarin kamu sedih.",
       "options": [
         "was",
-        "were"
+        "were",
+        "are"
       ],
       "correctAnswer": "were",
       "explanation": {
@@ -538,7 +559,8 @@
       "prompt_id": "Kemarin aku di taman.",
       "options": [
         "am",
-        "was"
+        "was",
+        "were"
       ],
       "correctAnswer": "was",
       "explanation": {
@@ -569,7 +591,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "We was hungry.",
-        "We were hungry."
+        "We were hungry.",
+        "We is hungry."
       ],
       "correctAnswer": "We were hungry.",
       "explanation": {
@@ -697,6 +720,10 @@
     "were": {
       "id": "Kata *were* dipakai dengan *you*, *we*, dan *they*.",
       "en": "Use *were* with *you*, *we* and *they*."
+    },
+    "are": {
+      "id": "Kata *are* dipakai dengan *you*, *we*, dan *they*, dan hanya untuk sekarang.",
+      "en": "Use *are* with *you*, *we* and *they*, and only for now."
     }
   },
   "canDo": {

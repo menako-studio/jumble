@@ -19,7 +19,8 @@ export function useQuestionText(unit: Unit, q: UnitQuestion) {
   const solved: BoardPart[] = [{ text: before }, { text: verb, mark: true }, { text: after }];
   return {
     instruction: q.type === 'multiple_choice' ? prompt : t(`learn.q.${q.type}`),
-    cue: meaning || (q.type === 'jumble' ? q.prompt : ''),
+    // Di soal pilih gambar, artinya baru tampil lewat Petunjuk: kalau langsung, kalimat Inggrisnya tidak perlu dibaca.
+    cue: q.type === 'pick_scene' ? '' : meaning || (q.type === 'jumble' ? q.prompt : ''),
     reason: lang === 'id' ? (detailedReason_id ?? detailedReason) : detailedReason,
     /** Kalimat benar di papan. */
     solved,

@@ -58,6 +58,22 @@
     "watchs": {
       "id": "*Watch* berakhiran *ch*, jadi tambahannya *es*, bukan *s*.",
       "en": "*Watch* ends in *ch*, so add *es*, not *s*."
+    },
+    "reading": {
+      "id": "Untuk kebiasaan, kata kerja tidak ditambah *ing*.",
+      "en": "For habits, the verb does not take *ing*."
+    },
+    "playing": {
+      "id": "Untuk kebiasaan, kata kerja tidak ditambah *ing*.",
+      "en": "For habits, the verb does not take *ing*."
+    },
+    "liking": {
+      "id": "Untuk kebiasaan, kata kerja tidak ditambah *ing*.",
+      "en": "For habits, the verb does not take *ing*."
+    },
+    "drinking": {
+      "id": "Untuk kebiasaan, kata kerja tidak ditambah *ing*.",
+      "en": "For habits, the verb does not take *ing*."
     }
   },
   "canDo": {
@@ -314,7 +330,8 @@
       "prompt_id": "Dia membaca buku.",
       "options": [
         "read",
-        "reads"
+        "reads",
+        "reading"
       ],
       "correctAnswer": "reads",
       "hint": {
@@ -348,7 +365,8 @@
       "prompt_id": "Mereka bermain game.",
       "options": [
         "plays",
-        "play"
+        "play",
+        "playing"
       ],
       "correctAnswer": "play",
       "hint": {
@@ -430,7 +448,8 @@
       "prompt_id": "Kucingku suka ikan.",
       "options": [
         "like",
-        "likes"
+        "likes",
+        "liking"
       ],
       "correctAnswer": "likes",
       "hint": {
@@ -456,6 +475,21 @@
         ],
         "hold": true
       }
+    },
+    {
+      "review": "present-1-p3"
+    },
+    {
+      "id": "present-2-g1",
+      "type": "pick_scene",
+      "concepts": [
+        "verb-s"
+      ],
+      "sentences": [
+        "She plays football.",
+        "He watches TV.",
+        "We play football."
+      ]
     },
     {
       "id": "present-2-p5",
@@ -513,7 +547,8 @@
       "prompt_id": "Dia bermain bola.",
       "options": [
         "play",
-        "plays"
+        "plays",
+        "playing"
       ],
       "correctAnswer": "plays",
       "explanation": {
@@ -544,7 +579,8 @@
       "prompt_id": "Aku minum susu.",
       "options": [
         "drinks",
-        "drink"
+        "drink",
+        "drinking"
       ],
       "correctAnswer": "drink",
       "explanation": {
@@ -577,7 +613,8 @@
       "prompt_id": "Dia menonton TV.",
       "options": [
         "watches",
-        "watch"
+        "watch",
+        "watchs"
       ],
       "correctAnswer": "watches",
       "explanation": {
@@ -611,7 +648,8 @@
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
         "We reads books.",
-        "We read books."
+        "We read books.",
+        "We reading books."
       ],
       "correctAnswer": "We read books.",
       "explanation": {

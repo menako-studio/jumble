@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import {
   choiceOrders,
   completedStages,
@@ -27,6 +26,7 @@ import type { Session, SessionEvent } from '../src/learn/session.ts';
 import { hasSavedSession, packSession, unpackSession } from '../src/learn/resume.ts';
 import type { Stage } from '../src/learn/progress.ts';
 import type { Unit, UnitQuestion } from '../src/content/schema.ts';
+import { realUnits } from './loadUnits.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
 
@@ -500,13 +500,13 @@ test('soal yang berubah atau pindah bagian membuat sesi lama diabaikan', () => {
 });
 
 test('ruas di bar atas hanya menghitung bagian yang sedang dijalani', () => {
-  const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
+  const unit1: Unit = realUnits['present-1'];
   const start = createSession(unit1, 'learn', false);
   assert.deepEqual(stageProgress(start), { done: 0, total: 10 });
   assert.deepEqual(stageProgress({ ...start, pos: 2 }), { done: 1, total: 10 });
   assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: true, final: true } }), { done: 2, total: 10 });
   assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: false, final: false } }), { done: 1, total: 10 });
-  assert.deepEqual(stageProgress({ ...start, pos: 11 }), { done: 0, total: 5 });
+  assert.deepEqual(stageProgress({ ...start, pos: 11 }), { done: 0, total: 6 });
 });
 
 test('nilai dihitung dari percobaan pertama, ulangan tidak menaikkannya', () => {
