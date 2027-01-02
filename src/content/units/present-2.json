@@ -56,8 +56,8 @@
       "en": "Use *goes* with *she*, *he* and *it*."
     },
     "watchs": {
-      "id": "Sesudah *ch*, tambahkan *es*, jadi *watchs* belum tepat.",
-      "en": "After *ch*, add *es*, so *watchs* is not right."
+      "id": "*Watch* berakhiran *ch*, jadi tambahannya *es*, bukan *s*.",
+      "en": "*Watch* ends in *ch*, so add *es*, not *s*."
     }
   },
   "canDo": {
@@ -82,8 +82,8 @@
     {
       "concept": "verb-base",
       "rule": {
-        "id": "Kalau I, you, we, they, kata kerjanya tetap.",
-        "en": "After I, you, we, they, add nothing."
+        "id": "I, you, we, dan they: kata kerjanya tetap.",
+        "en": "With I, you, we and they, add nothing."
       },
       "example": {
         "words": [
@@ -151,16 +151,16 @@
         "subject": 1,
         "habit": true,
         "meet": {
-          "id": "Kalimat ini untuk kegiatan yang sering kamu lakukan. *Play* artinya bermain.",
-          "en": "Use these sentences for things you do often."
+          "id": "Kalimat seperti ini untuk hal yang sering kamu lakukan. *Play* artinya bermain.",
+          "en": "Use sentences like this for things you do often."
         }
       }
     },
     {
       "concept": "verb-s",
       "rule": {
-        "id": "Kalau she, he, it, kata kerjanya tambah s.",
-        "en": "After she, he, it, add s."
+        "id": "She, he, dan it: kata kerjanya ditambah s.",
+        "en": "She, he and it: the verb takes s."
       },
       "example": {
         "words": [
@@ -223,14 +223,18 @@
           }
         ],
         "subject": 1,
-        "habit": true
+        "habit": true,
+        "meet": {
+          "id": "*It* dipakai untuk satu benda atau satu hewan.",
+          "en": "Use *it* for one thing or one animal."
+        }
       }
     },
     {
       "concept": "verb-es",
       "rule": {
-        "id": "Kalau akhirnya ch, sh, atau o, tambah es.",
-        "en": "After ch, sh or o, add es."
+        "id": "Sesudah ch, sh, atau o, s menjadi es.",
+        "en": "After ch, sh or o, s becomes es."
       },
       "example": {
         "words": [
@@ -239,6 +243,7 @@
           "TV"
         ],
         "highlight": [
+          0,
           1
         ]
       },
@@ -259,8 +264,8 @@
         ],
         "correctAnswer": "goes",
         "hint": {
-          "id": "ch, sh, o → tambah es",
-          "en": "ch, sh, o → add es"
+          "id": "she, he, it: ch, sh, o → tambah es",
+          "en": "she, he, it: ch, sh, o → add es"
         },
         "explanation": {
           "rule": "watch → watches, go → goes",
@@ -388,8 +393,8 @@
       ],
       "correctAnswer": "He watches TV.",
       "hint": {
-        "id": "ch, sh, o → tambah es",
-        "en": "ch, sh, o → add es"
+        "id": "she, he, it: ch, sh, o → tambah es",
+        "en": "she, he, it: ch, sh, o → add es"
       },
       "explanation": {
         "rule": "watch → watches, go → goes",
@@ -429,13 +434,13 @@
       ],
       "correctAnswer": "likes",
       "hint": {
-        "id": "she, he, it → tambah s",
-        "en": "she, he, it → add s"
+        "id": "my cat = it → tambah s",
+        "en": "my cat = it → add s"
       },
       "explanation": {
         "rule": "she, he, it → plays",
-        "detailedReason": "With *she*, *he* or *it*, we add *s* to the verb.",
-        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kata kerjanya ditambah *s*."
+        "detailedReason": "*My cat* is the same as *it*, so we add *s* to the verb.",
+        "detailedReason_id": "*My cat* sama dengan *it*, jadi kata kerjanya ditambah *s*."
       },
       "scene": {
         "place": "rumah",

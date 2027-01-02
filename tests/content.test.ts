@@ -714,3 +714,22 @@ test('Unit 2: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', (
   for (const { check } of realUnits['present-2'].learn) assert.ok(check.hint?.en, check.id);
   for (const q of realUnits['present-2'].practice) assert.ok(q.hint?.en, q.id);
 });
+
+test('Unit 2: it diberi arti sebelum dipakai, dan kucing disebut sama dengan it', () => {
+  const { learn, practice } = realUnits['present-2'];
+  const s = learn[1];
+  assert.match(s.scene?.meet?.id ?? '', /\*It\*/);
+  assert.match(s.scene?.meet?.en ?? '', /\*it\*/);
+  const cat = practice.find((q) => q.prompt.startsWith('My cat'))!;
+  for (const text of [cat.hint?.id, cat.hint?.en, cat.explanation.detailedReason, cat.explanation.detailedReason_id]) {
+    assert.match(text ?? '', /my cat.*\bit\b/i);
+  }
+});
+
+test('Unit 2: aturan es tidak berdiri sendiri: subjeknya ditandai dan petunjuknya menyebut she, he, it', () => {
+  const { learn, practice } = realUnits['present-2'];
+  assert.deepEqual(learn[2].example.highlight, [0, 1]);
+  for (const q of [learn[2].check, ...practice].filter((q) => q.concepts.includes('verb-es'))) {
+    assert.match(q.hint?.id ?? '', /she, he, it/, q.id);
+  }
+});
