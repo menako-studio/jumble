@@ -14,10 +14,8 @@ import {
   emptyState,
   hasStarted,
   answeredIntro,
-  isFirstStageToday,
   isReplay,
   nodeStatus,
-  parseStars,
   parseState,
   resolveEntry,
   setAuto,
@@ -26,7 +24,7 @@ import {
   unitStatus,
 } from '../src/learn/progress.ts';
 import type { LearnState } from '../src/learn/progress.ts';
-import { AUTO_ADVANCE_MS, STREAK_CALLOUTS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
+import { AUTO_ADVANCE_MS, TAP_GUARD_MS, XP } from '../src/learn/config.ts';
 
 const order = ['a', 'b'];
 const d = '2026-12-02';
@@ -41,7 +39,6 @@ test('angka gamifikasi sesuai spesifikasi', () => {
   assert.equal(dailyGoal(emptyState()), 3);
   assert.equal(TAP_GUARD_MS, 300);
   assert.equal(AUTO_ADVANCE_MS, 1800);
-  assert.deepEqual(STREAK_CALLOUTS, [3, 5]);
 });
 
 test('urutan tahap tetap: materi, latihan, kuis', () => {
@@ -236,15 +233,6 @@ test('dayKey memakai tanggal lokal dengan nol di depan', () => {
   assert.equal(dayKey(new Date(2026, 11, 31, 0, 0)), '2026-12-31');
 });
 
-test('parseStars: null, larik, atau catatan rusak tidak membuat peta macet', () => {
-  assert.deepEqual(parseStars(null), {});
-  assert.deepEqual(parseStars('x'), {});
-  assert.deepEqual(parseStars([1, 2]), {});
-  assert.deepEqual(parseStars({ a: { stars_earned: 2 }, b: null, c: { stars_earned: 'x' }, d: { stars_earned: 9 } }), {
-    a: 2,
-  });
-});
-
 test('parseState: keadaan lama tanpa goalUnits tetap utuh', () => {
   const old = { ...emptyState(), xp: 40, stages: { 'present-1': 3 } };
   const s = parseState(JSON.stringify(old));
@@ -274,13 +262,6 @@ test('setGoalUnits: 2 unit berarti 6 langkah; nilai tak sah diabaikan', () => {
 test('completeStage mempertahankan goalUnits', () => {
   const s = completeStage(setGoalUnits(emptyState(), 2), order, 'a', 'learn', d);
   assert.equal(dailyGoal(s), 6);
-});
-
-test('isFirstStageToday: benar sebelum tahap pertama hari itu, salah sesudahnya, benar lagi esoknya', () => {
-  assert.equal(isFirstStageToday(emptyState(), '2026-12-04'), true);
-  const s = completeStage(emptyState(), order, 'a', 'learn', '2026-12-04');
-  assert.equal(isFirstStageToday(s, '2026-12-04'), false);
-  assert.equal(isFirstStageToday(s, '2026-12-05'), true);
 });
 
 test('unitPercent mengabaikan catatan lama untuk unit yang belum punya isi', () => {

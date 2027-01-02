@@ -1,14 +1,13 @@
 // Penyimpanan kemajuan di localStorage dan hook untuk membacanya.
 // Semua aturan ada di progress.ts; berkas ini hanya membaca, menulis, dan memberi tahu React.
 import { useSyncExternalStore } from 'react';
-import { getLocalProgress, saveLocalProgress } from '../lib/localProgress.ts';
+import { saveLocalProgress } from '../lib/localProgress.ts';
 import { readItem, writeItem } from '../lib/safeStorage.ts';
-import { dayKey, emptyState, parseStars, parseState } from './progress.ts';
+import { dayKey, emptyState, parseState } from './progress.ts';
 import type { LearnState } from './progress.ts';
 
 export const LEARN_KEY = 'jumble_learn_v1';
 const LEARN_EVENT = 'jumble_learn_updated';
-const STARS_EVENT = 'jumble_progress_updated';
 
 export function today(): string {
   return dayKey(new Date());
@@ -66,28 +65,8 @@ function subscribe(event: string) {
 }
 
 const subscribeLearn = subscribe(LEARN_EVENT);
-const subscribeStars = subscribe(STARS_EVENT);
-
 export function useLearnState(): LearnState {
   return useSyncExternalStore(subscribeLearn, readLearnState);
-}
-
-let starsSignature = '';
-let starsCache: Record<string, number> = {};
-
-function readUnitStars(): Record<string, number> {
-  const stars = parseStars(getLocalProgress());
-  const signature = JSON.stringify(stars);
-  if (signature !== starsSignature) {
-    starsSignature = signature;
-    starsCache = stars;
-  }
-  return starsCache;
-}
-
-/** Bintang terbaik per unit, dari catatan yang sudah dipakai aplikasi lama. */
-export function useUnitStars(): Record<string, number> {
-  return useSyncExternalStore(subscribeStars, readUnitStars);
 }
 
 /** Simpan bintang unit. Kalau penyimpanan penuh, bintang baru tidak tersimpan dan yang lama tetap ada. */

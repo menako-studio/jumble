@@ -7,6 +7,3 @@ export const TAP_GUARD_MS = 300;
 
 /** Jeda sebelum jawaban benar lanjut sendiri. Angka dugaan, diukur di uji anak. */
 export const AUTO_ADVANCE_MS = 1800;
-
-/** Jawaban benar berturut-turut yang diberi ucapan singkat. */
-export const STREAK_CALLOUTS: readonly number[] = [3, 5];

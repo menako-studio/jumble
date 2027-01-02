@@ -156,11 +156,6 @@ export function stepPhase(step: Step): Stage {
   return step.kind === 'practice' ? 'practice' : 'quiz';
 }
 
-/** Wajah layar sebuah langkah. Coba adalah soal, jadi tampil seperti latihan walau disimpan sebagai Materi. */
-export function stepFace(step: Step): Stage {
-  return step.kind === 'try' ? 'practice' : stepPhase(step);
-}
-
 /** Soal pada langkah ini, atau `null` untuk langkah yang hanya dibaca. */
 export function stepQuestion(unit: Unit, step: Step): UnitQuestion | null {
   if (step.kind === 'try') return unit.learn[step.i]?.check ?? null;
@@ -223,14 +218,6 @@ export function stageProgress(s: Session): { done: number; total: number } {
     stepPhase(step) === phase;
   const settled = s.feedback?.final ? s.pos + 1 : s.pos;
   return { done: s.steps.slice(0, settled).filter(counted).length, total: s.steps.filter(counted).length };
-}
-
-/** Jumlah varian ucapan saat jawaban benar. */
-export const PRAISE_COUNT = 3;
-
-/** Varian ucapan untuk jawaban benar saat ini; berganti dari satu soal ke soal berikutnya. */
-export function praiseIndex(s: Session): number {
-  return (s.firstTryCorrect + s.retryCorrect + s.pos) % PRAISE_COUNT;
 }
 
 /** Hitungan berjalan; nilai akhirnya ada saat langkah `done`. */

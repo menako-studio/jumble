@@ -8,8 +8,6 @@ import {
   currentStep,
   firstTryScore,
   isCorrect,
-  PRAISE_COUNT,
-  praiseIndex,
   sessionProgress,
   sessionReducer,
   sessionStars,
@@ -18,7 +16,6 @@ import {
   stageProgress,
   stagesToSave,
   quizProgress,
-  stepFace,
   stepPhase,
   stepQuestion,
 } from '../src/learn/session.ts';
@@ -357,27 +354,8 @@ test('correctText: spot_the_mistake menampilkan kalimat yang sudah dibetulkan, b
   assert.equal(correctText(spot), 'She is happy.');
 });
 
-test('praiseIndex selalu dalam rentang dan berganti pada jawaban benar berurutan', () => {
-  let s = createSession(u, 'quiz', false);
-  s = sessionReducer(s, { type: 'next' });
-  const seen: number[] = [];
-  for (let i = 0; i < 2; i++) {
-    s = sessionReducer(s, { type: 'answer', correct: true });
-    const n = praiseIndex(s);
-    assert.ok(Number.isInteger(n) && n >= 0 && n < PRAISE_COUNT);
-    seen.push(n);
-    s = sessionReducer(s, { type: 'continue' });
-  }
-  assert.notEqual(seen[0], seen[1]);
-});
-
-test('stepFace: Coba memakai wajah latihan, tetapi tetap bagian dari tahap Materi', () => {
-  assert.equal(stepFace({ kind: 'intro' }), 'learn');
-  assert.equal(stepFace({ kind: 'learn', i: 0 }), 'learn');
-  assert.equal(stepFace({ kind: 'try', i: 0 }), 'practice');
+test('stepPhase: Coba tetap bagian dari tahap Materi', () => {
   assert.equal(stepPhase({ kind: 'try', i: 0 }), 'learn');
-  assert.equal(stepFace({ kind: 'practice', i: 0 }), 'practice');
-  assert.equal(stepFace({ kind: 'quiz', i: 0, retry: false }), 'quiz');
 });
 
 test('choiceOrders mengacak tiap soal pilihan tanpa menambah atau menghilangkan pilihan', () => {
