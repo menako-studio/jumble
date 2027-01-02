@@ -17,6 +17,7 @@ import { DailySentence } from './DailySentence.tsx';
 import { LandArt } from './LandArt.tsx';
 import { OPEN_GROUND, lookOf, timeOf } from './landLook.ts';
 import { ModuleLand } from './ModuleLand.tsx';
+import { useSheetClose } from './openOnce.ts';
 import { ShopWall } from './ShopWall.tsx';
 
 /** Topik yang belum punya isi: satu lahan untuk semuanya. */
@@ -81,18 +82,7 @@ export function KampungMap() {
   const daily = sheet?.item ?? null;
   const pictures = pasted(state, dailyPool(state, units, playableOrder));
 
-  const opened = picking?.id ?? daily?.id;
-  // Tombol tutup masih bisa diketuk selama lembarnya memudar; mundur dua kali akan keluar dari peta.
-  const closing = useRef(false);
-  useEffect(() => {
-    if (opened) closing.current = false;
-  }, [opened, location.key]);
-  const close = () => {
-    if (closing.current) return;
-    closing.current = true;
-    if (location.state?.fromMap) navigate(-1);
-    else navigate('/lessons', { replace: true });
-  };
+  const close = useSheetClose(picking?.id ?? daily?.id);
 
   return (
     <>

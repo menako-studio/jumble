@@ -355,7 +355,8 @@
       "best": "Rekor streak",
       "language": "Bahasa",
       "sound": "Suara",
-      "account": "Buat akun atau masuk"
+      "account": "Buat akun atau masuk",
+      "signOutFail": "Kamu belum keluar. Cek internet, lalu coba lagi."
     },
     "toast": {
       "day": "Kerja bagus hari ini!"
