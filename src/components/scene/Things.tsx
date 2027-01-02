@@ -358,8 +358,8 @@ export function Bag({ ink }: { ink: Ink }) {
 function RiceBasket({ ink }: { ink: Ink }) {
   return (
     <>
-      <Cut at={[[-40, -46], [-30, -66], [-6, -78], [22, -74], [40, -46]]} fill={ink('#FFFFFF')} />
-      <Cut at={[[14, -73], [22, -74], [40, -46], [24, -46]]} fill={ink(CLOTH.putih[1])} bulge={0} />
+      <Cut at={[[-40, -46], [-30, -66], [-6, -78], [22, -74], [40, -46]]} fill={ink('#F7E0B5')} />
+      <Cut at={[[14, -73], [22, -74], [40, -46], [24, -46]]} fill={ink('#D9B45F')} bulge={0} />
       <Cut at={[[-52, -48], [52, -49], [36, 0], [-36, 0]]} fill={ink(CLOTH.kunyit[1])} bulge={0} />
       {[-34, -20].map((y) => (
         <Cut key={y} at={[[-46 + (y + 48) / 3, y], [46 - (y + 48) / 3, y - 1], [44 - (y + 48) / 3, y + 6], [-44 + (y + 48) / 3, y + 7]]} fill={ink(WOOD[0])} bulge={0} />

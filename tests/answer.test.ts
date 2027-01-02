@@ -107,5 +107,5 @@ test('papan kalimat tanya berakhir dengan tanda tanya saja', () => {
   const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
   assert.equal(boardParts(unit6, unit6.practice[2]).join(''), 'Did you see the bird?');
   assert.equal(boardParts(unit6, unit6.learn[2].check).join(''), 'Did she go to school?');
-  assert.equal(boardParts(unit6, unit6.practice[4]).join(''), 'She did not go to school.');
+  assert.equal(boardParts(unit6, unit6.practice[4]).join(''), 'She did not go home.');
 });

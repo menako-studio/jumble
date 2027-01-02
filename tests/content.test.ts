@@ -1058,11 +1058,20 @@ test('Unit 6: silang dan tanda tanya dijelaskan di Materi, dan bentuk lampau ses
   const { learn, wordNotes } = realUnits['past-3'];
   assert.match(learn[0].scene?.meet?.id ?? '', /silang.*tidak/i);
   assert.match(learn[2].scene?.meet?.id ?? '', /tanda tanya/i);
-  for (const word of ['played', 'went', 'saw', 'ate', 'watched']) assert.match(wordNotes?.[word]?.id ?? '', /\*did\*/, word);
+  for (const word of ['played', 'went', 'saw', 'ate']) assert.match(wordNotes?.[word]?.id ?? '', /\*did\*/, word);
 });
 
 test('hadiah tiap unit berbeda, jadi dinding warung tidak memajang benda kembar', () => {
   const items = Object.values(realUnits).flatMap((u) => (u.rewards ?? []).map(({ item }) => item));
   assert.equal(items.length, 18);
   assert.equal(new Set(items).size, 18);
+});
+
+test('keping susun kata paling panjang 6 huruf kalau tempatnya lima atau lebih, supaya tiga tempat muat sebaris di 375 px', () => {
+  for (const unit of Object.values(realUnits)) {
+    for (const q of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+      if (!Array.isArray(q.correctAnswer) || q.correctAnswer.length < 5) continue;
+      for (const tile of q.jumbledOptions!) assert.ok(tile.length <= 6, `${q.id}: ${tile}`);
+    }
+  }
 });

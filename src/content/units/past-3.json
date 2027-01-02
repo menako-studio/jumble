@@ -443,21 +443,21 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "Look at the photo of Sifa. School: no.",
-      "prompt_id": "Kemarin dia tidak pergi ke sekolah.",
+      "prompt": "Look at the photo of Sifa. Home: no.",
+      "prompt_id": "Kemarin dia tidak pulang.",
       "correctAnswer": [
         "She",
         "did",
         "not",
         "go",
-        "to school"
+        "home"
       ],
       "jumbledOptions": [
         "did",
         "not",
         "went",
         "go",
-        "to school",
+        "home",
         "She"
       ],
       "hint": {
@@ -470,22 +470,23 @@
         "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
       },
       "scene": {
-        "place": "rumah",
+        "place": "sekolah",
         "cast": [
           {
-            "who": "sifa"
+            "who": "sifa",
+            "prop": "tas"
           }
         ],
         "subject": 1,
         "past": true,
         "bubble": {
-          "about": "sekolah",
+          "about": "rumah",
           "kind": "tidak"
         },
+        "hold": true,
         "decor": [
-          "tas-gantung"
-        ],
-        "hold": true
+          "papan-sekolah"
+        ]
       }
     }
   ],
@@ -616,36 +617,35 @@
       "prompt": "Which sentence is right?",
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "She did not went home.",
-        "She did not go home."
+        "She did not went to school.",
+        "She did not go to school."
       ],
-      "correctAnswer": "She did not go home.",
+      "correctAnswer": "She did not go to school.",
       "explanation": {
         "rule": "did not go, did not play",
         "detailedReason": "After *did*, the verb goes back to its plain form.",
         "detailedReason_id": "Setelah *did*, kata kerjanya kembali ke bentuk dasar."
       },
       "meaning": {
-        "id": "Dia tidak pulang."
+        "id": "Dia tidak pergi ke sekolah."
       },
       "scene": {
-        "place": "sekolah",
+        "place": "rumah",
         "cast": [
           {
-            "who": "sifa",
-            "prop": "tas"
+            "who": "sifa"
           }
         ],
         "subject": 1,
         "past": true,
         "bubble": {
-          "about": "rumah",
+          "about": "sekolah",
           "kind": "tidak"
         },
-        "hold": true,
         "decor": [
-          "papan-sekolah"
-        ]
+          "tas-gantung"
+        ],
+        "hold": true
       }
     },
     {
@@ -702,22 +702,22 @@
       "concepts": [
         "did-base"
       ],
-      "prompt": "Talk about yourself in the photo. TV: no.",
-      "prompt_id": "Kemarin aku tidak menonton TV.",
+      "prompt": "Talk about yourself in the photo. Rice: no.",
+      "prompt_id": "Kemarin aku tidak makan nasi.",
       "correctAnswer": [
         "I",
         "did",
         "not",
-        "watch",
-        "TV"
+        "eat",
+        "rice"
       ],
       "jumbledOptions": [
         "I",
         "not",
-        "TV",
-        "watch",
+        "rice",
+        "eat",
         "did",
-        "watched"
+        "ate"
       ],
       "explanation": {
         "rule": "did not go, did not play",
@@ -734,7 +734,7 @@
         "subject": 1,
         "past": true,
         "bubble": {
-          "about": "tv",
+          "about": "mangkuk",
           "kind": "tidak"
         },
         "hold": true
@@ -779,10 +779,6 @@
       "id": "Sesudah *did*, pakai *play*, tanpa s.",
       "en": "After *did*, use *play*, without s."
     },
-    "watched": {
-      "id": "Sesudah *did*, pakai *watch*, bukan *watched*.",
-      "en": "After *did*, use *watch*, not *watched*."
-    },
     "go": {
       "id": "Sesudah *did*, kata *go* tetap *go*.",
       "en": "After *did*, *go* stays *go*."
@@ -798,10 +794,6 @@
     "play": {
       "id": "Sesudah *did*, kata *play* tetap *play*.",
       "en": "After *did*, *play* stays *play*."
-    },
-    "watch": {
-      "id": "Sesudah *did*, kata *watch* tetap *watch*.",
-      "en": "After *did*, *watch* stays *watch*."
     }
   },
   "canDo": {
