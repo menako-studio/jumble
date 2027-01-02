@@ -645,8 +645,21 @@ test('Unit 1: balon ucapan ada di semua kalimat you, dan hanya di sana', () => {
   }
 });
 
-test('Unit 1: perintah susun kata di kuis tidak memuat jawabannya', () => {
-  for (const q of realUnits['present-1'].quiz) {
+test('Unit 1: perintah susun kata tidak memuat jawabannya', () => {
+  const { practice, quiz } = realUnits['present-1'];
+  for (const q of [...practice, ...quiz]) {
     if (q.type === 'jumble') assert.doesNotMatch(q.prompt, /\b(am|is|are)\b/, q.id);
+  }
+});
+
+test('Unit 1: tangan Rani di dada berarti "my", jadi hanya dipakai di kalimat dengan my', () => {
+  const u = realUnits['present-1'];
+  const drawn: [string, Scene][] = [
+    ...u.learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...[...u.learn.map((screen) => screen.check), ...u.practice, ...u.quiz].map((q): [string, Scene] => [correctText(q), q.scene!]),
+  ];
+  for (const [sentence, scene] of drawn) {
+    const onChest = scene.cast.some(({ pose }) => pose === 'tunjuk' || pose === 'ajak');
+    assert.equal(onChest, /\bmy\b/.test(sentence), sentence);
   }
 });

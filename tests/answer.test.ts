@@ -69,6 +69,8 @@ test('umpan balik menyebut apa yang salah, juga di percobaan terakhir', () => {
   assert.equal(kind(pick, 'am', true), 'right');
   assert.equal(kind(pick, 'is', false), 'note');
   assert.equal(kind(pick, 'is', true), 'reason');
+  // Dua pilihan: sisanya sudah pasti benar, dan di layar pertama penjelasan `is` menyebut she dan he yang belum diajarkan.
+  assert.equal(kind(q('c1'), 'is', false), 'reason');
   assert.equal(kind(order, ['We', 'is', 'happy'], false), 'swap');
   assert.equal(kind(order, ['We', 'is', 'happy'], true), 'reason');
   assert.equal(kind(order, ['are', 'We', 'happy'], false), 'order');

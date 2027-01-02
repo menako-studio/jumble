@@ -88,13 +88,13 @@ test('subjek berupa benda baru terpanggil setelah nama bendanya ada', () => {
   assert.equal(momentFor(ball, ['The', 'ball']), 'terpanggil');
 });
 
-test('hanya empat dari 13 kata salah di Coba dan Latihan yang mengubah adegan', () => {
+test('hanya empat dari 14 kata salah di Coba dan Latihan yang mengubah adegan', () => {
   const misses: string[] = [];
   for (const item of [...unit1.learn.map((l) => l.check), ...unit1.practice]) {
     if (item.type === 'jumble') misses.push(missFor(item, ['We', 'is', 'happy']));
     else for (const o of item.options!) if (o !== item.correctAnswer) misses.push(missFor(item, o));
   }
-  assert.equal(misses.length, 13);
+  assert.equal(misses.length, 14);
   assert.equal(misses.filter((m) => m !== 'tetap').length, 4);
 });
 

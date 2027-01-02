@@ -502,11 +502,11 @@ test('soal yang berubah atau pindah bagian membuat sesi lama diabaikan', () => {
 test('ruas di bar atas hanya menghitung bagian yang sedang dijalani', () => {
   const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
   const start = createSession(unit1, 'learn', false);
-  assert.deepEqual(stageProgress(start), { done: 0, total: 8 });
-  assert.deepEqual(stageProgress({ ...start, pos: 2 }), { done: 1, total: 8 });
-  assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: true, final: true } }), { done: 2, total: 8 });
-  assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: false, final: false } }), { done: 1, total: 8 });
-  assert.deepEqual(stageProgress({ ...start, pos: 9 }), { done: 0, total: 5 });
+  assert.deepEqual(stageProgress(start), { done: 0, total: 10 });
+  assert.deepEqual(stageProgress({ ...start, pos: 2 }), { done: 1, total: 10 });
+  assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: true, final: true } }), { done: 2, total: 10 });
+  assert.deepEqual(stageProgress({ ...start, pos: 2, feedback: { correct: false, final: false } }), { done: 1, total: 10 });
+  assert.deepEqual(stageProgress({ ...start, pos: 11 }), { done: 0, total: 5 });
 });
 
 test('nilai dihitung dari percobaan pertama, ulangan tidak menaikkannya', () => {
