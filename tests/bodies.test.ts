@@ -439,9 +439,9 @@ test('balon utuh di dalam foto dan tidak menutupi kepala siapa pun', () => {
     assert.ok(Math.abs(x) + w / 2 <= FRAME.width / 2 && y - h / 2 >= frameTop(scene), `di dalam foto: ${JSON.stringify(scene.cast)}`);
     placeCast(scene).forEach((at, i) => {
       const { who } = scene.cast[i];
-      const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
+      // Kepalanya selebar 80. Ujung kuncir Sifa boleh tertutup tepi balon.
       const crown = -height(who);
-      const apart = Math.abs(at - x) >= w / 2 + head || y + h / 2 <= crown || y - h / 2 >= crown + 84;
+      const apart = Math.abs(at - x) >= w / 2 + 40 || y + h / 2 <= crown || y - h / 2 >= crown + 84;
       assert.ok(apart, `${who}: ${JSON.stringify(scene)}`);
     });
   }

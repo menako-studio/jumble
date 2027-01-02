@@ -1,7 +1,7 @@
 // Dari jawaban anak ke umpan balik, dan tempat tiap kata di papan.
 // Modul murni. Susunan yang tidak berubah selalu dikembalikan sebagai objek yang sama.
 import type { Text, Unit, UnitQuestion } from '../content/schema.ts';
-import { wrongWord } from './scene.ts';
+import { ended, wrongWord } from './scene.ts';
 import { correctText, isCorrect } from './session.ts';
 import type { Session, SessionEvent } from './session.ts';
 
@@ -42,7 +42,7 @@ export function pairText(unit: Unit, q: UnitQuestion): string {
 export function boardParts(unit: Unit, q: UnitQuestion): [string, string, string] {
   const pair = pairText(unit, q);
   const at = pair.lastIndexOf(' ') + 1;
-  return [pair.slice(0, at), pair.slice(at), `${correctText(q).slice(pair.length).replace(/[.]$/, '')}.`];
+  return [pair.slice(0, at), pair.slice(at), ended(correctText(q)).slice(pair.length)];
 }
 
 /** Satu jawaban anak menjadi event sesi. Salah yang boleh dicoba lagi dilanjutkan dulu; yang sudah final diabaikan. */

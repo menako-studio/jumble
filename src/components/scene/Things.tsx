@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import type { Mood, Who } from '../../content/schema.ts';
+import type { Bubble, Mood, Who } from '../../content/schema.ts';
+import { House } from './Places.tsx';
 import type { Ink } from './Actor.tsx';
 import { useSwing } from './beat.ts';
 import { Cut, Fold, Rod } from './Cut.tsx';
@@ -8,6 +9,8 @@ import type { Point, Tones } from './paper.ts';
 
 const FUR = ['#E88B3A', '#C96F25'] as const;
 const WOOD = ['#8A5230', '#6E3F22'] as const;
+
+type About = Bubble['about'];
 
 interface ThingProps {
   ink: Ink;
@@ -335,10 +338,57 @@ function AppleBasket({ ink }: { ink: Ink }) {
   );
 }
 
+/** Tas sekolah. */
+export function Bag({ ink }: { ink: Ink }) {
+  return (
+    <>
+      {[-22, 14].map((x) => (
+        <Rod key={x} a={[x, -74]} b={[x + 4, -92]} w={7} fill={ink(CLOTH.daun[1])} />
+      ))}
+      <Rod a={[-18, -91]} b={[20, -91]} w={7} fill={ink(CLOTH.daun[1])} />
+      <Cut at={[[-34, -70], [-20, -80], [20, -80], [34, -70], [37, 0], [-37, 0]]} fill={ink(CLOTH.daun[0])} />
+      <Cut at={[[18, -79], [34, -70], [37, 0], [20, 0]]} fill={ink(CLOTH.daun[1])} bulge={0} />
+      <Cut at={[[-22, -38], [22, -39], [20, -8], [-20, -8]]} fill={ink(CLOTH.kunyit[0])} />
+      <Cut at={[[-22, -38], [22, -39], [21, -31], [-21, -30]]} fill={ink(CLOTH.kunyit[1])} bulge={0} />
+    </>
+  );
+}
+
+/** Bakul nasi. */
+function RiceBasket({ ink }: { ink: Ink }) {
+  return (
+    <>
+      <Cut at={[[-40, -46], [-30, -66], [-6, -78], [22, -74], [40, -46]]} fill={ink('#FFFFFF')} />
+      <Cut at={[[14, -73], [22, -74], [40, -46], [24, -46]]} fill={ink(CLOTH.putih[1])} bulge={0} />
+      <Cut at={[[-52, -48], [52, -49], [36, 0], [-36, 0]]} fill={ink(CLOTH.kunyit[1])} bulge={0} />
+      {[-34, -20].map((y) => (
+        <Cut key={y} at={[[-46 + (y + 48) / 3, y], [46 - (y + 48) / 3, y - 1], [44 - (y + 48) / 3, y + 6], [-44 + (y + 48) / 3, y + 7]]} fill={ink(WOOD[0])} bulge={0} />
+      ))}
+      <Cut at={[[-55, -52], [55, -53], [54, -43], [-54, -42]]} fill={ink(WOOD[0])} bulge={0} />
+    </>
+  );
+}
+
+/** Sepasang sandal jepit, disandarkan. */
+function Sandals({ ink }: { ink: Ink }) {
+  return (
+    <>
+      {[-28, 28].map((x) => (
+        <g key={x} transform={`translate(${x} 0) rotate(${x / 5} 0 -40)`}>
+          <Cut at={[[-16, -72], [0, -84], [16, -72], [18, -46], [12, -28], [17, -8], [8, 0], [-8, 0], [-17, -8], [-12, -28], [-18, -46]]} fill={ink(CLOTH.biru[0])} />
+          <Rod a={[-13, -44]} b={[0, -66]} w={6} fill={ink(CLOTH.merah[0])} />
+          <Rod a={[13, -44]} b={[0, -66]} w={6} fill={ink(CLOTH.merah[0])} />
+        </g>
+      ))}
+    </>
+  );
+}
+
 const THINGS: Partial<Record<Who, (props: ThingProps) => ReactNode>> = {
   kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish, air: Jug, panci: Pot,
   ayunan: Swing, mangkuk: ({ ink }) => <Bowl ink={ink} full />, selimut: HungBlanket,
   burung: Bird, sapu: ({ ink }) => <Broom from={-152} to={0} ink={ink} />, apel: AppleBasket,
+  tas: Bag, bakul: RiceBasket, sandal: Sandals,
 };
 
 /** Pemain yang bukan orang. */
@@ -603,6 +653,76 @@ export function ShutGate() {
         <Rod a={[2, -1]} b={[-11, 7]} w={5} fill={INK} />
         <Rod a={[0, 2]} b={[0, -17]} w={4} fill={INK} />
       </g>
+    </>
+  );
+}
+
+/** Sekolah kecil dengan bendera, supaya terbaca walau sekecil isi balon. */
+function SchoolIcon() {
+  return (
+    <>
+      <Rod a={[0, -92]} b={[0, -134]} w={5} fill={WOOD[1]} />
+      <Cut at={[[2, -132], [34, -132], [34, -122], [2, -122]]} fill={CLOTH.merah[0]} bulge={0} />
+      <Cut at={[[2, -122], [34, -122], [34, -112], [2, -112]]} fill="#D5DEEC" bulge={0} />
+      <Cut at={[[-50, -60], [50, -60], [50, 0], [-50, 0]]} fill="#E9DDBB" bulge={0} />
+      <Cut at={[[-64, -56], [0, -98], [64, -56]]} fill={CLOTH.merah[1]} bulge={0} />
+      {[-40, 20].map((x) => (
+        <Cut key={x} at={[[x, -44], [x + 20, -44], [x + 20, -22], [x, -22]]} fill="#3E5AA6" bulge={0} />
+      ))}
+      <Cut at={[[-11, -38], [11, -38], [11, 0], [-11, 0]]} fill={WOOD[0]} bulge={0} />
+    </>
+  );
+}
+
+const color = (original: string) => original;
+/** Gambar di dalam balon, dan kotak yang memuatnya utuh: "x y lebar tinggi". */
+const ICONS: Record<About, [string, ReactNode]> = {
+  bola: ['-46 -88 92 92', <Thing who="bola" ink={color} />],
+  tv: ['-60 -128 120 130', <Thing who="tv" ink={color} />],
+  // Nasi, bukan isi mangkuk yang biasa. Krem, supaya terlihat di kartu putih.
+  mangkuk: [
+    '-50 -72 100 74',
+    <>
+      <Cut at={[[-36, -32], [-26, -56], [0, -68], [26, -56], [36, -32]]} fill="#D9B45F" />
+      <Cut at={[[-32, -34], [-23, -53], [-2, -64], [20, -54], [28, -34]]} fill="#F7E0B5" />
+      <Bowl ink={color} />
+    </>,
+  ],
+  burung: ['-58 -156 126 158', <Thing who="burung" ink={color} />],
+  sekolah: ['-68 -138 136 140', <SchoolIcon />],
+  rumah: ['-96 -124 196 126', <House />],
+};
+
+/** Balon di dalam foto: bendanya disilang (tidak terjadi), atau diberi tanda tanya (Rani bertanya). (0, 0) = tengahnya. */
+export function Balloon({ about, kind, w, h }: Bubble & { w: number; h: number }) {
+  const [l, t, r, b] = [-w / 2, -h / 2, w / 2, h / 2];
+  const [view, art] = ICONS[about];
+  const asks = kind === 'tanya';
+  const tall = h > w;
+  // Di balon tanya, bendanya berbagi tempat dengan tanda tanyanya: di atasnya, atau di kirinya.
+  const icon = !asks ? { x: l + 8, y: t + 8, width: w - 16, height: h - 16 } : tall ? { x: l + 7, y: t + 7, width: w - 14, height: h / 2 - 6 } : { x: l + 7, y: t + 10, width: w / 2, height: h - 20 };
+  return (
+    <>
+      <Cut
+        at={asks ? [[l, t], [r, t - 1], [r, b - 10], [r - 4, b], [r + 14, b + 18], [r - 24, b], [l + 4, b + 1]] : [[l, t], [r, t - 1], [r - 1, b], [l + 1, b - 1]]}
+        fill="#FFFFFF"
+        bulge={0.02}
+      />
+      <svg {...icon} viewBox={view}>
+        {art}
+      </svg>
+      {asks && (
+        <text x={tall ? 0 : w / 4} y={tall ? b - 10 : 18} textAnchor="middle" fontSize={52} fontWeight={800} className="font-atkinson" fill={CLOTH.nila[0]}>
+          ?
+        </text>
+      )}
+      {!asks &&
+        [1, -1].map((s) => (
+          <g key={s}>
+            <Rod a={[s * (l + 12), t + 12]} b={[s * (r - 12), b - 12]} w={11} fill="#FFFFFF" />
+            <Rod a={[s * (l + 12), t + 12]} b={[s * (r - 12), b - 12]} w={6} fill={INK} />
+          </g>
+        ))}
     </>
   );
 }

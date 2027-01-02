@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Scene } from '../components/scene/Scene';
 import { getUnit } from '../content/index.ts';
 import type { Scene as SceneData } from '../content/schema.ts';
-import { missFor, momentFor } from '../learn/scene.ts';
+import { ended, missFor, momentFor } from '../learn/scene.ts';
 import type { SceneMoment } from '../learn/scene.ts';
 import { correctText } from '../learn/session.ts';
 
@@ -21,7 +21,7 @@ function entries(): Entry[] {
   const unit = getUnit(new URLSearchParams(location.search).get('unit') ?? 'present-1')!;
   const examples = unit.learn.map(({ example, meaning, scene }, i): Entry => ({
     id: `m${i + 1}`,
-    sentence: `${example.words.join(' ')}.`,
+    sentence: ended(example.words.join(' ')),
     meaning: meaning?.id ?? '',
     scene: scene!,
     moments: scene!.hold ? ['tunggu', 'benar'] : ['tunggu', 'terpanggil', 'benar'],

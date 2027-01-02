@@ -7,13 +7,13 @@ import { ACT_BEATS, ACT_MS, DAY_MS, MOVE_MS, sceneItems } from '../../learn/scen
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { BODIES, PANEL, blend, frameTop, height, nearShift, panelWidth, placeItems, stanceOf } from './bodies.ts';
+import { BODIES, PANEL, blend, bubbleBox, frameTop, height, nearShift, panelWidth, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
 import { Beat } from './beat.ts';
 import { CLOTH, FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Cut, Rod } from './Cut.tsx';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Bed, Bowl, Cake, Chair, Kennel, MadeBed, Measure, OldBook, Photo, Plate, ShutGate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
+import { Bag, Balloon, Bed, Bowl, Cake, Chair, Kennel, MadeBed, Measure, OldBook, Photo, Plate, ShutGate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = MOVE_MS / 1000;
 
@@ -137,6 +137,16 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
     </g>
   ),
   'pagar-tutup': at(0, -4, <ShutGate />),
+  'tas-gantung': at(
+    84,
+    -26,
+    <>
+      <Rod a={[0, -74]} b={[0, -62]} w={6} fill="#6E3F22" />
+      <g transform="scale(0.68)">
+        <Bag ink={(color) => color} />
+      </g>
+    </>,
+  ),
   'buku-kusam': (
     <>
       {at(0, -COUNTER, <Table width={3200} height={120} />)}
@@ -224,6 +234,15 @@ interface SceneProps {
   children?: ReactNode;
 }
 
+function Bubble({ scene }: { scene: SceneData }) {
+  const { x, y, w, h } = bubbleBox(scene);
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <Balloon {...scene.bubble!} w={w} h={h} />
+    </g>
+  );
+}
+
 /** Satu daftar kosong yang tetap, supaya latarnya tidak digambar ulang tiap langkah. */
 const NONE: Decor[] = [];
 
@@ -239,7 +258,7 @@ function Stage({ scene, moment, day = 0, still = false }: { scene: SceneData; mo
   const ballX = scene.cast.length === 2 ? (spots[1] - spots[0]) / 2 : undefined;
   return (
     <Beat.Provider value={beat}>
-      <PlaceArt place={scene.place} decor={decor} />
+      <PlaceArt place={scene.place} decor={decor} bare={!!scene.bubble} />
       {decor.map((d) => (
         <g key={d} transform={`translate(${nearShift(scene, d)} 0)`}>
           {BEHIND[d]}
@@ -262,6 +281,7 @@ function Stage({ scene, moment, day = 0, still = false }: { scene: SceneData; mo
       {decor.map((d) => (
         <g key={d}>{INFRONT[d]}</g>
       ))}
+      {scene.bubble && <Bubble scene={scene} />}
     </Beat.Provider>
   );
 }

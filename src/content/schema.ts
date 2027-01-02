@@ -27,7 +27,7 @@ export interface Course {
 }
 
 // Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
-export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut', 'burung', 'sapu', 'apel'] as const;
+export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut', 'burung', 'sapu', 'apel', 'tas', 'bakul', 'sandal'] as const;
 export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung', 'jalan', 'taman'] as const;
 export const POSES = [
   'berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis',
@@ -37,7 +37,11 @@ export const POSES = [
 ] as const;
 export const MOODS = ['biasa', 'senang', 'lapar', 'tidur', 'sedih', 'lelah', 'sakit', 'dingin', 'cemas'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
-export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup', 'burung', 'kamar', 'ke-taman', 'ke-rumah'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup', 'burung', 'kamar', 'ke-taman', 'ke-rumah', 'tas-gantung'] as const;
+/** Yang disangkal atau ditanyakan, digambar di dalam balon. */
+export const ABOUT = ['bola', 'tv', 'mangkuk', 'burung', 'sekolah', 'rumah'] as const;
+/** `tidak`: disilang. `tanya`: diberi tanda tanya, dan Rani yang mengucapkannya. */
+export const BUBBLE_KINDS = ['tidak', 'tanya'] as const;
 /** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
 export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
 const SIZES = ['kecil', 'besar'] as const;
@@ -50,6 +54,10 @@ export type Mood = (typeof MOODS)[number];
 export type Prop = (typeof PROPS)[number];
 export type Decor = (typeof DECOR)[number];
 export type Miss = (typeof MISSES)[number];
+export interface Bubble {
+  about: (typeof ABOUT)[number];
+  kind: (typeof BUBBLE_KINDS)[number];
+}
 
 export interface SceneItem {
   /** Tinggi tokoh tetap di semua adegan: Bayu selalu lebih tinggi dari Sifa. */
@@ -70,6 +78,8 @@ export interface Scene {
   /** Berapa pemain pertama yang menjadi subjek kalimat. */
   subject: number;
   decor?: Decor[];
+  /** Kalimat "did not" dan kalimat tanya. */
+  bubble?: Bubble;
   /** Kebiasaan: kegiatan yang sama di tiga lembar kalender, bukan satu panggung besar. */
   habit?: true;
   /** Sedang terjadi: kegiatannya berjalan di panggungnya sesudah kalimatnya benar. */
@@ -201,7 +211,17 @@ function isBlank(text: Text | undefined): boolean {
 }
 
 /** Siapa yang boleh menjadi pemain untuk subjek kalimatnya. Rani selalu "aku". */
-function castFits({ cast, subject }: Scene, sentence: string): boolean {
+function castFits(scene: Scene, sentence: string): boolean {
+  const { cast, subject } = scene;
+  const words = wordsOf(sentence);
+  // Di kalimat tanya Rani yang bertanya, paling kanan dan bukan subjek. Untuk "you" dia lawan bicaranya, sama seperti di kalimat biasa.
+  if (words[0].toLowerCase() === 'did' && subjectOf(sentence) !== 'you') {
+    const asker = cast[cast.length - 1];
+    return (
+      asker?.who === 'rani' && asker.face === 'kiri' && subject < cast.length &&
+      castFits({ ...scene, cast: cast.slice(0, -1) }, words.slice(1).join(' '))
+    );
+  }
   const who = cast.map((item) => item.who);
   const withRani = who.includes('rani');
   switch (subjectOf(sentence)) {
@@ -245,6 +265,10 @@ function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
   }
   for (const decor of scene.decor ?? []) check('decor', decor, DECOR);
   for (const miss of Object.values(scene.misses ?? {})) check('misses', miss, MISSES);
+  if (scene.bubble) {
+    check('bubble', scene.bubble.about, ABOUT);
+    check('bubble', scene.bubble.kind, BUBBLE_KINDS);
+  }
   if ([scene.habit, scene.now, scene.past].filter(Boolean).length > 1) errs.push('scene has more than one time');
   if (!Number.isInteger(scene.subject) || scene.subject < 1 || scene.subject > scene.cast.length) {
     errs.push(`scene subject ${scene.subject} must be 1 to ${scene.cast.length}`);

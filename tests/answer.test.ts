@@ -26,7 +26,7 @@ test('tiap soal punya pasangan kata, dan di soal isian berakhir di kata yang dii
     const unit: Unit = JSON.parse(readFileSync(`src/content/units/${id}.json`, 'utf8'));
     for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
       assert.notEqual(pairText(unit, item), '', item.id);
-      if (item.type === 'fill_in_blank') assert.ok(pairText(unit, item).endsWith(` ${item.correctAnswer}`), item.id);
+      if (item.type === 'fill_in_blank') assert.equal(pairText(unit, item).split(' ').pop(), item.correctAnswer, item.id);
     }
   }
 });
