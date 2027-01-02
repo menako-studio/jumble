@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { BALL_X, BODIES, PANEL, blend, height, frameTop, hipHeight, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
-import { sceneItems } from '../src/learn/scene.ts';
+import { ACT_BEATS, sceneItems } from '../src/learn/scene.ts';
 import type { SceneMoment } from '../src/learn/scene.ts';
 import { PLACES, POSES } from '../src/content/schema.ts';
 import type { Pose, Scene, Unit } from '../src/content/schema.ts';
@@ -258,7 +258,7 @@ test('duduk bersila: pinggul hampir menyentuh tanah, untuk anak dan untuk Bayu',
 });
 
 test('benda hanya ada di posenya, dan muncul di paruh kedua gerakan', () => {
-  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game' } as const;
+  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game', pantul: 'karet', makan: 'mangkuk', 'minum-air': 'air', masak: 'sendok' } as const;
   for (const pose of POSES) assert.equal(stanceOf('rani', pose, 'kiri').holds, (holds as Record<string, string>)[pose], pose);
   const a = stanceOf('rani', 'berdiri', 'kiri');
   const b = stanceOf('rani', 'baca', 'kiri');
@@ -281,4 +281,74 @@ test('kalender: setiap adegan berubah saat kalimatnya benar', () => {
     const before = sceneItems(scene, scene.hold ? 'tunggu' : 'terpanggil');
     assert.notDeepEqual(sceneItems(scene, 'benar'), before, JSON.stringify(scene));
   }
+});
+
+/* ---- Unit 3: satu panggung yang bergerak ---- */
+
+const unit3: Unit = JSON.parse(readFileSync('src/content/units/present-3.json', 'utf8'));
+const nowScenes = [
+  ...unit3.learn.map((screen) => screen.scene!),
+  ...[...unit3.learn.map((screen) => screen.check), ...unit3.practice, ...unit3.quiz].map((q) => q.scene!),
+];
+const beats = Array.from({ length: ACT_BEATS * 4 + 1 }, (_, i) => i / 4);
+
+test('kegiatan mulai dan berhenti di pose diamnya', () => {
+  for (const pose of POSES) {
+    for (const side of ['kiri', 'kanan'] as const) {
+      const still = stanceOf('sifa', pose, side);
+      const start = stanceOf('sifa', pose, side, undefined, 0.001);
+      assert.ok(distance(start.left.at, still.left.at) < 0.1 && distance(start.right.at, still.right.at) < 0.1, pose);
+      assert.deepEqual(stanceOf('sifa', pose, side, undefined, ACT_BEATS), still, pose);
+    }
+  }
+});
+
+test('Unit 3: semua orang di semua adegan bergerak, dan mengulang kegiatannya', () => {
+  assert.equal(nowScenes.length, 19);
+  for (const { cast } of nowScenes) {
+    cast.forEach(({ who, pose = 'berdiri', face }, i) => {
+      if (!BODIES[who]) return;
+      const at = (beat: number) => stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face, beat);
+      assert.notDeepEqual(at(1), at(2), `${who} ${pose}`);
+      assert.deepEqual(at(1), at(5), `${who} ${pose}: berulang`);
+    });
+  }
+});
+
+test('orang yang berjalan melangkah bergantian kaki', () => {
+  const feet = (beat: number) => stanceOf('rani', 'jalan', 'kiri', undefined, beat).feet;
+  assert.ok(feet(0)[1].x > feet(0)[0].x, 'kaki kanan di depan');
+  assert.ok(feet(1)[0].y > 0 && feet(1)[1].y === 0, 'kaki kiri yang terangkat');
+  assert.ok(feet(2)[0].x > feet(2)[1].x, 'kaki kiri di depan');
+  assert.ok(feet(3)[1].y > 0 && feet(3)[0].y === 0, 'kaki kanan yang terangkat');
+  assert.deepEqual(feet(4), feet(0));
+});
+
+test('Unit 3: badan dan tangan utuh di dalam bingkai sepanjang gerakan, dan tangan tidak menutupi wajah', () => {
+  for (const scene of nowScenes) {
+    placeCast(scene).forEach((x, i) => {
+      const { who, pose = 'berdiri', face } = scene.cast[i];
+      if (!BODIES[who]) return;
+      const { size } = BODIES[who]!;
+      const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
+      assert.ok(Math.abs(x) + head <= FRAME.width / 2, `${who} ${pose}: kepala`);
+      for (const beat of beats) {
+        const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face, beat);
+        assert.ok(frameTop(scene) + height(who) + stance.lift <= 0, `${who} ${pose}: terlalu tinggi`);
+        for (const arm of [stance.left, stance.right]) {
+          assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `${who} ${pose}: tangan`);
+          assert.ok(distance(arm.at, [0, -(hipHeight(size) + size.torso + 31 * size.head)]) > 44 * size.head, `${who} ${pose}: wajah`);
+        }
+      }
+    });
+  }
+});
+
+test('Unit 3: bola yang ditendang berdua tetap satu, dan berpindah dari kaki ke kaki', () => {
+  const scene = nowScenes.find(({ cast }) => cast.length === 2 && cast[0].pose === 'tendang')!;
+  const ball = (side: 'kiri' | 'kanan', beat: number) => stanceOf('sifa', 'tendang', side, undefined, beat).thing;
+  for (const beat of beats) assert.deepEqual(ball('kiri', beat), ball('kanan', beat));
+  assert.ok(ball('kiri', 1)[0] < -10 && ball('kiri', 2)[0] > 10);
+  const [left, right] = placeCast(scene);
+  assert.ok(right - left > 100, 'di panggung besar ada ruang untuk bolanya');
 });

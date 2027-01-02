@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { ReactNode } from 'react';
 import type { Decor, Mood, Scene as SceneData, SceneItem } from '../../content/schema.ts';
-import { DAY_MS, MOVE_MS, sceneItems } from '../../learn/scene.ts';
+import { ACT_BEATS, ACT_MS, DAY_MS, MOVE_MS, sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
 import { Actor } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
-import { BODIES, PANEL, blend, frameTop, height, panelWidth, placeItems, stanceOf } from './bodies.ts';
+import { BODIES, PANEL, blend, frameTop, height, nearShift, panelWidth, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
+import { Beat } from './beat.ts';
 import { CLOTH, FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Cut } from './Cut.tsx';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, Sofa, Speech, Table, Thing } from './Things.tsx';
+import { Bed, Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = MOVE_MS / 1000;
 
@@ -51,6 +52,20 @@ function useMove(target: Look, delay: number): Look {
     return () => move.stop();
   }, [key, reduced, delay]);
   return look;
+}
+
+/** Sudah sampai mana kegiatannya. Mulai sesudah pose benarnya tercapai, berulang, lalu diam lagi. */
+function useAct(on: boolean): number {
+  const [beat, setBeat] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    const act = animate(0, ACT_BEATS, { duration: ACT_MS / 1000, delay: MOVE_SECONDS, ease: 'linear', onUpdate: setBeat });
+    return () => {
+      act.stop();
+      setBeat(0);
+    };
+  }, [on]);
+  return beat;
 }
 
 const SIZE = { kecil: 0.46, biasa: 1, besar: 1.5 };
@@ -96,6 +111,17 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
     </>,
   ),
   ikan: at(60, 4, <Thing who="ikan" ink={(color) => color} />),
+  air: at(
+    62,
+    -66,
+    <>
+      <Table width={104} height={66} />
+      <g transform="translate(0 -8) scale(0.8)">
+        <Thing who="air" ink={(color) => color} />
+      </g>
+    </>,
+  ),
+  kasur: <Bed />,
   'buku-kusam': (
     <>
       {at(0, -COUNTER, <Table width={3200} height={120} />)}
@@ -107,6 +133,17 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
 // Di depan pemain: orang yang muncul di kanan berdiri di belakang mejanya, dan kuncir Sifa tidak menutupi balonnya.
 const INFRONT: Partial<Record<Decor, ReactNode>> = {
   ucapan: at(0, -190, <Speech />),
+  // Sendoknya masuk ke balik bibir panci.
+  panci: at(
+    60,
+    -34,
+    <>
+      <Table width={124} height={38} />
+      <g transform="translate(0 -8)">
+        <Thing who="panci" ink={(color) => color} />
+      </g>
+    </>,
+  ),
   kue: at(
     106,
     -50,
@@ -130,9 +167,14 @@ interface PlayerProps {
   side: Side;
   shoes: boolean;
   day: number;
+  ballX?: number;
 }
 
-function Player({ item, side, shoes, day }: PlayerProps) {
+/** Selama satu panggung, yang berjalan maju sejauh ini tiap langkah. */
+const WALK = 6;
+
+function Player({ item, side, shoes, day, ballX }: PlayerProps) {
+  const beat = useContext(Beat);
   const target: Look = {
     color: item.look === 'warna' ? 1 : 0,
     stance: stanceOf(item.who, item.pose ?? 'berdiri', side, item.face),
@@ -143,11 +185,16 @@ function Player({ item, side, shoes, day }: PlayerProps) {
   if (!BODIES[item.who]) {
     return (
       <g transform={`scale(${SIZE[item.size ?? 'biasa']})`}>
-        <Thing who={item.who} ink={ink} />
+        {mood === 'tidur' ? <SleepingDog /> : <Thing who={item.who} ink={ink} />}
       </g>
     );
   }
-  return <Actor who={item.who} stance={stance} mood={mood} prop={item.prop} shoes={shoes} day={day} ink={ink} />;
+  const act = beat > 0 ? stanceOf(item.who, item.pose ?? 'berdiri', side, item.face, beat) : stance;
+  return (
+    <g transform={`translate(${(act.walk ? beat * WALK : 0).toFixed(1)} 0)`}>
+      <Actor who={item.who} stance={act} mood={mood} prop={item.prop} shoes={shoes} day={day} ballX={ballX} ink={ink} />
+    </g>
+  );
 }
 
 interface SceneProps {
@@ -155,22 +202,32 @@ interface SceneProps {
   moment: SceneMoment;
   /** Dibacakan pembaca layar. */
   label: string;
+  /** Gambar kecil: satu panggung saja, dan tidak bergerak. */
+  still?: boolean;
   /** Yang datang belakangan, digambar paling depan dengan satuan adegan. */
   children?: ReactNode;
 }
 
+/** Satu daftar kosong yang tetap, supaya latarnya tidak digambar ulang tiap langkah. */
+const NONE: Decor[] = [];
+
 /** Tempat, pemain, dan bendanya, tanpa bingkai. */
-function Stage({ scene, moment, day = 0 }: { scene: SceneData; moment: SceneMoment; day?: number }) {
+function Stage({ scene, moment, day = 0, still = false }: { scene: SceneData; moment: SceneMoment; day?: number; still?: boolean }) {
   const reduced = useReducedMotion();
-  const { decor = [] } = scene;
+  const beat = useAct(scene.now === true && moment === 'benar' && !still && !reduced);
+  const { decor = NONE } = scene;
   const ground = scene.cast[0].who === 'buku' ? -COUNTER : 0;
   const items = sceneItems(scene, moment);
   const spots = placeItems(scene, items.length);
+  // Di panggung besar jarak dua penendang lebih lebar, jadi bolanya ikut ke tengah mereka.
+  const ballX = scene.cast.length === 2 ? (spots[1] - spots[0]) / 2 : undefined;
   return (
-    <>
+    <Beat.Provider value={beat}>
       <PlaceArt place={scene.place} decor={decor} />
       {decor.map((d) => (
-        <g key={d}>{BEHIND[d]}</g>
+        <g key={d} transform={`translate(${nearShift(scene, d)} 0)`}>
+          {BEHIND[d]}
+        </g>
       ))}
       {items.map((item, i) => {
         const guest = i >= scene.cast.length;
@@ -182,14 +239,14 @@ function Stage({ scene, moment, day = 0 }: { scene: SceneData; moment: SceneMome
             animate={{ x, y: ground, opacity: 1 }}
             transition={{ duration: reduced ? 0 : MOVE_SECONDS }}
           >
-            <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} shoes={scene.place !== 'rumah'} day={day} />
+            <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} shoes={scene.place !== 'rumah'} day={day} ballX={ballX} />
           </motion.g>
         );
       })}
       {decor.map((d) => (
         <g key={d}>{INFRONT[d]}</g>
       ))}
-    </>
+    </Beat.Provider>
   );
 }
 
@@ -236,19 +293,20 @@ function Calendar({ scene, moment, days }: { scene: SceneData; moment: SceneMome
 }
 
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh. Tempatnya meluber ke luar, jadi yang memakai harus memotongnya. */
-export function Scene({ scene, moment, label, children }: SceneProps) {
+export function Scene({ scene, moment, label, still, children }: SceneProps) {
   const { i18n } = useTranslation();
   const days = dayNames(i18n.language);
   // Yang tidak melihat gambarnya juga tahu kegiatannya berulang.
-  const title = scene.habit && moment === 'benar' && label ? `${days.join(', ')}: ${label}` : label;
+  const habit = scene.habit && !still;
+  const title = habit && moment === 'benar' && label ? `${days.join(', ')}: ${label}` : label;
   const top = frameTop(scene);
-  const view = scene.habit
+  const view = habit
     ? `${WEEK.left} ${WEEK.top} ${WEEK.width} ${WEEK.bottom - WEEK.top}`
     : `${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`;
   return (
     <div className="h-full w-full">
       <svg role="img" aria-label={title} viewBox={view} preserveAspectRatio="xMidYMax meet" className="block h-full w-full overflow-visible">
-        {scene.habit ? <Calendar scene={scene} moment={moment} days={days} /> : <Stage scene={scene} moment={moment} />}
+        {habit ? <Calendar scene={scene} moment={moment} days={days} /> : <Stage scene={scene} moment={moment} still={still} />}
         {children}
       </svg>
     </div>

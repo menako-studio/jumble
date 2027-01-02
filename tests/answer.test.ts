@@ -21,6 +21,15 @@ test('pasangan kata untuk ketiga jenis soal', () => {
   assert.deepEqual(pairs, ['I am', 'The dog is', 'The book is', 'She is', 'They are']);
 });
 
+test('soal isian: pasangannya berakhir di kata yang diisi, juga di Unit 3 yang punya dua kata berpenjelasan', () => {
+  for (const id of ['present-1', 'present-2', 'present-3']) {
+    const unit: Unit = JSON.parse(readFileSync(`src/content/units/${id}.json`, 'utf8'));
+    for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
+      if (item.type === 'fill_in_blank') assert.ok(pairText(unit, item).endsWith(` ${item.correctAnswer}`), item.id);
+    }
+  }
+});
+
 test('papan menggarisbawahi satu kata kerja dan selalu berakhir dengan titik', () => {
   assert.deepEqual(boardParts(unit1, q('p1')), ['I ', 'am', ' ten years old.']);
   assert.deepEqual(boardParts(unit1, q('p3')), ['We ', 'are', ' at school.']);

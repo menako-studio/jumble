@@ -559,7 +559,7 @@ test('kampung: tiga benda berbeda, masing-masing dari kalimat benar di unit itu'
 
 test('unit tanpa look tidak butuh bidang baru', () => {
   for (const u of Object.values(realUnits)) {
-    assert.equal(u.look, ['present-1', 'present-2'].includes(u.id) ? 'kampung' : undefined, u.id);
+    assert.equal(u.look, ['present-1', 'present-2', 'present-3'].includes(u.id) ? 'kampung' : undefined, u.id);
   }
 });
 
@@ -594,8 +594,8 @@ test('Unit 1: tiap kata ganti di Latihan dan Kuis sudah punya kalimat sendiri di
   for (const q of [...u.practice, ...u.quiz]) assert.ok(shown.includes(subject(correctText(q))), `${q.id}: ${correctText(q)}`);
 });
 
-test('Unit 1 dan 2: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
-  for (const id of ['present-1', 'present-2']) {
+test('Unit 1 sampai 3: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
+  for (const id of ['present-1', 'present-2', 'present-3']) {
     const u = realUnits[id];
     const plain = (sentence: string) => wordsOf(sentence).join(' ');
     const seen = [
@@ -732,4 +732,64 @@ test('Unit 2: aturan es tidak berdiri sendiri: subjeknya ditandai dan petunjukny
   for (const q of [learn[2].check, ...practice].filter((q) => q.concepts.includes('verb-es'))) {
     assert.match(q.hint?.id ?? '', /she, he, it/, q.id);
   }
+});
+
+const unit3Questions = () => {
+  const { learn, practice, quiz } = realUnits['present-3'];
+  return [...learn.map((screen) => screen.check), ...practice, ...quiz];
+};
+
+test('Unit 3: semua adegan satu panggung yang bergerak, dan hanya di unit ini', () => {
+  const scenesOf = (u: Unit) => [...u.learn.map((s) => s.scene), ...[...u.learn.map((s) => s.check), ...u.practice, ...u.quiz].map((q) => q.scene)];
+  assert.ok(scenesOf(realUnits['present-3']).every((scene) => scene?.now === true && scene.habit === undefined));
+  for (const id of ['present-1', 'present-2']) assert.ok(scenesOf(realUnits[id]).every((scene) => scene?.now === undefined), id);
+});
+
+test('Unit 3: gambarnya sesuai kegiatan di kalimatnya', () => {
+  const drawn: [RegExp, string[], string?][] = [
+    [/playing football$/, ['tendang']],
+    [/playing( now)?$/, ['pantul', 'main-game', 'tendang']],
+    [/reading( a book)?$/, ['baca']],
+    [/eating$/, ['makan']],
+    [/drinking water$/, ['minum-air'], 'air'],
+    [/drinking milk$/, ['minum'], 'susu'],
+    [/watching TV$/, ['tonton'], 'tv'],
+    [/cooking$/, ['masak'], 'panci'],
+    [/going to school$/, ['jalan']],
+    [/sleeping$/, ['tidur']],
+  ];
+  const all = [
+    ...realUnits['present-3'].learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...unit3Questions().map((q): [string, Scene] => [wordsOf(correctText(q)).join(' '), q.scene!]),
+  ];
+  for (const [sentence, { cast, decor = [] }] of all) {
+    const [, poses, thing] = drawn.find(([end]) => end.test(sentence)) ?? assert.fail(sentence);
+    for (const { who, pose, mood } of cast) assert.ok(poses.includes(who === 'anjing' ? mood! : pose!), sentence);
+    if (thing) assert.ok((decor as string[]).includes(thing), sentence);
+  }
+});
+
+test('Unit 3: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjanya', () => {
+  const jumbles = unit3Questions().filter((q) => q.type === 'jumble');
+  assert.equal(jumbles.length, 3);
+  for (const q of jumbles) {
+    const said = q.prompt.toLowerCase().match(/[a-z]+/g)!;
+    for (const word of ['am', 'is', 'are', q.correctAnswer[2]]) assert.ok(!said.includes(word), `${q.id}: ${word}`);
+  }
+});
+
+test('Unit 3: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', () => {
+  const plainText = (text: string) => text.replace(/\*[^*]+\*/g, '');
+  for (const q of unit3Questions()) {
+    const { detailedReason, detailedReason_id } = q.explanation;
+    assert.match(detailedReason, /\*[^*]+\*/, q.id);
+    assert.doesNotMatch(plainText(detailedReason_id!), /\b(I|you|we|they|she|he|it|am|is|are|ing)\b/, q.id);
+  }
+  for (const q of unit3Questions().slice(0, 9)) assert.ok(q.hint?.en, q.id);
+});
+
+test('Unit 3: "sedang terjadi" dijelaskan di layar pertama, dan kata kebiasaan disebut kebiasaan', () => {
+  const { learn, wordNotes } = realUnits['present-3'];
+  assert.match(learn[0].scene?.meet?.id ?? '', /sekarang/);
+  for (const word of ['reads', 'watches']) assert.match(wordNotes?.[word].id ?? '', /kebiasaan/, word);
 });

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, wrongWord } from '../src/learn/scene.ts';
+import { ACT_MS, MOVE_MS, missFor, momentFor, moveMsOf, sceneItems, subjectOf, wrongWord } from '../src/learn/scene.ts';
 import type { Scene, Unit, UnitQuestion } from '../src/content/schema.ts';
 
 const unit1: Unit = JSON.parse(readFileSync('src/content/units/present-1.json', 'utf8'));
@@ -128,4 +128,12 @@ test('lanjut otomatis menunggu lembar hari terakhir selesai bergerak', () => {
   const scene = q('present-1-p1').scene!;
   assert.equal(moveMsOf(scene), MOVE_MS);
   assert.equal(moveMsOf({ ...scene, habit: true }), 900);
+});
+
+test('sedang terjadi: kegiatannya berjalan cukup lama untuk dilihat, tetapi di bawah 5 detik', () => {
+  // Gerak otomatis di atas 5 detik butuh tombol jeda (WCAG 2.2.2).
+  assert.ok(ACT_MS >= 2000);
+  assert.ok(MOVE_MS + ACT_MS < 5000);
+  // Lanjut otomatis tidak menunggu kegiatannya selesai: dia memang masih berlangsung.
+  assert.equal(moveMsOf({ place: 'rumah', cast: [{ who: 'rani' }], subject: 1, now: true }), MOVE_MS);
 });
