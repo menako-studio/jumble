@@ -267,3 +267,14 @@ export function Measure({ left, right }: { left: number; right: number }) {
     </>
   );
 }
+
+/** Balon ucapan di antara dua kepala. Ekornya ke Rani di kanan: dia berbicara kepada yang di kiri. */
+export function Speech() {
+  return (
+    <>
+      <Cut at={[[-28, -22], [26, -24], [30, 14], [20, 16], [36, 36], [4, 17], [-26, 18]]} fill="#FFFFFF" bulge={0} />
+      <Cut at={[[-18, -12], [18, -13], [18, -7], [-18, -6]]} fill={CLOTH.nila[0]} bulge={0} />
+      <Cut at={[[-18, 1], [6, 0], [6, 6], [-18, 7]]} fill={CLOTH.nila[0]} bulge={0} />
+    </>
+  );
+}

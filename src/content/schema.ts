@@ -32,7 +32,7 @@ export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung'] as cons
 export const POSES = ['berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis'] as const;
 export const MOODS = ['biasa', 'senang', 'lapar'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
-export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan'] as const;
 /** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
 export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
 const SIZES = ['kecil', 'besar'] as const;
@@ -67,7 +67,7 @@ export interface Scene {
   decor?: Decor[];
   /** Kalimat sifat: pemain tetap siluet sampai kalimatnya benar. */
   hold?: boolean;
-  /** Perkenalan pemain yang baru pertama kali muncul. */
+  /** Perkenalan pemain baru, atau arti kata ganti yang baru. */
   meet?: Text;
   /** Kata salah → reaksi, untuk menimpa aturan umum. */
   misses?: Record<string, Miss>;

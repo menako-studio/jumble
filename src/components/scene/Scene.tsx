@@ -10,7 +10,7 @@ import { BODIES, blend, frameTop, height, placeItems, stanceOf } from './bodies.
 import type { Side, Stance } from './bodies.ts';
 import { FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, Sofa, Table, Thing } from './Things.tsx';
+import { Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, Sofa, Speech, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = 0.5;
 
@@ -80,8 +80,9 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
   ),
 };
 
-// Di depan pemain, supaya orang yang muncul di kanan berdiri di belakang mejanya.
+// Di depan pemain: orang yang muncul di kanan berdiri di belakang mejanya, dan kuncir Sifa tidak menutupi balonnya.
 const INFRONT: Partial<Record<Decor, ReactNode>> = {
+  ucapan: at(0, -190, <Speech />),
   kue: at(
     106,
     -50,

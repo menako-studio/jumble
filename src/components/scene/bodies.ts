@@ -141,7 +141,7 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
       ? { left: HANG, right: { out: HOLD, hand: 'genggam', palm: 30 } }
       : { left: { out: HOLD, hand: 'genggam', palm: -30 }, right: HANG },
   ajak: () => ({
-    turn: -11,
+    turn: -16,
     left: { out: [0.82, 0.16], hand: 'buka', palm: 14, thumb: -1, front: true },
     right: { chest: [13, -2], hand: 'buka', palm: 22, front: true },
   }),
@@ -167,7 +167,7 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
   tulis: () => ({ left: HANG, right: { out: [0.72, -0.6], hand: 'genggam', palm: -20, front: true } }),
 };
 
-const TURN = { kiri: -10, kanan: 10 } as const;
+const TURN = { kiri: -16, kanan: 16 } as const;
 
 export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance {
   const size = sizeOf(who);

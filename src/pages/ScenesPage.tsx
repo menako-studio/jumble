@@ -96,7 +96,7 @@ export default function ScenesPage() {
   if (new URLSearchParams(location.search).has('tebak')) {
     return (
       <main className="mx-auto flex max-w-[640px] flex-col gap-6 bg-kapur p-4 font-atkinson text-nila">
-        {all.slice(0, 4).map((entry, i) => (
+        {all.filter(({ id }) => id.startsWith('m')).map((entry, i) => (
           <section key={entry.id}>
             <h2 className="mb-2 text-xl font-extrabold">Gambar {i + 1}</h2>
             <Stage entry={entry} moment="benar" height={340} />

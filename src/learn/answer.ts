@@ -25,7 +25,9 @@ export function feedbackKind(q: UnitQuestion, verdict: Verdict, final: boolean) 
   if (verdict.kind === 'pas') return 'right';
   if (verdict.kind === 'urutan') return final ? 'orderShown' : 'order';
   if (final) return 'reason';
-  return q.type === 'jumble' ? 'swap' : 'note';
+  if (q.type === 'jumble') return 'swap';
+  // Dengan dua pilihan, sisanya sudah pasti benar: alasannya lebih berguna daripada pemakaian kata yang salah.
+  return q.options?.length === 2 ? 'reason' : 'note';
 }
 
 /** Kalimat benar sampai kata yang sedang dipelajari: "I am", "The dog is". */

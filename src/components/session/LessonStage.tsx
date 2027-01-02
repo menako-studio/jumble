@@ -14,7 +14,7 @@ import { SentenceBoard } from './SentenceBoard.tsx';
 import { StageFrame } from './StageFrame.tsx';
 
 const STEP_MS = 900;
-/** Perkenalan pemain baru dibaca dulu, baru adegannya dimainkan. */
+/** Perkenalannya dibaca dulu, baru adegannya dimainkan. */
 const MEET_MS = 1600;
 /** Sebagian browser tidak pernah mengabarkan suaranya gagal. */
 const LISTEN_LIMIT_MS = 3000;

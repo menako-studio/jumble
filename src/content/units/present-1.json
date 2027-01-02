@@ -4,7 +4,7 @@
   "look": "kampung",
   "intro": {
     "id": "Hari ini kamu belajar am, is, dan are.",
-    "en": "Today you learn am, is and are."
+    "en": "Today you will learn am, is and are."
   },
   "wordNotes": {
     "am": {
@@ -149,8 +149,8 @@
         ],
         "subject": 1,
         "meet": {
-          "id": "Ini Sifa, teman Rani.",
-          "en": "This is Sifa, Rani's friend."
+          "id": "Ini Sifa, teman Rani. *She* artinya dia, untuk perempuan.",
+          "en": "This is Sifa, Rani's friend. Use *she* for a girl or a woman."
         }
       },
       "check": {
@@ -190,8 +190,8 @@
           ],
           "hold": true,
           "meet": {
-            "id": "Ini Bayu, saudara laki-laki Rani.",
-            "en": "This is Bayu, Rani's brother."
+            "id": "Ini Bayu, saudara laki-laki Rani. *He* artinya dia, untuk laki-laki.",
+            "en": "This is Bayu, Rani's brother. Use *he* for a boy or a man."
           }
         }
       }
@@ -199,8 +199,8 @@
     {
       "concept": "be-it-is",
       "rule": {
-        "id": "Satu benda atau hewan: is.",
-        "en": "One thing or animal: is."
+        "id": "Untuk satu benda atau satu hewan, pakai is.",
+        "en": "For one thing or one animal, use is."
       },
       "example": {
         "words": [
@@ -239,7 +239,7 @@
         "prompt": "The ball _____ red.",
         "prompt_id": "Bola itu merah.",
         "options": [
-          "are",
+          "am",
           "is"
         ],
         "correctAnswer": "is",
@@ -265,10 +265,95 @@
       }
     },
     {
+      "concept": "be-you-are",
+      "rule": {
+        "id": "Kalau you, pakai are.",
+        "en": "With you, use are."
+      },
+      "example": {
+        "words": [
+          "You",
+          "are",
+          "happy"
+        ],
+        "highlight": [
+          0,
+          1
+        ]
+      },
+      "meaning": {
+        "id": "Kamu senang."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "lompat",
+            "mood": "senang",
+            "face": "kanan"
+          },
+          {
+            "who": "rani",
+            "face": "kiri"
+          }
+        ],
+        "subject": 1,
+        "decor": [
+          "ucapan"
+        ],
+        "meet": {
+          "id": "Saat bicara dengan Sifa, Rani bilang *you*. *You* artinya kamu.",
+          "en": "When Rani talks to Sifa, she says *you*."
+        }
+      },
+      "check": {
+        "id": "present-1-c4",
+        "type": "fill_in_blank",
+        "concepts": [
+          "be-you-are"
+        ],
+        "prompt": "You _____ a student.",
+        "prompt_id": "Kamu seorang murid.",
+        "options": [
+          "is",
+          "are"
+        ],
+        "correctAnswer": "are",
+        "hint": {
+          "id": "you → are"
+        },
+        "explanation": {
+          "rule": "you → are",
+          "detailedReason": "With *you*, we use *are*.",
+          "detailedReason_id": "Kalau *you*, kita pakai *are*."
+        },
+        "scene": {
+          "place": "sekolah",
+          "cast": [
+            {
+              "who": "sifa",
+              "prop": "tas",
+              "face": "kanan"
+            },
+            {
+              "who": "rani",
+              "face": "kiri"
+            }
+          ],
+          "subject": 1,
+          "decor": [
+            "papan-sekolah",
+            "ucapan"
+          ]
+        }
+      }
+    },
+    {
       "concept": "be-they-are",
       "rule": {
-        "id": "You, we, they pakai are.",
-        "en": "You, we and they use are."
+        "id": "We dan they pakai are.",
+        "en": "We and they use are."
       },
       "example": {
         "words": [
@@ -299,7 +384,7 @@
         "subject": 2
       },
       "check": {
-        "id": "present-1-c4",
+        "id": "present-1-c5",
         "type": "fill_in_blank",
         "concepts": [
           "be-they-are"
@@ -312,12 +397,12 @@
         ],
         "correctAnswer": "are",
         "hint": {
-          "id": "you, we, they → are"
+          "id": "we, they → are"
         },
         "explanation": {
-          "rule": "you, we, they → are",
-          "detailedReason": "With *you*, *we* or *they*, we use *are*.",
-          "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
+          "rule": "we, they → are",
+          "detailedReason": "With *we* or *they*, we use *are*.",
+          "detailedReason_id": "Kalau *we* atau *they*, kita pakai *are*."
         },
         "scene": {
           "place": "halaman",
@@ -503,7 +588,7 @@
       "concepts": [
         "be-they-are"
       ],
-      "prompt": "Say that you and your friends are happy.",
+      "prompt": "Talk about you and your friends. How do you feel? Happy.",
       "prompt_id": "Kami senang.",
       "correctAnswer": [
         "We",
@@ -547,7 +632,7 @@
       "id": "present-1-q1",
       "type": "fill_in_blank",
       "concepts": [
-        "be-they-are"
+        "be-you-are"
       ],
       "prompt": "You _____ my friend.",
       "prompt_id": "Kamu temanku.",
@@ -575,7 +660,10 @@
             "face": "kiri"
           }
         ],
-        "subject": 1
+        "subject": 1,
+        "decor": [
+          "ucapan"
+        ]
       }
     },
     {
@@ -690,7 +778,7 @@
       "concepts": [
         "be-she-is"
       ],
-      "prompt": "Say that she is a doctor.",
+      "prompt": "Talk about a woman. Her job: doctor.",
       "prompt_id": "Dia seorang dokter.",
       "correctAnswer": [
         "She",
@@ -728,7 +816,7 @@
       "concepts": [
         "be-they-are"
       ],
-      "prompt": "Say that they are at home.",
+      "prompt": "Talk about Bayu and Sifa. Where? At home.",
       "prompt_id": "Mereka di rumah.",
       "correctAnswer": [
         "They",
@@ -752,18 +840,17 @@
         "place": "rumah",
         "cast": [
           {
-            "who": "bayu",
-            "pose": "lambai"
+            "who": "bayu"
           },
           {
-            "who": "sifa",
-            "mood": "senang"
+            "who": "sifa"
           }
         ],
         "subject": 2,
         "decor": [
           "sofa"
-        ]
+        ],
+        "hold": true
       }
     }
   ]
