@@ -736,11 +736,17 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 - `<Scene still>`: satu panggung tanpa kalender dan tanpa kegiatan, untuk dinding warung.
 
 **Langkah**
-- [ ] **1. Tes yang gagal, di-commit dulu.** `tests/bodies.test.ts`: pose diam di awal dan akhir kegiatan, tiap adegan Unit 3 benar-benar bergerak, badan dan tangan di dalam bingkai sepanjang gerakan. `tests/scene.test.ts`: lama gerak. `tests/content.test.ts`: `now` hanya di Unit 3, gambar sesuai kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa jawaban, kata Inggris bertanda, petunjuk dua bahasa.
-- [ ] **2. Data dan gambar** sampai semua tes lolos.
-- [ ] **3. Periksa di `/adegan?unit=present-3`**, lalu main penuh di 375x667 dua bahasa: semua benar, satu salah, keluar lalu lanjut, mengulang.
-- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2 dan Unit 3, lalu memilih "setiap hari" atau "sedang terjadi". Lolos kalau 2 dari 3 benar. Orang dewasa sungguhan belum menguji ini.
-- [ ] **5. Buka PR, berhenti.**
+- [x] **1. Tes yang gagal, di-commit dulu.** `tests/bodies.test.ts`: pose diam di awal dan akhir kegiatan, tiap adegan Unit 3 benar-benar bergerak, badan dan tangan di dalam bingkai sepanjang gerakan. `tests/scene.test.ts`: lama gerak. `tests/content.test.ts`: `now` hanya di Unit 3, gambar sesuai kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa jawaban, kata Inggris bertanda, petunjuk dua bahasa.
+- [x] **2. Data dan gambar** sampai semua tes lolos.
+- [x] **3. Periksa di `/adegan?unit=present-3`**, lalu main penuh di 375x667 dua bahasa: semua benar, satu salah, keluar lalu lanjut, mengulang.
+- [x] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2 dan Unit 3, lalu memilih "setiap hari" atau "sedang terjadi". Lolos kalau 2 dari 3 benar. Orang dewasa sungguhan belum menguji ini.
+- [x] **5. Buka PR, berhenti.**
+
+**Hasil (2 Januari 2027):** tiga penebak AI membedakan "setiap hari" dan "sedang terjadi" di semua 25 gambar, dan menebak kegiatan di ke-19 gambar Unit 3. Unit 3 selesai dalam 39 ketukan bila semua benar dan 41 dengan dua jawaban salah di Coba dan Latihan. Tidak ada layar yang menggulir di 375x667. Dengan prosesor yang dilambatkan enam kali di Chrome, geraknya sekitar 26 gambar per detik. Belum diuji ke orang dewasa sungguhan atau anak, dan belum ditinjau guru.
+
+**Diperbaiki sesudah tinjauan:** kaki kini bergantian saat berjalan, halaman buku hilang di akhir kegiatan, sendok tidak lagi sewarna tangan, umpan balik soal isian menyebut kata yang diisi (*They are watching*), dan aturan *am* menyebut kata kerja *ing*.
+
+**Kalimat yang berubah:** hanya q4, dari *I am reading.* menjadi *I am going to school.*, karena *I am reading* sudah menjadi contoh Materi.
 
 ## Cakupan brief
 

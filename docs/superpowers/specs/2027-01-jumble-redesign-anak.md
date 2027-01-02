@@ -89,7 +89,7 @@ Arah ini kuat untuk kegiatan dan lemah untuk sifat, hubungan, waktu lampau, dan 
 | Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga lembar kalender berjajar** (Senin, Selasa, Rabu), diam. Sedang = satu panggung besar, bergerak |
 | Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
 
-Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Bingkai foto baru dibuktikan di Unit 4.
+Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Orang dewasa sungguhan belum mengujinya. Bingkai foto baru dibuktikan di Unit 4.
 
 **Aturan kalau gambar tidak bisa jujur.** Tiap adegan dinilai jelas, lemah, atau gagal. Lemah tetap tampil bersama arti bahasa Indonesia. Gagal berarti adegannya diubah, atau kalimatnya masuk daftar guru (bagian 12). Gambar yang mendukung jawaban salah tidak pernah ditampilkan.
 
@@ -134,7 +134,8 @@ Acuan gambar: `docs/design/2027-01-arah/tokoh.html` (lokal, tidak ikut repo).
 
 **Gerak**
 - Satu kata yang dipasang, satu perubahan, 500 ms. Tirai kuis 700 ms.
-- Tidak ada gerak berulang dan tidak ada yang bergerak sebelum anak mengetuk, kecuali adegan Materi yang dimainkan sekali saat layar dibuka.
+- Tidak ada yang bergerak sebelum anak mengetuk, kecuali adegan Materi yang dimainkan sekali saat layar dibuka.
+- Tidak ada gerak berulang, dengan satu pengecualian: **yang sedang terjadi** (Unit 3). Di sana geraknya adalah artinya. Sesudah kalimatnya benar, kegiatannya berulang 4 detik lalu berhenti di pose yang sama. Seluruhnya di bawah 5 detik, jadi tidak perlu tombol jeda (WCAG 2.2.2). Lanjut otomatis tidak menunggu kegiatannya selesai. Gambar kecil di dinding warung selalu diam.
 - Sifat tidak digambar sebagai perubahan. *The cat is small* berarti kucingnya memang kecil, bukan mengecil.
 - Perayaan hanya di Selesai. Tidak ada konfeti di tengah unit.
 - `prefers-reduced-motion`: adegan langsung ke keadaan akhir, dan lanjut otomatis mati.
@@ -219,6 +220,30 @@ Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang me
 
 Benda yang dipegang (bola, gelas, buku, gim) baru muncul bersama posenya, jadi gambar tidak membocorkan kata kerjanya sebelum kalimatnya benar. Di dinding warung hanya satu panggung yang tampil, karena tiga lembar tidak terbaca di 72 px.
 
+**Sembilan belas adegan Unit 3 (PR 15).** Semuanya `now: true`: satu panggung besar, dan kegiatannya berjalan sesudah kalimatnya benar. Nilainya dari tiga penebak AI yang melihat empat saat berurutan tanpa kalimat, dicampur dengan enam gambar Unit 2. *I* yang ditebak *she* dihitung benar, sama seperti di Unit 2.
+
+| Id | Kalimat | Tempat | Yang bergerak saat benar | Nilai |
+|---|---|---|---|---|
+| m1 | I am playing | halaman | Rani memantulkan bola karet | jelas |
+| c1 | I am playing now | rumah | Rani bersila memainkan gim | jelas |
+| m2 | I am reading | rumah | Rani membalik halaman buku | jelas |
+| c2 | I am eating | rumah | Sendok Rani bolak-balik dari mangkuk ke mulut | jelas |
+| m3 | She is sleeping | rumah | Sifa di kasur, selimut naik turun | jelas |
+| c3 | He is playing | halaman | Bayu memantulkan bola karet | jelas |
+| m4 | They are eating | rumah | Bayu dan Sifa makan | jelas |
+| c4 | We are reading | rumah | Sifa dan Rani membaca | jelas |
+| p1 | She is reading a book | rumah | Sifa membalik halaman buku | jelas |
+| p2 | The dog is sleeping | halaman | Anjing berbaring, napasnya naik turun | jelas |
+| p3 | They are playing | rumah | Bayu dan Sifa memainkan gim | jelas |
+| p4 | I am drinking water | rumah | Gelas Rani naik turun, kendi air di meja | jelas |
+| p5 | He is eating | rumah | Bayu makan dari mangkuk | jelas |
+| q1 | We are playing | halaman | Bola berpindah dari kaki Sifa ke kaki Rani | jelas |
+| q2 | They are watching TV | rumah | Gambar di TV berganti | jelas |
+| q3 | She is cooking | rumah | Sifa mengaduk panci | jelas |
+| q4 | I am going to school | jalan | Rani berjalan ke arah sekolah | jelas, *walking* lebih sering ditebak |
+| q5 | They are playing football | halaman | Bola berpindah dari kaki Sifa ke kaki Bayu | jelas |
+| q6 | I am drinking milk | rumah | Gelas Rani naik turun, kotak susu di meja | jelas |
+
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
 Arti bahasa Indonesia tampil di bawah kalimat. Soal pilih kalimat (p3, q4) belum punya arti di data, jadi ditambah bidang `meaning`. Di antarmuka Inggris arti tidak ditampilkan, seperti sekarang.
@@ -260,7 +285,7 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Terkunci | Lahan siluet, nama topik terbaca, "Selesaikan Unit 1 dulu." Tidak ada 0% |
 | Selesai | 100%, benda pilihan anak berdiri di lahan. Mengetuknya menampilkan dan membacakan kalimatnya. Tiga langkah bisa diulang |
 | Selesai, benda belum dipilih | Tempat kosong dan tombol "Pilih satu untuk kampungmu" |
-| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 3 sampai 6) |
+| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 4 sampai 6) |
 | Semua selesai | Tidak ada langkah aktif. "Kalimat hari ini" jadi ajakan utama |
 | Semua selesai, kalimat hari ini sudah jadi | "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?" |
 | Future | Lahan `subuh`, "Segera hadir" |
@@ -387,6 +412,8 @@ interface Scene {
   meet?: Text;
   /** Kebiasaan: digambar di tiga lembar kalender. */
   habit?: true;
+  /** Sedang terjadi: kegiatannya berjalan di satu panggung besar. */
+  now?: true;
   misses?: Record<string, Miss>;   // 'satu' | 'orang-lain' | 'tetap'
 }
 interface Unit {
@@ -452,6 +479,36 @@ interface Unit {
 | q5 `prompt` | (tetap) Dia membaca buku. | Talk about Sifa. Her hobby: books. |
 | q6 `prompt` | (tetap) Dia pergi ke sekolah. | Talk about Bayu. Every morning: to school. |
 
+**Teks mengajar baru di Unit 3** (perlu ditinjau guru)
+
+| Bidang | Indonesia | Inggris |
+|---|---|---|
+| `intro` | Hari ini kamu belajar bercerita tentang yang sedang terjadi. | Today you will learn to say what is happening now. |
+| m1 `rule` | Sedang terjadi? Kata kerjanya ditambah ing. | Happening now: the verb takes ing. |
+| m1 `meet.now` | Kalimat seperti ini untuk yang sedang kamu lakukan sekarang. \*Now\* artinya sekarang. | Use sentences like this for things you are doing right now. |
+| m2 `rule` | Kalau I, pakai am sebelum kata kerja ing. | With I, use am before an ing verb. |
+| m3 `rule` | Kalau she, he, atau it, pakai is. | With she, he or it, use is. |
+| m4 `rule` | Kalau you, we, atau they, pakai are. | With you, we or they, use are. |
+| `wordNotes.play` | Kata \*play\* belum ditambah \*ing\*. | \*Play\* still needs \*ing\*. |
+| `wordNotes.read` | Kata \*read\* belum ditambah \*ing\*. | \*Read\* still needs \*ing\*. |
+| `wordNotes.watch` | Kata \*watch\* belum ditambah \*ing\*. | \*Watch\* still needs \*ing\*. |
+| `wordNotes.reads` | Kata \*reads\* dipakai untuk kebiasaan, bukan untuk yang sedang terjadi. | Use \*reads\* for habits, not for something happening now. |
+| `wordNotes.watches` | Kata \*watches\* dipakai untuk kebiasaan, bukan untuk yang sedang terjadi. | Use \*watches\* for habits, not for something happening now. |
+| `wordNotes.am` | Kata \*am\* dipakai dengan \*I\*. | Use \*am\* with \*I\*. |
+| `wordNotes.is` | Kata \*is\* dipakai dengan \*she\*, \*he\*, dan \*it\*. | Use \*is\* with \*she\*, \*he\* and \*it\*. |
+| `wordNotes.are` | Kata \*are\* dipakai dengan \*you\*, \*we\*, dan \*they\*. | Use \*are\* with \*you\*, \*we\* and \*they\*. |
+| `canDo` | Sekarang kamu bisa bercerita tentang yang sedang terjadi. | Now you can talk about what is happening. |
+| p3 `meaning` | Mereka sedang bermain. |  |
+| p5 `prompt` | (tetap) Dia sedang makan. | Talk about Bayu right now. In his hand: a bowl of rice. |
+| q4 `meaning` | Aku sedang pergi ke sekolah. |  |
+| q5 `prompt` | (tetap) Mereka sedang bermain bola. | Talk about Bayu and Sifa right now. Their game: football. |
+| q6 `prompt` | (tetap) Aku sedang minum susu. | Talk about yourself right now. In your glass: milk. |
+| c1, p1, q2 alasan | Untuk yang sedang terjadi, kata kerjanya ditambah \*ing\*. | For something happening now, we add \*ing\* to the verb. |
+| c2, p4, q4, q6 alasan | Kalau \*I\*, kita pakai \*am\* sebelum kata kerja \*ing\*. | With \*I\*, we use \*am\* before an \*ing\* verb. |
+| c3, p5, q3 alasan | Kalau \*she\*, \*he\*, atau \*it\*, kita pakai \*is\*. | With \*she\*, \*he\* or \*it\*, we use \*is\*. |
+| c4, p3, q1, q5 alasan | Kalau \*you\*, \*we\*, atau \*they\*, kita pakai \*are\*. | With \*you\*, \*we\* or \*they\*, we use \*are\*. |
+| p2 alasan | \*The dog\* sama dengan \*it\*, jadi kita pakai \*is\*. | \*The dog\* is the same as \*it\*, so we use \*is\*. |
+
 **Progress** (`jumble_learn_v1`, tetap `v: 1`)
 
 ```ts
@@ -508,6 +565,8 @@ Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini ti
 | "Today you learn" dan "Satu benda atau hewan: pakai is." | Lihat `intro` dan m3 `rule` di bagian 9 |
 
 **Unit 2 (PR 14).** Satu kalimat berubah: p1 dari *She reads books* menjadi *He reads books*, karena kalimat yang sama muncul lagi di kuis (q5). Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
+
+**Unit 3 (PR 15).** Satu kalimat berubah: q4 dari *I am reading.* menjadi *I am going to school.* (Aku sedang pergi ke sekolah.), karena *I am reading* sudah menjadi contoh Materi. Aturan *am* kini menyebut kata kerja *ing*, supaya tidak bertabrakan dengan *I play* di Unit 2. Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
 
 **Pertanyaan yang tidak menahan Tahap 4**
 1. *Yesterday he was tired* (past-1-q5) juga benar, tetapi data hanya menerima satu urutan. Terima keduanya?
