@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { BackButton, PaperPage, column } from '../components/session/PaperPage.tsx';
 import { primary, quiet } from '../components/session/paperStyles.ts';
 import { useAuth } from '../context/AuthContext';
+import { answeredIntro } from '../learn/progress.ts';
+import { readLearnState } from '../learn/storage.ts';
 import { authFailure, validateCredentials } from '../lib/authForm';
 import type { AuthFailure, FieldError } from '../lib/authForm';
 import { ACCOUNTS_ON } from '../lib/accounts.ts';
@@ -65,7 +67,10 @@ export function AccountPage() {
   if (!ACCOUNTS_ON) return <Navigate to="/" replace />;
   if (!user.isGuest && !leaving) return <Navigate to="/lessons" replace />;
 
-  const goOrientation = () => navigate('/', { replace: true, state: { orientation: true } });
+  // Dibuka dari layar lain: mundur saja, supaya peta tidak tercatat dua kali di riwayat.
+  const back = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/', { replace: true }));
+  const goOrientation = () =>
+    answeredIntro(readLearnState()) ? back() : navigate('/', { replace: true, state: { orientation: true } });
 
   const switchMode = () => {
     setMode(mode === 'signup' ? 'signin' : 'signup');
@@ -89,7 +94,8 @@ export function AccountPage() {
     try {
       if (mode === 'signin') {
         await signInWithEmail(email, password);
-        navigate('/lessons', { replace: true });
+        if (answeredIntro(readLearnState())) back();
+        else navigate('/lessons', { replace: true });
       } else {
         const { needsVerification } = await signUpWithEmail(email, password);
         if (needsVerification) {
@@ -149,10 +155,10 @@ export function AccountPage() {
     <PaperPage tone="bg-kapur">
       <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
         <header className="mx-auto flex w-full max-w-[560px] shrink-0 items-center">
-          <BackButton label={t('learn.account.back')} onClick={() => navigate('/', { replace: true })} />
+          <BackButton label={t('learn.account.back')} onClick={back} />
         </header>
 
-        <div className={`flex flex-1 flex-col gap-4 pb-3 ${column}`}>
+        <div className={`flex flex-1 flex-col gap-3 pb-3 ${column}`}>
           {gate ? (
             <div className="flex flex-1 flex-col justify-center gap-3 text-center">
               <h1 ref={titleRef} tabIndex={-1} className={heading}>
@@ -263,7 +269,8 @@ export function AccountPage() {
         <div className={`flex shrink-0 flex-col gap-1 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 ${column}`}>
           {gate ? (
             <>
-              <button type="button" onClick={() => setAdult(true)} className={`w-full ${primary}`}>
+              {/* `key` berbeda dari tombol kirim: tombol yang dipakai ulang membuat ketukan ini ikut mengirim formulir. */}
+              <button key="parent" type="button" onClick={() => setAdult(true)} className={`w-full ${primary}`}>
                 {t('learn.account.parent.cta')}
               </button>
               <button type="button" onClick={goOrientation} className={link}>
@@ -276,7 +283,7 @@ export function AccountPage() {
             </button>
           ) : (
             <>
-              <button type="submit" disabled={busy} className={`w-full disabled:cursor-default disabled:text-nila disabled:[--kertas:theme(colors.siang/45%)] ${primary}`}>
+              <button key="submit" type="submit" disabled={busy} className={`w-full disabled:cursor-default disabled:text-nila disabled:[--kertas:theme(colors.siang/45%)] ${primary}`}>
                 {t(`learn.account.${mode}.cta`)}
               </button>
               <button type="button" onClick={switchMode} className={link}>

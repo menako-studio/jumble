@@ -44,12 +44,10 @@ export function Onboarding({ onDone, startStep = 0 }: OnboardingProps) {
 
   // Pindahkan fokus ke judul layar baru supaya pembaca layar membacanya dari atas.
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const isFirst = useRef(true);
+  const shown = useRef(step);
   useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false;
-      return;
-    }
+    if (shown.current === step) return;
+    shown.current = step;
     titleRef.current?.focus();
   }, [step]);
 
@@ -77,7 +75,7 @@ export function Onboarding({ onDone, startStep = 0 }: OnboardingProps) {
               <h1 ref={titleRef} tabIndex={-1} className="text-[1.625rem] font-extrabold leading-tight outline-none [text-wrap:balance]">
                 {t('learn.start.tagline')}
               </h1>
-              <p className="text-lg leading-snug">{t('learn.start.sub')}</p>
+              <p className="text-lg leading-snug [text-wrap:balance]">{t('learn.start.sub')}</p>
             </>
           }
           scene={<WelcomeScene screen={opening} built={built} />}
