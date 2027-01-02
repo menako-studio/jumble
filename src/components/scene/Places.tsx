@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { Decor, Place } from '../../content/schema.ts';
 import { Cut } from './Cut.tsx';
@@ -204,7 +205,7 @@ const PLACE: Record<Place, (props: PlaceProps) => ReactNode> = {
   jalan: Road,
 };
 
-export function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {
+export const PlaceArt = memo(function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {
   const Art = PLACE[place];
   return <Art decor={decor} />;
-}
+});

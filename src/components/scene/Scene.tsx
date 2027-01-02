@@ -208,11 +208,14 @@ interface SceneProps {
   children?: ReactNode;
 }
 
+/** Satu daftar kosong yang tetap, supaya latarnya tidak digambar ulang tiap langkah. */
+const NONE: Decor[] = [];
+
 /** Tempat, pemain, dan bendanya, tanpa bingkai. */
 function Stage({ scene, moment, day = 0, still = false }: { scene: SceneData; moment: SceneMoment; day?: number; still?: boolean }) {
   const reduced = useReducedMotion();
   const beat = useAct(scene.now === true && moment === 'benar' && !still && !reduced);
-  const { decor = [] } = scene;
+  const { decor = NONE } = scene;
   const ground = scene.cast[0].who === 'buku' ? -COUNTER : 0;
   const items = sceneItems(scene, moment);
   const spots = placeItems(scene, items.length);
