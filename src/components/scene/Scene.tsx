@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import type { Decor, Mood, Scene as SceneData, SceneItem } from '../../content/schema.ts';
 import { ACT_BEATS, ACT_MS, DAY_MS, MOVE_MS, sceneItems } from '../../learn/scene.ts';
 import type { SceneMoment } from '../../learn/scene.ts';
-import { Actor } from './Actor.tsx';
+import { Actor, Portrait } from './Actor.tsx';
 import type { Ink } from './Actor.tsx';
 import { BODIES, PANEL, blend, bubbleBox, frameTop, height, nearShift, panelWidth, placeItems, stanceOf } from './bodies.ts';
 import type { Side, Stance } from './bodies.ts';
@@ -238,7 +238,7 @@ function Bubble({ scene }: { scene: SceneData }) {
   const { x, y, w, h } = bubbleBox(scene);
   return (
     <g transform={`translate(${x} ${y})`}>
-      <Balloon {...scene.bubble!} w={w} h={h} />
+      <Balloon {...scene.bubble!} w={w} h={h} faces={scene.bubble!.who?.map((who) => <Portrait key={who} body={BODIES[who]!} ink={(color) => color} />)} />
     </g>
   );
 }

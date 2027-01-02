@@ -965,32 +965,49 @@ test('keping susun kata tidak lebih panjang dari "yesterday", supaya papannya du
   }
 });
 
-test('kampung: di kalimat tanya, Rani yang bertanya dari kanan, dan subjeknya kata sesudah Did', () => {
+test('kampung: Did you ditanyakan ke orangnya; Did he, she, they ditanyakan ke teman lain dengan wajahnya di balon', () => {
   const asker: SceneItem = { who: 'rani', face: 'kiri' };
   const sifa: SceneItem = { who: 'sifa', face: 'kanan' };
-  const bayu: SceneItem = { who: 'bayu' };
-  const ok: [string, SceneItem[], number][] = [
-    ['Did you play?', [sifa, asker], 1],
-    ['Did she play?', [sifa, asker], 1],
-    ['Did he play?', [bayu, asker], 1],
-    ['Did they play?', [bayu, sifa, asker], 2],
+  const bayu: SceneItem = { who: 'bayu', face: 'kanan' };
+  const guru: SceneItem = { who: 'guru', face: 'kanan' };
+  const about = (...who: string[]) => ({ about: 'bola', kind: 'tanya', ...(who.length && { who }) }) as Scene['bubble'];
+  const errs = (sentence: string, cast: SceneItem[], bubble: Scene['bubble']) => sceneErrs(sentence, { cast, subject: 1, bubble });
+  assert.deepEqual(errs('Did you play?', [sifa, asker], about()), []);
+  assert.deepEqual(errs('Did she play?', [bayu, asker], about('sifa')), []);
+  assert.deepEqual(errs('Did he play?', [sifa, asker], about('bayu')), []);
+  assert.deepEqual(errs('Did they play?', [guru, asker], about('bayu', 'sifa')), []);
+  const bad: [string, SceneItem[], Scene['bubble']][] = [
+    // Rani bicara dengan orangnya sendiri: itu "you".
+    ['Did she play?', [sifa, asker], about()],
+    ['Did she play?', [sifa, asker], about('sifa')],
+    // Wajah di balon tidak cocok dengan subjeknya.
+    ['Did she play?', [sifa, asker], about('bayu')],
+    ['Did they play?', [guru, asker], about('bayu')],
+    // Rani harus bertanya kepada seseorang.
+    ['Did she play?', [asker], about('sifa')],
+    ['Did she play?', [bayu, rani], about('sifa')],
+    // Wajah di balon hanya untuk he, she, they, dan tidak kembar.
+    ['Did you play?', [sifa, asker], about('bayu')],
+    ['Did they play?', [guru, asker], about('bayu', 'bayu')],
+    ['I did not play', [rani], about('bayu')],
   ];
-  for (const [sentence, cast, subject] of ok) assert.deepEqual(sceneErrs(sentence, { cast, subject }), [], sentence);
-  const bad: [string, SceneItem[], number][] = [
-    ['Did she play?', [sifa], 1],
-    ['Did she play?', [sifa, rani], 1],
-    ['Did she play?', [bayu, asker], 1],
-    ['Did they play?', [bayu, sifa], 2],
-    ['Did they play?', [bayu, sifa, asker], 3],
-  ];
-  for (const [sentence, cast, subject] of bad) {
-    assert.match(sceneErrs(sentence, { cast, subject }).join('\n'), /^u1: learn 1: .*(cast|subject)/m, `${sentence} ${cast.map((i) => i.who)}`);
+  for (const [sentence, cast, bubble] of bad) {
+    assert.match(errs(sentence, cast, bubble).join('\n'), /^u1: learn 1: .*cast/m, `${sentence} ${JSON.stringify(bubble)} ${cast.map((i) => i.who)}`);
   }
 });
 
-test('kampung: isi balon di luar daftar ditolak', () => {
-  for (const [bubble, value] of [[{ about: 'naga', kind: 'tidak' }, 'naga'], [{ about: 'bola', kind: 'mungkin' }, 'mungkin']] as const) {
-    assert.ok(sceneErrs('I am happy', { bubble } as object).some((e) => e.includes(`"${value}"`)), value);
+test('kampung: isi balon di luar daftar atau tidak lengkap ditolak', () => {
+  const bad = [
+    [{ about: 'naga', kind: 'tidak' }, 'naga'],
+    [{ about: 'bola', kind: 'mungkin' }, 'mungkin'],
+    [{ about: 'bola', kind: 'tanya', who: ['naga'] }, 'naga'],
+    // Hanya orang yang punya wajah.
+    [{ about: 'bola', kind: 'tanya', who: ['bola'] }, 'bola'],
+    [{ kind: 'tidak' }, ''],
+    [{ about: 'bola' }, ''],
+  ] as const;
+  for (const [bubble, value] of bad) {
+    assert.ok(sceneErrs('I am happy', { bubble } as object).some((e) => e.includes(`bubble "${value}"`)), JSON.stringify(bubble));
   }
 });
 
@@ -1012,7 +1029,9 @@ test('Unit 6: silang untuk did not, tanda tanya untuk Did, tentang kegiatan di k
   for (const [sentence, scene] of all) {
     const asks = sentence.startsWith('Did ');
     const [, thing] = about.find(([part]) => part.test(sentence)) ?? assert.fail(sentence);
-    assert.deepEqual(scene?.bubble, { about: thing, kind: asks ? 'tanya' : 'tidak' }, sentence);
+    const other = /^Did (he|she|they) /.exec(sentence)?.[1];
+    const who = other && { he: ['bayu'], she: ['sifa'], they: ['bayu', 'sifa'] }[other];
+    assert.deepEqual(scene?.bubble, { about: thing, kind: asks ? 'tanya' : 'tidak', ...(who && { who }) }, sentence);
     // Tidak ada yang digambar sedang melakukan kegiatan yang disangkal atau ditanyakan.
     for (const { pose = 'berdiri' } of scene.cast) assert.ok(pose === 'berdiri' || (asks && pose === 'ajak'), `${sentence}: ${pose}`);
   }
@@ -1040,7 +1059,7 @@ test('Unit 6: perintah susun kata tidak memuat kata kerjanya, dan terjemahannya 
   }
 });
 
-test('Unit 6: kata Inggris di alasan ditandai, dan petunjuk dua bahasa tanpa menyebut jawabannya', () => {
+test('Unit 6: kata Inggris di alasan ditandai, dan petunjuk soal did-base tidak menyebut kata kerjanya', () => {
   for (const q of unit6Questions()) {
     const { detailedReason, detailedReason_id } = q.explanation;
     assert.match(detailedReason, /\*[^*]+\*/, q.id);
@@ -1052,6 +1071,27 @@ test('Unit 6: kata Inggris di alasan ditandai, dan petunjuk dua bahasa tanpa men
     if (q.concepts[0] !== 'did-base') continue;
     for (const hint of [q.hint!.id, q.hint!.en!]) assert.doesNotMatch(hint, new RegExp(`\\b${afterNot ?? afterWho}\\b`), q.id);
   }
+});
+
+test('Unit 6: semua arti bahasa Indonesia menyebut waktunya sudah lewat', () => {
+  const texts = [...realUnits['past-3'].learn.map(({ meaning }) => meaning?.id), // Di pilihan ganda prompt_id-nya perintah, bukan arti kalimat.
+    ...unit6Questions().map((q) => (q.type === 'multiple_choice' ? q.meaning?.id : q.prompt_id))];
+  for (const text of texts.filter(Boolean)) assert.match(text!, /kemarin|tadi/i, text);
+});
+
+test('Unit 6: alasan did tetap menyebut bahwa itu untuk yang sudah lewat', () => {
+  for (const q of unit6Questions()) {
+    const { detailedReason, detailedReason_id } = q.explanation;
+    // "Sesudah did, kata kerjanya dasar" sudah tentang did; yang menyuruh memakai did harus menyebut waktunya.
+    if (detailedReason.startsWith('After *did*')) continue;
+    assert.match(detailedReason, /past|yesterday|did not happen/i, `${q.id}: ${detailedReason}`);
+    assert.match(detailedReason_id!, /lewat|kemarin|lampau|tidak terjadi|dulu/i, `${q.id}: ${detailedReason_id}`);
+  }
+});
+
+test('Unit 6: jawaban satu soal kuis tidak sama dengan jawaban soal kuis lain', () => {
+  const predicates = realUnits['past-3'].quiz.map((q) => correctText(q).toLowerCase().replace(/[.?]$/, '').split(' ').slice(-2).join(' '));
+  assert.equal(new Set(predicates).size, predicates.length, predicates.join(', '));
 });
 
 test('Unit 6: silang dan tanda tanya dijelaskan di Materi, dan bentuk lampau sesudah did diberi tahu', () => {

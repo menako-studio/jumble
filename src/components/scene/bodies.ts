@@ -401,6 +401,9 @@ const BUBBLE_GAP = 176;
 
 /** Kotak balon di koordinat adegan: (x, y) = tengahnya. */
 export function bubbleBox({ cast, bubble }: Scene): { x: number; y: number; w: number; h: number } {
+  const above = (h: number) => -Math.max(...cast.map(({ who }) => height(who))) - h / 2 - 8;
+  // Wajah, benda, dan tanda tanya berjajar di atas kepala keduanya.
+  if (bubble?.who) return { x: 0, y: above(88), w: 112 + 76 * bubble.who.length, h: 88 };
   // Sendirian: besar, di samping orangnya. Berdua: di antara dua kepala. Bertiga: tidak ada celah, jadi di atas mereka.
   if (cast.length === 1) return { x: 70, y: -148, w: 112, h: 108 };
   if (cast.length === 2) return bubble?.kind === 'tanya' ? { x: 0, y: -170, w: 72, h: 108 } : { x: 0, y: -180, w: 88, h: 92 };

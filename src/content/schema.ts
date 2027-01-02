@@ -28,6 +28,8 @@ export interface Course {
 
 // Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
 export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut', 'burung', 'sapu', 'apel', 'tas', 'bakul', 'sandal'] as const;
+/** Yang punya wajah. */
+const PEOPLE = ['rani', 'bayu', 'sifa', 'guru', 'dokter'] as const;
 export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung', 'jalan', 'taman'] as const;
 export const POSES = [
   'berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis',
@@ -55,6 +57,8 @@ export type Prop = (typeof PROPS)[number];
 export type Decor = (typeof DECOR)[number];
 export type Miss = (typeof MISSES)[number];
 export interface Bubble {
+  /** Wajah orang yang ditanyakan, kalau Rani bertanya kepada orang lain tentang dia (he, she, they). */
+  who?: readonly Who[];
   about: (typeof ABOUT)[number];
   kind: (typeof BUBBLE_KINDS)[number];
 }
@@ -214,12 +218,18 @@ function isBlank(text: Text | undefined): boolean {
 function castFits(scene: Scene, sentence: string): boolean {
   const { cast, subject } = scene;
   const words = wordsOf(sentence);
-  // Di kalimat tanya Rani yang bertanya, paling kanan dan bukan subjek. Untuk "you" dia lawan bicaranya, sama seperti di kalimat biasa.
+  // Wajah di balon hanya untuk "Did he, she, they", satu wajah per orang.
+  const faces = scene.bubble?.who;
+  if (faces && (words[0].toLowerCase() !== 'did' || subjectOf(sentence) === 'you' || new Set(faces).size !== faces.length)) return false;
+  // "Did you" ditanyakan ke orangnya, sama seperti kalimat "you" lain. Untuk he, she, they Rani bertanya
+  // kepada teman lain, dan wajah yang ditanyakan ada di balon: kalau ditanya langsung, itu "you".
   if (words[0].toLowerCase() === 'did' && subjectOf(sentence) !== 'you') {
-    const asker = cast[cast.length - 1];
+    const [listener, asker] = cast;
+    const about = scene.bubble?.who ?? [];
     return (
-      asker?.who === 'rani' && asker.face === 'kiri' && subject < cast.length &&
-      castFits({ ...scene, cast: cast.slice(0, -1) }, words.slice(1).join(' '))
+      cast.length === 2 && asker.who === 'rani' && asker.face === 'kiri' && listener.face === 'kanan' &&
+      !about.includes(listener.who) &&
+      castFits({ ...scene, bubble: undefined, cast: about.map((who) => ({ who })), subject: about.length }, words.slice(1).join(' '))
     );
   }
   const who = cast.map((item) => item.who);
@@ -266,8 +276,9 @@ function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
   for (const decor of scene.decor ?? []) check('decor', decor, DECOR);
   for (const miss of Object.values(scene.misses ?? {})) check('misses', miss, MISSES);
   if (scene.bubble) {
-    check('bubble', scene.bubble.about, ABOUT);
-    check('bubble', scene.bubble.kind, BUBBLE_KINDS);
+    check('bubble', scene.bubble.about ?? '', ABOUT);
+    check('bubble', scene.bubble.kind ?? '', BUBBLE_KINDS);
+    for (const who of scene.bubble.who ?? []) check('bubble', who, PEOPLE);
   }
   if ([scene.habit, scene.now, scene.past].filter(Boolean).length > 1) errs.push('scene has more than one time');
   if (!Number.isInteger(scene.subject) || scene.subject < 1 || scene.subject > scene.cast.length) {

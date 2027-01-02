@@ -436,7 +436,8 @@ test('balon utuh di dalam foto dan tidak menutupi kepala siapa pun', () => {
   assert.equal(bubbled.length, 17);
   for (const scene of bubbled) {
     const { x, y, w, h } = bubbleBox(scene);
-    assert.ok(Math.abs(x) + w / 2 <= FRAME.width / 2 && y - h / 2 >= frameTop(scene), `di dalam foto: ${JSON.stringify(scene.cast)}`);
+    // Foto yang jauh lebih tinggi dari biasanya membuat semua orang di dalamnya mengecil.
+    assert.ok(Math.abs(x) + w / 2 <= FRAME.width / 2 && y - h / 2 >= -360, `di dalam foto: ${JSON.stringify(scene.cast)}`);
     placeCast(scene).forEach((at, i) => {
       const { who } = scene.cast[i];
       // Kepalanya selebar 80. Ujung kuncir Sifa boleh tertutup tepi balon.

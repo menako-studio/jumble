@@ -1,7 +1,7 @@
 // Dari jawaban anak ke umpan balik, dan tempat tiap kata di papan.
 // Modul murni. Susunan yang tidak berubah selalu dikembalikan sebagai objek yang sama.
 import type { Text, Unit, UnitQuestion } from '../content/schema.ts';
-import { ended, wrongWord } from './scene.ts';
+import { ended, wordsOf, wrongWord } from './scene.ts';
 import { correctText, isCorrect } from './session.ts';
 import type { Session, SessionEvent } from './session.ts';
 
@@ -34,7 +34,7 @@ export function feedbackKind(q: UnitQuestion, verdict: Verdict, final: boolean) 
 export function pairText(unit: Unit, q: UnitQuestion): string {
   // Di soal isian, yang dipelajari adalah kata yang diisi.
   if (q.type === 'fill_in_blank') return q.prompt.slice(0, q.prompt.indexOf('_____')) + q.correctAnswer;
-  const words = correctText(q).split(' ');
+  const words = wordsOf(correctText(q));
   return words.slice(0, words.findIndex((word) => unit.wordNotes && word in unit.wordNotes) + 1).join(' ');
 }
 

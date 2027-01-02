@@ -103,6 +103,22 @@ test('menyeret: masuk ke tempat tujuan, menggantikan, atau kembali ke meja', () 
   assert.deepEqual(moveTile([0, 1, 2], 1, null), [0, null, 2]);
 });
 
+test('keping bertanda tanya yang salah tempat dihitung salah urutan, bukan salah kata', () => {
+  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  const q5 = unit6.quiz[4];
+  for (const answer of [['home?', 'Did', 'he', 'go'], ['Did', 'he', 'home?', 'go']]) {
+    assert.deepEqual(verdictOf(unit6, q5, answer), { kind: 'urutan', first: 'Did' }, answer.join(' '));
+  }
+});
+
+test('contoh Materi yang jadi kalimat harian juga punya kata bergaris bawah', () => {
+  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  for (const { example, check } of unit6.learn) {
+    const daily = { ...check, type: 'jumble' as const, correctAnswer: example.words };
+    assert.notEqual(pairText(unit6, daily), '', example.words.join(' '));
+  }
+});
+
 test('papan kalimat tanya berakhir dengan tanda tanya saja', () => {
   const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
   assert.equal(boardParts(unit6, unit6.practice[2]).join(''), 'Did you see the bird?');

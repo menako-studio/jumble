@@ -18,9 +18,9 @@ export const ACT_BEATS = 8;
 /** Lamanya adegan sampai ke keadaan barunya. Kegiatan yang sedang terjadi tidak ditunggu selesai. */
 export const moveMsOf = (scene: Scene) => MOVE_MS + (scene.habit ? 2 * DAY_MS : 0);
 
-/** Kata-kata sebuah kalimat, tanpa tanda baca di akhirnya. */
+/** Kata-kata sebuah kalimat, tanpa tanda baca penutup: keping "home?" tetap kata "home" di mana pun diletakkan. */
 export function wordsOf(sentence: string): string[] {
-  return sentence.trim().replace(/[.?!]$/, '').split(/\s+/);
+  return sentence.trim().split(/\s+/).map((word) => word.replace(/[.?!]$/, ''));
 }
 
 export function subjectOf(sentence: string): Subject {

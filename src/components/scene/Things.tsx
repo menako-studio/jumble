@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Bubble, Mood, Who } from '../../content/schema.ts';
 import { House } from './Places.tsx';
+import { Football } from './Football.tsx';
 import type { Ink } from './Actor.tsx';
 import { useSwing } from './beat.ts';
 import { Cut, Fold, Rod } from './Cut.tsx';
@@ -678,7 +679,14 @@ function SchoolIcon() {
 const color = (original: string) => original;
 /** Gambar di dalam balon, dan kotak yang memuatnya utuh: "x y lebar tinggi". */
 const ICONS: Record<About, [string, ReactNode]> = {
-  bola: ['-46 -88 92 92', <Thing who="bola" ink={color} />],
+  // Bola putih di kartu putih butuh tepi.
+  bola: [
+    '-24 -24 48 48',
+    <>
+      <circle r={22.5} fill={CLOTH.nila[0]} />
+      <Football ink={color} />
+    </>,
+  ],
   tv: ['-60 -128 120 130', <Thing who="tv" ink={color} />],
   // Nasi, bukan isi mangkuk yang biasa. Krem, supaya terlihat di kartu putih.
   mangkuk: [
@@ -687,6 +695,10 @@ const ICONS: Record<About, [string, ReactNode]> = {
       <Bowl ink={color}>
         <Cut at={[[-41, -30], [-38, -48], [-27, -61], [-10, -69], [10, -69], [27, -61], [38, -48], [41, -30]]} fill="#D9B45F" />
         <Cut at={[[-37, -32], [-34, -47], [-24, -58], [-9, -65], [8, -65], [22, -58], [32, -46], [33, -32]]} fill="#F7E0B5" />
+        {/* Butir nasi, supaya tidak terbaca roti. */}
+        {[[-20, -46], [-6, -55], [10, -50], [-9, -40], [6, -39], [21, -42]].map(([x, y], i) => (
+          <Rod key={i} a={[x - 4, y]} b={[x + 4, y + (i % 2 ? 3 : -3)]} w={4} fill="#FFFFFF" />
+        ))}
       </Bowl>
     </>,
   ],
@@ -696,25 +708,35 @@ const ICONS: Record<About, [string, ReactNode]> = {
 };
 
 /** Balon di dalam foto: bendanya disilang (tidak terjadi), atau diberi tanda tanya (Rani bertanya). (0, 0) = tengahnya. */
-export function Balloon({ about, kind, w, h }: Bubble & { w: number; h: number }) {
+export function Balloon({ about, kind, w, h, faces }: Bubble & { w: number; h: number; faces?: ReactNode[] }) {
   const [l, t, r, b] = [-w / 2, -h / 2, w / 2, h / 2];
   const [view, art] = ICONS[about];
   const asks = kind === 'tanya';
-  const tall = h > w;
+  // Dengan wajah, isinya berjajar: wajah, benda, tanda tanya.
+  const tall = !faces && h > w;
   // Di balon tanya, bendanya berbagi tempat dengan tanda tanyanya: di atasnya, atau di kirinya.
-  const icon = !asks ? { x: l + 8, y: t + 8, width: w - 16, height: h - 16 } : tall ? { x: l + 7, y: t + 7, width: w - 14, height: h / 2 - 6 } : { x: l + 7, y: t + 10, width: w / 2, height: h - 20 };
+  const icon = faces
+    ? { x: l + 8 + 76 * faces.length, y: t + 12, width: 62, height: h - 24 }
+    : !asks ? { x: l + 8, y: t + 8, width: w - 16, height: h - 16 } : tall ? { x: l + 7, y: t + 7, width: w - 14, height: h / 2 - 6 } : { x: l + 7, y: t + 10, width: w / 2, height: h - 20 };
+  // Ekornya ke arah Rani, di kanan bawah.
+  const tail: [number, number][] = faces ? [[54, b], [50, b + 18], [22, b]] : [[r - 4, b], [r + 14, b + 18], [r - 24, b]];
   return (
     <>
       <Cut
-        at={asks ? [[l, t], [r, t - 1], [r, b - 10], [r - 4, b], [r + 14, b + 18], [r - 24, b], [l + 4, b + 1]] : [[l, t], [r, t - 1], [r - 1, b], [l + 1, b - 1]]}
+        at={asks ? [[l, t], [r, t - 1], [r, b - 10], ...tail, [l + 4, b + 1]] : [[l, t], [r, t - 1], [r - 1, b], [l + 1, b - 1]]}
         fill="#FFFFFF"
         bulge={0.02}
       />
+      {faces?.map((face, i) => (
+        <svg key={i} x={l + 8 + 76 * i} y={t + 8} width={76} height={h - 16} viewBox="-70 -98 140 124">
+          {face}
+        </svg>
+      ))}
       <svg {...icon} viewBox={view}>
         {art}
       </svg>
       {asks && (
-        <text x={tall ? 0 : w / 4} y={tall ? b - 10 : 18} textAnchor="middle" fontSize={52} fontWeight={800} className="font-atkinson" fill={CLOTH.nila[0]}>
+        <text x={faces ? r - 24 : tall ? 0 : w / 4} y={tall ? b - 10 : 18} textAnchor="middle" fontSize={52} fontWeight={800} className="font-atkinson" fill={CLOTH.nila[0]}>
           ?
         </text>
       )}
