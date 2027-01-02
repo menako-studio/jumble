@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BALL_X, BODIES, PANEL, blend, height, frameTop, hipHeight, nearShift, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
+import { BALL_X, BODIES, PANEL, blend, bubbleBox, height, frameTop, hipHeight, nearShift, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
 import { ACT_BEATS, sceneItems } from '../src/learn/scene.ts';
@@ -357,15 +357,16 @@ test('Unit 3: bola yang ditendang berdua tetap satu, dan berpindah dari kaki ke 
 
 const unit4: Unit = JSON.parse(readFileSync('src/content/units/past-1.json', 'utf8'));
 const unit5: Unit = JSON.parse(readFileSync('src/content/units/past-2.json', 'utf8'));
-const photos = [unit4, unit5].flatMap(({ learn, practice, quiz }) => [
+const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+const photos = [unit4, unit5, unit6].flatMap(({ learn, practice, quiz }) => [
   ...learn.map((screen) => screen.scene!),
   ...[...learn.map((screen) => screen.check), ...practice, ...quiz].map((q) => q.scene!),
 ]);
 
 test('foto: kepala dan tangan tiap orang utuh di dalam tepinya', () => {
-  assert.equal(photos.length, 36);
+  assert.equal(photos.length, 53);
   for (const scene of photos) {
-    assert.ok(scene, 'tiap soal Unit 4 dan 5 punya adegan');
+    assert.ok(scene, 'tiap soal Unit 4 sampai 6 punya adegan');
     placeCast(scene).forEach((x, i) => {
       const { who, pose = 'berdiri', face } = scene.cast[i];
       if (!BODIES[who]) return;
@@ -427,5 +428,21 @@ test('melihat: telunjuknya ke kanan atas, ke yang dilihat', () => {
     const shoulder = shoulderAt(BODIES[who]!.size, 0, 1);
     assert.ok(right.at[0] > shoulder[0] + 30 && right.at[1] < shoulder[1], who);
     assert.ok(turn > 0 && right.hand === 'tunjuk', who);
+  }
+});
+
+test('balon utuh di dalam foto dan tidak menutupi kepala siapa pun', () => {
+  const bubbled = photos.filter((scene) => scene?.bubble);
+  assert.equal(bubbled.length, 17);
+  for (const scene of bubbled) {
+    const { x, y, w, h } = bubbleBox(scene);
+    assert.ok(Math.abs(x) + w / 2 <= FRAME.width / 2 && y - h / 2 >= frameTop(scene), `di dalam foto: ${JSON.stringify(scene.cast)}`);
+    placeCast(scene).forEach((at, i) => {
+      const { who } = scene.cast[i];
+      const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
+      const crown = -height(who);
+      const apart = Math.abs(at - x) >= w / 2 + head || y + h / 2 <= crown || y - h / 2 >= crown + 84;
+      assert.ok(apart, `${who}: ${JSON.stringify(scene)}`);
+    });
   }
 });

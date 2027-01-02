@@ -798,6 +798,24 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Kalimat yang berubah:** c3, q4, dan q6. Alasannya di bagian 12 spec.
 
+### Tugas 18: Unit 6, silang untuk *did not* dan tanda tanya untuk *Did* (PR 18)
+
+**Hasil:** Unit 6 memakai tampilan kampung dengan bingkai foto. Kalimat "tidak" digambar dengan orang yang berdiri saja di samping kartu bersilang berisi kegiatannya. Kalimat tanya digambar dengan Rani di kanan yang bertanya lewat balon berisi kegiatannya dan tanda tanya. Gambarnya tidak membocorkan jawaban: pertanyaan tentang pergi diajukan di taman, dan *did not go to school* digambar di rumah dengan tas tergantung. Tidak ada unit yang tersisa dengan tampilan lama.
+
+**Berkas:** `src/content/schema.ts`, `src/content/units/past-3.json`, `src/learn/{scene,answer}.ts`, `src/components/scene/{Things,Places,Scene}.tsx`, `src/components/scene/bodies.ts`, tempat-tempat yang menambahkan titik sesudah kalimat, tes yang sejalan.
+
+**Antarmuka**
+- `Scene.bubble?: { about: 'bola' | 'tv' | 'mangkuk' | 'burung' | 'sekolah' | 'rumah'; kind: 'tidak' | 'tanya' }`, kotaknya dari `bubbleBox(scene)`.
+- Hiasan baru `tas-gantung`. Benda hadiah baru: `tas`, `bakul`, `sandal`.
+- `subjectOf` membaca kata sesudah *Did*. `ended(sentence)` menambahkan titik hanya kalau belum ada tanda di ujungnya.
+
+**Langkah**
+- [ ] **1. Tes yang gagal, di-commit dulu.**
+- [ ] **2. Data dan gambar** sampai semua tes lolos.
+- [ ] **3. Periksa di `/adegan?unit=past-3`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks, lalu memilih "terjadi", "tidak terjadi", atau "ditanyakan" dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
+- [ ] **5. Buka PR, berhenti.**
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |

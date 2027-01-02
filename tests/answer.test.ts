@@ -22,7 +22,7 @@ test('pasangan kata untuk ketiga jenis soal', () => {
 });
 
 test('tiap soal punya pasangan kata, dan di soal isian berakhir di kata yang diisi, juga di Unit 3 yang punya dua kata berpenjelasan', () => {
-  for (const id of ['present-1', 'present-2', 'present-3', 'past-1', 'past-2']) {
+  for (const id of ['present-1', 'present-2', 'present-3', 'past-1', 'past-2', 'past-3']) {
     const unit: Unit = JSON.parse(readFileSync(`src/content/units/${id}.json`, 'utf8'));
     for (const item of [...unit.learn.map((screen) => screen.check), ...unit.practice, ...unit.quiz]) {
       assert.notEqual(pairText(unit, item), '', item.id);
@@ -101,4 +101,11 @@ test('menyeret: masuk ke tempat tujuan, menggantikan, atau kembali ke meja', () 
   assert.deepEqual(moveTile([0, null, null], 0, 2), [null, null, 0]);
   assert.deepEqual(moveTile([0, 1, 2], 3, 1), [0, 3, 2]);
   assert.deepEqual(moveTile([0, 1, 2], 1, null), [0, null, 2]);
+});
+
+test('papan kalimat tanya berakhir dengan tanda tanya saja', () => {
+  const unit6: Unit = JSON.parse(readFileSync('src/content/units/past-3.json', 'utf8'));
+  assert.equal(boardParts(unit6, unit6.practice[2]).join(''), 'Did you see the bird?');
+  assert.equal(boardParts(unit6, unit6.learn[2].check).join(''), 'Did she go to school?');
+  assert.equal(boardParts(unit6, unit6.practice[4]).join(''), 'She did not go to school.');
 });
