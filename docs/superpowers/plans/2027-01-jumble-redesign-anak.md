@@ -852,6 +852,31 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 - Baru: "Minta bantuan orang tua", "Akun memakai email. Minta orang tua atau wali yang mengisinya.", "Saya orang tua atau wali", "Belajar dulu tanpa akun", dan padanan Inggrisnya.
 - Profil: "Masuk dengan Google" menjadi "Buat akun atau masuk".
 
+### Tugas 20: Profil (PR 20)
+
+**Hasil:** tamu tidak lagi bernama "Guest Learner", tombol kembali di HP menutup Profil, dan gagal keluar akun diberi tahu. Profil memakai gaya kertas potong.
+
+**Berkas:** `src/components/profile/ProfileModal.tsx`, `src/components/learn/LearnLayout.tsx`, `src/components/map/{openOnce.ts,KampungMap.tsx}`, `src/context/AuthContext.tsx`, `src/lib/authForm.ts`, `src/locales/{id,en}/translation.json`.
+
+**Antarmuka:** `assertSignedOut({ error }): void` di `authForm.ts`, melempar kode `AuthFailure` kalau `error` ada. `useSheetClose(opened)` di `openOnce.ts`, dipakai Profil dan kedua lembar di peta.
+
+**Langkah:**
+
+- [x] **1. Tes gagal** untuk `assertSignedOut`, di-commit lebih dulu. Gagal keluar dan tombol kembali juga dibuktikan dulu di peramban pada kode lama.
+- [x] **2. Bangun** layarnya.
+- [x] **3. Periksa** di 375x667, 390 dan 1280 px, kedua bahasa.
+- [x] **4. Tinjau** riwayat, keluar akun, aksesibilitas dan teks, lalu bantah temuannya.
+- [x] **5. PR** dengan base `feat/anak-layar-awal`.
+
+**Hasil (2 Januari 2027):** 295 tes lolos, `tsc` dan build bersih, lint tetap 9 galat lama. Di 375x667 Profil tamu tidak menggulir dan semua tombol minimal 56 px. Profil akun menggulir 31 px.
+
+**Diperbaiki sesudah tinjauan:**
+
+- Keluar akun yang lambat, lalu tombol kembali ditekan, dulu memundurkan aplikasi sekali lagi. `useSheetClose` sekarang hanya mundur kalau lembarnya masih ada di alamat.
+- Alamat dengan parameter lain, misalnya `?fbclid=`, membuat tombol Profil tidak bereaksi. `openOnce` sekarang hanya menahan ketukan kalau sebuah lembar terbuka (`hasSheet`).
+
+**Teks yang berubah:** nama bawaan "Guest Learner" dihapus. Satu kalimat baru, `learn.profile.signOutFail`: "Kamu belum keluar. Cek internet, lalu coba lagi." / "You are still signed in. Check your connection and try again." Tidak ada kalimat pelajaran yang berubah.
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |
