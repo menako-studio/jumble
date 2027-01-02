@@ -7,7 +7,7 @@
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
-import { authFailure } from '../lib/authForm';
+import { assertSignedOut, authFailure } from '../lib/authForm';
 import { IS_DEMO, getLocalProgress, syncPendingProgress } from '../lib/localProgress.ts';
 import { readItem, writeItem } from '../lib/safeStorage.ts';
 
@@ -35,7 +35,6 @@ interface AuthContextType {
 }
 
 const GUEST_ID_KEY = 'jumble_guest_uid';
-const GUEST_NAME_KEY = 'jumble_guest_name';
 
 function getOrCreateGuestUser(): AppUser {
   let guestId = readItem(GUEST_ID_KEY);
@@ -43,12 +42,8 @@ function getOrCreateGuestUser(): AppUser {
     guestId = 'guest_' + Math.random().toString(36).substring(2, 11);
     writeItem(GUEST_ID_KEY, guestId);
   }
-  const guestName = readItem(GUEST_NAME_KEY) || 'Guest Learner';
-  return {
-    id: guestId,
-    name: guestName,
-    isGuest: true,
-  };
+  // Tamu tidak punya nama. Layar menuliskannya dalam bahasa yang dipakai.
+  return { id: guestId, name: '', isGuest: true };
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -220,9 +215,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const signOut = async () => {
-    if (!IS_DEMO) {
-      await supabase.auth.signOut();
-    }
+    // Gagal melempar, dan penggunanya tetap masuk.
+    if (!IS_DEMO) assertSignedOut(await supabase.auth.signOut());
     const guest = getOrCreateGuestUser();
     setUser(guest);
   };

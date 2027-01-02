@@ -356,7 +356,8 @@
       "best": "Best streak",
       "language": "Language",
       "sound": "Sound",
-      "account": "Create an account or sign in"
+      "account": "Create an account or sign in",
+      "signOutFail": "You are still signed in. Check your connection and try again."
     },
     "toast": {
       "day": "Nice work today!"

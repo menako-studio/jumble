@@ -442,6 +442,13 @@ Di Tahap 5 (PR 19), layar pertama, pertanyaan awal, dan `/akun` pindah ke gaya k
 - `/akun` dibuka dengan langkah untuk orang tua (K16). Layar itu tanpa gambar: tidak ada tokoh yang terbaca sebagai orang tua.
 - Pesan galat berwarna kunyit, bukan merah. Di 375x667, isian dengan dua galat tidak menggulir.
 
+Di PR 20, Profil pindah ke gaya yang sama:
+
+- Profil menjadi lembar selayar penuh, seperti Kalimat hari ini. Alamatnya `/lessons?profil=1`, jadi tombol kembali di HP menutupnya.
+- Tamu ditulis "Tamu" atau "Guest" mengikuti bahasa. Nama bawaan "Guest Learner" dihapus, dan huruf awal di dalam lingkaran dihilangkan.
+- Gagal keluar akun ditulis di atas tombolnya, dan penggunanya tetap masuk.
+- XP dan streak tetap tampil sampai Allan menjawab K3.
+
 ### Sesi yang terputus
 
 Posisi disimpan setiap ganti layar. Masuk lagi ke bagian yang sama melanjutkan dari sana, tanpa dialog. Kalau aplikasi ditutup saat umpan balik tampil, jawabannya dihitung sudah diterima: masuk lagi berarti soal berikutnya, atau percobaan kedua kalau tadi baru salah sekali. Soal terakhir sebuah bagian juga begitu, jadi bagiannya tercatat selesai. Membuka bagian lain memulai sesi baru.

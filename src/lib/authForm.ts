@@ -39,3 +39,8 @@ export function authFailure(err: unknown): AuthFailure {
   if (err instanceof TypeError || (typeof message === 'string' && /failed to fetch|network/i.test(message))) return 'network';
   return 'unknown';
 }
+
+/** `signOut` Supabase tidak melempar. Kalau galatnya diabaikan, layar berkata sudah keluar padahal sesinya masih tersimpan. */
+export function assertSignedOut({ error }: { error: unknown }): void {
+  if (error) throw new Error(authFailure(error), { cause: error });
+}

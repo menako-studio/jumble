@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink, useSearchParams } from 'react-router-dom';
 import { Home, User } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { openOnce, useSheetClose } from '../map/openOnce.ts';
 import { DailyInvite, TodayBar, TodayPanel } from '../map/TodayPanel.tsx';
 import { ProfileModal } from '../profile/ProfileModal';
 
@@ -17,7 +17,10 @@ const navCurrent = 'font-extrabold [--kertas:theme(colors.siang)]';
  */
 export function LearnLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const [profileOpen, setProfileOpen] = useState(false);
+  // Profil hidup di alamat, supaya tombol kembali di HP menutupnya.
+  const [params] = useSearchParams();
+  const profileOpen = params.has('profil');
+  const closeProfile = useSheetClose(profileOpen ? 'profil' : undefined);
 
   return (
     <div className="sesi min-h-dvh bg-kapur font-atkinson text-nila">
@@ -32,10 +35,16 @@ export function LearnLayout({ children }: { children: ReactNode }) {
               <Home aria-hidden="true" className="h-6 w-6 shrink-0" strokeWidth={2.6} />
               {t('learn.nav.learn')}
             </NavLink>
-            <button type="button" onClick={() => setProfileOpen(true)} className={`${navItem} ${navIdle}`}>
+            <Link
+              to="/lessons?profil=1"
+              state={{ fromMap: true }}
+              onClick={openOnce}
+              aria-haspopup="dialog"
+              className={`${navItem} ${navIdle}`}
+            >
               <User aria-hidden="true" className="h-6 w-6 shrink-0" strokeWidth={2.6} />
               {t('learn.nav.profile')}
-            </button>
+            </Link>
           </nav>
         </div>
 
@@ -56,7 +65,7 @@ export function LearnLayout({ children }: { children: ReactNode }) {
         </aside>
       </div>
 
-      <ProfileModal isOpen={profileOpen} onClose={() => setProfileOpen(false)} />
+      <ProfileModal isOpen={profileOpen} onClose={closeProfile} />
     </div>
   );
 }
