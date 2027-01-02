@@ -57,8 +57,8 @@
         ],
         "correctAnswer": "watched",
         "hint": {
-          "id": "watch → watched",
-          "en": "watch → watched"
+          "id": "play → played",
+          "en": "play → played"
         },
         "explanation": {
           "rule": "play → played",
@@ -87,8 +87,8 @@
     {
       "concept": "past-same",
       "rule": {
-        "id": "Bentuknya sama untuk semua orang, tanpa s.",
-        "en": "It is the same for everyone, without s."
+        "id": "Kata kerjanya sama untuk semua orang, tanpa s.",
+        "en": "Everyone uses the same form, without s."
       },
       "example": {
         "words": [
@@ -492,8 +492,8 @@
         "walked"
       ],
       "hint": {
-        "id": "walk → walked",
-        "en": "walk → walked"
+        "id": "play → played",
+        "en": "play → played"
       },
       "explanation": {
         "rule": "play → played",
@@ -796,6 +796,22 @@
     "eated": {
       "id": "Kata *eat* tidak ditambah *ed*. Yang sudah lewat memakai *ate*.",
       "en": "Do not add *ed* to *eat*. For the past, use *ate*."
+    },
+    "played": {
+      "id": "Kata *played* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *play*.",
+      "en": "Use *played* for the past. For habits, use *play*."
+    },
+    "walked": {
+      "id": "Kata *walked* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *walk*.",
+      "en": "Use *walked* for the past. For habits, use *walk*."
+    },
+    "went": {
+      "id": "Kata *went* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *go*.",
+      "en": "Use *went* for the past. For habits, use *go*."
+    },
+    "ate": {
+      "id": "Kata *ate* untuk yang sudah lewat. Untuk kebiasaan, kita pakai *eat*.",
+      "en": "Use *ate* for the past. For habits, use *eat*."
     }
   },
   "canDo": {

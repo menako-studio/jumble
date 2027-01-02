@@ -388,12 +388,37 @@ test('foto: setiap adegan berubah saat kalimatnya benar', () => {
   }
 });
 
-test('foto: yang ditonton dan dilihat berdua tidak tertutup pemainnya', () => {
+test('foto: TV yang ditonton berdua tidak tertutup pemainnya', () => {
   for (const scene of photos.filter(({ decor }) => decor?.includes('tv'))) {
     const nearest = Math.max(...placeCast(scene));
     // TV-nya selebar 112 dan digambar di x 62.
     assert.ok(62 + nearShift(scene, 'tv') - 56 - nearest >= 40, JSON.stringify(scene.cast));
   }
+});
+
+test('foto: telunjuk tidak menyentuh yang dilihat, dan kucingnya utuh di dalam foto', () => {
+  const looking = photos.filter(({ cast }) => cast[0].pose === 'lihat');
+  assert.equal(looking.length, 2);
+  for (const scene of looking) {
+    const [watcher, cat] = placeCast(scene);
+    // Ujung telunjuk kira-kira 28 dari pergelangannya.
+    const finger = watcher + stanceOf(scene.cast[0].who, 'lihat', 'kiri').right.at[0] + 28;
+    // Paruh burung di x 43. Kucing besar: telinganya 55 ke kiri dan ekornya 86 ke kanan dari tengahnya.
+    assert.ok(finger < (cat === undefined ? 43 : cat - 55), JSON.stringify(scene.cast));
+    if (cat !== undefined) assert.ok(cat + 86 <= 170, 'ekor kucing');
+  }
+});
+
+test('foto: yang berjalan berdua tidak saling menutupi, dan penyapu tidak di depan kasurnya', () => {
+  const walking = photos.filter(({ cast }) => cast.length === 2 && cast.every(({ pose }) => pose === 'jalan'));
+  assert.equal(walking.length, 2);
+  for (const scene of walking) {
+    const [behind, ahead] = placeCast(scene);
+    assert.ok(ahead - behind >= 100, JSON.stringify(scene.cast));
+  }
+  const sweeping = photos.find(({ decor }) => decor?.includes('kamar'))!;
+  // Kasurnya mulai di x 0.
+  assert.ok(placeCast(sweeping)[0] + 44 <= 0);
 });
 
 test('melihat: telunjuknya ke kanan atas, ke yang dilihat', () => {
