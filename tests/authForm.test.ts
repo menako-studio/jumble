@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { authFailure, validateCredentials } from '../src/lib/authForm.ts';
+import { assertSignedOut, authFailure, validateCredentials } from '../src/lib/authForm.ts';
 
 test('validateCredentials: kosong dan salah bentuk', () => {
   assert.deepEqual(validateCredentials('', ''), { email: 'required', password: 'required' });
@@ -28,4 +28,10 @@ test('authFailure: jaringan putus, kode yang sudah dipetakan, dan yang tak diken
   assert.equal(authFailure(new Error('exists')), 'exists');
   assert.equal(authFailure({}), 'unknown');
   assert.equal(authFailure(null), 'unknown');
+});
+
+test('keluar yang ditolak server tidak dianggap berhasil', () => {
+  // `signOut` Supabase tidak melempar: galatnya dikembalikan, dan sesinya tetap tersimpan.
+  assert.throws(() => assertSignedOut({ error: new TypeError('Failed to fetch') }), /network/);
+  assert.doesNotThrow(() => assertSignedOut({ error: null }));
 });
