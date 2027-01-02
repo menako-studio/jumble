@@ -63,7 +63,7 @@ function Yard({ decor }: PlaceProps) {
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
 function Home({ decor }: PlaceProps) {
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') ? null : decor.includes('kursi') ? -66 : 0;
+  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') ? null : decor.includes('kursi') ? -66 : 0;
   return (
     <>
       <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#CDE6CF" />

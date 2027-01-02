@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Who } from '../../content/schema.ts';
 import type { Ink } from './Actor.tsx';
+import { useSwing } from './beat.ts';
 import { Cut, Fold } from './Cut.tsx';
 import { CLOTH, HAIR, INK, SKIN } from './paper.ts';
 import type { Point, Tones } from './paper.ts';
@@ -61,6 +62,7 @@ function Milk({ ink }: { ink: Ink }) {
 
 /** Televisi yang sedang menyala. */
 function Television({ ink }: { ink: Ink }) {
+  const swing = useSwing();
   return (
     <>
       <Cut at={[[-26, -122], [-22, -124], [0, -92], [-5, -90]]} fill={ink(INK)} bulge={0} />
@@ -70,7 +72,9 @@ function Television({ ink }: { ink: Ink }) {
       <Cut at={[[-56, -94], [56, -95], [56, -8], [-56, -8]]} fill={ink(CLOTH.nila[0])} bulge={0} />
       <Cut at={[[44, -95], [56, -95], [56, -8], [44, -8]]} fill={ink(CLOTH.nila[1])} bulge={0} />
       <Cut at={[[-47, -85], [38, -86], [38, -18], [-47, -17]]} fill={ink('#F7E0B5')} bulge={0} />
-      <Cut at={[[8, -76], [20, -79], [28, -70], [24, -59], [11, -58], [4, -66]]} fill={ink(CLOTH.merah[0])} />
+      <g transform={`translate(${(-44 * swing).toFixed(1)} 0)`}>
+        <Cut at={[[8, -76], [20, -79], [28, -70], [24, -59], [11, -58], [4, -66]]} fill={ink(CLOTH.merah[0])} />
+      </g>
       <Cut at={[[-47, -40], [-22, -58], [2, -36], [18, -46], [38, -34], [38, -18], [-47, -17]]} fill={ink(CLOTH.daun[0])} bulge={0} />
       {[-72, -56].map((y) => (
         <Cut key={y} at={[[46, y - 5], [53, y - 5], [53, y + 4], [46, y + 4]]} fill={ink(CLOTH.kunyit[0])} />
@@ -96,7 +100,97 @@ function Fish({ ink }: { ink: Ink }) {
   );
 }
 
-const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish };
+/** Teko air bening. */
+function Jug({ ink }: { ink: Ink }) {
+  return (
+    <>
+      <Cut at={[[22, -76], [48, -72], [46, -28], [20, -22], [20, -32], [37, -36], [38, -64], [22, -66]]} fill={ink('#6FB0C6')} bulge={0} />
+      <Cut at={[[-32, -98], [-20, -92], [24, -92], [20, -78], [27, -8], [20, 0], [-22, 0], [-28, -8], [-21, -78]]} fill={ink('#6FB0C6')} bulge={0} />
+      <Cut at={[[-17, -58], [17, -60], [21, -9], [16, -6], [-18, -6], [-22, -9]]} fill={ink('#CDEBF3')} bulge={0} />
+      <Cut at={[[-17, -58], [-4, -62], [8, -57], [17, -60], [17, -53], [-17, -51]]} fill={ink('#FFFFFF')} bulge={0} />
+    </>
+  );
+}
+
+/** Panci sayur di atas kompor yang menyala, dengan uap. (0, 0) = alas kompor. */
+function Pot({ ink }: { ink: Ink }) {
+  const swing = useSwing();
+  return (
+    <>
+      {[-14, 12].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${(-76 - 8 * (i ? swing : 1 - swing)).toFixed(1)})`}>
+          <Cut at={[[-4, 0], [-9, -11], [0, -20], [-5, -32], [5, -21], [-1, -11], [5, 0]]} fill={ink('#FFFFFF')} />
+        </g>
+      ))}
+      <Cut at={[[-46, -14], [46, -14], [50, 0], [-50, 0]]} fill={ink(CLOTH.nila[0])} bulge={0} />
+      {[-20, 0, 20].map((x) => (
+        <Cut key={x} at={[[x - 8, -14], [x - 5, -22], [x, -28], [x + 5, -21], [x + 8, -14]]} fill={ink(CLOTH.kunyit[0])} />
+      ))}
+      <Cut at={[[-54, -56], [-36, -58], [-36, -48], [-54, -48]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[36, -58], [54, -56], [54, -48], [36, -48]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[-32, -68], [-16, -73], [2, -69], [18, -74], [32, -68], [30, -58], [-30, -58]]} fill={ink('#8FD3A6')} />
+      <Cut at={[[-40, -65], [18, -65], [18, -24], [-34, -24]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+      <Cut at={[[18, -65], [40, -65], [34, -24], [18, -24]]} fill={ink(CLOTH.merah[1])} bulge={0} />
+    </>
+  );
+}
+
+/** Kasur dilihat dari kakinya: kepala ranjang, lalu bantal. Selimutnya datang bersama yang tidur. */
+export function Bed() {
+  return (
+    <>
+      <Cut at={[[-96, -196], [0, -210], [96, -196], [96, -20], [-96, -20]]} fill={WOOD[0]} bulge={0} />
+      <Cut at={[[78, -199], [96, -196], [96, -20], [78, -20]]} fill={WOOD[1]} bulge={0} />
+      <Cut at={[[-76, -172], [-60, -182], [58, -183], [77, -171], [80, -112], [-80, -110]]} fill="#FFFFFF" />
+      <Cut at={[[-84, -118], [84, -118], [90, 2], [-90, 2]]} fill="#D5DEEC" bulge={0} />
+      {[-94, 80].map((x) => (
+        <Cut key={x} at={[[x, -30], [x + 14, -30], [x + 13, 10], [x + 1, 10]]} fill={WOOD[1]} bulge={0} />
+      ))}
+    </>
+  );
+}
+
+/** Tanda tidur: dua huruf z dari kertas yang naik turun bersama napasnya. */
+export function Snore() {
+  const swing = useSwing();
+  const z: Point[] = [[-11, -12], [11, -12], [11, -6], [-2, 7], [11, 7], [11, 13], [-12, 13], [-12, 7], [1, -6], [-11, -6]];
+  return [0, 1].map((i) => (
+    <g key={i} transform={`translate(${i * 24} ${(-i * 26 - 7 * swing).toFixed(1)}) scale(${i ? 1.25 : 0.85})`}>
+      <Cut at={z} fill={CLOTH.nila[0]} bulge={0} />
+    </g>
+  ));
+}
+
+/** Anjing tidur menelungkup, kepalanya di atas kaki depan. (0, 0) = tanah di tengahnya. */
+export function SleepingDog() {
+  const swing = useSwing();
+  return (
+    <>
+      <Cut at={[[70, -12], [98, -10], [112, -24], [118, -18], [106, 0], [70, 2]]} fill={DOG[1]} />
+      <g transform={`scale(1 ${(1 + 0.06 * swing).toFixed(3)})`}>
+        <Fold at={[[-44, -50], [-8, -68], [42, -66], [78, -44], [86, -12], [74, 0], [-52, 0]]} from={2} to={5} crease={[[40, -28]]} fill={DOG} />
+      </g>
+      <Cut at={[[36, -28], [64, -24], [68, -2], [26, 1], [22, -10]]} fill={DOG[1]} />
+      <Cut at={[[-98, -10], [-30, -12], [-26, 1], [-98, 1]]} fill="#F3E2C8" />
+      <Fold
+        at={[[-82, -74], [-52, -78], [-34, -62], [-32, -32], [-46, -12], [-76, -8], [-100, -16], [-106, -30], [-94, -44]]}
+        from={1}
+        to={5}
+        crease={[[-62, -32], [-58, -54]]}
+        fill={DOG}
+      />
+      <Cut at={[[-108, -32], [-88, -38], [-74, -26], [-78, -10], [-98, -9], [-109, -18]]} fill="#F3E2C8" />
+      <Cut at={[[-112, -32], [-100, -36], [-96, -26], [-104, -21], [-112, -24]]} fill={INK} />
+      <Cut at={[[-86, -48], [-78, -43], [-69, -48], [-71, -43], [-78, -38], [-84, -43]]} fill={INK} bulge={0} />
+      <Cut at={[[-58, -76], [-38, -70], [-24, -46], [-28, -24], [-42, -30], [-52, -52]]} fill={DOG[1]} />
+      <g transform="translate(-56 -104)">
+        <Snore />
+      </g>
+    </>
+  );
+}
+
+const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish, air: Jug, panci: Pot };
 
 /** Pemain yang bukan orang. */
 export function Thing({ who, ink }: { who: Who; ink: Ink }) {
@@ -169,6 +263,13 @@ export function Kennel() {
     </>
   );
 }
+
+/** Bola karet seukuran tangan. (0, 0) = tengahnya. */
+export const Rubber = ({ ink }: { ink: Ink }) => (
+  <g transform="translate(0 17) scale(0.42)">
+    <Ball ink={ink} />
+  </g>
+);
 
 /** Bola karet merah dengan satu pita putih. */
 function Ball({ ink }: { ink: Ink }) {

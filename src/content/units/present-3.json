@@ -3,14 +3,14 @@
   "tense": "present",
   "intro": {
     "id": "Hari ini kamu belajar bercerita tentang yang sedang terjadi.",
-    "en": "Today you learn to say what is happening now."
+    "en": "Today you will learn to say what is happening now."
   },
   "learn": [
     {
       "concept": "ing-form",
       "rule": {
-        "id": "Sedang terjadi: kata kerja + ing.",
-        "en": "Happening now: verb + ing."
+        "id": "Sedang terjadi? Kata kerjanya ditambah ing.",
+        "en": "Happening now: the verb takes ing."
       },
       "example": {
         "words": [
@@ -39,20 +39,49 @@
         ],
         "correctAnswer": "playing",
         "hint": {
-          "id": "play → playing"
+          "id": "play → playing",
+          "en": "play → playing"
         },
         "explanation": {
           "rule": "play → playing",
-          "detailedReason": "For something happening now, the verb ends in ing.",
-          "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
+          "detailedReason": "For something happening now, we add *ing* to the verb.",
+          "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya ditambah *ing*."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "rani",
+              "pose": "main-game",
+              "mood": "senang"
+            }
+          ],
+          "subject": 1,
+          "now": true
+        }
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "pantul",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "now": true,
+        "meet": {
+          "id": "Kalimat seperti ini untuk yang sedang kamu lakukan sekarang. *Now* artinya sekarang.",
+          "en": "Use sentences like this for things you are doing right now."
         }
       }
     },
     {
       "concept": "ing-am",
       "rule": {
-        "id": "I pakai am + kata-ing.",
-        "en": "With I: am + -ing word."
+        "id": "Kalau I, pakai am sebelum kata kerjanya.",
+        "en": "With I, use am before the verb."
       },
       "example": {
         "words": [
@@ -82,20 +111,44 @@
         ],
         "correctAnswer": "am",
         "hint": {
-          "id": "I → am + -ing"
+          "id": "I → am",
+          "en": "I → am"
         },
         "explanation": {
-          "rule": "I → am + -ing",
-          "detailedReason": "With I, we say am and then the -ing word.",
-          "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+          "rule": "I → am",
+          "detailedReason": "With *I*, we use *am* before the verb.",
+          "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "rani",
+              "pose": "makan",
+              "mood": "senang"
+            }
+          ],
+          "subject": 1,
+          "now": true
         }
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "baca"
+          }
+        ],
+        "subject": 1,
+        "now": true
       }
     },
     {
       "concept": "ing-is",
       "rule": {
-        "id": "She, he, it: is + kata-ing.",
-        "en": "She, he, it: is + -ing word."
+        "id": "Kalau she, he, atau it, pakai is.",
+        "en": "With she, he or it, use is."
       },
       "example": {
         "words": [
@@ -125,20 +178,48 @@
         ],
         "correctAnswer": "is",
         "hint": {
-          "id": "she, he, it → is + -ing"
+          "id": "she, he, it → is",
+          "en": "she, he, it → is"
         },
         "explanation": {
-          "rule": "she, he, it → is + -ing",
-          "detailedReason": "With she, he or it, we say is and then the -ing word.",
-          "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+          "rule": "she, he, it → is",
+          "detailedReason": "With *she*, *he* or *it*, we use *is*.",
+          "detailedReason_id": "Kalau *she*, *he*, atau *it*, kita pakai *is*."
+        },
+        "scene": {
+          "place": "halaman",
+          "cast": [
+            {
+              "who": "bayu",
+              "pose": "pantul",
+              "mood": "senang"
+            }
+          ],
+          "subject": 1,
+          "now": true
         }
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tidur",
+            "mood": "tidur"
+          }
+        ],
+        "subject": 1,
+        "now": true,
+        "decor": [
+          "kasur"
+        ]
       }
     },
     {
       "concept": "ing-are",
       "rule": {
-        "id": "You, we, they: are + kata-ing.",
-        "en": "You, we, they: are + -ing word."
+        "id": "Kalau you, we, atau they, pakai are.",
+        "en": "With you, we or they, use are."
       },
       "example": {
         "words": [
@@ -168,13 +249,46 @@
         ],
         "correctAnswer": "are",
         "hint": {
-          "id": "you, we, they → are + -ing"
+          "id": "you, we, they → are",
+          "en": "you, we, they → are"
         },
         "explanation": {
-          "rule": "you, we, they → are + -ing",
-          "detailedReason": "With you, we or they, we say are and then the -ing word.",
-          "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+          "rule": "you, we, they → are",
+          "detailedReason": "With *you*, *we* or *they*, we use *are*.",
+          "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
+        },
+        "scene": {
+          "place": "rumah",
+          "cast": [
+            {
+              "who": "sifa",
+              "pose": "baca"
+            },
+            {
+              "who": "rani",
+              "pose": "baca"
+            }
+          ],
+          "subject": 2,
+          "now": true
         }
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "makan",
+            "mood": "senang"
+          },
+          {
+            "who": "sifa",
+            "pose": "makan",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "now": true
       }
     }
   ],
@@ -194,12 +308,24 @@
       ],
       "correctAnswer": "reading",
       "hint": {
-        "id": "play → playing"
+        "id": "play → playing",
+        "en": "play → playing"
       },
       "explanation": {
         "rule": "play → playing",
-        "detailedReason": "For something happening now, the verb ends in ing.",
-        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
+        "detailedReason": "For something happening now, we add *ing* to the verb.",
+        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya ditambah *ing*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "baca"
+          }
+        ],
+        "subject": 1,
+        "now": true
       }
     },
     {
@@ -217,12 +343,24 @@
       ],
       "correctAnswer": "is",
       "hint": {
-        "id": "she, he, it → is + -ing"
+        "id": "the dog = it → is",
+        "en": "the dog = it → is"
       },
       "explanation": {
-        "rule": "she, he, it → is + -ing",
-        "detailedReason": "With she, he or it, we say is and then the -ing word.",
-        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+        "rule": "she, he, it → is",
+        "detailedReason": "*The dog* is the same as *it*, so we use *is*.",
+        "detailedReason_id": "*The dog* sama dengan *it*, jadi kita pakai *is*."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "anjing",
+            "mood": "tidur"
+          }
+        ],
+        "subject": 1,
+        "now": true
       }
     },
     {
@@ -240,12 +378,33 @@
       ],
       "correctAnswer": "They are playing.",
       "hint": {
-        "id": "you, we, they → are + -ing"
+        "id": "you, we, they → are",
+        "en": "you, we, they → are"
       },
       "explanation": {
-        "rule": "you, we, they → are + -ing",
-        "detailedReason": "With you, we or they, we say are and then the -ing word.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+        "rule": "you, we, they → are",
+        "detailedReason": "With *you*, *we* or *they*, we use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
+      },
+      "meaning": {
+        "id": "Mereka sedang bermain."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "main-game",
+            "mood": "senang"
+          },
+          {
+            "who": "sifa",
+            "pose": "main-game",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "now": true
       }
     },
     {
@@ -263,12 +422,27 @@
       ],
       "correctAnswer": "am",
       "hint": {
-        "id": "I → am + -ing"
+        "id": "I → am",
+        "en": "I → am"
       },
       "explanation": {
-        "rule": "I → am + -ing",
-        "detailedReason": "With I, we say am and then the -ing word.",
-        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+        "rule": "I → am",
+        "detailedReason": "With *I*, we use *am* before the verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "minum-air"
+          }
+        ],
+        "subject": 1,
+        "now": true,
+        "decor": [
+          "air"
+        ]
       }
     },
     {
@@ -277,7 +451,7 @@
       "concepts": [
         "ing-is"
       ],
-      "prompt": "Say that he is eating now.",
+      "prompt": "Talk about Bayu right now. In his hand: a bowl of rice.",
       "prompt_id": "Dia sedang makan.",
       "correctAnswer": [
         "He",
@@ -291,12 +465,25 @@
         "eating"
       ],
       "hint": {
-        "id": "she, he, it → is + -ing"
+        "id": "she, he, it → is",
+        "en": "she, he, it → is"
       },
       "explanation": {
-        "rule": "she, he, it → is + -ing",
-        "detailedReason": "With she, he or it, we say is and then the -ing word.",
-        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+        "rule": "she, he, it → is",
+        "detailedReason": "With *she*, *he* or *it*, we use *is*.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kita pakai *is*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "bayu",
+            "pose": "makan",
+            "mood": "senang"
+          }
+        ],
+        "subject": 1,
+        "now": true
       }
     }
   ],
@@ -316,9 +503,26 @@
       ],
       "correctAnswer": "are",
       "explanation": {
-        "rule": "you, we, they → are + -ing",
-        "detailedReason": "With you, we or they, we say are and then the -ing word.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+        "rule": "you, we, they → are",
+        "detailedReason": "With *you*, *we* or *they*, we use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tendang",
+            "mood": "senang"
+          },
+          {
+            "who": "rani",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "now": true
       }
     },
     {
@@ -337,8 +541,30 @@
       "correctAnswer": "watching",
       "explanation": {
         "rule": "play → playing",
-        "detailedReason": "For something happening now, the verb ends in ing.",
-        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya berakhiran ing."
+        "detailedReason": "For something happening now, we add *ing* to the verb.",
+        "detailedReason_id": "Untuk yang sedang terjadi, kata kerjanya ditambah *ing*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tonton",
+            "mood": "senang",
+            "face": "kanan"
+          },
+          {
+            "who": "bayu",
+            "pose": "tonton",
+            "mood": "senang",
+            "face": "kanan"
+          }
+        ],
+        "subject": 2,
+        "now": true,
+        "decor": [
+          "tv"
+        ]
       }
     },
     {
@@ -356,9 +582,25 @@
       ],
       "correctAnswer": "is",
       "explanation": {
-        "rule": "she, he, it → is + -ing",
-        "detailedReason": "With she, he or it, we say is and then the -ing word.",
-        "detailedReason_id": "Kalau she, he, atau it, kita pakai is lalu kata-ing."
+        "rule": "she, he, it → is",
+        "detailedReason": "With *she*, *he* or *it*, we use *is*.",
+        "detailedReason_id": "Kalau *she*, *he*, atau *it*, kita pakai *is*."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "masak",
+            "mood": "senang",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "now": true,
+        "decor": [
+          "panci"
+        ]
       }
     },
     {
@@ -370,15 +612,31 @@
       "prompt": "Which sentence is right?",
       "prompt_id": "Kalimat mana yang benar?",
       "options": [
-        "I is reading.",
-        "I am reading.",
-        "I are reading."
+        "I is going to school.",
+        "I am going to school.",
+        "I are going to school."
       ],
-      "correctAnswer": "I am reading.",
+      "correctAnswer": "I am going to school.",
       "explanation": {
-        "rule": "I → am + -ing",
-        "detailedReason": "With I, we say am and then the -ing word.",
-        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+        "rule": "I → am",
+        "detailedReason": "With *I*, we use *am* before the verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+      },
+      "meaning": {
+        "id": "Aku sedang pergi ke sekolah."
+      },
+      "scene": {
+        "place": "jalan",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "jalan",
+            "prop": "tas",
+            "face": "kanan"
+          }
+        ],
+        "subject": 1,
+        "now": true
       }
     },
     {
@@ -387,7 +645,7 @@
       "concepts": [
         "ing-are"
       ],
-      "prompt": "Say that they are playing football.",
+      "prompt": "Talk about Bayu and Sifa right now. Their game: football.",
       "prompt_id": "Mereka sedang bermain bola.",
       "correctAnswer": [
         "They",
@@ -403,9 +661,26 @@
         "They"
       ],
       "explanation": {
-        "rule": "you, we, they → are + -ing",
-        "detailedReason": "With you, we or they, we say are and then the -ing word.",
-        "detailedReason_id": "Kalau you, we, atau they, kita pakai are lalu kata-ing."
+        "rule": "you, we, they → are",
+        "detailedReason": "With *you*, *we* or *they*, we use *are*.",
+        "detailedReason_id": "Kalau *you*, *we*, atau *they*, kita pakai *are*."
+      },
+      "scene": {
+        "place": "halaman",
+        "cast": [
+          {
+            "who": "sifa",
+            "pose": "tendang",
+            "mood": "senang"
+          },
+          {
+            "who": "bayu",
+            "pose": "tendang",
+            "mood": "senang"
+          }
+        ],
+        "subject": 2,
+        "now": true
       }
     },
     {
@@ -414,7 +689,7 @@
       "concepts": [
         "ing-am"
       ],
-      "prompt": "Say that you are drinking milk.",
+      "prompt": "Talk about yourself right now. In your glass: milk.",
       "prompt_id": "Aku sedang minum susu.",
       "correctAnswer": [
         "I",
@@ -430,10 +705,77 @@
         "milk"
       ],
       "explanation": {
-        "rule": "I → am + -ing",
-        "detailedReason": "With I, we say am and then the -ing word.",
-        "detailedReason_id": "Kalau I, kita pakai am lalu kata-ing."
+        "rule": "I → am",
+        "detailedReason": "With *I*, we use *am* before the verb.",
+        "detailedReason_id": "Kalau *I*, kita pakai *am* sebelum kata kerjanya."
+      },
+      "scene": {
+        "place": "rumah",
+        "cast": [
+          {
+            "who": "rani",
+            "pose": "minum"
+          }
+        ],
+        "subject": 1,
+        "now": true,
+        "decor": [
+          "susu"
+        ]
       }
+    }
+  ],
+  "look": "kampung",
+  "wordNotes": {
+    "play": {
+      "id": "Kata *play* belum ditambah *ing*.",
+      "en": "*Play* still needs *ing*."
+    },
+    "read": {
+      "id": "Kata *read* belum ditambah *ing*.",
+      "en": "*Read* still needs *ing*."
+    },
+    "watch": {
+      "id": "Kata *watch* belum ditambah *ing*.",
+      "en": "*Watch* still needs *ing*."
+    },
+    "reads": {
+      "id": "Kata *reads* dipakai untuk kebiasaan, bukan untuk yang sedang terjadi.",
+      "en": "Use *reads* for habits, not for something happening now."
+    },
+    "watches": {
+      "id": "Kata *watches* dipakai untuk kebiasaan, bukan untuk yang sedang terjadi.",
+      "en": "Use *watches* for habits, not for something happening now."
+    },
+    "am": {
+      "id": "Kata *am* dipakai dengan *I*.",
+      "en": "Use *am* with *I*."
+    },
+    "is": {
+      "id": "Kata *is* dipakai dengan *she*, *he*, dan *it*.",
+      "en": "Use *is* with *she*, *he* and *it*."
+    },
+    "are": {
+      "id": "Kata *are* dipakai dengan *you*, *we*, dan *they*.",
+      "en": "Use *are* with *you*, *we* and *they*."
+    }
+  },
+  "canDo": {
+    "id": "Sekarang kamu bisa bercerita tentang yang sedang terjadi.",
+    "en": "Now you can talk about what is happening."
+  },
+  "rewards": [
+    {
+      "item": "panci",
+      "sentence": "She is cooking."
+    },
+    {
+      "item": "air",
+      "sentence": "I am drinking water."
+    },
+    {
+      "item": "buku",
+      "sentence": "She is reading a book."
     }
   ]
 }

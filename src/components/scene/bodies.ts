@@ -1,6 +1,7 @@
 // Ukuran badan, pose, dan letak pemain. Modul murni; gambarnya ada di Actor.tsx.
 // Pose ditulis sebagai tujuan pergelangan tangan. Siku dihitung, jadi tangan tidak pernah lepas.
 import type { Decor, Pose, Scene, Who } from '../../content/schema.ts';
+import { ACT_BEATS } from '../../learn/scene.ts';
 import { BUN, FRINGE, SCARF, SHORT_HAIR, SHORT_SCARF } from './heads.ts';
 import { FRAME, lerp } from './paper.ts';
 import type { Point } from './paper.ts';
@@ -89,7 +90,7 @@ export interface Foot {
 }
 
 /** Benda yang baru ada bersama posenya. */
-export type Held = 'bola' | 'gelas' | 'buku' | 'game';
+export type Held = 'bola' | 'gelas' | 'buku' | 'game' | 'karet' | 'air' | 'mangkuk' | 'sendok';
 
 export interface Stance {
   /** Seberapa tinggi seluruh badan terangkat dari tanah. */
@@ -105,7 +106,11 @@ export interface Stance {
   sit: boolean;
   /** Kedua kaki menghadap ke kanan. */
   walk: boolean;
+  /** Berbaring di kasur, di bawah selimut. */
+  lie: boolean;
   holds: Held | undefined;
+  /** Seberapa jauh bolanya dari tempat diamnya. */
+  thing: Point;
 }
 
 export type Side = 'kiri' | 'kanan';
@@ -127,12 +132,21 @@ interface PoseGoal {
   right: ArmGoal;
   sit?: true;
   walk?: true;
+  lie?: true;
   holds?: Held;
+  thing?: Point;
+  /** Sikap yang bergantian selama kegiatannya berjalan. Kalau hanya satu, bergantian dengan pose diamnya. */
+  moves?: readonly Partial<PoseGoal>[];
 }
 
 const HOLD: Point = [0.64, 0.72];
 const HANG: ArmGoal = { out: [0.2, 0.95] };
 const STAND: readonly [Foot, Foot] = [{ x: -0.2, y: 0, toe: 0 }, { x: 0.25, y: 0, toe: 0 }];
+/** Turunnya badan anak yang berbaring: kepalanya sampai di bantal. */
+const LIE = -32;
+
+/** Gelasnya turun di antara dua teguk. */
+const SIP: Partial<PoseGoal> = { right: { chest: [24, 12], hand: 'genggam', palm: 10, front: true }, head: 2 };
 
 // `tunjuk` dan `ajak` mengarah ke pemain pertama, yang selalu ada di kiri.
 const POSES: Record<Pose, (side: Side) => PoseGoal> = {
@@ -179,31 +193,71 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
   // Dua pemain berhadapan dan menendang satu bola di tengah.
   tendang: (side) => {
     const wide: ArmGoal = { out: [0.34, 0.7], hand: 'buka' };
-    const kick: readonly [Foot, Foot] = [{ x: -0.1, y: 0, toe: 0 }, { x: 0.6, y: 0.24, toe: -25 }];
-    return side === 'kiri'
-      ? { lean: -5, turn: 12, feet: kick, left: wide, right: wide, holds: 'bola' }
-      : { lean: 5, turn: -12, feet: [{ x: -0.6, y: 0.24, toe: 25 }, { x: 0.1, y: 0, toe: 0 }], left: wide, right: wide, holds: 'bola' };
+    const near: Point = [-34, 0];
+    const far: Point = [34, 0];
+    if (side === 'kiri') {
+      const kick: readonly [Foot, Foot] = [{ x: -0.1, y: 0, toe: 0 }, { x: 0.6, y: 0.24, toe: -25 }];
+      return { lean: -5, turn: 12, feet: kick, left: wide, right: wide, holds: 'bola', moves: [{ thing: near }, { thing: far, feet: STAND, lean: 2 }] };
+    }
+    const kick: readonly [Foot, Foot] = [{ x: -0.6, y: 0.24, toe: 25 }, { x: 0.1, y: 0, toe: 0 }];
+    return { lean: 5, turn: -12, feet: kick, left: wide, right: wide, holds: 'bola', moves: [{ thing: near, feet: STAND, lean: -2 }, { thing: far }] };
   },
-  minum: () => ({ left: HANG, right: { chest: [14, -11], hand: 'genggam', palm: 20, front: true }, holds: 'gelas' }),
+  minum: () => ({ left: HANG, right: { chest: [14, -11], hand: 'genggam', palm: 20, front: true }, holds: 'gelas', moves: [SIP] }),
+  'minum-air': () => ({ left: HANG, right: { chest: [14, -11], hand: 'genggam', palm: 20, front: true }, holds: 'air', moves: [SIP] }),
   'angkat-gelas': () => ({ left: HANG, right: { out: [0.5, 0.1], hand: 'genggam', palm: -20, front: true }, holds: 'gelas' }),
   baca: () => ({
     left: { chest: [-22, 8], palm: -20, front: true },
     right: { chest: [22, 8], palm: 20, front: true },
     holds: 'buku',
+    moves: [{ turn: -7, head: -2 }, { turn: 7, head: 3 }],
   }),
   'main-game': () => ({
     sit: true,
     left: { chest: [-27, 3], palm: -20, front: true },
     right: { chest: [27, 3], palm: 20, front: true },
     holds: 'game',
+    moves: [
+      { lean: -5, head: -3, left: { chest: [-27, 7], palm: -20, front: true }, right: { chest: [27, -2], palm: 20, front: true } },
+      { lean: 5, head: 3, left: { chest: [-27, -2], palm: -20, front: true }, right: { chest: [27, 7], palm: 20, front: true } },
+    ],
   }),
-  tonton: () => ({ sit: true, left: { out: [0.28, 0.7] }, right: { out: [0.28, 0.7] } }),
+  tonton: () => ({ sit: true, left: { out: [0.28, 0.7] }, right: { out: [0.28, 0.7] }, moves: [{ lean: -3, head: -3 }, { lean: 3, head: 4 }] }),
   jalan: () => ({
     walk: true,
     lean: 4,
     feet: [{ x: -0.44, y: 0.08, toe: 28 }, { x: 0.44, y: 0, toe: -12 }],
     left: { out: [0.3, 0.84] },
     right: { out: [0.5, 0.6], palm: -15 },
+    moves: [
+      { lift: 3, feet: [{ x: 0.05, y: 0, toe: 0 }, { x: -0.05, y: 0.16, toe: 20 }], left: { out: [0.34, 0.8] }, right: { out: [0.34, 0.8] } },
+      { feet: [{ x: 0.44, y: 0, toe: -12 }, { x: -0.44, y: 0.08, toe: 28 }], left: { out: [0.5, 0.6], palm: 15 }, right: { out: [0.3, 0.84] } },
+    ],
+  }),
+  // Bola karet di bawah telapak tangan, lalu di tanah.
+  pantul: () => ({
+    lean: 3,
+    head: 4,
+    left: { out: [0.34, 0.72], hand: 'buka' },
+    right: { out: [0.52, 0.5], hand: 'buka', palm: 20, front: true },
+    holds: 'karet',
+    moves: [{ right: { out: [0.52, 0.66], hand: 'buka', palm: 0, front: true }, thing: [0, 1] }],
+  }),
+  tidur: () => ({ lie: true, lift: LIE, head: 9, left: HANG, right: HANG, moves: [{ lift: LIE + 5 }] }),
+  // Mangkuk di tangan kiri; sendoknya bolak-balik ke mulut.
+  makan: () => ({
+    left: { chest: [-13, 14], hand: 'genggam', palm: -60, front: true },
+    right: { chest: [18, -9], hand: 'genggam', palm: 20, front: true },
+    holds: 'mangkuk',
+    moves: [{ right: { chest: [15, 7], hand: 'genggam', palm: 20, front: true }, head: 4 }],
+  }),
+  masak: () => ({
+    left: { chest: [-22, 24], palm: -10 },
+    right: { out: [0.72, -0.18], hand: 'genggam', palm: -10, front: true },
+    holds: 'sendok',
+    moves: [
+      { right: { out: [0.58, -0.1], hand: 'genggam', palm: -10, front: true }, lean: -2 },
+      { right: { out: [0.92, -0.14], hand: 'genggam', palm: -10, front: true }, lean: 3 },
+    ],
   }),
 };
 
@@ -214,9 +268,8 @@ const SIT_HIP = 15;
 
 const TURN = { kiri: -16, kanan: 16 } as const;
 
-export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance {
+function stand(who: Who, goal: PoseGoal, face?: Side): Stance {
   const size = sizeOf(who);
-  const goal = POSES[pose](side);
   const lean = goal.lean ?? 0;
   const arm = (a: ArmGoal, s: -1 | 1): Arm => {
     const shoulder = shoulderAt(size, lean, s);
@@ -235,13 +288,15 @@ export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side): Stance 
     right: arm(goal.right, 1),
     sit: goal.sit ?? false,
     walk: goal.walk ?? false,
+    lie: goal.lie ?? false,
     holds: goal.holds,
+    thing: goal.thing ?? [0, 0],
   };
 }
 
 /** Sikap di antara dua pose. Bentuk tangan, cara duduk, dan benda yang dipegang berganti di tengah jalan. */
 export function blend(a: Stance, b: Stance, p: number): Stance {
-  const { sit, walk, holds } = p < 0.5 ? a : b;
+  const { sit, walk, lie, holds } = p < 0.5 ? a : b;
   const arm = (x: Arm, y: Arm): Arm => ({
     ...(p < 0.5 ? x : y),
     at: [lerp(x.at[0], y.at[0], p), lerp(x.at[1], y.at[1], p)],
@@ -258,8 +313,23 @@ export function blend(a: Stance, b: Stance, p: number): Stance {
     right: arm(a.right, b.right),
     sit,
     walk,
+    lie,
     holds,
+    thing: [lerp(a.thing[0], b.thing[0], p), lerp(a.thing[1], b.thing[1], p)],
   };
+}
+
+/** `beat`: sudah sampai mana kegiatannya. 0 dan `ACT_BEATS` adalah pose diamnya. */
+export function stanceOf(who: Who, pose: Pose, side: Side, face?: Side, beat = 0): Stance {
+  const goal = POSES[pose](side);
+  const { moves } = goal;
+  const frame = (k: number): Stance => {
+    if (!moves || k <= 0 || k >= ACT_BEATS) return stand(who, goal, face);
+    const cycle = moves.length > 1 ? moves : [moves[0], goal];
+    return stand(who, { ...goal, ...cycle[(k - 1) % cycle.length] }, face);
+  };
+  const k = Math.floor(beat);
+  return k === beat ? frame(k) : blend(frame(k), frame(k + 1), (1 - Math.cos(Math.PI * (beat - k))) / 2);
 }
 
 /** Papan pengukur lebih tinggi dari Bayu. */
@@ -283,7 +353,9 @@ const CLOSE: readonly Pose[] = ['tendang', 'baca', 'main-game'];
 const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
 
 /** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
-const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan'];
+const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air'];
+/** Di panggung besar benda itu bergeser sejauh ini ke kanan, karena tempatnya lebih lebar. */
+export const nearShift = ({ now }: Scene, decor: Decor) => (now && NEAR.includes(decor) ? 46 : 0);
 const hasNear = (decor: readonly Decor[]) => decor.some((d) => NEAR.includes(d));
 
 /** Gambar di satu lembar kalender, dalam satuan tiga lembar berjajar. */
@@ -292,11 +364,11 @@ export const PANEL = { width: 154, height: 245 } as const;
 export const panelWidth = ({ cast, decor = [] }: Scene) => (cast.length > 1 || hasNear(decor) || cast[0].pose === 'jalan' ? 242 : 188);
 
 /** Letak mendatar tiap pemain. Dihitung dari adegannya, bukan keadaannya, jadi pemain tidak bergeser. */
-export function placeCast({ cast, decor = [] }: Scene): number[] {
+export function placeCast({ cast, decor = [], now }: Scene): number[] {
   const together = (pose: Pose) => cast.length === 2 && cast.every((item) => item.pose === pose);
   const halves = cast.map(({ who }) => sizeOf(who).shoulder + armOf(sizeOf(who)) * HOLD[0]);
-  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : CLOSE.some(together) ? CLOSE_GAP : GAP;
-  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
+  const gap = together('gandeng') ? halves[0] + halves[1] - 4 : together('lompat') ? JUMP_GAP : now && hasNear(decor) ? 96 : !now && CLOSE.some(together) ? CLOSE_GAP : GAP;
+  const middle = decor.some((d) => BESIDE.includes(d)) ? -66 : decor.includes('panci') ? -50 : hasNear(decor) || cast[0].pose === 'jalan' ? -50 : cast.length === 1 && cast[0].pose === 'tendang' ? -20 : 0;
   return cast.map((_, i) => middle + (i - (cast.length - 1) / 2) * gap);
 }
 

@@ -10,8 +10,12 @@ export type SceneMoment = 'tunggu' | 'terpanggil' | 'benar' | Miss;
 export const MOVE_MS = 500;
 /** Kebiasaan: Senin, Selasa, lalu Rabu, supaya kegiatannya terlihat berulang. */
 export const DAY_MS = 200;
+/** Sedang terjadi: kegiatannya berulang selama ini, lalu berhenti. Gerak otomatis di atas 5 detik butuh tombol jeda. */
+export const ACT_MS = 4000;
+/** Jumlah langkah kegiatan. Langkah 0 dan langkah terakhir sama dengan pose diamnya. */
+export const ACT_BEATS = 8;
 
-/** Lamanya seluruh adegan bergerak. */
+/** Lamanya adegan sampai ke keadaan barunya. Kegiatan yang sedang terjadi tidak ditunggu selesai. */
 export const moveMsOf = (scene: Scene) => MOVE_MS + (scene.habit ? 2 * DAY_MS : 0);
 
 /** Kata-kata sebuah kalimat, tanpa tanda baca di akhirnya. */
