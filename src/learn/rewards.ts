@@ -38,15 +38,17 @@ export interface DailyItem {
 
 /** Contoh Materi sebagai soal susun kata. Kepingnya urut abjad, jadi letaknya tidak membocorkan jawaban. */
 function exampleQuestion(id: string, { concept, example, meaning, scene, check }: LearnScreenData): UnitQuestion {
-  const tiles = [...example.words].sort((a, b) => a.localeCompare(b, 'en'));
-  if (tiles.join(' ') === example.words.join(' ')) tiles.reverse();
+  // Lima tempat selebar "yesterday" tidak muat di layar kecil. Kemarin-nya sudah ada di gambar dan artinya.
+  const words = example.words.filter((word, i) => word !== 'yesterday' || i < example.words.length - 1);
+  const tiles = [...words].sort((a, b) => a.localeCompare(b, 'en'));
+  if (tiles.join(' ') === words.join(' ')) tiles.reverse();
   return {
     id,
     type: 'jumble',
     concepts: [concept],
     prompt: 'Put the words in order.',
     prompt_id: meaning?.id,
-    correctAnswer: example.words,
+    correctAnswer: words,
     jumbledOptions: tiles,
     explanation: check.explanation,
     scene,

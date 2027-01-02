@@ -539,3 +539,12 @@ test('sesi tersimpan dikenali per unit, dan data rusak dianggap tidak ada', () =
   assert.equal(hasSavedSession(raw, 'present-2'), false);
   for (const bad of [null, '', 'rusak', 'null', '{"unit":"present-1"}']) assert.equal(hasSavedSession(bad, 'present-1'), false);
 });
+
+test('isCorrect: "yesterday" boleh di depan atau di belakang, karena keduanya benar', () => {
+  const q: UnitQuestion = { ...jumble, correctAnswer: ['He', 'was', 'tired', 'yesterday'], jumbledOptions: ['He', 'was', 'tired', 'yesterday', 'were'] };
+  assert.equal(isCorrect(q, ['He', 'was', 'tired', 'yesterday']), true);
+  assert.equal(isCorrect(q, ['yesterday', 'He', 'was', 'tired']), true);
+  assert.equal(isCorrect(q, ['yesterday', 'was', 'He', 'tired']), false);
+  assert.equal(isCorrect(q, ['yesterday', 'He', 'were', 'tired']), false);
+  assert.equal(isCorrect(jumble, ['football', 'She', 'plays']), false);
+});

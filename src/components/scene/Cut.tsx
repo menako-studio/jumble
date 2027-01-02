@@ -32,3 +32,10 @@ export function Fold({ at, from, to, crease = [], fill, bulge }: FoldProps) {
     </>
   );
 }
+
+/** Batang lurus dari `a` ke `b`. */
+export function Rod({ a, b, w = 7, fill }: { a: Point; b: Point; w?: number; fill: string }) {
+  const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [x, y] = [((a[1] - b[1]) / long) * (w / 2), ((b[0] - a[0]) / long) * (w / 2)];
+  return <Cut at={[[a[0] + x, a[1] + y], [b[0] + x, b[1] + y], [b[0] - x, b[1] - y], [a[0] - x, a[1] - y]]} fill={fill} bulge={0} />;
+}

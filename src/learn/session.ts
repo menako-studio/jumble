@@ -255,7 +255,11 @@ export function sessionStars(s: Session): number {
 
 export function isCorrect(q: UnitQuestion, answer: string | string[]): boolean {
   if (Array.isArray(q.correctAnswer)) {
-    return Array.isArray(answer) && checkAnswer(answer, q.correctAnswer);
+    if (!Array.isArray(answer)) return false;
+    // "Yesterday he was tired" sama benarnya dengan "He was tired yesterday".
+    const last = q.correctAnswer.at(-1);
+    const front = last === 'yesterday' && answer[0] === last;
+    return checkAnswer(front ? [...answer.slice(1), last] : answer, q.correctAnswer);
   }
   return typeof answer === 'string' && answer === q.correctAnswer;
 }

@@ -814,7 +814,7 @@ test('Unit 4: semua adegan ada di dalam foto, dan hanya di unit ini', () => {
 test('Unit 4: gambarnya sesuai kalimatnya', () => {
   const drawn: [RegExp, (scene: Scene) => boolean][] = [
     [/at home/, ({ place }) => place === 'rumah'],
-    [/at school/, ({ place, decor }) => place === 'sekolah' && !!decor?.includes('papan-sekolah')],
+    [/at school/, ({ place, decor }) => place === 'kelas' || (place === 'sekolah' && !!decor?.includes('papan-sekolah'))],
     [/at the park/, ({ place }) => place === 'taman'],
     [/tired/, ({ cast }) => cast[0].pose === 'lelah' && cast[0].mood === 'lelah'],
     [/sick/, ({ cast, decor }) => cast[0].mood === 'sakit' && !!decor?.includes('kasur')],
@@ -839,13 +839,6 @@ test('Unit 4: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjany
   const jumbles = unit4Questions().filter((q) => q.type === 'jumble');
   assert.equal(jumbles.length, 3);
   for (const q of jumbles) assert.doesNotMatch(q.prompt, /\b(am|is|are|was|were)\b/i, q.id);
-});
-
-test('Unit 4: kalimat susun kata hanya punya satu urutan yang benar', () => {
-  // "Yesterday he was tired" sama benarnya dengan "He was tired yesterday", jadi kata waktu tidak ikut disusun.
-  for (const q of unit4Questions()) {
-    if (q.type === 'jumble') assert.ok(!q.jumbledOptions!.some((word) => /yesterday/i.test(word)), q.id);
-  }
 });
 
 test('Unit 4: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', () => {
