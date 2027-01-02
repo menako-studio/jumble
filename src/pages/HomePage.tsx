@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Onboarding } from '../components/learn/Onboarding';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth.ts';
 import { answeredIntro } from '../learn/progress.ts';
 import { readLearnState } from '../learn/storage.ts';
 

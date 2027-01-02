@@ -136,8 +136,6 @@ export interface Unit {
   learn: LearnScreenData[];
   practice: UnitQuestion[];
   quiz: UnitQuestion[];
-  /** Ada berarti unit memakai tampilan baru, dan semua bidang di bawah ini wajib. */
-  look?: 'kampung';
   /** Penjelasan tiap kata salah untuk umpan balik. Kata di antara tanda bintang digambar tebal. */
   wordNotes?: Record<string, Text>;
   /** Kalimat di layar selesai. */
@@ -522,7 +520,7 @@ export function validateCourse(course: Course, units: Record<string, Unit>): str
       }
     }
 
-    if (unit.look === 'kampung') for (const message of kampungErrors(unit)) fail(message);
+    for (const message of kampungErrors(unit)) fail(message);
   }
 
   return errs;

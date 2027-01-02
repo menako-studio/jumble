@@ -115,8 +115,6 @@ export function KampungMap() {
         isOpen={picking !== null}
         onClose={close}
         label={t('learn.kampung.chooseOne')}
-        showCloseButton={false}
-        variant="fullscreen"
         className={`sesi overflow-y-auto bg-daun font-atkinson ${dark}`}
       >
         {picking && (
@@ -140,8 +138,6 @@ export function KampungMap() {
         isOpen={daily !== null}
         onClose={close}
         label={t('learn.kampung.daily')}
-        showCloseButton={false}
-        variant="fullscreen"
         className="sesi overflow-y-auto overflow-x-hidden bg-kapur font-atkinson font-medium text-nila"
       >
         {daily && <DailySentence item={daily} onDone={setJustBuilt} onClose={close} />}

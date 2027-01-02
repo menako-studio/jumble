@@ -5,7 +5,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BackButton, PaperPage, column } from '../components/session/PaperPage.tsx';
 import { primary, quiet } from '../components/session/paperStyles.ts';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth.ts';
 import { answeredIntro } from '../learn/progress.ts';
 import { readLearnState } from '../learn/storage.ts';
 import { authFailure, validateCredentials } from '../lib/authForm';
