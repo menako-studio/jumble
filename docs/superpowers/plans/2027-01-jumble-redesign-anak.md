@@ -877,6 +877,42 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Teks yang berubah:** nama bawaan "Guest Learner" dihapus. Satu kalimat baru, `learn.profile.signOutFail`: "Kamu belum keluar. Cek internet, lalu coba lagi." / "You are still signed in. Check your connection and try again." Tidak ada kalimat pelajaran yang berubah.
 
+### Tugas 21: Ragam soal (PR 21)
+
+**Hasil:** tiap unit punya empat cara menjawab (pilih kata, pilih kalimat, susun kata, pilih gambar), tiap soal pilihan di Latihan dan Kuis punya tiga pilihan, dan Latihan Unit 2 sampai 6 mengulang satu soal unit sebelumnya.
+
+**Berkas:** `src/content/{schema.ts,index.ts,units/*.json}`, `src/learn/answer.ts`, `src/components/session/{PictureChoices,TaskStage,StageFrame}.tsx`, `src/components/session/useQuestionText.ts`, `src/types/index.ts`, `src/locales/{id,en}/translation.json`.
+
+**Antarmuka:** `expandUnits(course, raw): Record<string, Unit>` di `schema.ts`, dipakai pemuat konten dan tes. `UnitQuestion` punya `wordNotes?` (soal ulangan) dan `pictures?` (pilih gambar).
+
+**Langkah:**
+
+- [x] **1. Bantah rancangannya** sebelum dibangun: tata bahasa, ambiguitas gambar, kecocokan teknis.
+- [x] **2. Tes gagal** di `tests/variety.test.ts`.
+- [x] **3. Bangun** perakitan soal, layar pilih gambar, dan isinya.
+- [x] **4. Periksa** di 320x568, 375x667, dan 1280 px.
+- [x] **5. Tinjau** kode dan teks yang dibaca anak.
+- [x] **6. PR** dengan base `feat/anak-profil`.
+
+**Yang berubah dari usulan awal sesudah dibantah:**
+
+- Catatan kata yang muncul karena pilihan ketiga dulu membenarkan kalimat salah ("Kata *plays* untuk kebiasaan" untuk *We plays*). Catatannya ditulis ulang.
+- Di Unit 4 dan 5 gambar yang benar adalah satu-satunya foto, jadi bisa ditebak tanpa membaca. Sekarang selalu ada paling sedikit dua foto.
+- *don't* dan *Do* belum diajarkan, diganti *was* dan *Was*.
+- Ulangan Unit 6 diganti dari soal *goes/went/go* ke *I ate an apple*, karena catatan "*go* untuk kebiasaan" bertentangan dengan *did not go*.
+
+**Hasil (2 Januari 2027):** 308 tes lolos, `tsc` dan build bersih, lint tetap 9 galat lama. Soal pilih gambar tidak menggulir di 375x667 dan 320x568. Soal kuis tiga kalimat menggulir di 320x568. Belum diuji ke orang dewasa sungguhan atau anak, dan belum ditinjau guru.
+
+**Diperbaiki sesudah tinjauan:**
+
+- Di Unit 2, gambar *I play football* (Rani) juga cocok dengan *She plays football*. Diganti *He watches TV*, dan tes baru menolak gambar salah yang hanya beda orang.
+- Pembaca layar tidak tahu gambar mana yang benar sesudah dua kali salah. Label gambarnya sekarang menyebutnya.
+- Catatan *plays* dan *watches* di Unit 5 sekarang menyebut *she*, *he*, dan *it*.
+
+**Ketukan:** Latihan bertambah satu soal di Unit 1 dan dua di Unit 2 sampai 6. Unit 1 menjadi 37 bila semua benar dan 40 dengan satu salah di kuis (batas 43).
+
+**Teks yang berubah:** daftar pilihan salah baru, kalimat gambar, dan penjelasan kata ada di spec bagian 12. Tidak ada aturan grammar yang berubah. Teks antarmuka baru: `learn.q.pick_scene`, `learn.q.picture`, `learn.q.rightPicture`, `learn.kampung.pictureSays`, `learn.kampung.pictureShown`.
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |

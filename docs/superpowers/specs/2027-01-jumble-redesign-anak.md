@@ -60,7 +60,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 | K12 | Dihapus dari sesi: kartu pembuka unit, toast "Kerja bagus hari ini!", dan ucapan "3 benar berturut-turut". Rangkuman aturan sebelum kuis tetap ada | Mengubah R1 dan R2 di revisi 3. **Menunggu Adib** |
 | K13 | Topik yang masih terkunci tampil dengan nama saja, tanpa 0% | Mengubah panel per topik dari Allan. Ditunjukkan ke Allan lewat demo sesudah desain ini tayang, jadi tidak lagi menahan `main` (Adib, 2 Januari 2027) |
 | K14 | "Kalimat hari ini" menempelkan gambar kalimatnya di dinding warung, bukan menambah barang | Berubah dari mockup Arah A. Alasannya di bagian 8. **Menunggu Adib** |
-| K15 | Tahap 5 menambah ragam soal: pilih gambar yang cocok, kata salah ketiga untuk soal dua pilihan, dan satu soal dari unit sebelumnya | Usulan saya, belum dirancang di spec ini. **Menunggu Adib** |
+| K15 | Tahap 5 menambah ragam soal: pilih gambar yang cocok, kata salah ketiga untuk soal dua pilihan, dan satu soal dari unit sebelumnya | Disetujui Adib (2 Januari 2027). Bentuk datanya di bagian 9, kalimatnya di bagian 12 |
 | K16 | Sebelum email diminta, ada satu layar untuk orang tua ("Saya orang tua atau wali"). Ini ajakan, bukan pemeriksaan umur atau izin hukum, dan tidak ada data baru yang disimpan. Tombol akun di Profil juga lewat layar ini | Saya putuskan, diterapkan di PR 19. **Persetujuan orang tua secara hukum untuk akun anak tetap keputusan Allan** |
 
 ## 3. Hasil uji Arah A di atas kertas
@@ -745,6 +745,15 @@ interface LearnState {
 }
 ```
 
+**Ragam soal (PR 21).** `practice` di JSON boleh berisi dua bentuk singkat, dirakit oleh `expandUnits` saat dimuat:
+
+```ts
+{ review: 'present-1-p3' }   // soal unit sebelumnya, disalin dengan id `<unit>-r1` dan wordNotes asalnya
+{ id: 'present-2-g1', type: 'pick_scene', concepts: ['verb-s'], sentences: ['She plays football.', 'I play football.', 'We play football.'] }
+```
+
+Pada `pick_scene` kalimat pertama yang benar. Gambar dan arti tiap kalimat diambil dari layar atau soal yang sudah ada di unit ini atau sebelumnya. Soal ini hanya untuk Latihan.
+
 **Sesi terputus**: kunci baru `jumble_session_v1`, berisi id unit, daftar layar, posisi, dan hitungan benar. Dihapus saat unit selesai. Data rusak atau tidak cocok dengan konten diabaikan dan sesi mulai dari awal bagian itu.
 
 ## 10. Nasib progress yang sudah tersimpan
@@ -776,6 +785,31 @@ Nomor versi tidak dinaikkan karena kode sekarang mengosongkan seluruh progress b
 **Kalimat Inggris baru di Unit 1 (PR 12b):** *You are happy.* (Kamu senang.) di Materi dan *You are a student.* (Kamu seorang murid.) di Coba. Kalimat lain tidak berubah. Yang juga baru adalah teks mengajar di bagian 9, dan tiga perintah susun kata dalam bahasa Inggris (p5, q5, q6) yang tadinya memuat jawabannya.
 
 Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini tidak menunggu tinjauan guru. **Belum ada guru yang meninjau kalimat dan teks ini.** Yang memeriksanya dua peninjau AI.
+
+**Ragam soal (PR 21).** Tidak ada kalimat baru di gambar pilihan: semuanya sudah ada di unit ini atau sebelumnya. Yang baru adalah pilihan salah ketiga (sengaja salah) dan penjelasan katanya. **Belum ditinjau guru.**
+
+| Unit | Pilihan salah yang ditambah | Soal ulangan | Kalimat soal pilih gambar (yang pertama benar) |
+|---|---|---|---|
+| 1 | tidak ada (sudah tiga) | tidak ada | *They are happy*; *I am happy*; *You are happy* |
+| 2 | *reading*, *playing*, *liking*, *playing*, *drinking*, *watchs*, *We reading books* | present-1-p3 | *She plays football*; *He watches TV*; *We play football* |
+| 3 | tidak ada (sudah tiga) | present-2-p3 | *She is reading a book*; *She reads books*; *We are reading* |
+| 4 | *are*, *are*, *I were sad yesterday*, *is*, *is*, *are*, *were*, *We is hungry* | present-3-p2 | *We were at school*; *We are at school*; *I was at home yesterday* |
+| 5 | *plays*, *I eats an apple*, *watch*, *cleans*, *goes*, *She play games yesterday* | past-1-p2 | *She watched TV last night*; *She watches TV*; *They watched TV last night* |
+| 6 | *was*, *Did you sees the bird?*, *Was*, *sees*, *Were*, *were*, *She did not goes to school* | past-2-p3 | *He did not play football*; *He played football yesterday*; *Did you play?* |
+
+Penjelasan kata yang baru atau diubah (salah pertama di Latihan):
+
+- Unit 2, *reading, playing, liking, drinking*: Untuk kebiasaan, kata kerja tidak ditambah *ing*.
+- Unit 4, *are*: Kata *are* dipakai dengan *you*, *we*, dan *they*, dan hanya untuk sekarang.
+- Unit 5, *plays*: Akhiran *s* untuk kebiasaan *she*, *he*, dan *it*. Yang sudah lewat memakai *played*. (diubah)
+- Unit 5, *watches*: Akhiran *es* untuk kebiasaan *she*, *he*, dan *it*. Yang sudah lewat memakai *watched*. (diubah)
+- Unit 5, *eats*: Yang sudah lewat memakai *ate*, bukan *eats*.
+- Unit 5, *cleans*: Yang sudah lewat memakai *cleaned*, bukan *cleans*.
+- Unit 5, *watch*: Kata *watch* untuk kebiasaan. Yang sudah lewat memakai *watched*.
+- Unit 6, *no*: Kata *no* tidak dipakai di depan kata kerja. Sesudah *did*, pakai *not*. (diubah)
+- Unit 6, *sees*: Sesudah *did*, pakai *see*, tanpa s.
+- Unit 6, *goes*: Sesudah *did*, pakai *go*, tanpa es.
+- Unit 6, *were*: Kata *were* untuk bercerita tentang keadaan. Untuk kegiatan yang tidak terjadi, pakai *did not*.
 
 **Yang diputuskan untuk Unit 1**
 
@@ -828,6 +862,8 @@ Syarat Tahap 4 ditulis sebagai tabel di Tugas 12 rencana. Perkiraan ketukan Unit
 | Kuis | 24 | 18 |
 | **Semua benar** | **59** | **36** |
 | **Satu salah di kuis** | **62** | **39** (turun 37%) |
+
+Sejak PR 21 Latihan Unit 1 bertambah satu soal pilih gambar, satu ketukan lagi: 37 dan 40 (turun 35%).
 
 Kalau lanjut otomatis dimatikan, tiap jawaban benar menambah satu ketukan: 52 dan 55. Target 43 hanya berlaku untuk setelan bawaan.
 
