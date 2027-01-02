@@ -239,7 +239,7 @@ function Swing({ ink }: { ink: Ink }) {
 }
 
 /** Mangkuk makan kucing di lantai, kosong atau berisi ikan. */
-export function Bowl({ ink, full }: { ink: Ink; full?: boolean }) {
+export function Bowl({ ink, full, children }: { ink: Ink; full?: boolean; children?: ReactNode }) {
   return (
     <>
       <Cut at={[[-46, -34], [-24, -42], [24, -43], [46, -35], [26, -26], [-26, -26]]} fill={ink(CLOTH.nila[0])} />
@@ -250,6 +250,7 @@ export function Bowl({ ink, full }: { ink: Ink; full?: boolean }) {
           <Cut at={[[-18, -50], [-11, -51], [-10, -44], [-17, -43]]} fill={ink('#FFFFFF')} />
         </>
       )}
+      {children}
       <Cut at={[[-47, -35], [-26, -28], [26, -28], [47, -35], [36, 0], [-36, 0]]} fill={ink(CLOTH.merah[0])} bulge={0} />
       <Cut at={[[26, -28], [47, -35], [36, 0], [20, 0]]} fill={ink(CLOTH.merah[1])} bulge={0} />
     </>
@@ -683,9 +684,10 @@ const ICONS: Record<About, [string, ReactNode]> = {
   mangkuk: [
     '-50 -72 100 74',
     <>
-      <Cut at={[[-36, -32], [-26, -56], [0, -68], [26, -56], [36, -32]]} fill="#D9B45F" />
-      <Cut at={[[-32, -34], [-23, -53], [-2, -64], [20, -54], [28, -34]]} fill="#F7E0B5" />
-      <Bowl ink={color} />
+      <Bowl ink={color}>
+        <Cut at={[[-41, -30], [-38, -48], [-27, -61], [-10, -69], [10, -69], [27, -61], [38, -48], [41, -30]]} fill="#D9B45F" />
+        <Cut at={[[-37, -32], [-34, -47], [-24, -58], [-9, -65], [8, -65], [22, -58], [32, -46], [33, -32]]} fill="#F7E0B5" />
+      </Bowl>
     </>,
   ],
   burung: ['-58 -156 126 158', <Thing who="burung" ink={color} />],
