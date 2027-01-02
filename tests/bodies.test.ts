@@ -57,7 +57,7 @@ test('Bayu lebih tinggi dari Sifa dan Rani', () => {
 });
 
 test('bergandengan: kedua pergelangan bertemu', () => {
-  const scene = examples[3];
+  const scene = examples.find(({ cast }) => cast[0].pose === 'gandeng')!;
   const [a, b] = placeCast(scene);
   const left = stanceOf('sifa', 'gandeng', 'kiri').right.at;
   const right = stanceOf('rani', 'gandeng', 'kanan').left.at;
@@ -117,8 +117,8 @@ test('pemain tidak bergeser saat keadaannya berganti, dan tamu tetap di dalam bi
   }
 });
 
-test('19 adegan: tidak ada rambut atau tangan yang terpotong bingkai', () => {
-  assert.equal(scenes.length, 19);
+test('21 adegan: tidak ada rambut atau tangan yang terpotong bingkai', () => {
+  assert.equal(scenes.length, 21);
   for (const scene of scenes) {
     placeCast(scene).forEach((x, i) => {
       const { who, pose = 'berdiri' } = scene.cast[i];
@@ -135,12 +135,12 @@ test('19 adegan: tidak ada rambut atau tangan yang terpotong bingkai', () => {
 
 test('bingkai meninggi untuk Bayu yang melompat dan untuk papan pengukur', () => {
   assert.equal(frameTop(examples[0]), FRAME.top);
-  assert.ok(frameTop(sceneOf('c4')) < FRAME.top);
+  assert.ok(frameTop(sceneOf('c5')) < FRAME.top);
   assert.ok(frameTop(sceneOf('c2')) < -height('bayu') - 15);
 });
 
 test('melompat: kedua kaki lepas dari tanah, dan tangan dua pelompat tidak bersilang', () => {
-  for (const id of ['c4', 'p5']) {
+  for (const id of ['c5', 'p5']) {
     const scene = sceneOf(id);
     const [a, b] = placeCast(scene);
     const left = stanceOf(scene.cast[0].who, 'lompat', 'kiri');

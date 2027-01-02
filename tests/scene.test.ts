@@ -21,12 +21,13 @@ test('reaksi kata salah mengikuti tabel spec', () => {
     ['present-1-p1', 'is', 'orang-lain'],
     ['present-1-p1', 'are', 'tetap'],
     ['present-1-c1', 'is', 'tetap'], // ditimpa misses
-    ['present-1-c4', 'is', 'satu'],
+    ['present-1-c4', 'is', 'tetap'],
+    ['present-1-c5', 'is', 'satu'],
     ['present-1-p3', 'We is at school.', 'satu'],
     ['present-1-p3', 'We am at school.', 'tetap'],
     ['present-1-p5', ['We', 'is', 'happy'], 'satu'],
     ['present-1-p5', ['are', 'We', 'happy'], 'tetap'],
-    ['present-1-c3', 'are', 'tetap'],
+    ['present-1-c3', 'am', 'tetap'],
     ['present-1-q1', 'is', 'tetap'],
   ];
   for (const [id, answer, miss] of cases) assert.equal(missFor(q(id), answer), miss, `${id} ${answer}`);

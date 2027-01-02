@@ -16,3 +16,7 @@ const learnKeys = (lang: string) => {
 test('teks antarmuka belajar lengkap di kedua bahasa', () => {
   assert.deepEqual(learnKeys('id'), learnKeys('en'));
 });
+
+test('"Katanya" tidak dipakai untuk kata-kata anak, karena terbaca "kata orang"', () => {
+  assert.doesNotMatch(readFileSync('src/locales/id/translation.json', 'utf8'), /(?<!-)\bkatanya\b/i);
+});

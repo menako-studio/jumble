@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { pick, unitOrder, unitRules, validateCourse } from '../src/content/schema.ts';
 import type { Course, Scene, SceneItem, Unit, UnitQuestion } from '../src/content/schema.ts';
+import { wordsOf } from '../src/learn/scene.ts';
+import { correctText } from '../src/learn/session.ts';
 
 const explanation = { rule: 'r', detailedReason: 'd' };
 
@@ -268,7 +270,7 @@ test('spot_the_mistake: wajib punya correction supaya jawaban benar bisa ditampi
 test('konten nyata: Present dan Past berisi penuh, tanpa tanda contoh', () => {
   assert.deepEqual(Object.keys(realUnits).sort(), ['past-1', 'past-2', 'past-3', 'present-1', 'present-2', 'present-3']);
   for (const u of Object.values(realUnits)) {
-    assert.ok(u.learn.length >= 3 && u.learn.length <= 4, `${u.id}: learn 3-4`);
+    assert.ok(u.learn.length >= 3 && u.learn.length <= 5, `${u.id}: learn 3-5`);
     assert.equal(u.practice.length, 5, `${u.id}: practice 5`);
     assert.equal(u.quiz.length, 6, `${u.id}: quiz 6`);
     assert.ok(new Set(u.practice.map((q) => q.type)).size >= 3, `${u.id}: >= 3 jenis soal di latihan`);
@@ -584,5 +586,67 @@ test('Unit 1: kata Inggris di alasan ditandai, dan petunjuk Indonesia tidak berb
       assert.deepEqual(reason.replace(/\*[^*]+\*/g, '').replace(/\bwe (always )?use\b/gi, '').match(english), null, `${q.id}: ${reason}`);
     }
     if (q.hint) assert.doesNotMatch(pick(q.hint, 'id'), /\b(one|thing)\b/, q.id);
+  }
+});
+
+test('Unit 1: tiap kata ganti di Latihan dan Kuis sudah punya kalimat sendiri di Materi', () => {
+  const u = realUnits['present-1'];
+  const subject = (sentence: string) => wordsOf(sentence)[0].toLowerCase();
+  const shown = u.learn.flatMap(({ example, check }) => [subject(example.words.join(' ')), subject(correctText(check))]);
+  for (const q of [...u.practice, ...u.quiz]) assert.ok(shown.includes(subject(correctText(q))), `${q.id}: ${correctText(q)}`);
+});
+
+test('Unit 1: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
+  const u = realUnits['present-1'];
+  const plain = (sentence: string) => wordsOf(sentence).join(' ');
+  const seen = [
+    ...u.learn.flatMap(({ example, check }) => [example.words.join(' '), plain(correctText(check))]),
+    ...u.practice.map((q) => plain(correctText(q))),
+  ];
+  for (const q of u.quiz) assert.ok(!seen.includes(plain(correctText(q))), q.id);
+});
+
+test('Unit 1: kata yang ditawarkan di Coba sudah diajarkan, kecuali di layar pertama', () => {
+  const { learn } = realUnits['present-1'];
+  const taught = new Set<string>();
+  learn.forEach(({ example, check }, i) => {
+    for (const word of example.words) taught.add(word);
+    if (i === 0) return; // belum ada kata lain yang bisa jadi pilihan salah
+    for (const option of check.options!) assert.ok(taught.has(option), `${check.id}: ${option}`);
+  });
+});
+
+test('Unit 1: petunjuk dan alasan di Coba hanya menyebut kata yang sudah diajarkan', () => {
+  const { learn } = realUnits['present-1'];
+  let taught = '';
+  for (const { rule, scene, check } of learn) {
+    taught += ` ${rule.id} ${scene?.meet?.id ?? ''}`.toLowerCase();
+    const text = `${check.hint?.id} ${check.explanation.detailedReason_id}`.toLowerCase();
+    for (const word of text.match(/\b(you|we|they|she|he|i)\b/g) ?? []) {
+      assert.match(taught, new RegExp(`\\b${word}\\b`), `${check.id}: ${word}`);
+    }
+  }
+});
+
+test('Unit 1: she, he, dan you diberi arti saat pertama muncul', () => {
+  const { learn } = realUnits['present-1'];
+  const meets = learn.flatMap(({ scene, check }) => [scene?.meet, check.scene?.meet]).map((meet) => meet?.id ?? '');
+  for (const word of ['I', 'She', 'He', 'You']) assert.ok(meets.some((meet) => meet.includes(`*${word}* artinya`)), word);
+});
+
+test('Unit 1: balon ucapan ada di semua kalimat you, dan hanya di sana', () => {
+  const u = realUnits['present-1'];
+  const drawn: [string, Scene][] = [
+    ...u.learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...[...u.learn.map((screen) => screen.check), ...u.practice, ...u.quiz].map((q): [string, Scene] => [correctText(q), q.scene!]),
+  ];
+  for (const [sentence, scene] of drawn) {
+    assert.equal(scene.decor?.includes('ucapan') ?? false, sentence.startsWith('You '), sentence);
+  }
+});
+
+test('Unit 1: perintah susun kata di kuis tidak memuat jawabannya', () => {
+  for (const q of realUnits['present-1'].quiz) {
+    if (q.type === 'jumble') assert.doesNotMatch(q.prompt, /\b(am|is|are)\b/, q.id);
   }
 });
