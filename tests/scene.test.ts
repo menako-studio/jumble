@@ -109,3 +109,17 @@ test('ukuran, arah, dan barang bawaan tetap sama di semua keadaan', () => {
     assert.deepEqual({ prop, size, face }, { prop: 'tas', size: 'kecil', face: 'kanan' }, m);
   }
 });
+
+test('kata kerja berakhiran s dengan we atau they menyisakan satu orang, sama seperti "is"', () => {
+  const scene: Scene = { place: 'halaman', cast: [{ who: 'sifa' }, { who: 'rani' }], subject: 2, habit: true };
+  const ask = (prompt: string, options: string[], correctAnswer: string): UnitQuestion => ({
+    id: 'x', type: 'fill_in_blank', concepts: ['v'], prompt, options, correctAnswer, scene,
+    explanation: { rule: 'r', detailedReason: 'd' },
+  });
+  assert.equal(missFor(ask('We _____ football.', ['plays', 'play'], 'play'), 'plays'), 'satu');
+  assert.equal(missFor(ask('They _____ TV.', ['watches', 'watch'], 'watch'), 'watches'), 'satu');
+  assert.equal(missFor(ask('They _____ to school.', ['goes', 'go'], 'go'), 'goes'), 'satu');
+  // Sebaliknya tidak ada gambar yang jujur untuk "She play" atau "I plays".
+  assert.equal(missFor(ask('She _____ football.', ['plays', 'play'], 'plays'), 'play'), 'tetap');
+  assert.equal(missFor(ask('I _____ football.', ['plays', 'play'], 'play'), 'plays'), 'tetap');
+});

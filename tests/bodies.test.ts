@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BODIES, blend, height, frameTop, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
+import { BODIES, PANEL, blend, height, frameTop, hipHeight, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
 import { sceneItems } from '../src/learn/scene.ts';
@@ -218,4 +218,63 @@ test('peralihan pose: mulai dan berakhir tepat di kedua pose', () => {
   assert.deepEqual(blend(a, b, 1), b);
   const half = blend(a, b, 0.5).right.at;
   assert.ok(Math.abs(half[0] - (a.right.at[0] + b.right.at[0]) / 2) < 0.01);
+});
+
+/* ---- Unit 2: tiga lembar kalender ---- */
+
+const unit2: Unit = JSON.parse(readFileSync('src/content/units/present-2.json', 'utf8'));
+const habits = [
+  ...unit2.learn.map((screen) => screen.scene!),
+  ...[...unit2.learn.map((screen) => screen.check), ...unit2.practice, ...unit2.quiz].map((q) => q.scene!),
+];
+
+test('kalender: kepala, tangan, dan badan tiap pemain utuh di dalam lembarnya', () => {
+  assert.equal(habits.length, 17);
+  for (const scene of habits) {
+    const half = panelWidth(scene) / 2;
+    const tall = (PANEL.height * panelWidth(scene)) / PANEL.width;
+    placeCast(scene).forEach((x, i) => {
+      const { who, pose = 'berdiri', face } = scene.cast[i];
+      if (!BODIES[who]) return;
+      assert.ok(Math.abs(x) + 40 <= half, `${who} ${pose}: kepala`);
+      for (const p of ['berdiri', pose] as const) {
+        const stance = stanceOf(who, p, i === 0 ? 'kiri' : 'kanan', face);
+        assert.ok(height(who) + stance.lift + FRAME.bottom <= tall, `${who} ${p}: terlalu tinggi`);
+        for (const arm of [stance.left, stance.right]) assert.ok(Math.abs(x + arm.at[0]) + 16 <= half, `${who} ${p}: tangan`);
+      }
+    });
+  }
+});
+
+test('duduk bersila: pinggul hampir menyentuh tanah, untuk anak dan untuk Bayu', () => {
+  for (const who of ['sifa', 'bayu'] as const) {
+    for (const pose of ['tonton', 'main-game'] as const) {
+      const stance = stanceOf(who, pose, 'kiri');
+      const hip = hipHeight(BODIES[who]!.size) + stance.lift;
+      assert.ok(stance.sit && hip > 8 && hip < 24, `${who} ${pose}: ${hip}`);
+    }
+  }
+});
+
+test('benda hanya ada di posenya, dan muncul di paruh kedua gerakan', () => {
+  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game' } as const;
+  for (const pose of POSES) assert.equal(stanceOf('rani', pose, 'kiri').holds, (holds as Record<string, string>)[pose], pose);
+  const a = stanceOf('rani', 'berdiri', 'kiri');
+  const b = stanceOf('rani', 'baca', 'kiri');
+  assert.equal(blend(a, b, 0.4).holds, undefined);
+  assert.equal(blend(a, b, 0.6).holds, 'buku');
+});
+
+test('bermain bola berdua: bolanya satu, dan kaki yang menendang saling berhadapan', () => {
+  const [a, b] = [stanceOf('sifa', 'tendang', 'kiri'), stanceOf('rani', 'tendang', 'kanan')];
+  assert.equal(a.holds, 'bola');
+  assert.equal(b.holds, undefined);
+  assert.ok(a.feet[1].x > 0.4 && b.feet[0].x < -0.4);
+});
+
+test('kalender: setiap adegan berubah saat kalimatnya benar', () => {
+  for (const scene of habits) {
+    const before = sceneItems(scene, scene.hold ? 'tunggu' : 'terpanggil');
+    assert.notDeepEqual(sceneItems(scene, 'benar'), before, JSON.stringify(scene));
+  }
 });
