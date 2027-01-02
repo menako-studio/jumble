@@ -775,6 +775,24 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Kalimat yang berubah:** c3, q2, dan q4. Alasannya di bagian 12 spec.
 
+### Tugas 17: Unit 5, foto untuk kata kerja lampau (PR 17)
+
+**Hasil:** Unit 5 (*played*, *went*) memakai tampilan kampung dengan bingkai foto dari Unit 4. Tiap gambar memperlihatkan kegiatannya, bukan hanya tempatnya. Perjalanan (*went*, *walked*) selalu digambar menuju tujuannya.
+
+**Berkas:** `src/content/schema.ts`, `src/content/units/past-2.json`, `src/learn/session.ts`, `src/components/scene/{Actor,Things,Places,Scene}.tsx`, `src/components/scene/bodies.ts`, tes yang sejalan.
+
+**Antarmuka**
+- Pose baru: `lihat` (menunjuk ke kanan atas), `sapu`, `makan-apel`. Hiasan baru: `burung`, `kamar`, `pagi`, dan tujuan di ujung jalan: `ke-taman`, `ke-rumah`. Tanpa hiasan tujuan, `jalan` tetap menuju sekolah.
+- Benda pilihan baru: `burung`, `sapu`, `apel`.
+- `isCorrect`: *this morning* boleh di depan atau di belakang, sama seperti *yesterday*.
+
+**Langkah**
+- [ ] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: foto hanya di Unit 4 dan 5, gambar sesuai kegiatan di kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa kata kerjanya, kata Inggris bertanda, petunjuk dua bahasa. `tests/session.test.ts`: *this morning* di depan. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.
+- [ ] **2. Data dan gambar** sampai semua tes lolos.
+- [ ] **3. Periksa di `/adegan?unit=past-2`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2, 3, dan 5, lalu memilih waktunya dan menyebut kegiatannya. Lolos kalau 2 dari 3 benar.
+- [ ] **5. Buka PR, berhenti.**
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |

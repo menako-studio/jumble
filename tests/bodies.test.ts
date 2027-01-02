@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BALL_X, BODIES, PANEL, blend, height, frameTop, hipHeight, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
+import { BALL_X, BODIES, PANEL, blend, height, frameTop, hipHeight, nearShift, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
 import { ACT_BEATS, sceneItems } from '../src/learn/scene.ts';
@@ -258,7 +258,7 @@ test('duduk bersila: pinggul hampir menyentuh tanah, untuk anak dan untuk Bayu',
 });
 
 test('benda hanya ada di posenya, dan muncul di paruh kedua gerakan', () => {
-  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game', pantul: 'karet', makan: 'mangkuk', 'minum-air': 'air', masak: 'sendok', selimut: 'sarung' } as const;
+  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game', pantul: 'karet', makan: 'mangkuk', 'minum-air': 'air', masak: 'sendok', selimut: 'sarung', sapu: 'sapu', 'makan-apel': 'apel' } as const;
   for (const pose of POSES) assert.equal(stanceOf('rani', pose, 'kiri').holds, (holds as Record<string, string>)[pose], pose);
   const a = stanceOf('rani', 'berdiri', 'kiri');
   const b = stanceOf('rani', 'baca', 'kiri');
@@ -353,18 +353,19 @@ test('Unit 3: bola yang ditendang berdua tetap satu, dan berpindah dari kaki ke 
   assert.ok(right - left > 100, 'di panggung besar ada ruang untuk bolanya');
 });
 
-/* ---- Unit 4: di dalam foto ---- */
+/* ---- Unit 4 dan 5: di dalam foto ---- */
 
 const unit4: Unit = JSON.parse(readFileSync('src/content/units/past-1.json', 'utf8'));
-const photos = [
-  ...unit4.learn.map((screen) => screen.scene!),
-  ...[...unit4.learn.map((screen) => screen.check), ...unit4.practice, ...unit4.quiz].map((q) => q.scene!),
-];
+const unit5: Unit = JSON.parse(readFileSync('src/content/units/past-2.json', 'utf8'));
+const photos = [unit4, unit5].flatMap(({ learn, practice, quiz }) => [
+  ...learn.map((screen) => screen.scene!),
+  ...[...learn.map((screen) => screen.check), ...practice, ...quiz].map((q) => q.scene!),
+]);
 
 test('foto: kepala dan tangan tiap orang utuh di dalam tepinya', () => {
-  assert.equal(photos.length, 17);
+  assert.equal(photos.length, 36);
   for (const scene of photos) {
-    assert.ok(scene, 'tiap soal Unit 4 punya adegan');
+    assert.ok(scene, 'tiap soal Unit 4 dan 5 punya adegan');
     placeCast(scene).forEach((x, i) => {
       const { who, pose = 'berdiri', face } = scene.cast[i];
       if (!BODIES[who]) return;
@@ -384,5 +385,22 @@ test('foto: kepala dan tangan tiap orang utuh di dalam tepinya', () => {
 test('foto: setiap adegan berubah saat kalimatnya benar', () => {
   for (const scene of photos) {
     assert.notDeepEqual(sceneItems(scene, 'benar'), sceneItems(scene, scene.hold ? 'tunggu' : 'terpanggil'), JSON.stringify(scene));
+  }
+});
+
+test('foto: yang ditonton dan dilihat berdua tidak tertutup pemainnya', () => {
+  for (const scene of photos.filter(({ decor }) => decor?.includes('tv'))) {
+    const nearest = Math.max(...placeCast(scene));
+    // TV-nya selebar 112 dan digambar di x 62.
+    assert.ok(62 + nearShift(scene, 'tv') - 56 - nearest >= 40, JSON.stringify(scene.cast));
+  }
+});
+
+test('melihat: telunjuknya ke kanan atas, ke yang dilihat', () => {
+  for (const who of ['rani', 'bayu'] as const) {
+    const { right, turn } = stanceOf(who, 'lihat', 'kiri');
+    const shoulder = shoulderAt(BODIES[who]!.size, 0, 1);
+    assert.ok(right.at[0] > shoulder[0] + 30 && right.at[1] < shoulder[1], who);
+    assert.ok(turn > 0 && right.hand === 'tunjuk', who);
   }
 });

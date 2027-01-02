@@ -565,7 +565,7 @@ test('kampung: tiga benda berbeda, masing-masing dari kalimat benar di unit itu'
 
 test('unit tanpa look tidak butuh bidang baru', () => {
   for (const u of Object.values(realUnits)) {
-    assert.equal(u.look, ['present-1', 'present-2', 'present-3', 'past-1'].includes(u.id) ? 'kampung' : undefined, u.id);
+    assert.equal(u.look, u.id !== 'past-3' ? 'kampung' : undefined, u.id);
   }
 });
 
@@ -600,8 +600,8 @@ test('Unit 1: tiap kata ganti di Latihan dan Kuis sudah punya kalimat sendiri di
   for (const q of [...u.practice, ...u.quiz]) assert.ok(shown.includes(subject(correctText(q))), `${q.id}: ${correctText(q)}`);
 });
 
-test('Unit 1 sampai 4: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
-  for (const id of ['present-1', 'present-2', 'present-3', 'past-1']) {
+test('Unit 1 sampai 5: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
+  for (const id of ['present-1', 'present-2', 'present-3', 'past-1', 'past-2']) {
     const u = realUnits[id];
     const plain = (sentence: string) => wordsOf(sentence).join(' ');
     const seen = [
@@ -805,9 +805,9 @@ const unit4Questions = () => {
   return [...learn.map((screen) => screen.check), ...practice, ...quiz];
 };
 
-test('Unit 4: semua adegan ada di dalam foto, dan hanya di unit ini', () => {
+test('Unit 4 dan 5: semua adegan ada di dalam foto, dan hanya di sana', () => {
   const scenesOf = (u: Unit) => [...u.learn.map((s) => s.scene), ...[...u.learn.map((s) => s.check), ...u.practice, ...u.quiz].map((q) => q.scene)];
-  assert.ok(scenesOf(realUnits['past-1']).every((scene) => scene?.past === true));
+  for (const id of ['past-1', 'past-2']) assert.ok(scenesOf(realUnits[id]).every((scene) => scene?.past === true), id);
   for (const id of ['present-1', 'present-2', 'present-3']) assert.ok(scenesOf(realUnits[id]).every((scene) => scene?.past === undefined), id);
 });
 
@@ -889,4 +889,71 @@ test('Unit 4: it untuk cuaca dijelaskan di soalnya', () => {
   const q = realUnits['past-1'].practice.find(({ prompt }) => prompt.startsWith('It '))!;
   assert.match(q.explanation.detailedReason_id!, /cuaca/);
   assert.match(q.explanation.detailedReason, /weather/);
+});
+
+const unit5Questions = () => {
+  const { learn, practice, quiz } = realUnits['past-2'];
+  return [...learn.map((screen) => screen.check), ...practice, ...quiz];
+};
+/** Kata kerja lampau dan semua bentuk lainnya yang muncul di Unit 5. */
+const VERB = /\b(play|watch|walk|clean|go|see|eat)(s|es|ed|ing)?\b|\b(went|goes|saw|ate)\b/i;
+
+test('Unit 5: gambarnya memperlihatkan kegiatan di kalimatnya', () => {
+  const has = (scene: Scene, thing: string) => (scene.decor as string[] | undefined)?.includes(thing) ?? false;
+  const doing = ({ cast, subject }: Scene, pose: string) => cast.slice(0, subject).every((item) => item.pose === pose);
+  const drawn: [RegExp, (scene: Scene) => boolean][] = [
+    [/played football/, (s) => doing(s, 'tendang')],
+    [/played games/, (s) => doing(s, 'main-game')],
+    [/watched TV last night/, (s) => doing(s, 'tonton') && has(s, 'tv') && has(s, 'malam')],
+    [/(went|walked) to school/, (s) => doing(s, 'jalan') && s.place === 'jalan' && !has(s, 'ke-taman') && !has(s, 'ke-rumah')],
+    [/went to the park/, (s) => doing(s, 'jalan') && has(s, 'ke-taman')],
+    [/went home/, (s) => doing(s, 'jalan') && has(s, 'ke-rumah')],
+    [/ate rice this morning/, (s) => doing(s, 'makan') && has(s, 'pagi')],
+    [/ate rice/, (s) => doing(s, 'makan')],
+    [/ate an apple/, (s) => doing(s, 'makan-apel')],
+    [/saw a bird/, (s) => doing(s, 'lihat') && has(s, 'burung')],
+    [/saw a big cat/, (s) => doing(s, 'lihat') && s.cast[1].who === 'kucing' && s.cast[1].size === 'besar'],
+    [/cleaned my room/, (s) => doing(s, 'sapu') && has(s, 'kamar')],
+  ];
+  const all = [
+    ...realUnits['past-2'].learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...unit5Questions().map((q): [string, Scene] => [correctText(q), q.scene!]),
+  ];
+  assert.equal(all.length, 19);
+  for (const [sentence, scene] of all) {
+    const [, fits] = drawn.find(([part]) => part.test(sentence)) ?? assert.fail(sentence);
+    assert.ok(scene && fits(scene), sentence);
+  }
+});
+
+test('Unit 5: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjanya', () => {
+  const jumbles = unit5Questions().filter((q) => q.type === 'jumble');
+  assert.equal(jumbles.length, 3);
+  for (const q of jumbles) {
+    assert.doesNotMatch(q.prompt, VERB, q.id);
+    assert.match(q.prompt, /yesterday|earlier today|this morning/, `${q.id}: waktunya disebut`);
+    assert.equal(/yesterday/i.test(q.prompt), q.jumbledOptions!.includes('yesterday'), q.id);
+  }
+});
+
+test('Unit 5: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', () => {
+  for (const q of unit5Questions()) {
+    const { detailedReason, detailedReason_id } = q.explanation;
+    assert.match(detailedReason, /\*[^*]+\*/, q.id);
+    for (const reason of [detailedReason, detailedReason_id!]) assert.doesNotMatch(reason.replace(/\*[^*]+\*/g, ''), VERB, q.id);
+    assert.doesNotMatch(detailedReason_id!.replace(/\*[^*]+\*/g, ''), /\b(ed|s)\b/, q.id);
+  }
+  for (const q of unit5Questions().slice(0, 9)) assert.ok(q.hint?.en, q.id);
+});
+
+test('Unit 5: went, ate, dan saw diberi arti, dan bentuk s disebut untuk kebiasaan', () => {
+  const { learn, wordNotes } = realUnits['past-2'];
+  const meets = learn.map(({ scene }) => scene?.meet?.id ?? '').join(' ');
+  for (const word of ['Played', 'Went', 'Ate', 'saw']) assert.match(meets, new RegExp(`\\*${word}\\* artinya`), word);
+  for (const word of ['play', 'plays', 'watches', 'goes', 'sees']) assert.match(wordNotes?.[word]?.id ?? '', /kebiasaan/, word);
+});
+
+test('Unit 5: kata kerja dengan s untuk dua orang menyisakan satu orang di gambar', () => {
+  const q = unit5Questions().find(({ id }) => id === 'past-2-p4')!;
+  assert.equal(q.scene?.misses?.watches, 'satu');
 });
