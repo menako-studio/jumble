@@ -195,7 +195,7 @@ function Stage({ scene, moment, day = 0 }: { scene: SceneData; moment: SceneMome
   );
 }
 
-const SHEET = { width: PANEL.width + 10, head: 32, gap: 12 } as const;
+const SHEET = { width: PANEL.width + 10, head: 36, gap: 12 } as const;
 const WEEK = { left: -258 - 6, width: 516 + 12, top: -(SHEET.head + PANEL.height + 17), bottom: 12 } as const;
 const MONDAY = Date.UTC(2027, 0, 4);
 
@@ -213,8 +213,9 @@ function Calendar({ scene, moment }: { scene: SceneData; moment: SceneMoment }) 
       {[0, 1, 2].map((day) => (
         <g key={day} transform={`translate(${(day - 1) * (SHEET.width + SHEET.gap)} ${-high}) rotate(${[-0.8, 0.5, -0.4][day]})`}>
           <Cut at={[[-82, 0], [82, -1], [81, high], [-82, high - 1]]} fill="#FFFFFF" bulge={0} />
-          <Cut at={[[-82, 0], [82, -1], [82, 27], [-82, 28]]} fill={CLOTH.nila[0]} bulge={0} />
-          <text y={21} textAnchor="middle" fontSize={23} fontWeight={800} className="font-atkinson" fill="#FFFFFF">
+          <Cut at={[[-82, 0], [82, -1], [82, 31], [-82, 32]]} fill={CLOTH.nila[0]} bulge={0} />
+          {/* Di soal pilih kalimat adegannya paling pendek, dan hurufnya tetap 16 px. */}
+          <text y={24} textAnchor="middle" fontSize={27.5} fontWeight={800} className="font-atkinson" fill="#FFFFFF">
             {name.format(MONDAY + day * 86_400_000)}
           </text>
           <svg

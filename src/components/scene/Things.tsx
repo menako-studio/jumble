@@ -47,8 +47,8 @@ function Milk({ ink }: { ink: Ink }) {
   const spot = ink(INK);
   return (
     <>
-      <Cut at={[[-28, -86], [12, -86], [12, 0], [-28, 0]]} fill={ink('#FFFFFF')} bulge={0} />
-      <Cut at={[[12, -86], [30, -90], [30, -5], [12, 0]]} fill={ink('#D5DEEC')} bulge={0} />
+      <Cut at={[[-28, -86], [12, -86], [12, 0], [-28, 0]]} fill={ink('#CDEBF3')} bulge={0} />
+      <Cut at={[[12, -86], [30, -90], [30, -5], [12, 0]]} fill={ink('#A8DCEB')} bulge={0} />
       <Cut at={[[-28, -86], [-20, -112], [18, -114], [12, -86]]} fill={ink(CLOTH.biru[0])} bulge={0} />
       <Cut at={[[12, -86], [18, -114], [30, -90]]} fill={ink(CLOTH.biru[1])} bulge={0} />
       <Cut at={[[-20, -126], [18, -128], [18, -113], [-20, -111]]} fill={ink(CLOTH.biru[0])} bulge={0} />
