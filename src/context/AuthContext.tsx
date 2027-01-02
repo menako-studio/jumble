@@ -2,37 +2,15 @@
  * AuthContext.tsx — Authentication & User Profile Context
  *
  * Supports Google OAuth via Supabase with automatic fallback to persistent Guest mode.
- * Auto-syncs and preserves learning progress in LocalStorage and Supabase PostgreSQL.
+ * Kemajuan lokal yang belum tersimpan dikirim ke Supabase sesudah masuk.
  */
 
-import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import React, { useState, useEffect, type ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
 import { assertSignedOut, authFailure } from '../lib/authForm';
-import { IS_DEMO, getLocalProgress, syncPendingProgress } from '../lib/localProgress.ts';
+import { IS_DEMO, syncPendingProgress } from '../lib/localProgress.ts';
 import { readItem, writeItem } from '../lib/safeStorage.ts';
-
-export interface AppUser {
-  id: string;
-  email?: string;
-  name: string;
-  avatarUrl?: string;
-  isGuest: boolean;
-  provider?: string;
-}
-
-interface AuthContextType {
-  user: AppUser;
-  loading: boolean;
-  isConfigured: boolean;
-  syncStatus: 'synced' | 'saving' | 'offline';
-  signInWithGoogle: () => Promise<void>;
-  /** Melempar `Error(kode)`, kode dari `AuthFailure`. `needsVerification` benar bila Supabase belum memberi sesi. */
-  signUpWithEmail: (email: string, password: string) => Promise<{ needsVerification: boolean }>;
-  signInWithEmail: (email: string, password: string) => Promise<void>;
-  resendVerification: (email: string) => Promise<void>;
-  signOut: () => Promise<void>;
-  updateSyncStatus: (status: 'synced' | 'saving' | 'offline') => void;
-}
+import { AuthContext, type AppUser } from './useAuth.ts';
 
 const GUEST_ID_KEY = 'jumble_guest_uid';
 
@@ -46,34 +24,21 @@ function getOrCreateGuestUser(): AppUser {
   return { id: guestId, name: '', isGuest: true };
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<AppUser>(getOrCreateGuestUser);
-  const [loading, setLoading] = useState(true);
-  const [syncStatus, setSyncStatus] = useState<'synced' | 'saving' | 'offline'>('synced');
-  const isConfigured = !IS_DEMO;
-
   // Auto-migrate local progress to Supabase after successful login
   const migrateGuestProgress = async (authenticatedUserId: string) => {
     if (IS_DEMO || !authenticatedUserId) return;
+    // Catatan yang ditolak server tetap `synced: false` dan dicoba lagi lain kali.
     try {
-      setSyncStatus('saving');
       await syncPendingProgress(authenticatedUserId);
-      // Catatan yang ditolak server tetap `synced: false` dan dicoba lagi lain kali.
-      const pending = Object.values(getLocalProgress()).some((rec) => !rec.synced);
-      setSyncStatus(pending ? 'offline' : 'synced');
     } catch (err) {
       console.warn('Could not migrate progress to cloud:', err);
-      setSyncStatus('offline');
     }
   };
 
   useEffect(() => {
-    if (IS_DEMO) {
-      setLoading(false);
-      return;
-    }
+    if (IS_DEMO) return;
 
     // Check existing Supabase auth session
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -93,7 +58,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       } else {
         setUser(getOrCreateGuestUser());
       }
-      setLoading(false);
     });
 
     // Listen to auth state transitions
@@ -135,12 +99,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         provider: 'google',
       };
       setUser(demoUser);
-      setSyncStatus('synced');
       return;
     }
 
     try {
-      setSyncStatus('saving');
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -148,10 +110,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         },
       });
       if (error) throw error;
-    } catch (err: any) {
+    } catch (err) {
       console.error('Google Sign-In Error:', err);
-      alert(`Could not complete Google Sign-In: ${err.message || err}`);
-      setSyncStatus('offline');
+      alert(`Could not complete Google Sign-In: ${err instanceof Error ? err.message : String(err)}`);
     }
   };
 
@@ -225,26 +186,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     <AuthContext.Provider
       value={{
         user,
-        loading,
-        isConfigured,
-        syncStatus,
         signInWithGoogle,
         signUpWithEmail,
         signInWithEmail,
         resendVerification,
         signOut,
-        updateSyncStatus: setSyncStatus,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-};
-
-export const useAuth = (): AuthContextType => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
 };

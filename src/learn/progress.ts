@@ -262,11 +262,6 @@ export function dailyCount(s: LearnState, today: string): number {
   return s.daily.day === today ? s.daily.count : 0;
 }
 
-/** Benar bila belum ada tahap yang selesai pada hari `today`. Dipakai untuk toast sekali sehari. */
-export function isFirstStageToday(before: LearnState, today: string): boolean {
-  return dailyCount(before, today) === 0;
-}
-
 /** Persentase tahap yang selesai di satu unit. Unit tanpa isi selalu 0, juga bila ada catatan lamanya. */
 export function unitPercent(s: LearnState, unitId: string, playable: readonly string[]): number {
   return playable.includes(unitId) ? Math.round((stagesDone(s, unitId) / STAGES.length) * 100) : 0;
@@ -279,15 +274,4 @@ export function answeredIntro(s: LearnState): boolean {
 
 export function hasStarted(s: LearnState): boolean {
   return Object.values(s.stages).some((n) => n > 0);
-}
-
-/** Bintang per unit dari catatan aplikasi lama. Nilai yang bentuknya salah dilewati, tidak membuat peta macet. */
-export function parseStars(value: unknown): Record<string, number> {
-  const stars: Record<string, number> = {};
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return stars;
-  for (const [id, record] of Object.entries(value)) {
-    const earned = (record as { stars_earned?: unknown } | null)?.stars_earned;
-    if (typeof earned === 'number' && Number.isInteger(earned) && earned >= 1 && earned <= 3) stars[id] = earned;
-  }
-  return stars;
 }

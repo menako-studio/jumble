@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth.ts';
 import { useSound } from '../../hooks/useSound';
 import { GOAL_CHOICES, autoAdvance, currentStreak, setAuto, setGoalUnits } from '../../learn/progress.ts';
 import { today, updateLearnState, useLearnState } from '../../learn/storage.ts';
@@ -133,8 +133,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
       isOpen={isOpen}
       onClose={onClose}
       label={t('profile.label')}
-      showCloseButton={false}
-      variant="fullscreen"
       className="sesi overflow-y-auto bg-kapur font-atkinson font-medium text-nila"
     >
       <div className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

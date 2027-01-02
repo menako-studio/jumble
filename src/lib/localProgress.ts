@@ -1,5 +1,4 @@
-// Bintang per pelajaran di perangkat, dan pengirimannya ke Supabase.
-// Dipisah dari useSupabase.ts supaya data pelajaran lama tidak ikut terunduh.
+// Bintang per unit di perangkat, dan pengirimannya ke Supabase.
 import { readItem, writeItem } from './safeStorage.ts';
 import { supabase } from './supabase.ts';
 

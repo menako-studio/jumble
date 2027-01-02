@@ -43,13 +43,3 @@ export function calculateStars(
   // Failed / Salah total: 0 stars awarded
   return { stars: 0, isPerfect: false, message: 'gameover' };
 }
-
-/**
- * Scoring formula with combo multiplier (capped at 5x).
- */
-export const BASE_POINTS = 100;
-
-export function calculatePoints(combo: number): number {
-  const multiplier = Math.min(combo, 5);
-  return BASE_POINTS * Math.max(multiplier, 1);
-}
