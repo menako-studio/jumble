@@ -341,7 +341,13 @@ function Print({ scene, moment }: { scene: SceneData; moment: SceneMoment }) {
     <>
       <rect x={-1600} y={-1600} width={3200} height={1600 + below + PRINT.air} fill="#F8CB9B" />
       <rect x={-1600} y={below + PRINT.air - 0.5} width={3200} height={900} fill="#EBC48E" />
-      <Rod a={[-1600, above + 3]} b={[1600, above + 3]} w={4} fill="#8A5230" />
+      {/* Di HP mendatar teks ada di sebelah foto, jadi talinya tidak boleh sampai ke sana. */}
+      <g className="datar:hidden">
+        <Rod a={[-1600, above + 3]} b={[1600, above + 3]} w={4} fill="#8A5230" />
+      </g>
+      <g className="hidden datar:inline">
+        <Rod a={[-side - 10, above + 3]} b={[side + 10, above + 3]} w={4} fill="#8A5230" />
+      </g>
       <g transform={`rotate(-0.8 0 ${above})`}>
         <Cut at={[[-side, above], [side, above + 1], [side - 1, below], [-side + 1, below - 1]]} fill="#FFFFFF" bulge={0} />
         <svg

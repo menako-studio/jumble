@@ -50,7 +50,7 @@ Aturan belajar diletakkan di `learn/` dan `content/` supaya bisa diuji tanpa bro
 
 - Enam unit Present dan Past tayang. Future "Segera hadir".
 - Di situs tayang Supabase belum disambungkan, jadi akun tersembunyi.
-- Kalau akun dinyalakan: kemajuan belum benar-benar tersinkron (`lesson_id` di database bertipe UUID, di kode `present-1`). Perbaiki sebelum menyalakan.
+- Kalau akun dinyalakan: kemajuan belum benar-benar tersinkron (`lesson_id` di database bertipe UUID, di kode `present-1`, dan tabelnya merujuk ke baris `users` dan `lessons` yang tidak dibuat aplikasi). Perbaiki sebelum menyalakan.
 
 ## Belum dilakukan
 

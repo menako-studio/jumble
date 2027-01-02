@@ -2,7 +2,7 @@
 
 Webapp belajar grammar bahasa Inggris untuk anak SD Indonesia, buatan Menako Studio. Kebanyakan dipakai di HP, tetap nyaman untuk orang dewasa. Tayang di https://jumble-omega.vercel.app.
 
-Tiap unit berjalan dalam tiga tahap: **Materi** (aturan dan contoh yang digambar), **Latihan** (pilih kata, cari yang salah, susun kalimat, pilih gambar), lalu **Kuis** tanpa petunjuk. Selesai satu unit, anak memilih satu benda untuk kampungnya di peta. Tidak ada hati, liga, hitung mundur, atau paywall.
+Tiap unit berjalan dalam tiga tahap: **Materi** (aturan dan contoh yang digambar), **Latihan** (pilih kata, pilih kalimat, susun kalimat, pilih gambar), lalu **Kuis** tanpa petunjuk. Selesai satu unit, anak memilih satu benda untuk kampungnya di peta. Tidak ada hati, liga, hitung mundur, atau paywall.
 
 Isinya enam unit: Present (to be, simple present, present continuous) dan Past (was/were, simple past, negatif dan tanya). Future tertulis "Segera hadir". Antarmuka tersedia dalam bahasa Indonesia (bawaan) dan Inggris.
 
@@ -25,7 +25,7 @@ Saat `npm run dev`, halaman `/adegan?unit=present-1` menampilkan semua gambar sa
 
 ## Akun (opsional)
 
-Tanpa pengaturan, aplikasi berjalan tanpa akun dan kemajuan disimpan di perangkat. Untuk menyalakan akun, isi `.env`:
+Tanpa pengaturan, build produksi menyembunyikan akun dan kemajuan disimpan di perangkat. Saat `npm run dev`, layar akun tetap tampil dalam mode demo (tidak ada yang dikirim). Untuk menyambungkan akun sungguhan, isi `.env`:
 
 ```env
 VITE_SUPABASE_URL=...

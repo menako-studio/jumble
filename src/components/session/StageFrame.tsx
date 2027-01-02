@@ -58,9 +58,9 @@ interface StageFrameProps {
 /** Kerangka isi sebuah langkah. Kalau layarnya pendek, adegannya yang mengecil; di HP mendatar (`datar`) ia pindah ke kiri. */
 export function StageFrame({ phase, intro, scene, children, actions, tall }: StageFrameProps) {
   return (
-    <div className="flex flex-1 flex-col datar:grid datar:grid-cols-2 datar:grid-rows-[auto_1fr]">
+    <div className="flex flex-1 flex-col datar:grid datar:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] datar:grid-rows-[auto_1fr]">
       {intro && <div className={`relative z-10 flex shrink-0 flex-col gap-1 pb-2 datar:col-start-2 ${column}`}>{intro}</div>}
-      <div className={`relative flex-1 datar:col-start-1 datar:row-span-2 datar:row-start-1 datar:h-[calc(100dvh-3.5rem)] datar:self-start ${tall ? 'min-h-[280px]' : phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
+      <div className={`relative flex-1 datar:col-start-1 datar:row-span-2 datar:row-start-1 datar:self-start ${phase === 'done' ? 'datar:h-dvh' : 'datar:h-[calc(100dvh-3.5rem)]'} ${tall ? 'min-h-[280px]' : phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
         <div className="absolute inset-0">{scene}</div>
       </div>
       <div className={`relative z-10 shrink-0 datar:col-start-2 datar:row-start-2 datar:self-end ${TABLE[phase]}`}>
