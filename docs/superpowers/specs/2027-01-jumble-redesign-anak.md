@@ -179,7 +179,7 @@ Dari 14 kata salah yang bisa dipilih di Coba dan Latihan Unit 1, hanya 4 yang me
 |---|---|---|---|---|
 | m1 | I am happy | halaman | Rani menunjuk diri, senang | jelas |
 | c1 | I am a student | sekolah | Rani bertas di depan papan nama sekolah, menunjuk diri. *is* ditimpa jadi `tetap`, karena Bayu belum diperkenalkan | jelas |
-| m2 | She is my friend | halaman | Rani menghadap anak dan menunjuk Sifa di sampingnya, Sifa melambai | jelas di tebakan ulang, sebelumnya 2 dari 3. *We are friends* selalu jadi tebakan kedua |
+| m2 | She is my friend | halaman | Rani menghadap anak dan menunjuk Sifa yang berdiri di sampingnya | Tebakan tanpa pilihan kalimat (2 Januari 2027): 1 dari 3 saat Sifa melambai (dibaca *You are my friend*), 2 dari 3 sesudah ia berdiri biasa |
 | c2 | He is tall | halaman | Bayu dan Sifa di kedua sisi papan pengukur tinggi | jelas |
 | m3 | The cat is small | rumah | Kucing kecil di samping kursi besar | jelas |
 | c3 | The ball is red | halaman | Bola merah | jelas |
