@@ -748,6 +748,25 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Kalimat yang berubah:** hanya q4, dari *I am reading.* menjadi *I am going to school.*, karena *I am reading* sudah menjadi contoh Materi.
 
+### Tugas 16: Unit 4, bingkai foto (PR 16)
+
+**Hasil:** Unit 4 memakai tampilan kampung. Yang sudah lewat digambar di dalam foto cetak yang dijepit di tali. Fotonya tidak bergerak: saat kalimatnya benar, warnanya muncul seperti foto yang baru dicuci. Langit di dalam foto hanya berarti jam.
+
+**Berkas:** `src/content/schema.ts`, `src/content/units/past-1.json`, `src/learn/scene.ts`, `src/components/scene/{Scene,Actor,Things,Places}.tsx`, `src/components/scene/bodies.ts`, tes yang sejalan.
+
+**Antarmuka**
+- `Scene.past?: true`: panggungnya ada di dalam foto. Satu adegan hanya boleh punya satu dari `habit`, `now`, `past`.
+- Foto juga tampil di dinding warung (`<Scene still>`), karena foto memang diam.
+- `missFor`: *was* dengan *we* atau *they* menyisakan satu orang, sama seperti *is*. *Were* untuk satu orang dan *am* untuk kemarin tidak mengubah adegan.
+- Pose baru: `lelah`, `selimut`. Raut baru: `sedih`, `lelah`, `sakit`, `dingin`. Tempat baru: `taman`. Hiasan baru: `malam`, `mangkuk-kosong`, `pagar-tutup`. Benda pilihan baru: `ayunan`, `mangkuk`, `selimut`.
+
+**Langkah**
+- [ ] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: `past` hanya di Unit 4, gambar sesuai kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa jawaban, kata Inggris bertanda, petunjuk dua bahasa, susun kata hanya punya satu urutan benar. `tests/scene.test.ts`: reaksi *was* dan *were*. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.
+- [ ] **2. Data dan gambar** sampai semua tes lolos.
+- [ ] **3. Periksa di `/adegan?unit=past-1`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [ ] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2, 3, dan 4, lalu memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Lolos kalau 2 dari 3 benar.
+- [ ] **5. Buka PR, berhenti.**
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |
