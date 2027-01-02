@@ -929,3 +929,21 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 | 10. "Guest Learner" | 20 |
 | 11. Status sinkron | 3; menyimpan progress ke akun menunggu Allan |
 | 12. Lint dan ukuran unduhan | 3, 22, 23 |
+
+---
+
+## Pemeriksaan ulang Syarat Tahap 4 di enam unit (2 Januari 2027)
+
+Dijalankan sesudah PR 23, pada build produksi di Chrome tanpa jendela. Belum di HP sungguhan dan belum diuji ke anak.
+
+| # | Hasil |
+|---|---|
+| 1 | 60 permainan selesai (enam unit, dua bahasa: semua benar, satu salah, semua salah lalu ulangi kuis, keluar lalu lanjut, mengulang), tanpa galat konsol |
+| 2 | Satu jawaban salah: 37 sampai 42 ketukan. Dengan "kurangi gerak" tombol Lanjut tidak otomatis, dan jalur semua benar menjadi 50 sampai 56 ketukan |
+| 3 | Semua layar contoh bergambar. Gambar Unit 1 ditebak tiga penebak AI tanpa pilihan kalimat: arti kalimatnya terbaca, kata gantinya *she* dan *you* sering tertukar. Unit 2 sampai 6 memakai hasil PR 14 sampai 18, tidak ditebak ulang |
+| 4 | Di 375x667 tidak ada sesi yang menggulir atau meluap ke samping; target sentuh paling kecil 56 px; dua bahasa |
+| 5 | Tidak diperiksa ulang |
+| 6 | 305 tes lolos, build dan typecheck lolos, lint nol error |
+| 7 | Foto sebelum (`a030869`) dan sesudah di 390 dan 1280 px, dua bahasa (lokal, tidak di-commit). Di lebar 49 px, Materi, Latihan, Kuis, dan Selesai berbeda paling sedikit 59,7% (aplikasi lama: Latihan dan Kuis 9,3%) |
+| 8 | Detektor impeccable pada `src` bersih. Temuan kontras pada halaman jadi dicek per teks dan ternyata palsu (warna tombol digambar di `::before`). Semua teks HTML (di luar teks dalam gambar dan tombol nonaktif) paling kecil 14 px dan lolos kontras AA. Aturan unslop-ui ditinjau lewat foto, tanpa temuan baru; humanizer tidak dijalankan ulang |
+
