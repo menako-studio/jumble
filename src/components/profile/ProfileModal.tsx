@@ -1,9 +1,10 @@
 import React from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import { useSound } from '../../hooks/useSound';
-import { GOAL_CHOICES, currentStreak, setGoalUnits } from '../../learn/progress.ts';
+import { GOAL_CHOICES, autoAdvance, currentStreak, setAuto, setGoalUnits } from '../../learn/progress.ts';
 import { today, updateLearnState, useLearnState } from '../../learn/storage.ts';
 import { ACCOUNTS_ON } from '../../lib/accounts.ts';
 import { writeItem } from '../../lib/safeStorage.ts';
@@ -34,12 +35,36 @@ function Stat({ value, label }: { value: string | number; label: string }) {
   );
 }
 
+function Switch({ on, onToggle, label }: { on: boolean; onToggle: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={onToggle}
+      className="flex min-h-14 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-2xl border-2 border-surface-border bg-white px-4 py-2 text-left hover:bg-slate-100"
+    >
+      <span className="min-w-0 flex-1 basis-32 text-lg font-black leading-tight text-ink-900">{label}</span>
+      <span
+        aria-hidden="true"
+        className={`flex h-8 w-14 shrink-0 items-center rounded-full p-1 ${on ? 'justify-end bg-duo-green-dark' : 'justify-start bg-slate-300'}`}
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
+          {on && <Check className="h-4 w-4 text-duo-green-ink" strokeWidth={3.5} />}
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) => {
   const { t, i18n } = useTranslation();
   const { user, signInWithGoogle, signOut } = useAuth();
   const { muted, toggleMute } = useSound();
   const state = useLearnState();
   const lang = i18n.language === 'en' ? 'en' : 'id';
+  const auto = autoAdvance(state, useReducedMotion() ?? false);
+  const days = state.learnDays.count;
 
   const setLanguage = (code: 'id' | 'en') => {
     i18n.changeLanguage(code);
@@ -65,6 +90,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
             {user.isGuest && <p className="text-base font-bold text-ink-500">{t('profile.guest')}</p>}
           </div>
         </div>
+
+        {days > 0 && <p className="text-lg font-bold text-ink-900">{t('learn.kampung.days', { count: days })}</p>}
 
         <div className="grid grid-cols-3 gap-2.5">
           <Stat value={state.xp} label={t('learn.profile.xp')} />
@@ -127,23 +154,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ isOpen, onClose }) =
           </div>
         </div>
 
-        <button
-          type="button"
-          role="switch"
-          aria-checked={!muted}
-          onClick={toggleMute}
-          className="flex min-h-14 items-center justify-between rounded-2xl border-2 border-surface-border bg-white px-4 hover:bg-slate-100"
-        >
-          <span className="text-lg font-black text-ink-900">{t('learn.profile.sound')}</span>
-          <span
-            aria-hidden="true"
-            className={`flex h-8 w-14 items-center rounded-full p-1 ${muted ? 'justify-start bg-slate-300' : 'justify-end bg-duo-green-dark'}`}
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white">
-              {!muted && <Check className="h-4 w-4 text-duo-green-ink" strokeWidth={3.5} />}
-            </span>
-          </span>
-        </button>
+        <div className="flex flex-col gap-3">
+          <Switch on={!muted} onToggle={toggleMute} label={t('learn.profile.sound')} />
+          <Switch on={auto} onToggle={() => updateLearnState((s) => setAuto(s, !auto))} label={t('learn.kampung.auto')} />
+        </div>
 
         {user.isGuest ? ACCOUNTS_ON && (
           <div className="flex flex-col gap-2">

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { LearnSession } from '../components/learn/LearnSession';
+import { KampungSession } from '../components/session/KampungSession';
 import { getUnit, playableOrder } from '../content/index.ts';
 import type { Unit } from '../content/schema.ts';
 import { STAGES, resolveEntry } from '../learn/progress.ts';
@@ -29,9 +30,17 @@ function resolve(unitId: string, requested: Stage | null): Entry | null {
 
 function PlayEntry({ unitId, requested }: { unitId: string; requested: Stage | null }) {
   // Dihitung sekali saat masuk: kemajuan yang tersimpan selama sesi tidak boleh memulai ulang sesinya.
-  const [entry] = useState(() => resolve(unitId, requested));
+  const [entry, setEntry] = useState(() => resolve(unitId, requested));
+  const [round, setRound] = useState(0);
 
   if (!entry) return <Navigate to="/lessons" replace />;
+  if (entry.unit.look === 'kampung') {
+    const retake = () => {
+      setEntry({ ...entry, start: 'quiz' });
+      setRound(round + 1);
+    };
+    return <KampungSession key={round} unit={entry.unit} start={entry.start} onRetake={retake} />;
+  }
   return <LearnSession unit={entry.unit} start={entry.start} replay={entry.replay} />;
 }
 
@@ -40,5 +49,6 @@ export function PlayPage() {
   const [params] = useSearchParams();
   const requested = toStage(params.get('stage'));
 
-  return <PlayEntry key={`${id}:${requested ?? ''}`} unitId={id} requested={requested} />;
+  // Sesi mengganti `stage` di alamatnya sendiri; itu tidak boleh memulai sesi baru.
+  return <PlayEntry key={id} unitId={id} requested={requested} />;
 }

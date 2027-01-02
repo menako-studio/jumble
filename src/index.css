@@ -1,8 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap');
 
+/* Huruf I, l, dan angka 1 berbeda jelas. Hanya diunduh di layar yang memakainya. Lisensi OFL di sebelah berkasnya. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 500 800;
+  font-display: swap;
+  src: url('./assets/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Tepi guntingan: sisi lurus, sudut sedikit meleset. */
+  .guntingan-1 { --tepi: polygon(0 3px, 100% 0, calc(100% - 3px) 100%, 2px calc(100% - 2px)); }
+  .guntingan-2 { --tepi: polygon(3px 0, calc(100% - 2px) 3px, 100% calc(100% - 3px), 0 100%); }
+  .guntingan-3 { --tepi: polygon(1px 2px, calc(100% - 3px) 0, 100% 100%, 3px calc(100% - 3px)); }
+  .guntingan-1, .guntingan-2, .guntingan-3 { clip-path: var(--tepi); }
+
+  /* Kertas yang bisa diketuk. Potongannya di lapisan belakang, supaya cincin fokus di luar tepi tidak ikut terpotong. */
+  .kertas { position: relative; isolation: isolate; clip-path: none; }
+  /* Tanda bahwa ketukannya sampai. `translate` supaya keping yang miring tidak berubah. */
+  button.kertas:active:not([aria-disabled='true']), a.kertas:active { translate: 0 2px; }
+  .kertas::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--kertas); clip-path: var(--tepi); }
+
+  .sesi :focus-visible { outline-color: var(--cincin, theme(colors.nila)); border-radius: 0; }
+}
 
 /* ============================================================
    JUMBLE — Light, Airy Sana Labs × Duolingo Design System

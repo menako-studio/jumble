@@ -1,25 +1,15 @@
 import { useTranslation } from 'react-i18next';
 import { LearnLayout } from '../components/learn/LearnLayout';
-import { LearnPath } from '../components/learn/LearnPath';
-import { DailyGoalCard, TopicProgressCard } from '../components/learn/ProgressCards';
-import { StatsChips } from '../components/learn/StatsChips';
+import { KampungMap } from '../components/map/KampungMap.tsx';
 
-/** Peta belajar: satu jalur, satu titik aktif. */
+/** Peta belajar: satu kampung, satu lahan aktif. */
 export function LearnPage() {
   const { t } = useTranslation();
 
   return (
-    <LearnLayout
-      aside={
-        <>
-          <StatsChips />
-          <DailyGoalCard />
-          <TopicProgressCard />
-        </>
-      }
-    >
+    <LearnLayout>
       <h1 className="sr-only">{t('learn.nav.learn')}</h1>
-      <LearnPath />
+      <KampungMap />
     </LearnLayout>
   );
 }

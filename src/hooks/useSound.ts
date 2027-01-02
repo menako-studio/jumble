@@ -12,6 +12,9 @@ import {
   playTilePop,
   playTileRemove,
   playWin,
+  playPaper,
+  playWood,
+  playFlip,
 } from '../lib/audioEngine';
 
 export function useSound() {
@@ -29,5 +32,8 @@ export function useSound() {
     playTilePop,
     playTileRemove,
     playWin,
+    playPaper,
+    playWood,
+    playFlip,
   };
 }
