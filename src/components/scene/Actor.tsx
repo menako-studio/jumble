@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Mood, Prop, Who } from '../../content/schema.ts';
-import { BODIES, hipHeight, onBody, shoulderAt } from './bodies.ts';
-import type { Arm, Body, Stance } from './bodies.ts';
+import { BALL_X, BODIES, hipHeight, onBody, shoulderAt } from './bodies.ts';
+import type { Arm, Body, Held, Stance } from './bodies.ts';
 import { Cut, Fold } from './Cut.tsx';
 import { BUN, BUN_BACK, BUN_FRINGE, FRINGE, LEFT_TAIL, RIGHT_TAIL, SCARF, SHORT_HAIR, SHORT_SCARF } from './heads.ts';
+import { Football } from './Football.tsx';
 import { CLOTH, HAIR, INK, MOUTH, SKIN, bend, hull, segment } from './paper.ts';
 import type { Limb, Point, Tones } from './paper.ts';
 
@@ -162,7 +163,7 @@ function ArmCut({ body, stance, side, ink, part, chalk }: ArmProps) {
 
 const SHOE: Point[] = [[-9, -4], [9, -5], [11, 0], [19, 3], [21, 9], [-10, 9]];
 
-function Leg({ body, limb, toe, side, shoes, ink }: { body: Body; limb: Limb; toe: number; side: 0 | 1; shoes: boolean; ink: Ink }) {
+function Leg({ body, limb, toe, side, shoes, walk, ink }: { body: Body; limb: Limb; toe: number; side: 0 | 1; shoes: boolean; walk: boolean; ink: Ink }) {
   const { thigh, shin } = body.size;
   const trousers = body.bottom.kind === 'celana-panjang';
   const skin = ink(trousers ? CLOTH[body.bottom.color][side] : SKIN[body.skin][side]);
@@ -173,7 +174,7 @@ function Leg({ body, limb, toe, side, shoes, ink }: { body: Body; limb: Limb; to
         {body.size.head === 1 && (
           <Cut at={[[-7, shin * 0.55], [7, shin * 0.5], [6.5, shin + 3], [-6.5, shin + 3]]} fill={ink(CLOTH.putih[side])} />
         )}
-        <At y={shin} turn={toe - limb.lower} flip={side === 0}>
+        <At y={shin} turn={toe - limb.lower} flip={side === 0 && !walk}>
           <Cut at={SHOE} fill={ink(shoes ? INK : CLOTH.putih[side])} bulge={0.03} />
         </At>
       </At>
@@ -230,6 +231,72 @@ function Stethoscope({ top, ink }: { top: number; ink: Ink }) {
   );
 }
 
+/** Kaki bersila di lantai. (0, 0) = lantai di bawah badannya. */
+function CrossedLegs({ body, ink }: { body: Body; ink: Ink }) {
+  const k = body.size.thigh / 33;
+  const skin = both(ink, SKIN[body.skin]);
+  const sock = both(ink, CLOTH.putih);
+  const wide = (points: Point[]) => points.map(([x, y]): Point => [x * k, y]);
+  return (
+    <>
+      <Cut at={wide([[48, -15], [44, -2], [4, 6], [-14, 6], [-14, -4], [4, -7]])} fill={skin[1]} />
+      <Cut at={wide([[-2, -6], [-14, -6], [-25, -1], [-26, 7], [-4, 8]])} fill={sock[1]} />
+      <Cut at={wide([[-48, -15], [-44, -2], [-4, 7], [14, 7], [14, -4], [-4, -7]])} fill={skin[0]} />
+      <Cut at={wide([[2, -6], [14, -6], [25, -1], [26, 7], [4, 8]])} fill={sock[0]} />
+      <Fold
+        at={wide([[-22, -26], [22, -26], [50, -17], [48, -4], [20, -7], [0, -9], [-20, -7], [-48, -4], [-50, -17]])}
+        from={1}
+        to={5}
+        fill={both(ink, CLOTH[body.bottom.color])}
+      />
+    </>
+  );
+}
+
+/** Sampul buku Senin, Selasa, dan Rabu. */
+const COVERS = [CLOTH.daun, CLOTH.merah, CLOTH.kunyit];
+
+/** Benda yang muncul bersama posenya, tegak walau tangannya miring. */
+function HeldThing({ holds, stance: { left, right, turn }, day, ink }: { holds: Held; stance: Stance; day: number; ink: Ink }) {
+  const middle: Point = [(left.at[0] + right.at[0]) / 2, (left.at[1] + right.at[1]) / 2];
+  const cover = both(ink, COVERS[day % COVERS.length]);
+  switch (holds) {
+    case 'bola':
+      return (
+        <At x={turn < 0 ? -BALL_X : BALL_X} y={-40}>
+          <Football ink={ink} />
+        </At>
+      );
+    case 'gelas':
+      return (
+        <At x={right.at[0]} y={right.at[1]} turn={-8}>
+          <Cut at={[[-15, -46], [14, -47], [10, 5], [-10, 5]]} fill={ink('#6FB0C6')} bulge={0} />
+          <Cut at={[[-11, -36], [10, -37], [7, 2], [-7, 2]]} fill={ink('#FFFFFF')} bulge={0} />
+        </At>
+      );
+    case 'buku':
+      return (
+        <At x={middle[0]} y={middle[1] - 6}>
+          <Cut at={[[-33, -25], [-2, -20], [2, -20], [33, -25], [33, 14], [0, 19], [-33, 14]]} fill={ink('#FFFFFF')} bulge={0} />
+          <Cut at={[[-35, -20], [-1, -15], [-1, 23], [-35, 18]]} fill={cover[0]} bulge={0} />
+          <Cut at={[[1, -15], [35, -20], [35, 18], [1, 23]]} fill={cover[1]} bulge={0} />
+          <Cut at={[[9, -6], [26, -8.5], [26, 2], [9, 4.5]]} fill={ink('#FFFFFF')} bulge={0} />
+        </At>
+      );
+    case 'game':
+      return (
+        <At x={middle[0]} y={middle[1]}>
+          <g transform="scale(1.2)">
+            <Cut at={[[-20, -13], [20, -13], [28, 2], [25, 15], [15, 13], [9, 5], [-9, 5], [-15, 13], [-25, 15], [-28, 2]]} fill={ink(CLOTH.daun[0])} />
+            <Cut at={[[-16, -9], [-11, -9], [-11, -6], [-8, -6], [-8, -1], [-11, -1], [-11, 2], [-16, 2], [-16, -1], [-19, -1], [-19, -6], [-16, -6]]} fill={ink('#FFFFFF')} bulge={0} />
+            <Cut at={[[8, -5], [12, -9], [16, -5], [12, -1]]} fill={ink(CLOTH.kunyit[0])} />
+            <Cut at={[[15, 0], [18, -3], [21, 0], [18, 3]]} fill={ink(CLOTH.merah[0])} />
+          </g>
+        </At>
+      );
+  }
+}
+
 interface ActorProps {
   who: Who;
   stance: Stance;
@@ -237,11 +304,13 @@ interface ActorProps {
   prop?: Prop;
   /** Di dalam rumah anak hanya memakai kaus kaki. */
   shoes: boolean;
+  /** Hari ke berapa di kalender: bukunya berganti tiap hari. */
+  day?: number;
   ink: Ink;
 }
 
 /** Satu orang. (0, 0) = tanah di antara kedua telapak kakinya. */
-export function Actor({ who, stance, mood, prop, shoes, ink }: ActorProps) {
+export function Actor({ who, stance, mood, prop, shoes, day = 0, ink }: ActorProps) {
   const body = BODIES[who];
   if (!body) return null;
   const { size } = body;
@@ -260,6 +329,8 @@ export function Actor({ who, stance, mood, prop, shoes, ink }: ActorProps) {
   const wide = size.shoulder + 3;
   const arm = (side: -1 | 1, part: ArmProps['part']) => <ArmCut body={body} stance={stance} side={side} ink={ink} part={part} chalk={prop === 'kapur' && side > 0} />;
 
+  const held = stance.holds && <HeldThing holds={stance.holds} stance={stance} day={day} ink={ink} />;
+
   return (
     <At y={-stance.lift}>
       {prop === 'tas' && (
@@ -267,9 +338,13 @@ export function Actor({ who, stance, mood, prop, shoes, ink }: ActorProps) {
           <Fold at={[[-38, top + 2], [34, top], [50, top + 13], [53, -4], [44, 7], [-46, 7], [-54, -4], [-51, top + 14]]} from={1} to={4} crease={[[24, -20]]} fill={both(ink, CLOTH.daun)} />
         </At>
       )}
-      <Leg body={body} limb={legs[1]} toe={stance.feet[1].toe} side={1} shoes={shoes} ink={ink} />
-      <Leg body={body} limb={legs[0]} toe={stance.feet[0].toe} side={0} shoes={shoes} ink={ink} />
-      {body.bottom.kind === 'rok' ? (
+      {!stance.sit && <Leg body={body} limb={legs[1]} toe={stance.feet[1].toe} side={1} shoes={shoes} walk={stance.walk} ink={ink} />}
+      {!stance.sit && <Leg body={body} limb={legs[0]} toe={stance.feet[0].toe} side={0} shoes={shoes} walk={stance.walk} ink={ink} />}
+      {stance.sit ? (
+        <At y={stance.lift}>
+          <CrossedLegs body={body} ink={ink} />
+        </At>
+      ) : body.bottom.kind === 'rok' ? (
         <Skirt body={body} legs={legs} lean={lean} hem={body.bottom.hem} flare={body.bottom.hem > 0.3 ? 17 : 20} fill={both(ink, CLOTH[body.bottom.color])} />
       ) : (
         <At y={-hipHeight(size)} turn={lean}>
@@ -330,8 +405,10 @@ export function Actor({ who, stance, mood, prop, shoes, ink }: ActorProps) {
           <Stethoscope top={top} ink={ink} />
         </At>
       )}
+      {stance.holds !== 'game' && held}
       {stance.left.front && arm(-1, 'bawah')}
       {stance.right.front && arm(1, 'bawah')}
+      {stance.holds === 'game' && held}
     </At>
   );
 }

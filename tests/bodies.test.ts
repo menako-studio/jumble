@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BODIES, PANEL, blend, height, frameTop, hipHeight, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
+import { BALL_X, BODIES, PANEL, blend, height, frameTop, hipHeight, panelWidth, placeCast, placeItems, shoulderAt, stanceOf } from '../src/components/scene/bodies.ts';
 import { LEFT_TAIL, RIGHT_TAIL } from '../src/components/scene/heads.ts';
 import { FRAME, SILHOUETTE, bend, cut, mix } from '../src/components/scene/paper.ts';
 import { sceneItems } from '../src/learn/scene.ts';
@@ -236,7 +236,8 @@ test('kalender: kepala, tangan, dan badan tiap pemain utuh di dalam lembarnya', 
     placeCast(scene).forEach((x, i) => {
       const { who, pose = 'berdiri', face } = scene.cast[i];
       if (!BODIES[who]) return;
-      assert.ok(Math.abs(x) + 40 <= half, `${who} ${pose}: kepala`);
+      const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
+      assert.ok(Math.abs(x) + head <= half, `${who} ${pose}: kepala`);
       for (const p of ['berdiri', pose] as const) {
         const stance = stanceOf(who, p, i === 0 ? 'kiri' : 'kanan', face);
         assert.ok(height(who) + stance.lift + FRAME.bottom <= tall, `${who} ${p}: terlalu tinggi`);
@@ -267,8 +268,11 @@ test('benda hanya ada di posenya, dan muncul di paruh kedua gerakan', () => {
 
 test('bermain bola berdua: bolanya satu, dan kaki yang menendang saling berhadapan', () => {
   const [a, b] = [stanceOf('sifa', 'tendang', 'kiri'), stanceOf('rani', 'tendang', 'kanan')];
-  assert.equal(a.holds, 'bola');
-  assert.equal(b.holds, undefined);
+  const scene = habits.find(({ cast }) => cast.length === 2 && cast[0].pose === 'tendang')!;
+  const [left, right] = placeCast(scene);
+  // Keduanya menggambar bolanya di tempat yang sama, jadi bolanya tidak tertutup pemain yang digambar belakangan.
+  assert.ok(a.holds === 'bola' && b.holds === 'bola');
+  assert.equal(left + BALL_X, right - BALL_X);
   assert.ok(a.feet[1].x > 0.4 && b.feet[0].x < -0.4);
 });
 

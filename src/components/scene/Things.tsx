@@ -42,7 +42,61 @@ function Cat({ ink }: { ink: Ink }) {
   );
 }
 
-const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book };
+/** Kotak susu dengan bercak sapi. */
+function Milk({ ink }: { ink: Ink }) {
+  const spot = ink(INK);
+  return (
+    <>
+      <Cut at={[[-28, -86], [12, -86], [12, 0], [-28, 0]]} fill={ink('#FFFFFF')} bulge={0} />
+      <Cut at={[[12, -86], [30, -90], [30, -5], [12, 0]]} fill={ink('#D5DEEC')} bulge={0} />
+      <Cut at={[[-28, -86], [-20, -112], [18, -114], [12, -86]]} fill={ink(CLOTH.biru[0])} bulge={0} />
+      <Cut at={[[12, -86], [18, -114], [30, -90]]} fill={ink(CLOTH.biru[1])} bulge={0} />
+      <Cut at={[[-20, -126], [18, -128], [18, -113], [-20, -111]]} fill={ink(CLOTH.biru[0])} bulge={0} />
+      <Cut at={[[-28, -74], [-14, -78], [-7, -66], [-16, -56], [-28, -58]]} fill={spot} />
+      <Cut at={[[-4, -44], [8, -50], [12, -36], [12, -24], [0, -26]]} fill={spot} />
+      <Cut at={[[-24, -26], [-14, -30], [-10, -18], [-20, -12]]} fill={spot} />
+    </>
+  );
+}
+
+/** Televisi yang sedang menyala. */
+function Television({ ink }: { ink: Ink }) {
+  return (
+    <>
+      <Cut at={[[-26, -122], [-22, -124], [0, -92], [-5, -90]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[26, -126], [30, -123], [6, -90], [1, -92]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[-38, -10], [-28, -10], [-32, 0], [-40, 0]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[28, -10], [38, -10], [40, 0], [32, 0]]} fill={ink(INK)} bulge={0} />
+      <Cut at={[[-56, -94], [56, -95], [56, -8], [-56, -8]]} fill={ink(CLOTH.nila[0])} bulge={0} />
+      <Cut at={[[44, -95], [56, -95], [56, -8], [44, -8]]} fill={ink(CLOTH.nila[1])} bulge={0} />
+      <Cut at={[[-47, -85], [38, -86], [38, -18], [-47, -17]]} fill={ink('#F7E0B5')} bulge={0} />
+      <Cut at={[[8, -76], [20, -79], [28, -70], [24, -59], [11, -58], [4, -66]]} fill={ink(CLOTH.merah[0])} />
+      <Cut at={[[-47, -40], [-22, -58], [2, -36], [18, -46], [38, -34], [38, -18], [-47, -17]]} fill={ink(CLOTH.daun[0])} bulge={0} />
+      {[-72, -56].map((y) => (
+        <Cut key={y} at={[[46, y - 5], [53, y - 5], [53, y + 4], [46, y + 4]]} fill={ink(CLOTH.kunyit[0])} />
+      ))}
+    </>
+  );
+}
+
+/** Ikan di atas piring. */
+function Fish({ ink }: { ink: Ink }) {
+  const fish = [ink(CLOTH.biru[0]), ink(CLOTH.biru[1])] as const;
+  return (
+    <>
+      <Cut at={[[-54, -14], [54, -15], [38, 0], [-38, 0]]} fill={ink('#D5DEEC')} bulge={0} />
+      <Cut at={[[-58, -18], [-40, -24], [40, -25], [58, -19], [44, -11], [-44, -10]]} fill={ink('#FFFFFF')} />
+      <Cut at={[[22, -32], [50, -54], [46, -33], [52, -14], [22, -25]]} fill={fish[1]} bulge={0} />
+      <Cut at={[[-12, -44], [4, -60], [16, -42]]} fill={fish[1]} bulge={0} />
+      <Cut at={[[-46, -29], [-28, -45], [0, -49], [30, -30], [2, -14], [-28, -15]]} fill={fish[0]} bulge={0.06} />
+      <Cut at={[[-46, -29], [30, -30], [2, -14], [-28, -15]]} fill={fish[1]} bulge={0.04} />
+      <Cut at={[[-35, -37], [-27, -38], [-26, -30], [-34, -29]]} fill={ink('#FFFFFF')} />
+      <Cut at={[[-33, -36], [-28.5, -36], [-29, -31], [-33, -31]]} fill={ink(INK)} />
+    </>
+  );
+}
+
+const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish };
 
 /** Pemain yang bukan orang. */
 export function Thing({ who, ink }: { who: Who; ink: Ink }) {
