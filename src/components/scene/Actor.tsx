@@ -36,21 +36,38 @@ const EYE = {
   biasa: [[-4.4, -5.8], [3.2, -7], [5, 2], [1, 7], [-4.6, 4.2]],
   senang: [[-8.4, 3.8], [-0.8, -6.6], [8.4, 3.2], [5.8, 5.8], [-0.2, -0.2], [-5.6, 6.2]],
   tidur: [[-8.4, -1.4], [-0.4, 3.6], [8.2, -1.8], [6.4, 3], [-0.2, 7.2], [-6.6, 3.2]],
+  // Kelopaknya setengah turun.
+  lelah: [[-8, -1.6], [8, -2], [7, 1.2], [3.6, 5.6], [-3.4, 5.6], [-7, 1.4]],
 } satisfies Record<string, Point[]>;
 const BROW: Point[] = [[-5.6, -1.4], [5, -2], [5.6, 1.2], [-5, 1.8]];
 const SMILE = {
   biasa: [[-7, -13.4], [-0.6, -9.8], [7, -9.8], [13.6, -14], [12, -9.4], [7.4, -6.6], [-0.6, -6.4], [-5.4, -9]],
   senang: [[-9, -15.4], [3, -13.4], [16, -16], [12.4, -6], [4, -1.6], [-4.6, -5.4]],
 } satisfies Record<string, Point[]>;
-const BROW_TILT = { biasa: [-7, 6], senang: [-11, 11], lapar: [-20, 20], tidur: [-4, 4] };
-const MOUTH_SHAPE = { ...SMILE, tidur: SMILE.biasa, lapar: [[-4, -12], [3, -14.6], [10, -12.6], [11, -6], [4, -3.4], [-3, -5.6]] satisfies Point[] };
+const BROW_TILT = { biasa: [-7, 6], senang: [-11, 11], lapar: [-20, 20], tidur: [-4, 4], sedih: [-22, 22], lelah: [-12, 12], sakit: [-18, 18], dingin: [-18, 18], cemas: [-20, 20] };
+/** Ujung mulutnya turun. */
+const FROWN: Point[] = [[-7, -5], [-1, -11.4], [7.4, -11.6], [14, -5.6], [11.6, -3.4], [6.6, -7.2], [-0.4, -7], [-5, -2.8]];
+/** Terbuka kecil. */
+const OPEN: Point[] = [[-4, -12], [3, -14.6], [10, -12.6], [11, -6], [4, -3.4], [-3, -5.6]];
+const MOUTH_SHAPE = {
+  ...SMILE,
+  tidur: SMILE.biasa,
+  sedih: FROWN,
+  sakit: FROWN,
+  lelah: [[-3, -11], [3, -13], [10, -11.4], [9, -4.6], [3, -2.8], [-2, -5]] satisfies Point[],
+  dingin: [[-9, -14], [15, -14.6], [14.4, -4], [-8.4, -3.4]] satisfies Point[],
+  lapar: OPEN,
+  cemas: OPEN,
+};
+const DROP: Point[] = [[0, -9], [5, 0], [3.4, 5.6], [-3.4, 5.6], [-5, 0]];
+const WATER = '#6FB0C6';
 
 /** Menoleh: sisi yang dituju menyempit dan sisi lainnya melebar, jadi mata tidak keluar dari muka. */
 const turned = (x: number, turn: number) => x + turn * (x * turn > 0 ? 0.4 : 1.3);
 
 
 function Face({ mood, turn, ink }: { mood: Mood; turn: number; ink: Ink }) {
-  const eye = mood === 'senang' || mood === 'tidur' ? mood : 'biasa';
+  const eye = mood === 'senang' || mood === 'tidur' || mood === 'lelah' ? mood : mood === 'sakit' ? 'lelah' : 'biasa';
   return (
     <>
       {[-14, 18].map((x) => (
@@ -65,7 +82,22 @@ function Face({ mood, turn, ink }: { mood: Mood; turn: number; ink: Ink }) {
       ))}
       <At x={turn * 0.7}>
         <Cut at={MOUTH_SHAPE[mood]} fill={ink(MOUTH)} />
+        {/* Gigi yang gemeletuk. */}
+        {mood === 'dingin' && <Cut at={[[-7, -11.6], [-2, -8], [3, -11.6], [8, -8], [13, -11.8], [12.6, -6], [8, -9.4], [3, -5.8], [-2, -9.4], [-6.6, -5.6]]} fill={ink('#FFFFFF')} bulge={0} />}
+        {/* Termometer di mulut. */}
+        {mood === 'sakit' && (
+          <At x={8} y={-10} turn={-26}>
+            <Cut at={[[0, -2.6], [32, -3.4], [32, 3.4], [0, 2.6]]} fill={ink('#FFFFFF')} bulge={0} />
+            <Cut at={[[6, -1], [24, -1.2], [24, 1.2], [6, 1]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+          </At>
+        )}
       </At>
+      {mood === 'sedih' &&
+        [[-15, -14], [20, -8]].map(([x, y]) => (
+          <At key={x} x={turned(x, turn)} y={y}>
+            <Cut at={DROP} fill={ink(WATER)} />
+          </At>
+        ))}
     </>
   );
 }
@@ -76,6 +108,15 @@ function Head({ body, mood, turn, ink }: { body: Body; mood: Mood; turn: number;
   const nose = NOSE.map(([x, y]): Point => [x + turn * 0.7, y]);
   const face = <Fold at={FACE[body.hair]} from={1} to={5} crease={nose} fill={skin} />;
   const features = <Face mood={mood} turn={turn} ink={ink} />;
+  const sweat =
+    mood === 'lelah' &&
+    [[46, -62], [56, -40], [-48, -52]].map(([x, y]) => (
+      <At key={x} x={x} y={y} turn={x > 0 ? 24 : -24}>
+        <g transform="scale(1.3)">
+          <Cut at={DROP} fill={ink(WATER)} />
+        </g>
+      </At>
+    ));
 
   if (body.hair === 'kerudung' || body.hair === 'kerudung-pendek') {
     const long = body.hair === 'kerudung';
@@ -90,6 +131,7 @@ function Head({ body, mood, turn, ink }: { body: Body; mood: Mood; turn: number;
         />
         {face}
         {features}
+        {sweat}
       </>
     );
   }
@@ -112,6 +154,9 @@ function Head({ body, mood, turn, ink }: { body: Body; mood: Mood; turn: number;
       {features}
       {tails && <Cut at={[[-43, -64], [-33, -68], [-30, -50], [-39, -45]]} fill={ink(CLOTH.merah[0])} />}
       {tails && <Cut at={[[33, -60], [42, -58], [42, -41], [33, -40]]} fill={ink(CLOTH.merah[1])} />}
+      {/* Kompres di dahi. */}
+      {mood === 'sakit' && <Fold at={[[-25, -68], [14, -72], [27, -68], [28, -50], [14, -52], [-25, -49]]} from={1} to={4} fill={[ink('#FFFFFF'), ink('#D5DEEC')]} bulge={0} />}
+      {sweat}
     </>
   );
 }
@@ -320,6 +365,18 @@ function HeldThing({ holds, stance: { left, right, turn, thing }, day, ballX, in
           <Cut at={[[-4, -14], [4, -14], [4, 44], [-4, 44]]} fill={ink(CLOTH.nila[0])} bulge={0} />
         </At>
       );
+    case 'sarung':
+      return (
+        <At x={middle[0]} y={middle[1]}>
+          <Fold at={[[-32, -30], [-12, -27], [0, -6], [12, -27], [32, -30], [48, 4], [53, 60], [0, 66], [-53, 60], [-48, 4]]} from={3} to={7} crease={[[2, 20]]} fill={both(ink, CLOTH.biru)} bulge={0.02} />
+          {[12, 40].map((y) => (
+            <Cut key={y} at={[[-49 - y * 0.06, y], [0, y + 4], [49 + y * 0.06, y], [49 + y * 0.07, y + 6], [0, y + 10], [-49 - y * 0.07, y + 6]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+          ))}
+          {[-28, 28].map((x) => (
+            <Cut key={x} at={[[x - 3, -28], [x + 3, -28], [x * 1.25 + 3, 62], [x * 1.25 - 3, 62]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+          ))}
+        </At>
+      );
     case 'air':
     case 'gelas':
       return (
@@ -467,12 +524,21 @@ export function Actor({ who, stance, mood, prop, shoes, day = 0, ballX = BALL_X,
       {stance.left.front && arm(-1, 'bawah')}
       {stance.right.front && arm(1, 'bawah')}
       {stance.holds === 'game' && held}
+      {/* Menggigil. */}
+      {mood === 'dingin' &&
+        [-1, 1].map((s) => (
+          <At key={s} x={s * 68} y={-96}>
+            <Cut at={[[-3, -30], [5, -16], [-3, -2], [5, 12], [-3, 26], [-9, 26], [-1, 12], [-9, -2], [-1, -16], [-9, -30]]} fill={ink(CLOTH.nila[0])} bulge={0} />
+          </At>
+        ))}
       {stance.lie && (
         <At y={stance.lift}>
           <Blanket breath={stance.lift + 32} ink={ink} />
-          <At x={112} y={-176}>
-            <Snore />
-          </At>
+          {mood === 'tidur' && (
+            <At x={112} y={-176}>
+              <Snore />
+            </At>
+          )}
         </At>
       )}
     </At>

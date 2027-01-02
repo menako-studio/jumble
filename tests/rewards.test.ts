@@ -189,3 +189,12 @@ test('jam perangkat mundur tidak memberi kalimat kedua dan tidak mengurangi', ()
   assert.equal(dailyItem(s, units, order, D3), null);
   assert.equal(completeDaily(s, 'apa-saja', D3), s);
 });
+
+test('kalimat hari ini: "yesterday" di ujung contoh tidak ikut disusun, supaya papannya muat di ponsel', () => {
+  const [screen] = unitA.learn;
+  const words = ['I', 'was', 'at', 'home', 'yesterday'];
+  const past: Record<string, Unit> = { a: { ...unitA, learn: [{ ...screen, example: { words, highlight: [1] } }] } };
+  const { correctAnswer, jumbledOptions } = dailyPool(fresh(), past, order)[0].question;
+  assert.deepEqual(correctAnswer, ['I', 'was', 'at', 'home']);
+  assert.deepEqual(jumbledOptions, ['at', 'home', 'I', 'was']);
+});

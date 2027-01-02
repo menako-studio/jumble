@@ -27,16 +27,16 @@ export interface Course {
 }
 
 // Yang bisa digambar. Nilai baru ditambahkan di sini bersama gambarnya.
-export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci'] as const;
-export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung', 'jalan'] as const;
+export const WHO = ['rani', 'bayu', 'sifa', 'guru', 'dokter', 'kucing', 'anjing', 'bola', 'buku', 'susu', 'tv', 'ikan', 'air', 'panci', 'ayunan', 'mangkuk', 'selimut'] as const;
+export const PLACES = ['halaman', 'sekolah', 'kelas', 'rumah', 'warung', 'jalan', 'taman'] as const;
 export const POSES = [
   'berdiri', 'tunjuk-diri', 'tunjuk', 'ajak', 'lambai', 'gandeng', 'lompat', 'pegang-perut', 'tulis',
   'tendang', 'minum', 'angkat-gelas', 'baca', 'main-game', 'tonton', 'jalan',
-  'pantul', 'tidur', 'makan', 'masak', 'minum-air',
+  'pantul', 'tidur', 'makan', 'masak', 'minum-air', 'lelah', 'selimut',
 ] as const;
-export const MOODS = ['biasa', 'senang', 'lapar', 'tidur'] as const;
+export const MOODS = ['biasa', 'senang', 'lapar', 'tidur', 'sedih', 'lelah', 'sakit', 'dingin', 'cemas'] as const;
 export const PROPS = ['tas', 'kapur', 'stetoskop'] as const;
-export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur'] as const;
+export const DECOR = ['papan-sekolah', 'kursi', 'kandang', 'kue', 'piring', 'foto', 'buku-kusam', 'sofa', 'pengukur', 'ucapan', 'susu', 'tv', 'ikan', 'air', 'panci', 'kasur', 'malam', 'mangkuk-kosong', 'pagar-tutup'] as const;
 /** Reaksi adegan saat kata salah: satu pemain tersisa, orang lain muncul, atau tidak berubah. */
 export const MISSES = ['satu', 'orang-lain', 'tetap'] as const;
 const SIZES = ['kecil', 'besar'] as const;
@@ -73,6 +73,8 @@ export interface Scene {
   habit?: true;
   /** Sedang terjadi: kegiatannya berjalan di panggungnya sesudah kalimatnya benar. */
   now?: true;
+  /** Sudah lewat: panggungnya ada di dalam foto, dan fotonya tidak bergerak. */
+  past?: true;
   /** Kalimat sifat: pemain tetap siluet sampai kalimatnya benar. */
   hold?: boolean;
   /** Perkenalan pemain baru, atau arti kata ganti yang baru. */
@@ -242,6 +244,7 @@ function sceneErrors(scene: Scene | undefined, sentence: string): string[] {
   }
   for (const decor of scene.decor ?? []) check('decor', decor, DECOR);
   for (const miss of Object.values(scene.misses ?? {})) check('misses', miss, MISSES);
+  if ([scene.habit, scene.now, scene.past].filter(Boolean).length > 1) errs.push('scene has more than one time');
   if (!Number.isInteger(scene.subject) || scene.subject < 1 || scene.subject > scene.cast.length) {
     errs.push(`scene subject ${scene.subject} must be 1 to ${scene.cast.length}`);
   } else if (!castFits(scene, sentence)) {

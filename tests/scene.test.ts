@@ -137,3 +137,16 @@ test('sedang terjadi: kegiatannya berjalan cukup lama untuk dilihat, tetapi di b
   // Lanjut otomatis tidak menunggu kegiatannya selesai: dia memang masih berlangsung.
   assert.equal(moveMsOf({ place: 'rumah', cast: [{ who: 'rani' }], subject: 1, now: true }), MOVE_MS);
 });
+
+test('"was" dengan we atau they menyisakan satu orang; kata salah lain di kalimat lampau tidak mengubah adegan', () => {
+  const ask = (prompt: string, options: string[], correctAnswer: string, cast: Scene['cast'], subject: number): UnitQuestion => ({
+    id: 'x', type: 'fill_in_blank', concepts: ['v'], prompt, options, correctAnswer, scene: { place: 'halaman', cast, subject, past: true },
+    explanation: { rule: 'r', detailedReason: 'd' },
+  });
+  const two: Scene['cast'] = [{ who: 'sifa' }, { who: 'rani' }];
+  assert.equal(missFor(ask('We _____ late.', ['was', 'were'], 'were', two, 2), 'was'), 'satu');
+  assert.equal(missFor(ask('They _____ happy.', ['was', 'were'], 'were', [{ who: 'bayu' }, { who: 'sifa' }], 2), 'was'), 'satu');
+  assert.equal(missFor(ask('You _____ sad.', ['was', 'were'], 'were', two, 1), 'was'), 'tetap');
+  assert.equal(missFor(ask('He _____ tired.', ['was', 'were'], 'was', [{ who: 'bayu' }], 1), 'were'), 'tetap');
+  assert.equal(missFor(ask('I _____ tired yesterday.', ['am', 'was'], 'was', [{ who: 'rani' }], 1), 'am'), 'tetap');
+});

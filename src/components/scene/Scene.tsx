@@ -11,9 +11,9 @@ import { BODIES, PANEL, blend, frameTop, height, nearShift, panelWidth, placeIte
 import type { Side, Stance } from './bodies.ts';
 import { Beat } from './beat.ts';
 import { CLOTH, FRAME, SILHOUETTE, lerp, mix } from './paper.ts';
-import { Cut } from './Cut.tsx';
+import { Cut, Rod } from './Cut.tsx';
 import { Gate, PlaceArt } from './Places.tsx';
-import { Bed, Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
+import { Bed, Bowl, Cake, Chair, Kennel, Measure, OldBook, Photo, Plate, ShutGate, SleepingDog, Sofa, Speech, Table, Thing } from './Things.tsx';
 
 const MOVE_SECONDS = MOVE_MS / 1000;
 
@@ -30,16 +30,19 @@ const between = (a: Look, b: Look, p: number): Look => ({
   mood: p < 0.5 ? a.mood : b.mood,
 });
 
-/** Bergerak dari tampilan sekarang ke tampilan baru, juga kalau diganti di tengah jalan. */
-function useMove(target: Look, delay: number): Look {
+/**
+ * Bergerak dari tampilan sekarang ke tampilan baru, juga kalau diganti di tengah jalan.
+ * `photo`: orang di foto tidak bergerak. Posenya langsung jadi siluet, lalu warnanya muncul seperti foto yang baru dicuci.
+ */
+function useMove(target: Look, delay: number, photo: boolean): Look {
   const reduced = useReducedMotion();
   const [look, setLook] = useState(target);
   const now = useRef(look);
   const key = JSON.stringify(target);
   useEffect(() => {
     if (JSON.stringify(now.current) === key) return;
-    const from = now.current;
     const to = JSON.parse(key) as Look;
+    const from = photo ? { ...to, color: 0 } : now.current;
     const move = animate(0, 1, {
       duration: reduced ? 0 : MOVE_SECONDS,
       delay: reduced ? 0 : delay,
@@ -50,7 +53,7 @@ function useMove(target: Look, delay: number): Look {
       },
     });
     return () => move.stop();
-  }, [key, reduced, delay]);
+  }, [key, reduced, delay, photo]);
   return look;
 }
 
@@ -122,6 +125,8 @@ const BEHIND: Partial<Record<Decor, ReactNode>> = {
     </>,
   ),
   kasur: <Bed />,
+  'mangkuk-kosong': at(62, 4, <Bowl ink={(color) => color} />),
+  'pagar-tutup': at(0, -4, <ShutGate />),
   'buku-kusam': (
     <>
       {at(0, -COUNTER, <Table width={3200} height={120} />)}
@@ -168,24 +173,25 @@ interface PlayerProps {
   shoes: boolean;
   day: number;
   ballX?: number;
+  photo: boolean;
 }
 
 /** Selama satu panggung, yang berjalan maju sejauh ini tiap langkah. */
 const WALK = 6;
 
-function Player({ item, side, shoes, day, ballX }: PlayerProps) {
+function Player({ item, side, shoes, day, ballX, photo }: PlayerProps) {
   const beat = useContext(Beat);
   const target: Look = {
     color: item.look === 'warna' ? 1 : 0,
     stance: stanceOf(item.who, item.pose ?? 'berdiri', side, item.face),
     mood: item.mood ?? 'biasa',
   };
-  const { color, stance, mood } = useMove(target, (day * DAY_MS) / 1000);
+  const { color, stance, mood } = useMove(target, (day * DAY_MS) / 1000, photo);
   const ink: Ink = (original) => mix(SILHOUETTE, original, color);
   if (!BODIES[item.who]) {
     return (
       <g transform={`scale(${SIZE[item.size ?? 'biasa']})`}>
-        {mood === 'tidur' ? <SleepingDog /> : <Thing who={item.who} ink={ink} />}
+        {mood === 'tidur' ? <SleepingDog /> : <Thing who={item.who} ink={ink} mood={mood} />}
       </g>
     );
   }
@@ -239,7 +245,7 @@ function Stage({ scene, moment, day = 0, still = false }: { scene: SceneData; mo
             animate={{ x, y: ground, opacity: 1 }}
             transition={{ duration: reduced ? 0 : MOVE_SECONDS }}
           >
-            <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} shoes={scene.place !== 'rumah'} day={day} ballX={ballX} />
+            <Player item={item} side={i === 0 ? 'kiri' : 'kanan'} shoes={scene.place !== 'rumah'} day={day} ballX={ballX} photo={scene.past === true && moment === 'benar'} />
           </motion.g>
         );
       })}
@@ -292,6 +298,42 @@ function Calendar({ scene, moment, days }: { scene: SceneData; moment: SceneMome
   );
 }
 
+/** Tepi putih foto cetak, dan jarak tali di atasnya. */
+const PRINT = { edge: 12, foot: 24, pin: 30, air: 12 } as const;
+
+/** Sudah lewat: panggungnya ada di foto yang dijepit di tali. */
+function Print({ scene, moment }: { scene: SceneData; moment: SceneMoment }) {
+  const top = frameTop(scene);
+  const side = FRAME.width / 2 + PRINT.edge;
+  const above = top - PRINT.edge;
+  const below = FRAME.bottom + PRINT.foot;
+  return (
+    <>
+      <rect x={-1600} y={-1600} width={3200} height={1600 + below + PRINT.air} fill="#F8CB9B" />
+      <rect x={-1600} y={below + PRINT.air - 0.5} width={3200} height={900} fill="#EBC48E" />
+      <Rod a={[-1600, above + 3]} b={[1600, above + 3]} w={4} fill="#8A5230" />
+      <g transform={`rotate(-0.8 0 ${above})`}>
+        <Cut at={[[-side, above], [side, above + 1], [side - 1, below], [-side + 1, below - 1]]} fill="#FFFFFF" bulge={0} />
+        <svg
+          x={-FRAME.width / 2}
+          y={top}
+          width={FRAME.width}
+          height={FRAME.bottom - top}
+          viewBox={`${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`}
+        >
+          <Stage scene={scene} moment={moment} />
+        </svg>
+      </g>
+      {[-118, 118].map((x) => (
+        <g key={x} transform={`translate(${x} ${above})`}>
+          <Cut at={[[-8, -18], [8, -18], [6, 20], [-6, 20]]} fill="#D9B45F" bulge={0} />
+          <Cut at={[[2, -18], [8, -18], [6, 20], [2, 20]]} fill="#BD9747" bulge={0} />
+        </g>
+      ))}
+    </>
+  );
+}
+
 /** Satu adegan. Mengisi wadahnya: pemain selalu utuh. Tempatnya meluber ke luar, jadi yang memakai harus memotongnya. */
 export function Scene({ scene, moment, label, still, children }: SceneProps) {
   const { i18n } = useTranslation();
@@ -302,11 +344,13 @@ export function Scene({ scene, moment, label, still, children }: SceneProps) {
   const top = frameTop(scene);
   const view = habit
     ? `${WEEK.left} ${WEEK.top} ${WEEK.width} ${WEEK.bottom - WEEK.top}`
-    : `${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`;
+    : scene.past
+      ? `${-FRAME.width / 2 - PRINT.edge - 8} ${top - PRINT.edge - PRINT.pin} ${FRAME.width + 2 * PRINT.edge + 16} ${FRAME.bottom + PRINT.foot + PRINT.air - top + PRINT.edge + PRINT.pin}`
+      : `${-FRAME.width / 2} ${top} ${FRAME.width} ${FRAME.bottom - top}`;
   return (
     <div className="h-full w-full">
       <svg role="img" aria-label={title} viewBox={view} preserveAspectRatio="xMidYMax meet" className="block h-full w-full overflow-visible">
-        {habit ? <Calendar scene={scene} moment={moment} days={days} /> : <Stage scene={scene} moment={moment} still={still} />}
+        {habit ? <Calendar scene={scene} moment={moment} days={days} /> : scene.past ? <Print scene={scene} moment={moment} /> : <Stage scene={scene} moment={moment} still={still} />}
         {children}
       </svg>
     </div>

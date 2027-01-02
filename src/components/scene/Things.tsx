@@ -1,16 +1,21 @@
 import type { ReactNode } from 'react';
-import type { Who } from '../../content/schema.ts';
+import type { Mood, Who } from '../../content/schema.ts';
 import type { Ink } from './Actor.tsx';
 import { useSwing } from './beat.ts';
-import { Cut, Fold } from './Cut.tsx';
-import { CLOTH, HAIR, INK, SKIN } from './paper.ts';
+import { Cut, Fold, Rod } from './Cut.tsx';
+import { CLOTH, HAIR, INK, MOUTH, SKIN } from './paper.ts';
 import type { Point, Tones } from './paper.ts';
 
 const FUR = ['#E88B3A', '#C96F25'] as const;
 const WOOD = ['#8A5230', '#6E3F22'] as const;
 
+interface ThingProps {
+  ink: Ink;
+  mood?: Mood;
+}
+
 /** Kucing duduk menghadap anak. (0, 0) = tanah di antara kaki depannya. */
-function Cat({ ink }: { ink: Ink }) {
+function Cat({ ink, mood }: ThingProps) {
   const fur = [ink(FUR[0]), ink(FUR[1])] as const;
   const white = ink('#FFFFFF');
   const dark = ink(INK);
@@ -38,7 +43,16 @@ function Cat({ ink }: { ink: Ink }) {
       <Cut at={[[-19, -91], [-11, -92], [-9, -82], [-14, -77], [-19, -81]]} fill={dark} />
       <Cut at={[[12, -92], [20, -91], [21, -81], [16, -77], [11, -82]]} fill={dark} />
       <Cut at={[[-6, -74], [4, -74], [-1, -67.5]]} fill={ink('#A3232F')} />
-      <Cut at={[[-7, -65], [-1, -62.5], [6, -65.5], [-0.5, -59.5]]} fill={dark} />
+      {mood === 'lapar' ? (
+        <>
+          {/* Mengeong minta makan. */}
+          <Cut at={[[-8, -65], [-1, -66], [7, -65.5], [6, -55], [-1, -51], [-7, -55]]} fill={ink(MOUTH)} />
+          <Cut at={[[-23, -95], [-9, -103], [-8, -99], [-21, -91]]} fill={dark} bulge={0} />
+          <Cut at={[[10, -103], [24, -95], [22, -91], [9, -99]]} fill={dark} bulge={0} />
+        </>
+      ) : (
+        <Cut at={[[-7, -65], [-1, -62.5], [6, -65.5], [-0.5, -59.5]]} fill={dark} />
+      )}
     </>
   );
 }
@@ -190,12 +204,71 @@ export function SleepingDog() {
   );
 }
 
-const THINGS: Partial<Record<Who, (props: { ink: Ink }) => ReactNode>> = { kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish, air: Jug, panci: Pot };
+/** Ayunan di taman. (0, 0) = tanah di tengahnya. */
+function Swing({ ink }: { ink: Ink }) {
+  return (
+    <>
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <Rod a={[s * 52, -138]} b={[s * 38, 0]} w={7} fill={ink(CLOTH.nila[1])} />
+          <Rod a={[s * 52, -138]} b={[s * 68, 0]} w={8} fill={ink(CLOTH.nila[0])} />
+        </g>
+      ))}
+      <Rod a={[-62, -138]} b={[62, -139]} w={11} fill={ink(CLOTH.nila[0])} />
+      {[-22, 22].map((x) => (
+        <Rod key={x} a={[x, -136]} b={[x, -42]} w={4} fill={ink(INK)} />
+      ))}
+      <Cut at={[[-31, -46], [31, -47], [31, -35], [-31, -34]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+    </>
+  );
+}
+
+/** Mangkuk makan kucing di lantai, kosong atau berisi ikan. */
+export function Bowl({ ink, full }: { ink: Ink; full?: boolean }) {
+  return (
+    <>
+      <Cut at={[[-46, -34], [-24, -42], [24, -43], [46, -35], [26, -26], [-26, -26]]} fill={ink(CLOTH.nila[0])} />
+      {full && (
+        <>
+          <Cut at={[[-32, -36], [-20, -58], [4, -60], [18, -46], [20, -32], [-28, -30]]} fill={ink(CLOTH.biru[0])} />
+          <Cut at={[[16, -46], [38, -68], [38, -44], [22, -34]]} fill={ink(CLOTH.biru[1])} bulge={0} />
+          <Cut at={[[-18, -50], [-11, -51], [-10, -44], [-17, -43]]} fill={ink('#FFFFFF')} />
+        </>
+      )}
+      <Cut at={[[-47, -35], [-26, -28], [26, -28], [47, -35], [36, 0], [-36, 0]]} fill={ink(CLOTH.merah[0])} bulge={0} />
+      <Cut at={[[26, -28], [47, -35], [36, 0], [20, 0]]} fill={ink(CLOTH.merah[1])} bulge={0} />
+    </>
+  );
+}
+
+/** Sarung kotak-kotak di jemuran bambu, sama dengan yang dipakai Rani. */
+function HungBlanket({ ink }: { ink: Ink }) {
+  return (
+    <>
+      {[-66, 66].map((x) => (
+        <Rod key={x} a={[x, -136]} b={[x, 0]} w={8} fill={ink(WOOD[0])} />
+      ))}
+      <Rod a={[-76, -124]} b={[76, -125]} w={8} fill={ink(WOOD[1])} />
+      <Fold at={[[-50, -131], [50, -132], [53, -30], [28, -36], [2, -28], [-24, -35], [-52, -28]]} from={1} to={3} crease={[[24, -130]]} fill={[ink(CLOTH.biru[0]), ink(CLOTH.biru[1])]} bulge={0.02} />
+      {[-106, -64].map((y) => (
+        <Cut key={y} at={[[-51, y], [51, y - 1], [52, y + 9], [-51, y + 10]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      ))}
+      {[-32, 4, 38].map((x) => (
+        <Cut key={x} at={[[x - 4, -131], [x + 4, -131], [x + 5, -33], [x - 4, -33]]} fill={ink(CLOTH.kunyit[0])} bulge={0} />
+      ))}
+    </>
+  );
+}
+
+const THINGS: Partial<Record<Who, (props: ThingProps) => ReactNode>> = {
+  kucing: Cat, anjing: Dog, bola: Ball, buku: Book, susu: Milk, tv: Television, ikan: Fish, air: Jug, panci: Pot,
+  ayunan: Swing, mangkuk: ({ ink }) => <Bowl ink={ink} full />, selimut: HungBlanket,
+};
 
 /** Pemain yang bukan orang. */
-export function Thing({ who, ink }: { who: Who; ink: Ink }) {
+export function Thing({ who, ink, mood }: ThingProps & { who: Who }) {
   const Art = THINGS[who];
-  return Art ? <Art ink={ink} /> : null;
+  return Art ? <Art ink={ink} mood={mood} /> : null;
 }
 
 /** Kursi kayu setinggi orang dewasa, supaya yang di sampingnya terlihat kecil. */
@@ -430,6 +503,30 @@ export function Speech() {
       <Cut at={[[-28, -22], [26, -24], [30, 14], [20, 16], [36, 36], [4, 17], [-26, 18]]} fill="#FFFFFF" bulge={0} />
       <Cut at={[[-18, -12], [18, -13], [18, -7], [-18, -6]]} fill={CLOTH.nila[0]} bulge={0} />
       <Cut at={[[-18, 1], [6, 0], [6, 6], [-18, 7]]} fill={CLOTH.nila[0]} bulge={0} />
+    </>
+  );
+}
+
+/** Pagar sekolah yang sudah ditutup, dengan jam di antara dua anak: sudah lewat jam masuk. (0, 0) = tanah di tengahnya. */
+export function ShutGate() {
+  return (
+    <>
+      {Array.from({ length: 13 }, (_, i) => -138 + i * 23).map((x) => (
+        <Cut key={x} at={[[x - 4, -200], [x + 4, -200], [x + 4, -12], [x - 4, -12]]} fill="#FFFFFF" bulge={0} />
+      ))}
+      {[-188, -32].map((y) => (
+        <Cut key={y} at={[[-144, y], [144, y - 1], [144, y + 9], [-144, y + 10]]} fill="#D5DEEC" bulge={0} />
+      ))}
+      <g transform="translate(-2 -88)">
+        <Cut at={[[31, 8], [23, 23], [8, 31], [-8, 31], [-23, 23], [-31, 8], [-31, -8], [-23, -23], [-8, -31], [8, -31], [23, -23], [31, -8]]} fill={CLOTH.merah[0]} bulge={0.04} />
+        <Cut at={[[25, 7], [18, 18], [7, 25], [-7, 25], [-18, 18], [-25, 7], [-25, -7], [-18, -18], [-7, -25], [7, -25], [18, -18], [25, -7]]} fill="#FFFFFF" bulge={0.04} />
+        {[[0, -1], [1, 0], [0, 1], [-1, 0]].map(([x, y]) => (
+          <Rod key={`${x} ${y}`} a={[x * 19, y * 19]} b={[x * 24, y * 24]} w={3} fill={INK} />
+        ))}
+        {/* Pukul delapan. */}
+        <Rod a={[2, -1]} b={[-11, 7]} w={5} fill={INK} />
+        <Rod a={[0, 2]} b={[0, -17]} w={4} fill={INK} />
+      </g>
     </>
   );
 }

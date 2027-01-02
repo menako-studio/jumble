@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { Decor, Place } from '../../content/schema.ts';
-import { Cut } from './Cut.tsx';
+import { Cut, Rod } from './Cut.tsx';
 import { CLOTH } from './paper.ts';
 import type { Point } from './paper.ts';
+import { Thing } from './Things.tsx';
 
 // Tempat meluber jauh ke luar bidang pandang, supaya adegan mengisi layar selebar apa pun.
 const EDGE = 1600;
@@ -63,15 +64,18 @@ function Yard({ decor }: PlaceProps) {
 
 /** Di dalam rumah: dinding, jendela, dan lantai tegel. */
 function Home({ decor }: PlaceProps) {
+  const night = decor.includes('malam');
   // Jendela pindah ke tempat yang tidak tertutup pemain, dan hilang kalau ada benda yang harus terbaca di sana.
-  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') ? null : decor.includes('kursi') ? -66 : 0;
+  const window = decor.includes('foto') || decor.includes('kue') || decor.includes('susu') || decor.includes('kasur') || decor.includes('panci') ? null : decor.includes('kursi') ? -66 : night ? 84 : 0;
   return (
     <>
-      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#CDE6CF" />
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill={night ? '#8DBE9B' : '#CDE6CF'} />
       {window !== null && (
         <g transform={`translate(${window} -24)`}>
           <Cut at={[[-46, -226], [41, -226], [41, -126], [-46, -126]]} fill="#F7FBF4" bulge={0} />
-          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill="#A8DCEB" bulge={0} />
+          <Cut at={[[-38, -218], [33, -218], [33, -134], [-38, -134]]} fill={night ? CLOTH.nila[0] : '#A8DCEB'} bulge={0} />
+          {/* Bulan sabit. */}
+          {night && <Cut at={[[16, -208], [25, -198], [26, -184], [17, -174], [6, -176], [14, -182], [17, -191], [15, -200]]} fill={CLOTH.kunyit[0]} />}
           <Cut at={[[-6, -218], [1, -218], [1, -134], [-6, -134]]} fill="#F7FBF4" bulge={0} />
           <Cut at={[[-52, -126], [47, -126], [47, -117], [-52, -117]]} fill="#DDE9DC" bulge={0} />
         </g>
@@ -167,6 +171,32 @@ function Road() {
   );
 }
 
+/** Taman bermain: ayunan di kiri, perosotan di kanan. */
+function Park() {
+  return (
+    <>
+      <rect x={-EDGE} y={-EDGE} width={EDGE * 2} height={EDGE * 2} fill="#A8DCEB" />
+      <Repeat every={150}>
+        <Cut at={[[-7, -110], [7, -110], [9, -50], [-9, -50]]} fill="#8A5230" bulge={0} />
+        <Cut at={[[-46, -112], [-40, -160], [-4, -190], [36, -166], [48, -118], [6, -98]]} fill="#5E9A4E" />
+      </Repeat>
+      <Cut at={band(-60, -58)} fill="#9CCB8A" bulge={0} />
+      <g transform="translate(-102 -26) scale(0.86)">
+        <Thing who="ayunan" ink={(color) => color} />
+      </g>
+      <g transform="translate(112 -26)">
+        {[-34, -14].map((x) => (
+          <Rod key={x} a={[x, -124]} b={[x, 0]} w={6} fill={CLOTH.biru[1]} />
+        ))}
+        {[-96, -72, -48, -24].map((y) => (
+          <Rod key={y} a={[-34, y]} b={[-14, y]} w={5} fill={CLOTH.biru[0]} />
+        ))}
+        <Cut at={[[-36, -106], [-4, -106], [30, -24], [52, -12], [52, 0], [24, -6], [-12, -92], [-36, -94]]} fill={CLOTH.kunyit[0]} bulge={0} />
+      </g>
+    </>
+  );
+}
+
 const JAR = ['#F2B233', '#C9303E', '#8FD3A6'];
 
 /** Di dalam warung: rak toples. Mejanya digambar bersama bendanya. */
@@ -203,6 +233,7 @@ const PLACE: Record<Place, (props: PlaceProps) => ReactNode> = {
   rumah: Home,
   warung: Stall,
   jalan: Road,
+  taman: Park,
 };
 
 export const PlaceArt = memo(function PlaceArt({ place, decor }: PlaceProps & { place: Place }) {

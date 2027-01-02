@@ -258,7 +258,7 @@ test('duduk bersila: pinggul hampir menyentuh tanah, untuk anak dan untuk Bayu',
 });
 
 test('benda hanya ada di posenya, dan muncul di paruh kedua gerakan', () => {
-  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game', pantul: 'karet', makan: 'mangkuk', 'minum-air': 'air', masak: 'sendok' } as const;
+  const holds = { tendang: 'bola', minum: 'gelas', 'angkat-gelas': 'gelas', baca: 'buku', 'main-game': 'game', pantul: 'karet', makan: 'mangkuk', 'minum-air': 'air', masak: 'sendok', selimut: 'sarung' } as const;
   for (const pose of POSES) assert.equal(stanceOf('rani', pose, 'kiri').holds, (holds as Record<string, string>)[pose], pose);
   const a = stanceOf('rani', 'berdiri', 'kiri');
   const b = stanceOf('rani', 'baca', 'kiri');
@@ -351,4 +351,38 @@ test('Unit 3: bola yang ditendang berdua tetap satu, dan berpindah dari kaki ke 
   assert.ok(ball('kiri', 1)[0] < -10 && ball('kiri', 2)[0] > 10);
   const [left, right] = placeCast(scene);
   assert.ok(right - left > 100, 'di panggung besar ada ruang untuk bolanya');
+});
+
+/* ---- Unit 4: di dalam foto ---- */
+
+const unit4: Unit = JSON.parse(readFileSync('src/content/units/past-1.json', 'utf8'));
+const photos = [
+  ...unit4.learn.map((screen) => screen.scene!),
+  ...[...unit4.learn.map((screen) => screen.check), ...unit4.practice, ...unit4.quiz].map((q) => q.scene!),
+];
+
+test('foto: kepala dan tangan tiap orang utuh di dalam tepinya', () => {
+  assert.equal(photos.length, 17);
+  for (const scene of photos) {
+    assert.ok(scene, 'tiap soal Unit 4 punya adegan');
+    placeCast(scene).forEach((x, i) => {
+      const { who, pose = 'berdiri', face } = scene.cast[i];
+      if (!BODIES[who]) return;
+      const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
+      assert.ok(Math.abs(x) + head <= FRAME.width / 2, `${who} ${pose}: kepala`);
+      const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face);
+      // Batas atas foto mengikuti pemainnya, jadi lompatannya dijaga dengan angka tetap.
+      assert.ok(stance.lift <= 40, `${who} ${pose}: terlalu tinggi`);
+      for (const arm of [stance.left, stance.right]) {
+        assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `${who} ${pose}: tangan`);
+        assert.ok(arm.at[1] - 27 - stance.lift >= frameTop(scene), `${who} ${pose}: tangan terlalu tinggi`);
+      }
+    });
+  }
+});
+
+test('foto: setiap adegan berubah saat kalimatnya benar', () => {
+  for (const scene of photos) {
+    assert.notDeepEqual(sceneItems(scene, 'benar'), sceneItems(scene, scene.hold ? 'tunggu' : 'terpanggil'), JSON.stringify(scene));
+  }
 });

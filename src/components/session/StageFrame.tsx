@@ -58,7 +58,7 @@ export function StageFrame({ phase, intro, scene, children, actions }: StageFram
   return (
     <>
       {intro && <div className={`relative z-10 flex shrink-0 flex-col gap-1 pb-2 ${column}`}>{intro}</div>}
-      <div className={`relative flex-1 ${phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[160px]'}`}>
+      <div className={`relative flex-1 ${phase === 'quiz' ? 'min-h-[96px]' : 'min-h-[120px]'}`}>
         <div className="absolute inset-0">{scene}</div>
       </div>
       <div className={`relative z-10 shrink-0 ${TABLE[phase]}`}>

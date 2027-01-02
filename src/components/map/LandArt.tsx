@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Actor } from '../scene/Actor.tsx';
 import { stanceOf } from '../scene/bodies.ts';
-import { Cut } from '../scene/Cut.tsx';
+import { Cut, Rod } from '../scene/Cut.tsx';
 import { CLOTH, FRAME } from '../scene/paper.ts';
-import type { Point } from '../scene/paper.ts';
 import { House, PlaceArt, SchoolHouse } from '../scene/Places.tsx';
 import type { LandLook } from './landLook.ts';
 
@@ -13,13 +12,6 @@ const WOOD = ['#8A5230', '#6E3F22'] as const;
 const INSIDE = 'dalam';
 /** Satu warna. Jendela dan pintu berlubang, supaya rumah tetap terbaca sebagai rumah. */
 const SHADOW = '[&_.dalam]:hidden [&_path]:fill-siluet [&_[fill="#8FC3D4"]]:fill-[var(--langit)]';
-
-/** Batang lurus dari `a` ke `b`. */
-function Rod({ a, b, w = 7, fill }: { a: Point; b: Point; w?: number; fill: string }) {
-  const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const [x, y] = [((a[1] - b[1]) / long) * (w / 2), ((b[0] - a[0]) / long) * (w / 2)];
-  return <Cut at={[[a[0] + x, a[1] + y], [b[0] + x, b[1] + y], [b[0] - x, b[1] - y], [a[0] - x, a[1] - y]]} fill={fill} bulge={0} />;
-}
 
 /** Warung di tepi jalan, dilihat dari luar. */
 function StallFront() {

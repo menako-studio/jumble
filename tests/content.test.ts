@@ -450,6 +450,12 @@ test('kampung: tempat dan pemain yang hilang ditolak', () => {
   assert.match(sceneErrs('The cat is happy', { cast: nobody }).join('\n'), /^u1: learn 1: .*who/m);
 });
 
+test('kampung: satu adegan hanya punya satu penanda waktu', () => {
+  assert.deepEqual(sceneErrs('I am happy', { past: true }), []);
+  assert.match(sceneErrs('I am happy', { past: true, now: true }).join('\n'), /^u1: learn 1: .*time/m);
+  assert.match(sceneErrs('I am happy', { habit: true, now: true }).join('\n'), /^u1: learn 1: .*time/m);
+});
+
 test('kampung: isi yang rusak dilaporkan, bukan membuat pemeriksa berhenti', () => {
   const broken = (patch: object) => patch as never;
   const [p1] = kampung().practice;
@@ -559,7 +565,7 @@ test('kampung: tiga benda berbeda, masing-masing dari kalimat benar di unit itu'
 
 test('unit tanpa look tidak butuh bidang baru', () => {
   for (const u of Object.values(realUnits)) {
-    assert.equal(u.look, ['present-1', 'present-2', 'present-3'].includes(u.id) ? 'kampung' : undefined, u.id);
+    assert.equal(u.look, ['present-1', 'present-2', 'present-3', 'past-1'].includes(u.id) ? 'kampung' : undefined, u.id);
   }
 });
 
@@ -594,8 +600,8 @@ test('Unit 1: tiap kata ganti di Latihan dan Kuis sudah punya kalimat sendiri di
   for (const q of [...u.practice, ...u.quiz]) assert.ok(shown.includes(subject(correctText(q))), `${q.id}: ${correctText(q)}`);
 });
 
-test('Unit 1 sampai 3: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
-  for (const id of ['present-1', 'present-2', 'present-3']) {
+test('Unit 1 sampai 4: kalimat kuis tidak pernah muncul lebih dulu di Materi atau Latihan', () => {
+  for (const id of ['present-1', 'present-2', 'present-3', 'past-1']) {
     const u = realUnits[id];
     const plain = (sentence: string) => wordsOf(sentence).join(' ');
     const seen = [
@@ -792,4 +798,95 @@ test('Unit 3: "sedang terjadi" dijelaskan di layar pertama, dan kata kebiasaan d
   const { learn, wordNotes } = realUnits['present-3'];
   assert.match(learn[0].scene?.meet?.id ?? '', /sekarang/);
   for (const word of ['reads', 'watches']) assert.match(wordNotes?.[word].id ?? '', /kebiasaan/, word);
+});
+
+const unit4Questions = () => {
+  const { learn, practice, quiz } = realUnits['past-1'];
+  return [...learn.map((screen) => screen.check), ...practice, ...quiz];
+};
+
+test('Unit 4: semua adegan ada di dalam foto, dan hanya di unit ini', () => {
+  const scenesOf = (u: Unit) => [...u.learn.map((s) => s.scene), ...[...u.learn.map((s) => s.check), ...u.practice, ...u.quiz].map((q) => q.scene)];
+  assert.ok(scenesOf(realUnits['past-1']).every((scene) => scene?.past === true));
+  for (const id of ['present-1', 'present-2', 'present-3']) assert.ok(scenesOf(realUnits[id]).every((scene) => scene?.past === undefined), id);
+});
+
+test('Unit 4: gambarnya sesuai kalimatnya', () => {
+  const drawn: [RegExp, (scene: Scene) => boolean][] = [
+    [/at home/, ({ place }) => place === 'rumah'],
+    [/at school/, ({ place, decor }) => place === 'kelas' || (place === 'sekolah' && !!decor?.includes('papan-sekolah'))],
+    [/at the park/, ({ place }) => place === 'taman'],
+    [/tired/, ({ cast }) => cast[0].pose === 'lelah' && cast[0].mood === 'lelah'],
+    [/sick/, ({ cast, decor }) => cast[0].mood === 'sakit' && !!decor?.includes('kasur')],
+    [/sad/, ({ cast }) => cast[0].mood === 'sedih'],
+    [/happy/, ({ cast, subject }) => cast.slice(0, subject).every(({ mood }) => mood === 'senang')],
+    [/hungry/, ({ cast, subject }) => cast.slice(0, subject).every(({ mood }) => mood === 'lapar')],
+    [/late/, ({ cast, decor }) => cast.every(({ prop }) => prop === 'tas') && !!decor?.includes('pagar-tutup')],
+    [/cold last night/, ({ cast, decor }) => cast[0].mood === 'dingin' && !!decor?.includes('malam')],
+    [/teacher/, ({ cast }) => cast[0].who === 'guru'],
+  ];
+  const all = [
+    ...realUnits['past-1'].learn.map(({ example, scene }): [string, Scene] => [example.words.join(' '), scene!]),
+    ...unit4Questions().map((q): [string, Scene] => [correctText(q), q.scene!]),
+  ];
+  for (const [sentence, scene] of all) {
+    const [, fits] = drawn.find(([part]) => part.test(sentence)) ?? assert.fail(sentence);
+    assert.ok(fits(scene), sentence);
+  }
+});
+
+test('Unit 4: perintah susun kata dalam bahasa Inggris tidak memuat kata kerjanya', () => {
+  const jumbles = unit4Questions().filter((q) => q.type === 'jumble');
+  assert.equal(jumbles.length, 3);
+  for (const q of jumbles) assert.doesNotMatch(q.prompt, /\b(am|is|are|was|were)\b/i, q.id);
+});
+
+test('Unit 4: kata Inggris di alasan ditandai, dan petunjuk punya dua bahasa', () => {
+  for (const q of unit4Questions()) {
+    const { detailedReason, detailedReason_id } = q.explanation;
+    assert.match(detailedReason, /\*[^*]+\*/, q.id);
+    assert.doesNotMatch(detailedReason_id!.replace(/\*[^*]+\*/g, ''), /\b(I|you|we|they|she|he|it|am|is|are|was|were)\b/, q.id);
+  }
+  for (const q of unit4Questions().slice(0, 8)) assert.ok(q.hint?.en, q.id);
+});
+
+test('Unit 4: foto dan yesterday dijelaskan di layar pertama, dan am disebut untuk sekarang', () => {
+  const { learn, practice, wordNotes } = realUnits['past-1'];
+  assert.match(learn[0].scene?.meet?.id ?? '', /foto.*\*Yesterday\* artinya kemarin/i);
+  assert.match(learn[0].scene?.meet?.en ?? '', /photo/i);
+  assert.match(wordNotes?.am.id ?? '', /sekarang/);
+  const cat = practice.find((q) => q.prompt.startsWith('The cat'))!;
+  for (const text of [cat.hint?.id, cat.hint?.en, cat.explanation.detailedReason, cat.explanation.detailedReason_id]) {
+    assert.match(text ?? '', /the cat.*\bit\b/i);
+  }
+});
+
+test('Unit 4: kata dan orang yang diuji sudah diajarkan lebih dulu', () => {
+  const { learn, practice, quiz } = realUnits['past-1'];
+  const taught = new Set(['am', 'is', 'are']); // dari Unit 1
+  learn.forEach(({ example, check }, i) => {
+    for (const word of example.words) taught.add(word);
+    for (const option of check.options!) assert.ok(taught.has(option), `${check.id}: ${option}, layar ${i + 1}`);
+  });
+  const first = (sentence: string) => sentence.split(' ')[0];
+  const met = new Set([...learn.map(({ example }) => example.words[0]), ...[...learn.map(({ check }) => check), ...practice].map((q) => first(correctText(q)))]);
+  for (const q of quiz) assert.ok(met.has(first(correctText(q))), `${q.id}: ${first(correctText(q))} baru muncul di kuis`);
+  assert.ok([...learn.map(({ check }) => check), ...practice].some((q) => q.options?.includes('is')), 'is jadi was juga dilatih');
+});
+
+test('Unit 4: perintah Inggris menyebut yesterday hanya kalau kepingnya ada', () => {
+  const { practice, quiz } = realUnits['past-1'];
+  for (const q of [...practice, ...quiz].filter((q) => q.type === 'jumble')) {
+    assert.equal(/yesterday/i.test(q.prompt), q.jumbledOptions!.includes('yesterday'), q.id);
+  }
+});
+
+test('Unit 4: salah memilih was untuk dua orang selalu terlihat di gambar', () => {
+  for (const q of unit4Questions()) if (q.scene!.subject > 1) assert.equal(q.scene!.hold, undefined, q.id);
+});
+
+test('Unit 4: it untuk cuaca dijelaskan di soalnya', () => {
+  const q = realUnits['past-1'].practice.find(({ prompt }) => prompt.startsWith('It '))!;
+  assert.match(q.explanation.detailedReason_id!, /cuaca/);
+  assert.match(q.explanation.detailedReason, /weather/);
 });

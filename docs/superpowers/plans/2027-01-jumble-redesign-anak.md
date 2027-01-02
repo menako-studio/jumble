@@ -748,6 +748,33 @@ Uji anak dilewati, jadi rencana rinci tiap unit ditulis tepat sebelum unitnya di
 
 **Kalimat yang berubah:** hanya q4, dari *I am reading.* menjadi *I am going to school.*, karena *I am reading* sudah menjadi contoh Materi.
 
+### Tugas 16: Unit 4, bingkai foto (PR 16)
+
+**Hasil:** Unit 4 memakai tampilan kampung. Yang sudah lewat digambar di dalam foto cetak yang dijepit di tali. Fotonya tidak bergerak: saat kalimatnya benar, warnanya muncul seperti foto yang baru dicuci. Langit di dalam foto hanya berarti jam.
+
+**Berkas:** `src/content/schema.ts`, `src/content/units/past-1.json`, `src/learn/scene.ts`, `src/components/scene/{Scene,Actor,Things,Places}.tsx`, `src/components/scene/bodies.ts`, tes yang sejalan.
+
+**Antarmuka**
+- `Scene.past?: true`: panggungnya ada di dalam foto. Satu adegan hanya boleh punya satu dari `habit`, `now`, `past`.
+- Foto juga tampil di dinding warung (`<Scene still>`), karena foto memang diam.
+- `missFor`: *was* dengan *we* atau *they* menyisakan satu orang, sama seperti *is*. *Were* untuk satu orang dan *am* untuk kemarin tidak mengubah adegan.
+- `isCorrect`: *yesterday* boleh di depan atau di belakang. `exampleQuestion` membuang *yesterday* di ujung contoh, khusus Kalimat hari ini.
+- `Rod` pindah dari `LandArt.tsx` ke `Cut.tsx`, karena kini dipakai peta dan adegan.
+- Pose baru: `lelah`, `selimut`. Raut baru: `sedih`, `lelah`, `sakit`, `dingin`, `cemas`. Tempat baru: `taman`. Hiasan baru: `malam`, `mangkuk-kosong`, `pagar-tutup`. Benda pilihan baru: `ayunan`, `mangkuk`, `selimut`.
+
+**Langkah**
+- [x] **1. Tes yang gagal, di-commit dulu.** `tests/content.test.ts`: `past` hanya di Unit 4, gambar sesuai kalimat, kalimat kuis tidak bocor, perintah Inggris tanpa jawaban, kata Inggris bertanda, petunjuk dua bahasa. `tests/scene.test.ts`: reaksi *was* dan *were*. `tests/bodies.test.ts`: badan dan tangan utuh di dalam foto.
+- [x] **2. Data dan gambar** sampai semua tes lolos.
+- [x] **3. Periksa di `/adegan?unit=past-1`**, lalu main penuh di 375x667 dua bahasa: semua benar, ada yang salah, keluar lalu lanjut, mengulang.
+- [x] **4. Tebak buta:** tiga penebak AI melihat gambar tanpa teks dari Unit 2, 3, dan 4, lalu memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Lolos kalau 2 dari 3 benar.
+- [x] **5. Buka PR, berhenti.**
+
+**Hasil (2 Januari 2027):** tiga penebak AI membedakan "setiap hari", "sedang terjadi", dan "sudah lewat" di semua 27 gambar, dan menangkap keadaan di gambar Unit 4. Yang lemah q1: terlihat guru dan murid, bukan "dulu guruku". Gambar c3 diganti sesudah uji itu, jadi belum ditebak. Dihitung bersama tombol Mulai, Unit 4 selesai dalam 33 ketukan bila semua benar dan 35 dengan dua jawaban salah. Tidak ada layar yang menggulir di 375x667. Di 320x568 soal susun kata masih menggulir 71 px. Belum diuji ke orang dewasa sungguhan atau anak, dan belum ditinjau guru.
+
+**Diperbaiki sesudah tinjauan:** *were* tidak lagi ditawarkan sebelum diajarkan, *is* menjadi *was* kini dilatih, kalimat *You* muncul sebelum kuis, *it* untuk cuaca dijelaskan, perintah Inggris tidak menyebut *yesterday* kalau kepingnya tidak ada, dan salah memilih *was* untuk dua orang selalu terlihat di gambar.
+
+**Kalimat yang berubah:** c3, q2, dan q4. Alasannya di bagian 12 spec.
+
 ## Cakupan brief
 
 | Masalah di brief | Tugas atau PR |

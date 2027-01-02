@@ -90,7 +90,7 @@ export interface Foot {
 }
 
 /** Benda yang baru ada bersama posenya. */
-export type Held = 'bola' | 'gelas' | 'buku' | 'game' | 'karet' | 'air' | 'mangkuk' | 'sendok';
+export type Held = 'bola' | 'gelas' | 'buku' | 'game' | 'karet' | 'air' | 'mangkuk' | 'sendok' | 'sarung';
 
 export interface Stance {
   /** Seberapa tinggi seluruh badan terangkat dari tanah. */
@@ -262,6 +262,15 @@ const POSES: Record<Pose, (side: Side) => PoseGoal> = {
       { right: { out: [0.92, -0.14], hand: 'genggam', palm: -10, front: true }, lean: 3 },
     ],
   }),
+  // Duduk merosot, bertumpu pada satu tangan.
+  lelah: () => ({ sit: true, lean: -7, head: -13, turn: -5, left: { out: [0.46, 0.9], hand: 'buka' }, right: { out: [0.2, 0.8] } }),
+  // Kedua tangan menutup sarung di depan dada.
+  selimut: () => ({
+    head: 3,
+    left: { chest: [-9, 4], hand: 'genggam', palm: -40, front: true },
+    right: { chest: [9, 9], hand: 'genggam', palm: 40, front: true },
+    holds: 'sarung',
+  }),
 };
 
 /** Kaki terangkat selama badan turun, jadi tidak menembus lantai di tengah gerakan. */
@@ -353,10 +362,10 @@ const CLOSE_GAP = 100;
 export const BALL_X = CLOSE_GAP / 2;
 const CLOSE: readonly Pose[] = ['tendang', 'baca', 'main-game'];
 /** Benda besar di kanan. Pemainnya bergeser ke kiri supaya keduanya terlihat utuh. */
-const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam'];
+const BESIDE: readonly Decor[] = ['kursi', 'kandang', 'kue', 'piring', 'buku-kusam', 'malam'];
 
 /** Benda kecil di kanan, cukup dekat untuk muat di lembar kalender. */
-const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air'];
+const NEAR: readonly Decor[] = ['susu', 'tv', 'ikan', 'air', 'mangkuk-kosong'];
 /** Di panggung besar benda itu bergeser sejauh ini ke kanan, karena tempatnya lebih lebar. */
 export const nearShift = ({ now }: Scene, decor: Decor) => (now && NEAR.includes(decor) ? 46 : 0);
 const hasNear = (decor: readonly Decor[]) => decor.some((d) => NEAR.includes(d));

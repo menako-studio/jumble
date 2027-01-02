@@ -55,7 +55,7 @@ Semua kalimat tentang apa yang disukai atau dipahami anak di dokumen ini adalah 
 | K7 | "Coba dulu" di atas "Buat akun", tiga pilihan tetap ada begitu akun tersambung (K11) | **Menunggu Allan.** Dikerjakan di Tahap 5 |
 | K8 | Font Atkinson Hyperlegible Next disimpan di repo (lisensi OFL) | **Disetujui Adib** bersama spec, 1 Januari 2027. Berkasnya masuk repo di PR 6 |
 | K9 | Latihan memeriksa tanpa tombol "Periksa"; jawaban benar lanjut otomatis | Mengubah aturan tombol "Periksa" di bagian R1 revisi 3. **Menunggu Adib** |
-| K10 | Waktu lampau ditandai bingkai foto, bukan warna langit | Berubah dari mockup Arah A. Alasannya di bagian 3. **Menunggu Adib** |
+| K10 | Waktu lampau ditandai bingkai foto, bukan warna langit | Berubah dari mockup Arah A. Alasannya di bagian 3. Diterapkan di Unit 4 (PR 16) |
 | K11 | Selama layanan akun belum tersambung, layar pertama hanya punya satu tombol, "Mulai belajar" | Menunda tiga pilihan dari Allan. **Menunggu Adib, Allan diberi tahu** |
 | K12 | Dihapus dari sesi: kartu pembuka unit, toast "Kerja bagus hari ini!", dan ucapan "3 benar berturut-turut". Rangkuman aturan sebelum kuis tetap ada | Mengubah R1 dan R2 di revisi 3. **Menunggu Adib** |
 | K13 | Topik yang masih terkunci tampil dengan nama saja, tanpa 0% | Mengubah panel per topik dari Allan. Ditunjukkan ke Allan lewat demo sesudah desain ini tayang, jadi tidak lagi menahan `main` (Adib, 2 Januari 2027) |
@@ -89,7 +89,7 @@ Arah ini kuat untuk kegiatan dan lemah untuk sifat, hubungan, waktu lampau, dan 
 | Kebiasaan (*I drink milk*) dan sedang terjadi (*I am drinking milk*) tampak sama | Kebiasaan = **tiga lembar kalender berjajar** (Senin, Selasa, Rabu), diam. Sedang = satu panggung besar, bergerak |
 | Di Unit 6 tidak ada kata salah yang mengubah arti | Unit 6 memakai gambar diam. Kesalahan bentuk setelah *did* dijelaskan lewat teks. Tidak ada janji "kata mengubah adegan" |
 
-Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Orang dewasa sungguhan belum mengujinya. Bingkai foto baru dibuktikan di Unit 4.
+Tahap 4 hanya memakai panggung. Lembar kalender dibuktikan di Unit 2: tiga dari tiga penebak AI membacanya sebagai "setiap hari". Panggung yang bergerak dibuktikan di Unit 3: dari 25 gambar Unit 2 dan 3 yang dicampur tanpa kalimat, ketiganya selalu benar memilih "setiap hari" atau "sedang terjadi". Bingkai foto dibuktikan di Unit 4: dari 27 gambar Unit 2, 3, dan 4 yang dicampur, ketiganya selalu benar memilih "setiap hari", "sedang terjadi", atau "sudah lewat". Orang dewasa sungguhan belum mengujinya.
 
 **Aturan kalau gambar tidak bisa jujur.** Tiap adegan dinilai jelas, lemah, atau gagal. Lemah tetap tampil bersama arti bahasa Indonesia. Gagal berarti adegannya diubah, atau kalimatnya masuk daftar guru (bagian 12). Gambar yang mendukung jawaban salah tidak pernah ditampilkan.
 
@@ -136,6 +136,7 @@ Acuan gambar: `docs/design/2027-01-arah/tokoh.html` (lokal, tidak ikut repo).
 - Satu kata yang dipasang, satu perubahan, 500 ms. Tirai kuis 700 ms.
 - Tidak ada yang bergerak sebelum anak mengetuk, kecuali adegan Materi yang dimainkan sekali saat layar dibuka.
 - Tidak ada gerak berulang, dengan satu pengecualian: **yang sedang terjadi** (Unit 3). Di sana geraknya adalah artinya. Sesudah kalimatnya benar, kegiatannya berulang 4 detik lalu berhenti di pose yang sama. Seluruhnya di bawah 5 detik, jadi tidak perlu tombol jeda (WCAG 2.2.2). Lanjut otomatis tidak menunggu kegiatannya selesai. Gambar kecil di dinding warung selalu diam.
+- **Yang sudah lewat** (Unit 4) ada di dalam foto cetak yang dijepit di tali, dan fotonya tidak bergerak. Saat kalimatnya benar, orangnya langsung berpose lalu warnanya muncul, seperti foto yang baru dicuci.
 - Sifat tidak digambar sebagai perubahan. *The cat is small* berarti kucingnya memang kecil, bukan mengecil.
 - Perayaan hanya di Selesai. Tidak ada konfeti di tengah unit.
 - `prefers-reduced-motion`: adegan langsung ke keadaan akhir, dan lanjut otomatis mati.
@@ -244,6 +245,28 @@ Benda yang dipegang (bola, gelas, buku, gim) baru muncul bersama posenya, jadi g
 | q5 | They are playing football | halaman | Bola berpindah dari kaki Sifa ke kaki Bayu | jelas |
 | q6 | I am drinking milk | rumah | Gelas Rani naik turun, kotak susu di meja | jelas |
 
+**Tujuh belas adegan Unit 4 (PR 16).** Semuanya `past: true`. Nilainya dari tiga penebak AI yang melihat gambarnya tanpa kalimat, dicampur dengan lima gambar Unit 2 dan lima gambar Unit 3.
+
+| Id | Kalimat | Tempat | Isi foto | Nilai |
+|---|---|---|---|---|
+| m1 | I was at home yesterday | rumah | Rani menunjuk dirinya di depan sofa | jelas |
+| c1 | I was tired yesterday | rumah | Rani terduduk, berkeringat | jelas |
+| m2 | She was sick yesterday | rumah | Sifa di kasur, kompres dan termometer | jelas |
+| c2 | He was at school yesterday | kelas | Bayu melambai dengan tasnya | jelas |
+| m3 | We were at school | sekolah | Sifa dan Rani bergandengan di bawah papan Sekolah | jelas |
+| c3 | You were happy yesterday | halaman | Rani bicara kepada Sifa yang melompat | belum ditebak, gambarnya diganti sesudah uji |
+| p1 | The cat was hungry | rumah | Kucing di samping mangkuk kosong | jelas |
+| p2 | We were late yesterday | sekolah | Gerbang tertutup, jam pukul delapan | jelas |
+| p3 | I was sad yesterday | halaman | Rani menangis | jelas |
+| p4 | It was cold last night | rumah | Jendela malam, Rani menggigil berselimut sarung | jelas |
+| p5 | They were at home | rumah | Bayu dan Sifa di depan sofa | jelas |
+| q1 | She was my teacher last year | kelas | Bu guru menulis, Rani menunjuknya | lemah: "dulu guruku" tidak terlihat, hanya guru dan murid |
+| q2 | You were sad yesterday | halaman | Rani bicara kepada Sifa yang menangis | jelas |
+| q3 | I was at the park yesterday | taman | Rani di antara ayunan dan perosotan | jelas |
+| q4 | We were hungry | warung | Sifa dan Rani memegang perut | jelas |
+| q5 | He was tired yesterday | halaman | Bayu terduduk, berkeringat | jelas |
+| q6 | We were happy | halaman | Sifa dan Rani melompat | jelas |
+
 `rumah` selalu tampak dalam dan anak hanya memakai kaus kaki di sana, `warung` selalu punya rak dan meja.
 
 Arti bahasa Indonesia tampil di bawah kalimat. Soal pilih kalimat (p3, q4) belum punya arti di data, jadi ditambah bidang `meaning`. Di antarmuka Inggris arti tidak ditampilkan, seperti sekarang.
@@ -271,7 +294,7 @@ Kerangka sesi tetap: bar atas, isi, tombol bawah. Empat jenis layar:
 
 Tidak ada angka atau bar yang menghitung mundur. Bisa dimatikan di Profil, dan mati sendiri bila perangkat meminta gerak dikurangi. Karena waktunya pendek, teks di layar yang lanjut otomatis paling banyak empat kata. Angka 1,8 detik adalah dugaan dan belum diukur pada anak.
 
-**Anggaran tinggi di 375x667.** Materi pertama adalah layar terpadat: bar 56, perkenalan dan aturan 104, adegan 215, papan dan arti 112, "Dengar" dan "Lanjut" sebaris 56, sisanya jarak. Kalau tidak muat, adegan yang mengecil, sampai paling kecil 160.
+**Anggaran tinggi di 375x667.** Materi pertama adalah layar terpadat: bar 56, perkenalan dan aturan 104, adegan 215, papan dan arti 112, "Dengar" dan "Lanjut" sebaris 56, sisanya jarak. Kalau tidak muat, adegan yang mengecil, sampai paling kecil 120. Yang sampai sekecil itu hanya susun kata berkata panjang; di gambar kalender nama harinya lalu sekitar 11 px.
 
 ### Peta
 
@@ -285,7 +308,7 @@ Satu lahan adalah satu kartu modul. Lahan yang terbuka selalu memuat nama topik,
 | Terkunci | Lahan siluet, nama topik terbaca, "Selesaikan Unit 1 dulu." Tidak ada 0% |
 | Selesai | 100%, benda pilihan anak berdiri di lahan. Mengetuknya menampilkan dan membacakan kalimatnya. Tiga langkah bisa diulang |
 | Selesai, benda belum dipilih | Tempat kosong dan tombol "Pilih satu untuk kampungmu" |
-| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 4 sampai 6) |
+| Selesai, unit tanpa benda | Lahan berwarna, 100%, tanpa tombol pilih. Berlaku untuk unit yang belum pindah ke tampilan baru (sekarang Unit 5 dan 6) |
 | Semua selesai | Tidak ada langkah aktif. "Kalimat hari ini" jadi ajakan utama |
 | Semua selesai, kalimat hari ini sudah jadi | "Kamu sudah selesai untuk hari ini. Mau mengulang satu unit?" |
 | Future | Lahan `subuh`, "Segera hadir" |
@@ -414,6 +437,8 @@ interface Scene {
   habit?: true;
   /** Sedang terjadi: kegiatannya berjalan di satu panggung besar. */
   now?: true;
+  /** Sudah lewat: panggungnya di dalam foto. Hanya satu dari habit, now, past. */
+  past?: true;
   misses?: Record<string, Miss>;   // 'satu' | 'orang-lain' | 'tetap'
 }
 interface Unit {
@@ -509,6 +534,36 @@ interface Unit {
 | c4, p3, q1, q5 alasan | Kalau \*you\*, \*we\*, atau \*they\*, kita pakai \*are\*. | With \*you\*, \*we\* or \*they\*, we use \*are\*. |
 | p2 alasan | \*The dog\* sama dengan \*it\*, jadi kita pakai \*is\*. | \*The dog\* is the same as \*it\*, so we use \*is\*. |
 
+**Teks mengajar baru di Unit 4** (perlu ditinjau guru)
+
+| Bidang | Indonesia | Inggris |
+|---|---|---|
+| `intro` | Hari ini kamu belajar bercerita tentang yang sudah lewat. | Today you will learn to talk about the past. |
+| m1 `rule` | Kalau sudah lewat, am dan is jadi was. | In the past, am and is become was. |
+| m1 `meet` | Ini foto kemarin, jadi sudah lewat. \*Yesterday\* artinya kemarin. | This is a photo from yesterday. It shows the past. |
+| m2 `rule` | Kalau I, she, he, atau it, pakai was. | With I, she, he or it, use was. |
+| m3 `rule` | Kalau you, we, atau they, pakai were. | With you, we or they, use were. |
+| `wordNotes.am` | Kata \*am\* untuk sekarang. Yang sudah lewat memakai \*was\*. | Use \*am\* for now. For the past, use \*was\*. |
+| `wordNotes.is` | Kata \*is\* untuk sekarang. Yang sudah lewat memakai \*was\*. | Use \*is\* for now. For the past, use \*was\*. |
+| `wordNotes.was` | Kata \*was\* dipakai dengan \*I\*, \*she\*, \*he\*, dan \*it\*. | Use \*was\* with \*I\*, \*she\*, \*he\* and \*it\*. |
+| `wordNotes.were` | Kata \*were\* dipakai dengan \*you\*, \*we\*, dan \*they\*. | Use \*were\* with \*you\*, \*we\* and \*they\*. |
+| `canDo` | Sekarang kamu bisa bercerita tentang yang sudah lewat. | Now you can talk about the past. |
+| p3 `meaning` | Kemarin aku sedih. |  |
+| q4 `meaning` | Tadi kami lapar. |  |
+| p5 `prompt` | Tadi mereka di rumah. | Talk about Bayu and Sifa earlier today. Where? At home. |
+| q5 `prompt` | Kemarin dia lelah. | Talk about Bayu yesterday. How did he feel? Tired. |
+| q6 `prompt` | Tadi kami senang. | Talk about you and Sifa earlier today. How did you feel? Happy. |
+| p1 `prompt_id` | Tadi kucing itu lapar. |  |
+| c1, c2, p3, q3 alasan | Untuk yang sudah lewat, \*am\* dan \*is\* berubah jadi \*was\*. | For the past, \*am\* and \*is\* become \*was\*. |
+| c3, p2, p5, q2, q4, q6 alasan | Kalau \*you\*, \*we\*, atau \*they\*, kita pakai \*were\*. | With \*you\*, \*we\* or \*they\*, we use \*were\*. |
+| p1 alasan | \*The cat\* sama dengan \*it\*, jadi kita pakai \*was\*. | \*The cat\* is the same as \*it\*, so we use \*was\*. |
+| p4 alasan | Di sini \*it\* artinya cuaca. Kalau \*it\*, kita pakai \*was\*. | Here \*it\* is the weather. With \*it\*, we use \*was\*. |
+| q1, q5 alasan | Kalau \*I\*, \*she\*, \*he\*, atau \*it\*, kita pakai \*was\*. | With \*I\*, \*she\*, \*he\* or \*it\*, we use \*was\*. |
+| p4 `hint` | it = cuaca → was | it = the weather → was |
+| hadiah `ayunan` |  | I was at the park yesterday. |
+| hadiah `mangkuk` |  | The cat was hungry. |
+| hadiah `selimut` |  | It was cold last night. |
+
 **Progress** (`jumble_learn_v1`, tetap `v: 1`)
 
 ```ts
@@ -568,16 +623,14 @@ Adib menyerahkan keputusan isi Unit 1 pada 2 Januari 2027, jadi pekerjaan ini ti
 
 **Unit 3 (PR 15).** Satu kalimat berubah: q4 dari *I am reading.* menjadi *I am going to school.* (Aku sedang pergi ke sekolah.), karena *I am reading* sudah menjadi contoh Materi. Aturan *am* kini menyebut kata kerja *ing*, supaya tidak bertabrakan dengan *I play* di Unit 2. Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
 
-**Pertanyaan yang tidak menahan Tahap 4**
-1. *Yesterday he was tired* (past-1-q5) juga benar, tetapi data hanya menerima satu urutan. Terima keduanya?
+**Unit 4 (PR 16).** Tiga kalimat berubah: c3 dari *They were happy yesterday.* menjadi *You were happy yesterday.* (Kemarin kamu senang.), karena kalimat *You* tadinya baru muncul di kuis; q2 dari *You were very kind.* menjadi *You were sad yesterday.* (Kemarin kamu sedih.), karena *kind* tidak bisa digambar; q4 dari *We were friends.* menjadi *We were hungry.* (Tadi kami lapar.), karena kalimat lamanya terbaca seolah sudah tidak berteman. Pilihan salah di c2 berubah dari *were* menjadi *is*, karena *were* baru diajarkan di layar berikutnya dan *is* menjadi *was* belum pernah dilatih. Teks mengajarnya ada di bagian 9. Aturan grammarnya tetap. Belum ada guru yang meninjaunya.
 
-**Kalimat yang gambarnya gagal dan perlu keputusan sebelum Tahap 5**
+**Diputuskan di Unit 4:** *Yesterday he was tired* (past-1-q5) juga diterima, karena sama benarnya. Di Kalimat hari ini kata *yesterday* di ujung contoh tidak ikut disusun, supaya papannya muat di ponsel.
+
+**Kalimat yang gambarnya gagal dan perlu keputusan sebelum unitnya dikerjakan** (Unit 4 sudah selesai)
 
 | Id | Kalimat | Masalah | Usul |
 |---|---|---|---|
-| past-1-p4 | It was cold last night. | *It* tidak menunjuk apa pun | Foto malam hari dengan Rani berselimut |
-| past-1-q1 | She was my teacher last year. | "Dulu, sekarang tidak" tidak terlihat | Terjemahan saja, gambar Bu guru di dalam foto |
-| past-1-q2 | You were very kind. | Sifat terbaca sebagai perbuatan | Ganti kalimat |
 | past-2-m3, p2, p5 | went to school, walked to school | Terbaca sudah sampai atau pulang | Gambar perjalanan: rumah di belakang, sekolah di depan |
 | past-2-c1, p4, q6 | last night, this morning | Jam | Malam dan pagi di dalam bingkai foto |
 | past-3-m2, p5 | He / She did not go. | Tanpa tujuan tidak bisa digambar | Tambah tujuan, misalnya *to school* |
