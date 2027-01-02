@@ -371,8 +371,12 @@ test('foto: kepala dan tangan tiap orang utuh di dalam tepinya', () => {
       const head = who === 'sifa' ? -Math.min(...LEFT_TAIL.map(([tail]) => tail)) : 40;
       assert.ok(Math.abs(x) + head <= FRAME.width / 2, `${who} ${pose}: kepala`);
       const stance = stanceOf(who, pose, i === 0 ? 'kiri' : 'kanan', face);
-      assert.ok(frameTop(scene) + height(who) + stance.lift <= 0, `${who} ${pose}: terlalu tinggi`);
-      for (const arm of [stance.left, stance.right]) assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `${who} ${pose}: tangan`);
+      // Batas atas foto mengikuti pemainnya, jadi lompatannya dijaga dengan angka tetap.
+      assert.ok(stance.lift <= 40, `${who} ${pose}: terlalu tinggi`);
+      for (const arm of [stance.left, stance.right]) {
+        assert.ok(Math.abs(x + arm.at[0]) + 20 <= FRAME.width / 2, `${who} ${pose}: tangan`);
+        assert.ok(arm.at[1] - 27 - stance.lift >= frameTop(scene), `${who} ${pose}: tangan terlalu tinggi`);
+      }
     });
   }
 });

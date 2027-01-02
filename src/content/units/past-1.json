@@ -127,18 +127,18 @@
         "prompt": "He _____ at school yesterday.",
         "prompt_id": "Kemarin dia di sekolah.",
         "options": [
-          "was",
-          "were"
+          "is",
+          "was"
         ],
         "correctAnswer": "was",
         "hint": {
-          "id": "I, she, he, it → was",
-          "en": "I, she, he, it → was"
+          "id": "am, is → was",
+          "en": "am, is → was"
         },
         "explanation": {
-          "rule": "I, she, he, it → was",
-          "detailedReason": "With *I*, *she*, *he* or *it*, we use *was*.",
-          "detailedReason_id": "Kalau *I*, *she*, *he*, atau *it*, kita pakai *was*."
+          "rule": "am, is → was",
+          "detailedReason": "For the past, *am* and *is* become *was*.",
+          "detailedReason_id": "Untuk yang sudah lewat, *am* dan *is* berubah jadi *was*."
         },
         "scene": {
           "place": "kelas",
@@ -204,8 +204,8 @@
         "concepts": [
           "were-who"
         ],
-        "prompt": "They _____ happy yesterday.",
-        "prompt_id": "Kemarin mereka senang.",
+        "prompt": "You _____ happy yesterday.",
+        "prompt_id": "Kemarin kamu senang.",
         "options": [
           "was",
           "were"
@@ -224,18 +224,22 @@
           "place": "halaman",
           "cast": [
             {
-              "who": "bayu",
-              "pose": "lompat",
-              "mood": "senang"
-            },
-            {
               "who": "sifa",
               "pose": "lompat",
+              "mood": "senang",
+              "face": "kanan"
+            },
+            {
+              "who": "rani",
+              "face": "kiri",
               "mood": "senang"
             }
           ],
-          "subject": 2,
-          "past": true
+          "subject": 1,
+          "past": true,
+          "decor": [
+            "ucapan"
+          ]
         }
       }
     }
@@ -374,13 +378,13 @@
       ],
       "correctAnswer": "was",
       "hint": {
-        "id": "I, she, he, it → was",
-        "en": "I, she, he, it → was"
+        "id": "it = cuaca → was",
+        "en": "it = the weather → was"
       },
       "explanation": {
         "rule": "I, she, he, it → was",
-        "detailedReason": "With *I*, *she*, *he* or *it*, we use *was*.",
-        "detailedReason_id": "Kalau *I*, *she*, *he*, atau *it*, kita pakai *was*."
+        "detailedReason": "Here *it* is the weather. With *it*, we use *was*.",
+        "detailedReason_id": "Di sini *it* artinya cuaca. Kalau *it*, kita pakai *was*."
       },
       "scene": {
         "place": "rumah",
@@ -405,7 +409,7 @@
       "concepts": [
         "were-who"
       ],
-      "prompt": "Talk about Bayu and Sifa yesterday. Where? At home.",
+      "prompt": "Talk about Bayu and Sifa earlier today. Where? At home.",
       "prompt_id": "Tadi mereka di rumah.",
       "correctAnswer": [
         "They",
@@ -445,8 +449,7 @@
         "past": true,
         "decor": [
           "sofa"
-        ],
-        "hold": true
+        ]
       }
     }
   ],
@@ -640,7 +643,7 @@
       "concepts": [
         "were-who"
       ],
-      "prompt": "Talk about you and Sifa yesterday. How did you feel? Happy.",
+      "prompt": "Talk about you and Sifa earlier today. How did you feel? Happy.",
       "prompt_id": "Tadi kami senang.",
       "correctAnswer": [
         "We",
@@ -682,6 +685,10 @@
     "am": {
       "id": "Kata *am* untuk sekarang. Yang sudah lewat memakai *was*.",
       "en": "Use *am* for now. For the past, use *was*."
+    },
+    "is": {
+      "id": "Kata *is* untuk sekarang. Yang sudah lewat memakai *was*.",
+      "en": "Use *is* for now. For the past, use *was*."
     },
     "was": {
       "id": "Kata *was* dipakai dengan *I*, *she*, *he*, dan *it*.",

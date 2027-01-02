@@ -860,3 +860,33 @@ test('Unit 4: foto dan yesterday dijelaskan di layar pertama, dan am disebut unt
     assert.match(text ?? '', /the cat.*\bit\b/i);
   }
 });
+
+test('Unit 4: kata dan orang yang diuji sudah diajarkan lebih dulu', () => {
+  const { learn, practice, quiz } = realUnits['past-1'];
+  const taught = new Set(['am', 'is', 'are']); // dari Unit 1
+  learn.forEach(({ example, check }, i) => {
+    for (const word of example.words) taught.add(word);
+    for (const option of check.options!) assert.ok(taught.has(option), `${check.id}: ${option}, layar ${i + 1}`);
+  });
+  const first = (sentence: string) => sentence.split(' ')[0];
+  const met = new Set([...learn.map(({ example }) => example.words[0]), ...[...learn.map(({ check }) => check), ...practice].map((q) => first(correctText(q)))]);
+  for (const q of quiz) assert.ok(met.has(first(correctText(q))), `${q.id}: ${first(correctText(q))} baru muncul di kuis`);
+  assert.ok([...learn.map(({ check }) => check), ...practice].some((q) => q.options?.includes('is')), 'is jadi was juga dilatih');
+});
+
+test('Unit 4: perintah Inggris menyebut yesterday hanya kalau kepingnya ada', () => {
+  const { practice, quiz } = realUnits['past-1'];
+  for (const q of [...practice, ...quiz].filter((q) => q.type === 'jumble')) {
+    assert.equal(/yesterday/i.test(q.prompt), q.jumbledOptions!.includes('yesterday'), q.id);
+  }
+});
+
+test('Unit 4: salah memilih was untuk dua orang selalu terlihat di gambar', () => {
+  for (const q of unit4Questions()) if (q.scene!.subject > 1) assert.equal(q.scene!.hold, undefined, q.id);
+});
+
+test('Unit 4: it untuk cuaca dijelaskan di soalnya', () => {
+  const q = realUnits['past-1'].practice.find(({ prompt }) => prompt.startsWith('It '))!;
+  assert.match(q.explanation.detailedReason_id!, /cuaca/);
+  assert.match(q.explanation.detailedReason, /weather/);
+});
